@@ -35,6 +35,9 @@ Bu dosya `KAPSAM.md` ile çelişirse **bu dosya geçerlidir.** Son güncelleme: 
 26. **Bayide tek sahip (2026-12-07, Ramazan):** Diğer herkes çalışandır. Sahiplik devri şimdilik yok.
 27. **Çalışan ekleme üye numarasıyla:** Çalışan önce uygulamaya kayıt olur, üye numarasını (ST000012) sahibe söyler; sahip Diğer → Çalışanlar'dan ekler. Çıkarma onaylıdır ("Evet, çıkar"), erişim anında kesilir; geçmiş kayıtlarda adı kalır. Bir kişi aynı anda tek bayinin aktif üyesi olabilir. (Supabase güvenlik denetçisindeki "SECURITY DEFINER fonksiyonu giriş yapan kullanıcı çağırabilir" uyarıları bu 4 fonksiyon için bilinçlidir; yetki fonksiyon içinde denetlenir, testli.)
 
+28. **Çiftçi kaydı (Faz 4):** Ad soyad + telefon zorunlu; köy/mahalle ve ilçe isteğe bağlı. Arama ad (Türkçe karaktersiz) veya telefonla. Aynı bayide aynı telefon **engellenmez** (aile aynı telefonu kullanabilir) ama kayıtta uyarı çıkar: "Bu telefonla kayıtlı çiftçi var… Yine de kaydet / Vazgeç"; düzenlemede yalnız telefon değişirse uyarır. "Ara" (telefonla arama) düğmesi yok (Ramazan, 2026-12-08).
+29. **Web sitesi yayında (2026-12-08):** https://arazi.aisaasavran.com — Cloudflare Pages, GitHub'a bağlı: main'e her merge'de otomatik derlenip yayınlanır (build: `npm run build -w @savran/web`, çıktı: `apps/web/dist`, ortam değişkenleri Pages projesinde). DNS: `arazi` CNAME → `savran-arazi-takip.pages.dev` (proxied).
+
 ## Teknik (önceki kapsamdan korunan)
 
 - React Native + Expo + Supabase + RLS, tenant izolasyonu, service key mobilde yok.

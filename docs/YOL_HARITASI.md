@@ -23,7 +23,7 @@ Fazlar sırayla yapılır. Her faz: plan → onay → branch → kod + test → 
 - [x] Bayi başvurusu (form) + yönetici onayı (web "Bayi başvuruları"), tek sahip, çalışan ekleme (üye no)/çıkarma, bayi bilgileri; onaysız bayi yazamaz
 
 ## Faz 4 — Çiftçi kaydı
-- [ ] Çiftçi ekle/listele/ara
+- [x] Çiftçi ekle/listele/ara (ad + telefon araması, mükerrer telefon uyarısı, düzenle, canlı liste)
 
 ## Faz 5 — Arazi
 - [ ] Arazi ekle/düzenle, sezonlar
