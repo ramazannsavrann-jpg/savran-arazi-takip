@@ -1,9 +1,10 @@
 import { tr } from '@savran/i18n';
-import { getFarmer, type Farmer } from '@savran/supabase-client';
+import { getFarmer, listFieldsByFarmer, type Farmer, type Field } from '@savran/supabase-client';
 import { colors, fontFamily, sizes } from '@savran/theme';
 import { Redirect, router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { FieldCard } from '@/components/FieldCard';
 import { Notice, TextLink } from '@/components/form';
 import { BigButton, TopBand } from '@/components/ui';
 import { useMyDealer } from '@/lib/auth';
@@ -14,12 +15,18 @@ export default function FarmerDetail() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const { session, membership } = useMyDealer();
   const [farmer, setFarmer] = useState<Farmer | null | undefined>(undefined);
+  const [fields, setFields] = useState<Field[]>([]);
 
   useFocusEffect(
     useCallback(() => {
       let alive = true;
-      getFarmer(getSupabase(), id)
-        .then((f) => alive && setFarmer(f))
+      const supabase = getSupabase();
+      Promise.all([getFarmer(supabase, id), listFieldsByFarmer(supabase, id).catch(() => [])])
+        .then(([f, list]) => {
+          if (!alive) return;
+          setFarmer(f);
+          setFields(list);
+        })
         .catch(() => alive && setFarmer(null));
       return () => {
         alive = false;
@@ -47,7 +54,19 @@ export default function FarmerDetail() {
               title={tr.farmers.edit}
               onPress={() => router.push({ pathname: '/farmers/[id]/edit', params: { id: farmer.id } })}
             />
-            <Notice kind="info">{tr.farmers.fieldsSoon}</Notice>
+            <Text style={s.section}>{tr.fields.title}</Text>
+            {fields.length === 0 ? <Text style={s.label}>{tr.fields.empty}</Text> : null}
+            {fields.map((f) => (
+              <FieldCard
+                key={f.id}
+                field={f}
+                onPress={() => router.push({ pathname: '/fields/[id]', params: { id: f.id } })}
+              />
+            ))}
+            <BigButton
+              title={tr.fields.add}
+              onPress={() => router.push({ pathname: '/fields/new', params: { farmerId: farmer.id } })}
+            />
           </>
         ) : (
           <Notice kind="error">{tr.farmers.notFound}</Notice>
@@ -79,4 +98,5 @@ const s = StyleSheet.create({
   },
   label: { fontFamily, fontSize: 16, color: colors.textSecondary },
   value: { fontFamily, fontSize: 20, fontWeight: '700', color: colors.text },
+  section: { fontFamily, fontSize: 22, fontWeight: '800', color: colors.text, marginTop: 8 },
 });

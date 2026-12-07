@@ -26,9 +26,9 @@ Fazlar sırayla yapılır. Her faz: plan → onay → branch → kod + test → 
 - [x] Çiftçi ekle/listele/ara (ad + telefon araması, mükerrer telefon uyarısı, düzenle, canlı liste)
 
 ## Faz 5 — Arazi
-- [ ] Arazi ekle/düzenle, sezonlar
-- [ ] "Konumu işaretle" (ön plan GPS) + iğne düzeltme
-- [ ] "Yol tarifi" butonu (Android + iOS)
+- [x] Arazi ekle/düzenle, sezonlar (çiftçi detayında "Araziler"; çiftçi rolünde "Arazilerim")
+- [x] "Konumu işaretle" (ön plan GPS, doğruluk ± m) — iğne düzeltme Faz 12'ye taşındı
+- [x] "Yol tarifi" butonu (Android + iOS)
 
 ## Faz 6 — Gübre kataloğu
 - [ ] Seed verisi (`GUBRE_KATALOGU.md`), kategori → ürün seçimi, bayi ürünleri
@@ -59,6 +59,8 @@ Fazlar sırayla yapılır. Her faz: plan → onay → branch → kod + test → 
 - [ ] Tekrar gönderim engeli
 
 ## Faz 12 — Harita ve rota
+- [ ] Harita altyapısı kararı (Google Maps anahtarı / OpenStreetMap)
+- [ ] Haritada iğne sürükleyerek konum düzeltme (Faz 5'ten taşındı)
 - [ ] Uygulama içi harita, arazi iğneleri
 - [ ] Ziyaret durumuna göre renkler
 - [ ] Seçilen arazilerle çok duraklı yol tarifi
@@ -79,3 +81,6 @@ Fazlar sırayla yapılır. Her faz: plan → onay → branch → kod + test → 
 - [ ] Çoklu bayi / çoklu çiftçi senaryoları
 - [ ] Google Play yayını — Ramazan'ın mevcut hesabı (onay ile)
 - [ ] App Store yayını — Apple Developer hesabı alındıktan sonra (onay ile)
+
+## Son — Web sitesi tasarımı (Ramazan, 2026-12-08)
+- [ ] arazi.aisaasavran.com görsel tasarımını iyileştir ("AI SaaSavran gibi"; TASARIM.md kuralıyla birlikte netleştir)

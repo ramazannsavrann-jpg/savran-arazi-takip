@@ -6,3 +6,4 @@ export * from './auth';
 export type { Session } from '@supabase/supabase-js';
 export * from './dealer';
 export * from './farmers';
+export * from './fields';

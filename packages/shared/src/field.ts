@@ -1,0 +1,81 @@
+import { parseNumberTr } from './format';
+
+/** Ekili ürün önerileri (sebze seracılığı); serbest yazı da olur. */
+export const CROP_SUGGESTIONS = ['Domates', 'Biber', 'Hıyar', 'Patlıcan', 'Kabak', 'Fasulye'] as const;
+
+/**
+ * Dekar okur: "5", "5,5", "1.250,5" (Türkçe) ve yaşlı kullanıcının sık yazdığı "5.5" (nokta ondalık).
+ * 0 veya geçersiz → null. En fazla 99.999.999,99.
+ */
+export function parseDecare(input: string): number | null {
+  const s = input.trim().replace(/\s/g, '');
+  if (!s) return null;
+  const n = /^\d+\.\d{1,2}$/.test(s) ? Number(s) : parseNumberTr(s);
+  if (n === null || !Number.isFinite(n) || n <= 0 || n >= 1e8) return null;
+  return Math.round(n * 100) / 100;
+}
+
+/** "7.12.2026", "07/12/2026", "7-12-2026" → "2026-12-07"; geçersiz/gerçek dışı tarih → null. */
+export function parseTrDate(input: string): string | null {
+  const m = input.trim().match(/^(\d{1,2})[./-](\d{1,2})[./-](\d{4})$/);
+  if (!m) return null;
+  const [d, mo, y] = [Number(m[1]), Number(m[2]), Number(m[3])];
+  const date = new Date(Date.UTC(y, mo - 1, d));
+  if (date.getUTCFullYear() !== y || date.getUTCMonth() !== mo - 1 || date.getUTCDate() !== d) return null;
+  if (y < 2000 || y > 2100) return null;
+  return `${y}-${String(mo).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+}
+
+/** "2026-12-07" → "7.12.2026" */
+export function formatTrDate(iso: string | null | undefined): string {
+  if (!iso) return '';
+  const m = iso.match(/^(\d{4})-(\d{2})-(\d{2})/);
+  return m ? `${Number(m[3])}.${Number(m[2])}.${m[1]}` : '';
+}
+
+/** GPS doğruluğu: 7.6 → "± 8 m"; 1 km üstü "± 1,2 km". */
+export function formatAccuracy(meters: number | null | undefined): string {
+  if (meters === null || meters === undefined || !Number.isFinite(meters)) return '';
+  if (meters >= 1000) return `± ${(Math.round(meters / 100) / 10).toString().replace('.', ',')} km`;
+  return `± ${Math.max(1, Math.round(meters))} m`;
+}
+
+/** Konumu "36,88412, 30,71250" yerine harita adresleri için nokta ondalıkla, 6 hane. */
+function coord(n: number): string {
+  return n.toFixed(6);
+}
+
+/** Yol tarifi adresleri (telefonun harita uygulaması). */
+export function directionsUrls(lat: number, lng: number) {
+  const dest = `${coord(lat)},${coord(lng)}`;
+  return {
+    /** Android ve web: Google Haritalar (uygulama yüklüyse onda açılır). */
+    google: `https://www.google.com/maps/dir/?api=1&destination=${dest}&travelmode=driving`,
+    /** iPhone: Google Haritalar uygulaması. */
+    googleIos: `comgooglemaps://?daddr=${dest}&directionsmode=driving`,
+    /** iPhone: Apple Haritalar. */
+    apple: `maps://?daddr=${dest}&dirflg=d`,
+  };
+}
+
+/** Geçerli konum mu (0,0 ve aralık dışı reddedilir). */
+export function isValidLocation(lat: number, lng: number): boolean {
+  return (
+    Number.isFinite(lat) &&
+    Number.isFinite(lng) &&
+    Math.abs(lat) <= 90 &&
+    Math.abs(lng) <= 180 &&
+    !(lat === 0 && lng === 0)
+  );
+}
+
+/**
+ * Zaman damgasını (UTC) İstanbul takvim gününe çevirir: "2026-12-07T22:30:00Z" → "8.12.2026".
+ * Türkiye 2016'dan beri sabit UTC+3 (yaz saati yok). Tarih sütunları (date) için formatTrDate kullanın.
+ */
+export function formatTrDateOfTimestamp(ts: string | null | undefined): string {
+  if (!ts) return '';
+  const ms = Date.parse(ts);
+  if (!Number.isFinite(ms)) return '';
+  return formatTrDate(new Date(ms + 3 * 3600 * 1000).toISOString());
+}
