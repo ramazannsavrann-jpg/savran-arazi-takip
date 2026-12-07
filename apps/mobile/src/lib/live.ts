@@ -1,10 +1,51 @@
-import { useEffect } from 'react';
+import { useEffect, useId } from 'react';
 import { getSupabase } from './supabase';
+
+type RealtimeChannel = ReturnType<ReturnType<typeof getSupabase>['channel']>;
+type Part = { table: string; filter?: string };
+
+/**
+ * Kanalı açar. Önce oturum okunur ve Realtime'a kullanıcının anahtarı verilir: uygulama/sayfa yeni
+ * açıldığında abonelik oturum yüklenmeden kurulursa anonim sayılıyor ve RLS hiçbir olay göndermiyordu
+ * (çiftçi telefonunda yenileme sonrası testte bulundu).
+ * Kanal adına ekran örneğine özgü ek konur: aynı ekran yığında iki kez açıkken (ör. düzenle → kaydet
+ * sonrası iki plan detayı) aynı ada ikinci abonelik eklenince uygulama çöküyordu (testte bulundu).
+ */
+function open(name: string, parts: Part[], onChange: () => void): () => void {
+  const supabase = getSupabase();
+  let channel: RealtimeChannel | null = null;
+  let closed = false;
+  void (async () => {
+    try {
+      const { data } = await supabase.auth.getSession();
+      if (data.session) await supabase.realtime.setAuth(data.session.access_token);
+    } catch {
+      // Oturum okunamazsa yine de abone olunur (en kötü: olay gelmez, ekran odakta tazelenir).
+    }
+    if (closed) return;
+    let ch = supabase.channel(name);
+    for (const p of parts) {
+      ch = ch.on(
+        'postgres_changes',
+        { event: '*', schema: 'public', table: p.table, ...(p.filter ? { filter: p.filter } : {}) },
+        () => onChange(),
+      );
+    }
+    // Abonelik veritabanına bağlandığı an da bir kez tazelenir: ilk yükleme ile aboneliğin hazır olması
+    // arasındaki birkaç saniyede yapılan değişiklik kaçmaz.
+    ch.on('system', {}, (payload: { extension?: string; status?: string }) => {
+      if (payload?.extension === 'postgres_changes' && payload?.status === 'ok') onChange();
+    }).subscribe();
+    channel = ch;
+  })();
+  return () => {
+    closed = true;
+    if (channel) void supabase.removeChannel(channel);
+  };
+}
 
 /**
  * Anlık senkron (KARARLAR 19): tablodaki değişiklikte onChange çağrılır.
- * Abonelik veritabanına bağlandığı an ("Subscribed to PostgreSQL") da bir kez çağrılır: ilk yükleme ile
- * aboneliğin hazır olması arasındaki birkaç saniyede yapılan değişiklik böylece kaçmaz.
  * key undefined ise abone olunmaz. onChange kararlı olmalı (useCallback).
  */
 export function useLiveTable(
@@ -13,20 +54,19 @@ export function useLiveTable(
   filter: string | undefined,
   onChange: () => void,
 ): void {
+  const instance = useId();
   useEffect(() => {
     if (!key) return;
-    const supabase = getSupabase();
-    const channel = supabase
-      .channel(key)
-      .on('postgres_changes', { event: '*', schema: 'public', table, ...(filter ? { filter } : {}) }, () =>
-        onChange(),
-      )
-      .on('system', {}, (payload: { extension?: string; status?: string }) => {
-        if (payload?.extension === 'postgres_changes' && payload?.status === 'ok') onChange();
-      })
-      .subscribe();
-    return () => {
-      void supabase.removeChannel(channel);
-    };
-  }, [key, table, filter, onChange]);
+    return open(`${key}-${instance}`, [{ table, filter }], onChange);
+  }, [key, instance, table, filter, onChange]);
+}
+
+/** Birden çok tabloyu tek kanalda dinler (ör. planlar + sürümler). */
+export function useLiveTables(key: string | undefined, tables: readonly Part[], onChange: () => void): void {
+  const instance = useId();
+  const signature = JSON.stringify(tables);
+  useEffect(() => {
+    if (!key) return;
+    return open(`${key}-${instance}`, JSON.parse(signature) as Part[], onChange);
+  }, [key, instance, signature, onChange]);
 }

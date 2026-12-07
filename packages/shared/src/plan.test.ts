@@ -1,0 +1,120 @@
+import { describe, expect, it } from 'vitest';
+import { formatAmountPerDecare } from './format';
+import {
+  addDays,
+  formatTrTimeOfTimestamp,
+  istanbulToday,
+  parseDose,
+  planErrorKey,
+  planStatus,
+  stagesPayload,
+  toUnit,
+  validateStages,
+} from './plan';
+
+describe('parseDose', () => {
+  it.each([
+    ['2', 2],
+    ['2,5', 2.5],
+    ['2.5', 2.5],
+    [' 0,25 ', 0.25],
+    ['0,125', 0.125],
+    ['0,1234', 0.123],
+    ['1.250', 1250],
+    ['1.250,5', 1250.5],
+    ['37,50', 37.5],
+  ])('"%s" → %s', (input, expected) => {
+    expect(parseDose(input)).toBe(expected);
+  });
+
+  it.each(['', '0', '0,0', '-2', 'iki', '2,5 kg', '2..5', '0,0001', '10.000.000'])(
+    '"%s" geçersiz',
+    (input) => {
+      expect(parseDose(input)).toBeNull();
+    },
+  );
+
+  it('okunan miktar geri yazılınca aynı görünür', () => {
+    expect(formatAmountPerDecare(parseDose('2.5')!, 'kg')).toBe('2,5 kg/dekar');
+    expect(formatAmountPerDecare(parseDose('0,25')!, 'L')).toBe('0,25 L/dekar');
+  });
+});
+
+describe('validateStages', () => {
+  const item = { productId: 'p', productName: '20-20-20', dose: 2, unit: 'kg' as const };
+  it('boş plan', () => expect(validateStages([])).toBe('plan_empty'));
+  it('gübresiz sulama', () => expect(validateStages([{ items: [item] }, { items: [] }])).toBe('stage_empty'));
+  it('geçerli', () => expect(validateStages([{ items: [item] }, { items: [item] }])).toBeNull());
+});
+
+describe('stagesPayload', () => {
+  it('sunucu biçimine çevirir; boş marka gönderilmez, toplam yok', () => {
+    expect(
+      stagesPayload([
+        {
+          items: [
+            { productId: 'a', productName: 'X', dose: 2.5, unit: 'kg', brand: '  ' },
+            { productId: 'b', productName: 'Y', dose: 1, unit: 'L', brand: ' Marka ' },
+          ],
+        },
+      ]),
+    ).toEqual([
+      {
+        items: [
+          { product_id: 'a', dose: 2.5, unit: 'kg' },
+          { product_id: 'b', dose: 1, unit: 'L', brand: 'Marka' },
+        ],
+      },
+    ]);
+  });
+});
+
+describe('planStatus', () => {
+  const t = '2026-12-07T10:00:00Z';
+  it.each([
+    [{ lockedAt: null, sentAt: null, whatsappSharedAt: null }, 'draft'],
+    [{ lockedAt: t, sentAt: t, whatsappSharedAt: null }, 'sent'],
+    [{ lockedAt: t, sentAt: null, whatsappSharedAt: t }, 'shared'],
+    [{ lockedAt: t, sentAt: t, whatsappSharedAt: t }, 'sent_shared'],
+  ] as const)('%o → %s', (flags, expected) => {
+    expect(planStatus(flags)).toBe(expected);
+  });
+});
+
+describe('planErrorKey', () => {
+  it.each([
+    [{ message: 'plan_stale', code: 'P0001' }, 'plan_stale'],
+    [{ message: 'stage_empty', code: 'P0001' }, 'stage_empty'],
+    [{ message: 'permission denied', code: '42501' }, 'not_allowed'],
+    [{ message: 'İptal edilen plan değiştirilemez', code: '23514' }, 'plan_cancelled'],
+    [{ message: 'Ürün bulunamadı', code: '23503' }, 'invalid_item'],
+    [{ message: 'TypeError: Failed to fetch' }, 'network'],
+    [{ message: 'garip' }, 'unknown'],
+    [null, 'unknown'],
+  ] as const)('%o → %s', (err, expected) => {
+    expect(planErrorKey(err)).toBe(expected);
+  });
+});
+
+describe('toUnit', () => {
+  it('bilinen birimler', () => expect(['kg', 'g', 'L', 'ml'].map(toUnit)).toEqual(['kg', 'g', 'L', 'ml']));
+  it('bilinmeyen birim hata verir', () => expect(() => toUnit('çuval')).toThrow());
+});
+
+describe('İstanbul günü ve saati', () => {
+  it("UTC 22:30 İstanbul'da ertesi gündür", () => {
+    expect(istanbulToday(new Date('2026-12-06T22:30:00Z'))).toBe('2026-12-07');
+    expect(istanbulToday(new Date('2026-12-07T20:59:00Z'))).toBe('2026-12-07');
+  });
+  it('gün ekleme ay/yıl sınırında', () => {
+    expect(addDays('2026-12-07', -1)).toBe('2026-12-06');
+    expect(addDays('2027-01-01', -1)).toBe('2026-12-31');
+    expect(addDays('2028-02-28', 1)).toBe('2028-02-29');
+  });
+  it("saat İstanbul'a çevrilir", () => {
+    expect(formatTrTimeOfTimestamp('2026-12-07T11:05:00Z')).toBe('14:05');
+    expect(formatTrTimeOfTimestamp('2026-12-07T22:30:00+00:00')).toBe('01:30');
+    expect(formatTrTimeOfTimestamp(null)).toBe('');
+    expect(formatTrTimeOfTimestamp('bozuk')).toBe('');
+  });
+});

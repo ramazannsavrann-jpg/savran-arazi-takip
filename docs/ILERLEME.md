@@ -4,6 +4,17 @@ Her oturum sonunda en üste tarihli not ekle: yapılanlar, kalanlar, açık soru
 
 ---
 
+## 2026-12-08 — Faz 7 — Gübreleme planlaması tamamlandı
+
+- **Veritabanı (migration `20261207233331_gubreleme_planlamasi`, canlıda uygulandı; yerel ve canlı fonksiyon tanımı + izinleri md5 ile birebir aynı):** `save_plan_draft` (tek seferde kaydet: yeni plan / taslağı değiştir / kilitli sürümden yeni sürüm; içerik denetimi, eşzamanlı düzenlemede `plan_stale`) ve `list_plans` (Planlar / İptal Edilenler / Planlarım / arazinin planları; İstanbul günü, Türkçe harfsiz arama). İkisi de `security invoker` → RLS ve Faz 1 kilit trigger'ları aynen geçerli. Supabase güvenlik denetiminde yeni bulgu yok.
+- **Mobil:** Arazi detayında "Gübreleme planı yaz" + arazinin planları; plan yazma (katalogdan ürün → dekara miktar + birim + marka; sulama ekle/sil; not); plan detayı (sulama kartları, durum, Çiftçiye gönder, Düzenle → Sürüm N+1, İptal onaylı, eski sürümleri görme); Planlar ekranı (Bugün/Dün/Tarih seç + çiftçi araması, iptaller hariç); Diğer → İptal Edilenler; çiftçi Planlarım (yalnız gönderilenler, "Güncellendi – Sürüm N") + İptal Edilenler.
+- **Web:** Bayi için salt okunur, canlı Planlar listesi + plan detayı (tam bayi web görünümü Faz 14'te).
+- **Canlı güncelleme:** Planlar, plan detayı ve Planlarım Realtime dinler. Testte bulunan 2 hata düzeltildi: (1) aynı plan detayı iki kez açılınca kanal adı çakışıp uygulama çöküyordu → kanal adı ekran başına tekil; (2) sayfa yenilenince abonelik oturum yüklenmeden kuruluyordu, çiftçiye güncelleme gelmiyordu → önce oturum, sonra abonelik.
+- **Testler:** pgTAP 346 (yeni 09, 52 test), entegrasyon 67 (yeni plan.test.ts: izolasyon + realtime), birim 186; tarayıcıda 4 cihazla (sahip Pixel, çalışan iPhone, çiftçi Pixel, web) 17 adım geçti.
+- **Karar:** KARARLAR 33. **Açık soru 1 (birimler kg/g/L/ml)** hâlâ Ramazan onayında; varsayılanla ilerlendi.
+- **Not:** Realtime, RLS'i olay anında kontrol eder; taslak kaydedilip hemen gönderilirse çiftçiye bir "yenile" sinyali erken gidebilir — içerik zaten gönderilenle aynı, zararsız.
+- **Sıradaki adım:** **Faz 8 — WhatsApp paylaşımı.**
+
 ## 2026-12-08 — Faz 6 — Gübre kataloğu tamamlandı
 
 - **Veritabanı (migration `20261207225743_gubre_katalogu`, canlıda uygulandı, yerel=uzak 10/10):** 32 merkezi ürün (kategori, formül, ek adlar, varsayılan birim, sıra); aynı-ad kuralı `tr_fold` ile Türkçe harfe duyarlı (merkezi ve bayi için ayrı).

@@ -11,11 +11,12 @@ import {
 import { useEffect, useState } from 'react';
 import { AuthScreens } from './Auth';
 import { AdminApplications, DealerApplyForm } from './Dealer';
+import { DealerPlans } from './Plans';
 import { getSupabase } from './supabase';
 import './styles.css';
 
 /**
- * arazi.aisaasavran.com — Faz 2: bayi girişi. Tanıtım sayfası ve bayi görünümü Faz 14'te.
+ * arazi.aisaasavran.com — bayi girişi + (Faz 7) canlı Planlar listesi. Tanıtım sayfası ve tam bayi görünümü Faz 14'te.
  */
 export function App() {
   const [session, setSession] = useState<Session | null | undefined>(undefined);
@@ -91,8 +92,8 @@ function Home({ session }: { session: Session }) {
             </button>
           </>
         ) : null}
-        {dealer && dealer.dealerStatus !== 'pending' ? (
-          <div className="notice info">{tr.common.comingSoon}</div>
+        {dealer && dealer.dealerStatus !== 'pending' && dealer.dealerStatus !== 'rejected' ? (
+          <DealerPlans dealerId={dealer.dealerId} />
         ) : null}
         <div className="card">
           {tr.auth.signedInAs(name)}

@@ -1,0 +1,58 @@
+import { tr } from '@savran/i18n';
+import { formatNumberTr } from '@savran/shared';
+import { getFarmer, getField, type Farmer, type Field } from '@savran/supabase-client';
+import { colors, sizes } from '@savran/theme';
+import { Redirect, useLocalSearchParams } from 'expo-router';
+import { useEffect, useState } from 'react';
+import { View } from 'react-native';
+import { Notice } from '@/components/form';
+import { PlanEditor } from '@/components/PlanEditor';
+import { useMyDealer } from '@/lib/auth';
+import { getSupabase } from '@/lib/supabase';
+
+/** Yeni gübreleme planı (arazi detayından "Gübreleme planı yaz"). */
+export default function NewPlan() {
+  const { fieldId } = useLocalSearchParams<{ fieldId: string }>();
+  const { session, membership } = useMyDealer();
+  const [data, setData] = useState<{ field: Field | null; farmer: Farmer | null } | undefined>(undefined);
+
+  useEffect(() => {
+    if (!fieldId) return;
+    let alive = true;
+    const supabase = getSupabase();
+    getField(supabase, fieldId)
+      .then(async (field) => {
+        const farmer = field ? await getFarmer(supabase, field.farmerId) : null;
+        if (alive) setData({ field, farmer });
+      })
+      .catch(() => alive && setData({ field: null, farmer: null }));
+    return () => {
+      alive = false;
+    };
+  }, [fieldId]);
+
+  if (session === undefined || membership === undefined) return null;
+  if (!session || !membership || !fieldId) return <Redirect href="/" />;
+  if (data === undefined) return null;
+  if (!data.field) {
+    return (
+      <View style={{ flex: 1, backgroundColor: colors.page, padding: sizes.screenPadding }}>
+        <Notice kind="error">{tr.fields.notFound}</Notice>
+      </View>
+    );
+  }
+  const f = data.field;
+  return (
+    <PlanEditor
+      dealerId={membership.dealerId}
+      label={data.farmer?.fullName ?? membership.dealerName}
+      title={tr.plan.newTitle}
+      subtitle={[f.name, f.crop, f.areaDecare ? tr.fields.areaShort(formatNumberTr(f.areaDecare)) : null]
+        .filter(Boolean)
+        .join(' · ')}
+      fieldId={f.id}
+      initialStages={[]}
+      initialNote=""
+    />
+  );
+}

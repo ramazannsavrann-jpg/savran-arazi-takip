@@ -5,7 +5,18 @@ import { Pressable, StyleSheet, Text, View, type PressableProps } from 'react-na
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 /** Lacivert üst bant (TASARIM.md "Üst bant (B)"). */
-export function TopBand({ label, title, subtitle }: { label?: string; title: string; subtitle?: string }) {
+export function TopBand({
+  label,
+  title,
+  subtitle,
+  facts,
+}: {
+  label?: string;
+  title: string;
+  subtitle?: string;
+  /** Bant altında 3 sütun bilgi (ör. Alan / Sürüm / Durum), solda açık mavi çizgi. */
+  facts?: { label: string; value: string }[];
+}) {
   const insets = useSafeAreaInsets();
   return (
     <View style={[styles.band, { paddingTop: insets.top + 20 }]}>
@@ -18,6 +29,16 @@ export function TopBand({ label, title, subtitle }: { label?: string; title: str
         {title}
       </Text>
       {subtitle ? <Text style={styles.bandSubtitle}>{subtitle}</Text> : null}
+      {facts?.length ? (
+        <View style={styles.facts}>
+          {facts.map((f) => (
+            <View key={f.label} style={styles.fact} accessible accessibilityLabel={`${f.label}: ${f.value}`}>
+              <Text style={styles.factLabel}>{f.label.toLocaleUpperCase('tr-TR')}</Text>
+              <Text style={styles.factValue}>{f.value}</Text>
+            </View>
+          ))}
+        </View>
+      ) : null}
     </View>
   );
 }
@@ -98,6 +119,10 @@ export const styles = StyleSheet.create({
     color: '#DCE6F0',
     marginTop: 6,
   },
+  facts: { flexDirection: 'row', gap: 12, marginTop: 18 },
+  fact: { flex: 1, borderLeftWidth: sizes.bandDivider, borderLeftColor: colors.lightBlue, paddingLeft: 10 },
+  factLabel: { ...typography.bandLabel, fontSize: 13, fontFamily, color: colors.bandMuted },
+  factValue: { fontFamily, fontSize: 19, fontWeight: '800', color: colors.white, marginTop: 4 },
   button: {
     minHeight: sizes.buttonHeight + 22,
     borderRadius: sizes.radius,
