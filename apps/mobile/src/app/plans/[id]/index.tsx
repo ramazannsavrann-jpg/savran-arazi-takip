@@ -1,0 +1,238 @@
+import { tr } from '@savran/i18n';
+import { formatNumberTr, formatTrDateOfTimestamp, formatTrTimeOfTimestamp, planStatus } from '@savran/shared';
+import { cancelPlan, getPlanDetail, sendPlanToFarmer, type PlanDetail } from '@savran/supabase-client';
+import { colors, fontFamily, sizes } from '@savran/theme';
+import { Redirect, router, useFocusEffect, useLocalSearchParams } from 'expo-router';
+import { useCallback, useMemo, useState } from 'react';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Notice, TextLink } from '@/components/form';
+import { StageCard, statusText } from '@/components/PlanView';
+import { BigButton, TopBand } from '@/components/ui';
+import { useAuth, useMyDealer } from '@/lib/auth';
+import { useLatest } from '@/lib/latest';
+import { useLiveTables } from '@/lib/live';
+import { getSupabase } from '@/lib/supabase';
+
+/**
+ * Plan detayı (bayi ve çiftçi). Bayi: Çiftçiye gönder, Düzenle (gönderilmişse yeni sürüm), Planı iptal et,
+ * eski sürümler. Çiftçi: yalnız gönderilmiş sürümleri görür (RLS), değiştiremez.
+ * Başka cihazdaki değişiklik (gönderim, yeni sürüm, iptal) yenilemeden gelir.
+ */
+export default function PlanDetailScreen() {
+  const { id, v, saved } = useLocalSearchParams<{ id: string; v?: string; saved?: string }>();
+  const { role } = useAuth();
+  const { session, membership } = useMyDealer();
+  const versionNo = v ? Number(v) : undefined;
+  const [plan, setPlan] = useState<PlanDetail | null | undefined>(undefined);
+  const [message, setMessage] = useState<{ kind: 'error' | 'info'; text: string } | null>(
+    saved ? { kind: 'info', text: tr.plan.saved } : null,
+  );
+  const [busy, setBusy] = useState<'send' | 'cancel' | null>(null);
+  const [confirmCancel, setConfirmCancel] = useState(false);
+
+  const latest = useLatest();
+  const load = useCallback(() => {
+    latest(getPlanDetail(getSupabase(), id, versionNo))
+      .then(setPlan)
+      .catch(() => setMessage({ kind: 'error', text: tr.plan.errors.network }));
+  }, [id, versionNo, latest]);
+  useFocusEffect(load);
+  const tables = useMemo(
+    () => [
+      { table: 'fertilization_plans', filter: `id=eq.${id}` },
+      { table: 'plan_versions', filter: `plan_id=eq.${id}` },
+    ],
+    [id],
+  );
+  useLiveTables(id ? `plan-${id}` : undefined, tables, load);
+
+  if (session === undefined || plan === undefined) return null;
+  if (!session) return <Redirect href="/" />;
+  if (!plan) {
+    return (
+      <View style={{ flex: 1, backgroundColor: colors.page, padding: sizes.screenPadding, gap: 16 }}>
+        <Notice kind="error">{tr.plan.notFound}</Notice>
+        <TextLink title={tr.common.back} onPress={() => router.back()} />
+      </View>
+    );
+  }
+
+  const asDealer = role === 'dealer' && membership?.dealerId === plan.dealerId;
+  const shown = plan.version;
+  const newest = plan.versions[0]!;
+  const isLatest = shown.id === newest.id;
+  const active = plan.status === 'active';
+  const lastSent = plan.versions.find((x) => x.lockedAt !== null);
+
+  const send = async () => {
+    setMessage(null);
+    setBusy('send');
+    const r = await sendPlanToFarmer(getSupabase(), {
+      dealerId: plan.dealerId,
+      planId: plan.id,
+      versionId: shown.id,
+    });
+    setBusy(null);
+    if (!r.ok) return setMessage({ kind: 'error', text: tr.plan.errors[r.error] });
+    setMessage({ kind: 'info', text: tr.plan.sentDone });
+    load();
+  };
+  const cancel = async () => {
+    setMessage(null);
+    setBusy('cancel');
+    const r = await cancelPlan(getSupabase(), plan.id);
+    setBusy(null);
+    setConfirmCancel(false);
+    if (!r.ok) return setMessage({ kind: 'error', text: tr.plan.errors[r.error] });
+    setMessage({ kind: 'info', text: tr.plan.cancelledDone });
+    load();
+  };
+  const openVersion = (n: number | null) => router.setParams({ v: n === null ? '' : String(n), saved: '' });
+
+  const status = active ? statusText(shown) : tr.plan.status.cancelled;
+  const facts = [
+    ...(plan.areaDecare
+      ? [{ label: tr.plan.area, value: tr.fields.areaShort(formatNumberTr(plan.areaDecare)) }]
+      : []),
+    { label: tr.plan.versionLabel, value: String(shown.versionNo) },
+    ...(asDealer ? [{ label: tr.plan.statusLabel, value: status }] : []),
+  ];
+
+  return (
+    <View style={{ flex: 1, backgroundColor: colors.page }}>
+      <TopBand
+        label={asDealer ? (plan.farmerName ?? tr.plan.title) : (plan.dealerName ?? tr.plan.title)}
+        title={tr.plan.title}
+        subtitle={[plan.fieldName, plan.crop].filter(Boolean).join(' · ')}
+        facts={facts}
+      />
+      <ScrollView contentContainerStyle={{ padding: sizes.screenPadding, gap: 16, paddingBottom: 48 }}>
+        {message ? <Notice kind={message.kind}>{message.text}</Notice> : null}
+        {!active ? (
+          <Notice kind="error">
+            {tr.plan.cancelledNotice(formatTrDateOfTimestamp(plan.cancelledAt), null)}
+          </Notice>
+        ) : null}
+        {!isLatest ? (
+          <View style={{ gap: 4 }}>
+            <Notice kind="info">{tr.plan.viewingOld(shown.versionNo)}</Notice>
+            <TextLink title={tr.plan.showLatest} onPress={() => openVersion(null)} align="left" />
+          </View>
+        ) : null}
+        {asDealer && active && isLatest && !shown.lockedAt ? (
+          <Notice kind="info">
+            {lastSent ? tr.plan.draftNewerNotice(lastSent.versionNo) : tr.plan.draftNotice}
+          </Notice>
+        ) : null}
+        {!asDealer && shown.versionNo > 1 && isLatest ? (
+          <Text style={s.updated}>{tr.plan.mine.updated(shown.versionNo)}</Text>
+        ) : null}
+
+        {plan.stages.map((st) => (
+          <StageCard
+            key={st.id}
+            stageNo={st.stageNo}
+            lines={st.items.map((it) => ({
+              key: it.id,
+              name: it.productName,
+              meta: [it.productFormula !== it.productName ? it.productFormula : null, it.brand]
+                .filter(Boolean)
+                .join(' · '),
+              dose: it.dose,
+              unit: it.unit,
+            }))}
+          />
+        ))}
+        {shown.note ? (
+          <View style={s.card}>
+            <Text style={s.heading}>{tr.plan.note}</Text>
+            <Text style={s.body}>{shown.note}</Text>
+          </View>
+        ) : null}
+
+        {asDealer && active && isLatest ? (
+          <>
+            {!shown.lockedAt ? (
+              <BigButton
+                title={tr.plan.sendToFarmer}
+                hint={tr.plan.sendHint}
+                onPress={send}
+                busy={busy === 'send'}
+              />
+            ) : (
+              <Notice kind="info">{tr.plan.lockedNotice}</Notice>
+            )}
+            <BigButton
+              variant="secondary"
+              title={tr.plan.edit}
+              onPress={() => router.push({ pathname: '/plans/[id]/edit', params: { id: plan.id } })}
+            />
+            {confirmCancel ? (
+              <View style={{ gap: 10 }}>
+                <Notice kind="error">{tr.plan.cancelConfirm}</Notice>
+                <BigButton title={tr.plan.cancelYes} onPress={cancel} busy={busy === 'cancel'} />
+                <BigButton
+                  variant="secondary"
+                  title={tr.plan.cancelNo}
+                  onPress={() => setConfirmCancel(false)}
+                />
+              </View>
+            ) : (
+              <TextLink title={tr.plan.cancelPlan} onPress={() => setConfirmCancel(true)} align="left" />
+            )}
+          </>
+        ) : null}
+
+        {asDealer || plan.versions.length > 1 ? (
+          <View style={s.card}>
+            <Text style={s.heading}>{tr.plan.versions}</Text>
+            {plan.versions.map((ver) => (
+              <Pressable
+                key={ver.id}
+                accessibilityRole="button"
+                accessibilityState={{ selected: ver.id === shown.id }}
+                onPress={() => openVersion(ver.id === newest.id ? null : ver.versionNo)}
+                style={({ pressed }) => [s.versionRow, pressed && { opacity: 0.7 }]}
+              >
+                <Text style={[s.body, ver.id === shown.id && { fontWeight: '800' }]}>
+                  {tr.plan.versionLine(
+                    ver.versionNo,
+                    formatTrDateOfTimestamp(ver.lockedAt ?? ver.createdAt),
+                    formatTrTimeOfTimestamp(ver.lockedAt ?? ver.createdAt),
+                    asDealer ? tr.plan.status[planStatus(ver)] : tr.plan.status.sent,
+                  )}
+                </Text>
+                {asDealer && ver.authorName ? (
+                  <Text style={s.meta}>{tr.plan.writtenBy(ver.authorName)}</Text>
+                ) : null}
+              </Pressable>
+            ))}
+          </View>
+        ) : null}
+
+        <TextLink
+          title={tr.common.back}
+          onPress={() =>
+            router.canGoBack() ? router.back() : router.replace(asDealer ? '/dealer/plans' : '/farmer/plans')
+          }
+        />
+      </ScrollView>
+    </View>
+  );
+}
+
+const s = StyleSheet.create({
+  card: {
+    backgroundColor: colors.card,
+    borderWidth: sizes.cardBorder,
+    borderColor: colors.navy,
+    borderRadius: sizes.radius,
+    padding: 16,
+    gap: 8,
+  },
+  heading: { fontFamily, fontSize: 19, fontWeight: '800', color: colors.text },
+  body: { fontFamily, fontSize: 18, color: colors.text, lineHeight: 26 },
+  meta: { fontFamily, fontSize: 16, color: colors.textSecondary },
+  updated: { fontFamily, fontSize: 18, fontWeight: '800', color: colors.blue },
+  versionRow: { minHeight: sizes.minTouch, justifyContent: 'center', paddingVertical: 6 },
+});

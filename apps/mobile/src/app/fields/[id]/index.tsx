@@ -1,23 +1,33 @@
 import { tr } from '@savran/i18n';
 import { formatAccuracy, formatNumberTr, formatTrDate, formatTrDateOfTimestamp } from '@savran/shared';
-import { getField, listSeasons, setFieldLocation, type Field, type Season } from '@savran/supabase-client';
+import {
+  getField,
+  listPlans,
+  listSeasons,
+  setFieldLocation,
+  type Field,
+  type PlanListItem,
+  type Season,
+} from '@savran/supabase-client';
 import { colors, fontFamily, sizes } from '@savran/theme';
 import { Redirect, router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { Notice, TextLink } from '@/components/form';
+import { PlanRow } from '@/components/PlanRow';
 import { BigButton, TopBand } from '@/components/ui';
 import { useMyDealer } from '@/lib/auth';
 import { openDirections } from '@/lib/directions';
 import { captureLocation, POOR_ACCURACY_M } from '@/lib/location';
 import { getSupabase } from '@/lib/supabase';
 
-/** Arazi detayı: bilgiler, Konumu işaretle, Yol tarifi, Düzenle, Sezonlar. */
+/** Arazi detayı: Gübreleme planı yaz, bilgiler, Konumu işaretle, Yol tarifi, Düzenle, planlar, Sezonlar. */
 export default function FieldDetail() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const { session, membership } = useMyDealer();
   const [field, setField] = useState<Field | null | undefined>(undefined);
   const [seasons, setSeasons] = useState<Season[]>([]);
+  const [plans, setPlans] = useState<PlanListItem[]>([]);
   const [locating, setLocating] = useState(false);
   const [message, setMessage] = useState<{ kind: 'error' | 'info'; text: string } | null>(null);
 
@@ -25,17 +35,22 @@ export default function FieldDetail() {
     useCallback(() => {
       let alive = true;
       const supabase = getSupabase();
-      Promise.all([getField(supabase, id), listSeasons(supabase, id).catch(() => [])])
-        .then(([f, s]) => {
+      Promise.all([
+        getField(supabase, id),
+        listSeasons(supabase, id).catch(() => []),
+        listPlans(supabase, { dealerId: membership?.dealerId, fieldId: id }).catch(() => []),
+      ])
+        .then(([f, s, p]) => {
           if (!alive) return;
           setField(f);
           setSeasons(s);
+          setPlans(p);
         })
         .catch(() => alive && setField(null));
       return () => {
         alive = false;
       };
-    }, [id]),
+    }, [id, membership?.dealerId]),
   );
 
   if (session === undefined || membership === undefined || field === undefined) return null;
@@ -84,6 +99,12 @@ export default function FieldDetail() {
       <ScrollView contentContainerStyle={{ padding: sizes.screenPadding, gap: 16, paddingBottom: 48 }}>
         {message ? <Notice kind={message.kind}>{message.text}</Notice> : null}
 
+        <BigButton
+          title={tr.plan.write}
+          hint={tr.plan.writeHint}
+          onPress={() => router.push({ pathname: '/plans/new', params: { fieldId: field.id } })}
+        />
+
         <View style={s.card}>
           <Text style={s.heading}>{tr.fields.location}</Text>
           {hasLocation ? (
@@ -128,6 +149,18 @@ export default function FieldDetail() {
           title={tr.fields.edit}
           onPress={() => router.push({ pathname: '/fields/[id]/edit', params: { id: field.id } })}
         />
+
+        <Text style={s.section}>{tr.plan.fieldPlans}</Text>
+        {plans.length === 0 ? <Text style={s.meta}>{tr.plan.fieldPlansEmpty}</Text> : null}
+        {plans.map((p) => (
+          <PlanRow
+            key={p.planId}
+            plan={p}
+            mode="dealer"
+            showDate
+            onPress={() => router.push({ pathname: '/plans/[id]', params: { id: p.planId } })}
+          />
+        ))}
 
         <Text style={s.section}>{tr.fields.seasons}</Text>
         {seasons.length === 0 ? <Text style={s.meta}>{tr.fields.seasonsEmpty}</Text> : null}

@@ -8,3 +8,4 @@ export * from './dealer';
 export * from './farmers';
 export * from './fields';
 export * from './products';
+export * from './plans';

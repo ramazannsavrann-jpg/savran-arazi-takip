@@ -34,12 +34,12 @@ Fazlar sırayla yapılır. Her faz: plan → onay → branch → kod + test → 
 - [x] Seed verisi (`GUBRE_KATALOGU.md`, 32 ürün), kategori → ürün seçimi (ortak `CatalogList`), bayi ürünleri (ekle/düzenle/kaldır)
 
 ## Faz 7 — Gübreleme planlaması
-- [ ] Plan oluşturma: 1./2./3. Sulama aşamaları, kalemler (ürün + dekara miktar + birim; toplam yok)
-- [ ] Sürümleme, iptal, iptal edilenler bölümü
-- [ ] **Planlar ekranı:** bayinin tüm planları; varsayılan "Bugün", Bugün/Dün/Tarih seç filtresi, çiftçi adına göre arama, satırda çiftçi/arazi/ürün/yazan çalışan/saat/durum; sahip ve tüm çalışanlar görür; **iptaller hariç**
-- [ ] **İptal Edilenler menüsü** (bayide Diğer altında; çiftçide Planlarım içinde ayrı bağlantı): tarih + çiftçi araması, sadece görüntüleme
+- [x] Plan oluşturma: 1./2./3. Sulama aşamaları, kalemler (ürün + dekara miktar + birim; toplam yok)
+- [x] Sürümleme, iptal, iptal edilenler bölümü
+- [x] **Planlar ekranı:** bayinin tüm planları; varsayılan "Bugün", Bugün/Dün/Tarih seç filtresi, çiftçi adına göre arama, satırda çiftçi/arazi/ürün/yazan çalışan/saat/durum; sahip ve tüm çalışanlar görür; **iptaller hariç**
+- [x] **İptal Edilenler menüsü** (bayide Diğer altında; çiftçide Planlarım içinde ayrı bağlantı): tarih + çiftçi araması, sadece görüntüleme
 - [x] Miktar biçimlendirme birim testleri (Faz 0'da `packages/shared`)
-- [ ] **Canlı güncelleme:** Planlar ekranı ve plan detayı Realtime dinler; başka cihazda yazılan plan yenilemeden görünür (Android ↔ iPhone ↔ web)
+- [x] **Canlı güncelleme:** Planlar ekranı ve plan detayı Realtime dinler; başka cihazda yazılan plan yenilemeden görünür (Android ↔ iPhone ↔ web)
 
 ## Faz 8 — WhatsApp paylaşımı
 - [ ] "WhatsApp ile Paylaş" → rehberden kişi seçimi, hazır metin

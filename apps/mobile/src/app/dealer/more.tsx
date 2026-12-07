@@ -7,7 +7,7 @@ import { Notice } from '@/components/form';
 import { BigButton, TopBand } from '@/components/ui';
 import { useMyDealer } from '@/lib/auth';
 
-/** Diğer: (sahipse) Çalışanlar, Bayi bilgileri; herkes için hesap paneli. */
+/** Diğer: Gübre kataloğu, İptal Edilenler, (sahipse) Çalışanlar, Bayi bilgileri; herkes için hesap paneli. */
 export default function More() {
   const { membership } = useMyDealer();
   const owner = membership?.role === 'owner';
@@ -19,6 +19,11 @@ export default function More() {
           <Notice kind="error">{tr.dealerPending.suspendedBody}</Notice>
         ) : null}
         <BigButton title={tr.catalog.title} onPress={() => router.push('/catalog')} />
+        <BigButton
+          variant="secondary"
+          title={tr.plan.cancelled}
+          onPress={() => router.push('/plans/cancelled')}
+        />
         {owner ? (
           <>
             <BigButton
