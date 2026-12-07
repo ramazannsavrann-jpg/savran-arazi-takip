@@ -1,18 +1,22 @@
 import { tr } from '@savran/i18n';
 import { Redirect, Tabs } from 'expo-router';
 import { NavyTabBar } from '@/components/TabBar';
-import { useAuth, useDealerMemberships } from '@/lib/auth';
+import { useMyDealer } from '@/lib/auth';
 
-/** Bayi menüsü: Çiftçiler · Ziyaret · Planlar · Harita · Diğer. Giriş + aktif bayi üyeliği gerekir. */
+/**
+ * Bayi menüsü: Çiftçiler · Ziyaret · Planlar · Harita · Diğer.
+ * Giriş + bayi üyeliği gerekir; başvuru yoksa / onay bekliyorsa bilgi ekranına gider.
+ */
 export default function DealerLayout() {
-  const { session } = useAuth();
-  const { memberships } = useDealerMemberships(session?.user.id);
+  const { session, membership } = useMyDealer();
   const t = tr.dealerTabs;
 
   if (session === undefined) return null;
   if (!session) return <Redirect href="/auth/sign-in" />;
-  if (memberships === undefined) return null;
-  if (!memberships || memberships.length === 0) return <Redirect href="/dealer-pending" />;
+  if (membership === undefined) return null;
+  if (!membership || membership.dealerStatus === 'pending' || membership.dealerStatus === 'rejected') {
+    return <Redirect href="/dealer-pending" />;
+  }
 
   return (
     <Tabs screenOptions={{ headerShown: false }} tabBar={(props) => <NavyTabBar {...props} />}>

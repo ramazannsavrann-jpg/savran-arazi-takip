@@ -31,6 +31,10 @@ Bu dosya `KAPSAM.md` ile çelişirse **bu dosya geçerlidir.** Son güncelleme: 
 23. **E-posta gönderimi Resend ile (2026-12-07, Ramazan onayı):** Supabase'in ücretsiz e-postası saatte birkaç e-postayla sınırlı olduğu için doğrulama/şifre kodları Resend (ücretsiz plan, ayda 3.000 e-posta) üzerinden aisaasavran.com alan adından gönderilir. DNS kayıtları Cloudflare'de.
 24. **Google ile giriş:** Google Cloud'da OAuth istemcisi Ramazan'ın Google hesabıyla açılır (Claude adım adım yönlendirir); istemci gizli anahtarı yalnız Supabase'e girilir, sohbete/repoya yazılmaz.
 
+25. **Bayi başvurusu ve onay (2026-12-07, Ramazan):** Bayi olarak giren ve bir bayiye bağlı olmayan kişi başvuru formu doldurur (bayi adı, telefon, il, ilçe); bayi "inceleniyor" açılır, başvuran sahip olur. **Başvuruyu Ramazan (sistem yöneticisi) onaylar/reddeder** — web sitesindeki "Bayi başvuruları" sayfasından; işlem erişim kaydına yazılır. Onaylanmamış/askıdaki bayi veri yazamaz, yalnız okur. Onay anında sahibin telefonunda bayi menüsü kendiliğinden açılır (Realtime).
+26. **Bayide tek sahip (2026-12-07, Ramazan):** Diğer herkes çalışandır. Sahiplik devri şimdilik yok.
+27. **Çalışan ekleme üye numarasıyla:** Çalışan önce uygulamaya kayıt olur, üye numarasını (ST000012) sahibe söyler; sahip Diğer → Çalışanlar'dan ekler. Çıkarma onaylıdır ("Evet, çıkar"), erişim anında kesilir; geçmiş kayıtlarda adı kalır. Bir kişi aynı anda tek bayinin aktif üyesi olabilir. (Supabase güvenlik denetçisindeki "SECURITY DEFINER fonksiyonu giriş yapan kullanıcı çağırabilir" uyarıları bu 4 fonksiyon için bilinçlidir; yetki fonksiyon içinde denetlenir, testli.)
+
 ## Teknik (önceki kapsamdan korunan)
 
 - React Native + Expo + Supabase + RLS, tenant izolasyonu, service key mobilde yok.
