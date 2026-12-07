@@ -86,6 +86,8 @@ insert into public.visits (dealer_id, field_id, note) values
   ('da000000-0000-0000-0000-00000000000a', '1a000000-0000-0000-0000-00000000000a', 'A ziyaret'),
   ('db000000-0000-0000-0000-00000000000b', '1b000000-0000-0000-0000-00000000000b', 'B ziyaret');
 
+-- Merkezi katalog (seed) testlerde temizlenir; testler kendi küçük kataloğunu kurar.
+delete from public.products where dealer_id is null;
 insert into public.products (id, dealer_id, category, display_name, aliases, formula) values
   ('9c000000-0000-0000-0000-000000000001', null, 'npk', '20-20-20', '{}', '20-20-20'),
   ('9c000000-0000-0000-0000-000000000002', null, 'single_nutrient', 'Şeker gübre (Amonyum sülfat)', '{amonyum sülfat}', '21-0-0'),

@@ -18,9 +18,14 @@ export default function More() {
         {membership?.dealerStatus === 'suspended' ? (
           <Notice kind="error">{tr.dealerPending.suspendedBody}</Notice>
         ) : null}
+        <BigButton title={tr.catalog.title} onPress={() => router.push('/catalog')} />
         {owner ? (
           <>
-            <BigButton title={tr.dealer.employees} onPress={() => router.push('/dealer-employees')} />
+            <BigButton
+              variant="secondary"
+              title={tr.dealer.employees}
+              onPress={() => router.push('/dealer-employees')}
+            />
             <BigButton
               variant="secondary"
               title={tr.dealer.info}
