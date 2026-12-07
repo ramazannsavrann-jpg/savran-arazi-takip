@@ -4,6 +4,13 @@ Her oturum sonunda en üste tarihli not ekle: yapılanlar, kalanlar, açık soru
 
 ---
 
+## 2026-12-07 — Son düzeltmeler
+
+- Toplam miktar kaldırıldı; sadece dekara miktar gösterilir (uygulama + WhatsApp).
+- Giriş: e-posta + şifre veya Google. Hesaplar Ramazan adına; Google Play hesabı var, Apple sonra.
+- Üç ürün: Bayi uygulaması, Çiftçi uygulaması (Android + iOS), web sitesi. Monorepo.
+- Sıradaki adım: **Faz 0 — Kurulum** planını Ramazan'a sun, onay al, başla.
+
 ## 2026-12-07 — Tasarım seçildi
 
 - Ramazan tasarımı seçti: B'nin lacivert üst bandı + C'nin mavi sulama şeritleri ve kalın büyük yazıları (`docs/TASARIM.md`, `docs/tasarim/`).

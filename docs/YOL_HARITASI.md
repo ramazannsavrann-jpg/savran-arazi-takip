@@ -4,7 +4,7 @@ Fazlar sırayla yapılır. Her faz: plan → onay → branch → kod + test → 
 
 ## Faz 0 — Kurulum
 - [x] Görsel tasarım yönü seçimi (`TASARIM.md`)
-- [ ] Expo (TypeScript, Expo Router) proje iskeleti, ESLint/Prettier, `.gitignore`, `.env.example`
+- [ ] Monorepo iskeleti: `apps/bayi`, `apps/ciftci` (Expo, TypeScript, Expo Router), `apps/web`, `packages/`, `supabase/`; ESLint/Prettier, `.gitignore`, `.env.example`
 - [ ] Supabase projesi (onay ile), migration klasörü, yerel geliştirme
 - [ ] GitHub Actions: lint + test
 
@@ -14,8 +14,8 @@ Fazlar sırayla yapılır. Her faz: plan → onay → branch → kod + test → 
 - [ ] Gönderilmiş sürümü değiştirmeyi engelleyen kısıt/trigger
 
 ## Faz 2 — Giriş
-- [ ] Giriş yöntemi kararı (KARARLAR açık soru 1)
-- [ ] Kayıt/giriş, rol yönlendirme
+- [x] Giriş yöntemi kararı: e-posta + şifre veya Google hesabı
+- [ ] Supabase Auth: e-posta/şifre + Google OAuth, şifre sıfırlama; bayi ve çiftçi uygulamalarında giriş/kayıt ekranları
 
 ## Faz 3 — Bayi ve çalışan
 - [ ] Bayi başvurusu, sahip, çalışan ekleme/çıkarma
@@ -32,9 +32,9 @@ Fazlar sırayla yapılır. Her faz: plan → onay → branch → kod + test → 
 - [ ] Seed verisi (`GUBRE_KATALOGU.md`), kategori → ürün seçimi, bayi ürünleri
 
 ## Faz 7 — Gübreleme planlaması
-- [ ] Plan oluşturma: 1./2./3. Sulama aşamaları, kalemler, otomatik toplam
+- [ ] Plan oluşturma: 1./2./3. Sulama aşamaları, kalemler (ürün + dekara miktar + birim; toplam yok)
 - [ ] Sürümleme, iptal, iptal edilenler bölümü
-- [ ] Hesaplama birim testleri
+- [ ] Miktar biçimlendirme birim testleri
 
 ## Faz 8 — WhatsApp paylaşımı
 - [ ] "WhatsApp ile Paylaş" → rehberden kişi seçimi, hazır metin
@@ -44,7 +44,7 @@ Fazlar sırayla yapılır. Her faz: plan → onay → branch → kod + test → 
 ## Faz 9 — Ziyaret takibi
 - [ ] Ziyaret kaydı, son ziyaret, kaç gün, hiç ziyaret edilmeyenler
 
-## Faz 10 — Çiftçi uygulaması
+## Faz 10 — Çiftçi uygulaması (ayrı uygulama: `apps/ciftci`)
 - [ ] Bağlantı kodu / QR / link (süreli, tek kullanımlık)
 - [ ] Planlarım, Arazilerim, Profil; çoklu bayi; "görüldü" kaydı
 
@@ -71,4 +71,5 @@ Fazlar sırayla yapılır. Her faz: plan → onay → branch → kod + test → 
 ## Faz 16 — Test ve pilot
 - [ ] Eski/küçük ekranlı Android, iOS, büyük yazı boyutu, yaşlı kullanıcı testleri
 - [ ] Çoklu bayi / çoklu çiftçi senaryoları
-- [ ] Mağaza yayını (onay ile)
+- [ ] Google Play yayını — Ramazan'ın mevcut hesabı (onay ile)
+- [ ] App Store yayını — Apple Developer hesabı alındıktan sonra (onay ile)

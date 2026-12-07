@@ -42,7 +42,7 @@ Bayi, seçilen arazi için plan oluşturur:
 
 - Arazi, ekili ürün
 - Aşamalar: **1. Sulama, 2. Sulama, 3. Sulama…**
-- Her aşamada bir veya daha fazla gübre: ürün adı, isteğe bağlı marka, dekar başı miktar, birim, **toplam miktar = dekar × dekar başı miktar** (otomatik)
+- Her aşamada bir veya daha fazla gübre: ürün adı, isteğe bağlı marka, **dekara verilecek miktar** ve birim (ör. 2 kg/dekar). Toplam miktar hesaplanmaz, gösterilmez.
 - İsteğe bağlı not (çiftçi uygulamasında ve WhatsApp metninde görünür)
 
 **Durumlar:** Taslak → Gönderildi (uygulamaya) ve/veya WhatsApp'ta paylaşıldı → İptal edildi.
@@ -61,11 +61,11 @@ Merhaba Ahmet Bey,
 5 dekarlık domates seranız için gübreleme planlamanız hazırlanmıştır.
 
 1. Sulama
-- 20-20-20: 2 kg/dekar → Toplam 10 kg
-- Kalsiyum nitrat: 3 kg/dekar → Toplam 15 kg
+- 20-20-20: 2 kg/dekar
+- Kalsiyum nitrat: 3 kg/dekar
 
 2. Sulama
-- 15-5-30: 2,5 kg/dekar → Toplam 12,5 kg
+- 16-8-24: 2,5 kg/dekar
 
 Not: Gübrelemeyi sabah erken saatlerde yapınız.
 
@@ -93,7 +93,15 @@ Kayıt: tarih-saat, ziyareti yapan çalışan, isteğe bağlı not. Bayi; son zi
 3. İğneye dokununca arazi özeti + "Yol tarifi".
 4. Bayi birkaç arazi seçer → çok duraklı yol tarifi harita uygulamasında açılır (Google Haritalar link sınırı dikkate alınır).
 
-## 11. Ekranlar
+## 11. Uygulamalar ve ekranlar
+
+İki ayrı mobil uygulama (her biri Android + iOS) ve bir web sitesi:
+
+- **Bayi uygulaması** — bayi sahibi ve çalışanlar.
+- **Çiftçi uygulaması** — ücretsiz, sadece görüntüleme.
+- **Web (arazi.aisaasavran.com)** — tanıtım sayfası + yönetici paneli.
+
+Giriş: e-posta + şifre veya Google hesabı.
 
 **Çiftçi:** Planlarım · Arazilerim · Profil (bağlı bayiler).
 

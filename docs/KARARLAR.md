@@ -9,13 +9,16 @@ Bu dosya `KAPSAM.md` ile çelişirse **bu dosya geçerlidir.** Son güncelleme: 
 3. **Kapsamın tamamı yapılacak, sırayla:** bayi uygulaması, çiftçi uygulaması, push bildirimleri, WhatsApp paylaşımı, harita ve rota. Sıra: `YOL_HARITASI.md`.
 4. **Platform:** Android + iOS mobil uygulama. Web: **arazi.aisaasavran.com**.
 5. **WhatsApp paylaşımı:** Gübreleme planı oluşturulduktan sonra plan ekranında **"WhatsApp ile Paylaş"** butonu. Bayi çalışanı WhatsApp'ta **kendi rehberinden kişiyi seçip** gönderir. Çiftçinin uygulamayı indirmiş olması gerekmez. Metin olarak gider; PDF/dosya yok.
-6. **Çuval sayısı yok.** Sadece dekar başı miktar ve toplam miktar.
+6. **Toplam miktar yok, çuval sayısı yok.** (2026-12-07 değişikliği: önceki "dekar × miktar = toplam" fikri iptal.) Planda, uygulamada ve WhatsApp metninde her gübre için yalnızca **dekara verilecek miktar** yazılır: "20-20-20 — 2 kg/dekar".
 7. **Konum:** Bayi araziye gidince "Konumu işaretle" ile telefonun GPS'inden alır. Çiftçinin gönderdiği konum linkini ekleme özelliği **yok.**
 8. **Yol tarifi:** Kayıtlı konumdan telefonun harita uygulamasına yol tarifi açılır.
 9. **Gübre adı:** "Bot" değil **"Bor"**. **"Şeker gübre" = amonyum sülfat** (Ramazan teyit etti; çiftçiler bu adla biliyor). Ekranda "Şeker gübre (Amonyum sülfat)" görünür.
 10. **Görsel tasarım (seçildi):** B'nin lacivert üst bandı + C'nin mavi sulama şeritleri ve kalın büyük yazıları. Ayrıntı: `TASARIM.md`.
 11. **Katalogdaki "Potasyum", "Fosfor", "Kalsiyum" vb. kalemler listedeki haliyle kalır.** Kullanıcı testlerinde istek gelirse değiştirilir; geliştirmeyi bekletmez.
 12. **Repo herkese açık (public) kalacak.** Bu yüzden sır/anahtar/gerçek müşteri verisi kuralı kesindir.
+13. **Giriş/kayıt:** **E-posta + şifre** veya **Google hesabıyla giriş**. SMS yok. (Supabase Auth: email/password + Google OAuth.) Şifre sıfırlama e-postayla.
+14. **Hesaplar Ramazan Savran adına.** Google Play geliştirici hesabı **zaten var**. Apple Developer hesabı **daha sonra** alınacak; acelesi yok. iOS geliştirme ve testi sürer, App Store yayını hesap alınınca yapılır.
+15. **Üç ürün hazırlanacak:** (1) **Bayi uygulaması**, (2) **Çiftçi uygulaması** — iki ayrı mobil uygulama, her biri Android + iOS; (3) **web sitesi** arazi.aisaasavran.com (tanıtım + yönetici paneli). Tek repo, ortak kod paylaşılır.
 
 ## Teknik (önceki kapsamdan korunan)
 
@@ -26,7 +29,7 @@ Bu dosya `KAPSAM.md` ile çelişirse **bu dosya geçerlidir.** Son güncelleme: 
 
 ## Varsayılanlar (Ramazan aksini söylemezse böyle yapılır)
 
-- **Tek uygulama, rol bazlı ekranlar.** Bayi sahibi/çalışan ve çiftçi aynı uygulamayı indirir; girişten sonra role göre ekran açılır. (Mağazada tek kayıt, tek bakım.)
+- **Repo yapısı (monorepo):** `apps/bayi` (Expo), `apps/ciftci` (Expo), `apps/web` (site + yönetici paneli), `packages/` (ortak tipler, Supabase istemcisi, i18n metinleri, tasarım bileşenleri, WhatsApp metni üretici), `supabase/` (migration, politika, Edge Function, testler).
 - **WhatsApp teknik yöntem:** `whatsapp://send?text=...` (telefon numarası verilmez → WhatsApp kişi seçme ekranını açar). WhatsApp yoksa veya açılamazsa sistem paylaşım menüsü (`Share`). WhatsApp Business yüklü telefonlarda da test edilir. iOS için `LSApplicationQueriesSchemes` içine `whatsapp` eklenir.
 - **Paylaşım kaydı:** Paylaş butonuna basılınca plan sürümüne "WhatsApp'ta paylaşıldı" + tarih + kullanıcı kaydedilir (mesajın gerçekten gönderildiği doğrulanamaz).
 - **Güncellenen plan:** Yeni sürüm paylaşılırken metnin başında `GÜNCELLENDİ – Sürüm 2` yazar.
@@ -34,7 +37,5 @@ Bu dosya `KAPSAM.md` ile çelişirse **bu dosya geçerlidir.** Son güncelleme: 
 
 ## Açık sorular (bu kısımlara gelmeden Ramazan'a sor)
 
-1. **Giriş yöntemi:** Telefon + SMS kodu (yaşlı kullanıcıya en kolay, SMS ücretli) mi, e-posta mı? Öneri: telefon + SMS. Maliyet onayı gerekir.
-2. **Hesaplar:** Google Play geliştirici hesabı (tek seferlik ücret) ve Apple Developer hesabı (yıllık ücret) kimin adına açılacak?
-3. **Ölçü birimleri:** Önerilen set kg, g, L, ml (dekar başına). Ramazan onaylasın.
-4. **Sitokinin:** Bitki büyüme düzenleyicisi; şimdilik listede kalır, kullanıcı testinde/pilot öncesi mevzuat açısından tekrar sorulur.
+1. **Ölçü birimleri:** Önerilen set kg, g, L, ml (dekar başına). Ramazan onaylasın.
+2. **Sitokinin:** Bitki büyüme düzenleyicisi; şimdilik listede kalır, kullanıcı testinde/pilot öncesi mevzuat açısından tekrar sorulur.

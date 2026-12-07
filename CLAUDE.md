@@ -22,7 +22,7 @@ Bu repoda çalışan her Claude oturumu (farklı hesap/sohbet olabilir) bu dosya
 - Kullanıcıya görünen hiçbir yerde **"reçete" kelimesi kullanılmaz.** Doğru terim: **"Gübreleme Planlaması"** (tekil kayıt: "gübreleme planı"). Aşama adları: **"1. Sulama", "2. Sulama", "3. Sulama"…**
 - Hedef kullanıcı küçük bayi ve çoğu ileri yaşta çiftçi: büyük yazı, büyük dokunma alanı, az menü, sık işler 2–3 dokunuş.
 - Özellik kalabalığı yapma. Kapsamda olmayan özelliği ekleme; öneri olarak Ramazan'a sun.
-- Çuval sayısı hesaplanmaz (bayi bilir).
+- **Toplam miktar hesaplanmaz ve gösterilmez.** Planda her gübre için yalnızca **dekar başına miktar** yazılır (ör. "2 kg/dekar"). Çuval sayısı da yok (bayi bilir).
 - Konum yalnızca **bayi araziye gidince telefonla işaretler.** Çiftçinin attığı konum linkini ayrıştırma özelliği yapılmaz.
 - Sürekli/arka plan GPS takibi yok. Sadece ön planda, butona basınca konum alınır.
 - Gübreleme zamanı geldi diye otomatik hatırlatma bildirimi **gönderilmez.**
@@ -36,6 +36,7 @@ Bu repoda çalışan her Claude oturumu (farklı hesap/sohbet olabilir) bu dosya
 
 ## 5. Teknik kurallar
 
+- Ürünler: **Bayi uygulaması** ve **Çiftçi uygulaması** (iki ayrı mobil uygulama, her biri Android + iOS) + **web sitesi** (arazi.aisaasavran.com). Tek repo (monorepo), ortak kod `packages/` altında.
 - Stack: React Native + Expo (TypeScript), Expo Router; Supabase (PostgreSQL, Auth, RLS, Edge Functions); push için Expo Push.
 - Gereksiz servis/mikroservis ekleme. Yeni bir ücretli servis = onay.
 - Mobil uygulamada **Supabase service_role anahtarı asla bulunmaz.** Sadece anon/publishable anahtar.
@@ -52,7 +53,7 @@ Bu repoda çalışan her Claude oturumu (farklı hesap/sohbet olabilir) bu dosya
 
 - Başarı uydurma. "Çalışıyor" demeden önce test et, çıktıyı göster.
 - RLS için otomatik testler yaz: başka bayinin verisine erişim denemesi **başarısız** olmalı.
-- Gübre toplam hesaplaması için birim testi yaz (dekar × dekar başı miktar).
+- Miktar biçimlendirme için birim testi yaz (ondalık virgül, birim: "2,5 kg/dekar").
 - WhatsApp metni için snapshot testi yaz.
 - Android önceliklidir ama her özellik iOS'ta da çalışmalı.
 

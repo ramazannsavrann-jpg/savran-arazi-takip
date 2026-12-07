@@ -27,14 +27,14 @@ Koyu tema: zemin antrasit `#12161B`, kartlar `#1C232B`, yazı beyaz; mavi şerit
 
 - Yazı tipi: **Inter** (Türkçe karakter desteği tam).
 - Sayfa başlığı 30 / 800; sulama başlığı 20 / 800; ürün adı 19 / 700; ikincil 16 / 400.
-- **Toplam miktarlar 30 / 800** — ekranın en büyük rakamları.
+- **Dekara verilecek miktar 30 / 800** (ör. "2 kg/dekar") — ekranın en büyük rakamları. Toplam miktar gösterilmez.
 - Bant üst etiketi: 14 / 700, büyük harf, harf aralığı 1.2.
 - En küçük gövde yazısı 16; alt menü 13 / 700.
 
 ## Bileşenler
 
 - **Üst bant (B):** lacivert; geri oku, büyük harfli ekran adı, büyük başlık, alt satır; altında 3 sütun bilgi (ör. Alan / Sürüm / Durum), her biri solda 3 px açık mavi çizgi.
-- **Sulama kartı (C):** beyaz, 2 px lacivert çerçeve, 14 px köşe; üstte mavi şerit "1. Sulama"; satırlarda solda ürün + "x kg/dekar", sağda büyük toplam.
+- **Sulama kartı (C):** beyaz, 2 px lacivert çerçeve, 14 px köşe; üstte mavi şerit "1. Sulama"; satırlarda solda ürün adı (ve varsa marka), sağda büyük harflerle dekara miktar ("2 kg" büyük, altında "/dekar").
 - **Butonlar:** yükseklik 62, köşe 14. Ana: mavi dolgu, beyaz kalın yazı. İkincil: beyaz, 2 px lacivert çerçeve.
 - **Alt menü:** lacivert; Çiftçiler · Ziyaret · Planlar · Harita · Diğer; aktif öğe beyaz + açık mavi alt çizgi.
 - Dokunma alanı en az 48×48 dp. Simgeler çizgi (stroke) stilinde; emoji yok.
