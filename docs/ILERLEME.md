@@ -4,6 +4,17 @@ Her oturum sonunda en üste tarihli not ekle: yapılanlar, kalanlar, açık soru
 
 ---
 
+## 2026-12-08 — Faz 5 — Arazi tamamlandı
+
+- **Mobil:** Çiftçi detayında "Araziler" + "Arazi ekle"; Arazi formu (ad, dekar "5,5"/"5.5", ürün hızlı seçim + serbest, çeşit, ekim tarihi gün.ay.yıl, not); Arazi detayı: "Konumu işaretle" (ön plan, tek okuma, ± m, kötü doğrulukta uyarı), "Yol tarifi" (Android/web Google, iPhone Apple + Google seçimi), Düzenle, Sezonlar + "Yeni sezon"; Çiftçi rolü "Arazilerim" (bayi adıyla, salt okunur).
+- **Ayarlar:** `expo-location` (yalnız "kullanırken" izni, Türkçe açıklama; Android arka plan konum izni engelli); iOS `LSApplicationQueriesSchemes: comgooglemaps`.
+- **Veritabanı değişikliği yok** (Faz 1 tabloları yeterli; konumu kimin/ne zaman işaretlediğini sunucu yazıyor).
+- **Düzeltilen hata:** Konum tarihi UTC günüyle gösteriliyordu (gece işaretlenince bir gün geri) → İstanbul gününe çevriliyor (`formatTrDateOfTimestamp`, testli).
+- **Testler:** birim (field yardımcıları 32), entegrasyon 47 (yeni: arazi/konum/sezon/çiftçi görünümü/izolasyon); tarayıcıda Faz 5 (sahte GPS ile) 10 adım geçti.
+- **Ramazan yönetici yapıldı** (canlı `platform_admins`; üye no ST000002).
+- **Karar:** Haritada iğne düzeltme Faz 12'ye; web tasarımı en sona (KARARLAR 30-31).
+- **Sıradaki adım:** Faz 6 — Gübre kataloğu (seed verisi `GUBRE_KATALOGU.md`, kategori → ürün seçimi, bayi ürünleri).
+
 ## 2026-12-08 — Faz 4 — Çiftçi kaydı tamamlandı + web yayında
 
 - **Web sitesi yayında:** https://arazi.aisaasavran.com (Cloudflare Pages, GitHub bağlı → main'e her merge'de otomatik yayın). Ramazan GitHub bağlantısını yaptı; ortam değişkenleri, alan adı ve DNS (`arazi` CNAME) Claude tarafından eklendi. Canlı paket doğrulandı (canlı Supabase'e bağlı).

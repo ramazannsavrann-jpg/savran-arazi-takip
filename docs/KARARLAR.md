@@ -38,6 +38,9 @@ Bu dosya `KAPSAM.md` ile çelişirse **bu dosya geçerlidir.** Son güncelleme: 
 28. **Çiftçi kaydı (Faz 4):** Ad soyad + telefon zorunlu; köy/mahalle ve ilçe isteğe bağlı. Arama ad (Türkçe karaktersiz) veya telefonla. Aynı bayide aynı telefon **engellenmez** (aile aynı telefonu kullanabilir) ama kayıtta uyarı çıkar: "Bu telefonla kayıtlı çiftçi var… Yine de kaydet / Vazgeç"; düzenlemede yalnız telefon değişirse uyarır. "Ara" (telefonla arama) düğmesi yok (Ramazan, 2026-12-08).
 29. **Web sitesi yayında (2026-12-08):** https://arazi.aisaasavran.com — Cloudflare Pages, GitHub'a bağlı: main'e her merge'de otomatik derlenip yayınlanır (build: `npm run build -w @savran/web`, çıktı: `apps/web/dist`, ortam değişkenleri Pages projesinde). DNS: `arazi` CNAME → `savran-arazi-takip.pages.dev` (proxied).
 
+30. **Arazi (Faz 5):** Alan dekar ("5,5" ve "5.5" kabul), ekili ürün hızlı seçim (Domates, Biber, Hıyar, Patlıcan, Kabak, Fasulye) + serbest yazı, ekim tarihi "gün.ay.yıl". "Konumu işaretle": yalnız butona basınca ön planda tek GPS okuması, doğruluk "± 8 m" gösterilir, 50 m'den kötüyse "yeniden deneyebilirsiniz" uyarısı; arka plan konum izni Android'de engelli. "Yol tarifi": Android/web Google Haritalar; iPhone Apple Haritalar, Google Haritalar yüklüyse seçim. **Haritada iğne sürükleyerek düzeltme Faz 12 (Harita) ile yapılacak** (harita altyapısı/Google Maps anahtarı kararı orada). Çiftçi "Arazilerim"de yalnız görüntüler.
+31. **Web sitesi tasarımı en sona (2026-12-08, Ramazan):** Şimdiki web görünümü iskelet; Ramazan "AI SaaSavran gibi bir şey" istiyor. Tüm fazlardan sonra ayrı iş olarak ele alınacak. Not: TASARIM.md'de önceki "AI SaaSavran ile aynı ton kullanılmaz" kuralı var — o aşamada Ramazan'la netleştirilecek.
+
 ## Teknik (önceki kapsamdan korunan)
 
 - React Native + Expo + Supabase + RLS, tenant izolasyonu, service key mobilde yok.
