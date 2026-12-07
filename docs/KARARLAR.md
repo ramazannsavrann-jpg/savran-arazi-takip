@@ -27,6 +27,10 @@ Bu dosya `KAPSAM.md` ile çelişirse **bu dosya geçerlidir.** Son güncelleme: 
 20. **"Görüldü" kaydı yok (2026-12-07, Ramazan):** Çiftçinin planı açıp açmadığı ("görüldü") kaydedilmez ve gösterilmez. Veritabanında böyle bir tablo yoktur.
 21. **Veritabanı yetki modeli (Faz 1, 2026-12-07):** Tüm tablolarda RLS açık; giriş yapmamış kullanıcı hiçbir tabloya erişemez. Bayi üyeleri (sahip + aktif çalışanlar) kendi bayisinin her kaydını görür; çıkarılan çalışanın erişimi anında kesilir. Çiftçi yalnızca bağlı olduğu kayıtları ve **gönderilmiş/paylaşılmış** planları görür, hiçbir şey yazamaz. Sistem yöneticisi bayileri ve merkezi kataloğu yönetir, bayilerin çiftçi/plan verisini doğrudan göremez; yönetici değişiklikleri `admin_audit_log`'a yazılır. Gönderilen/paylaşılan sürüm veritabanı trigger'ı ile kilitlenir (tam yetkili bağlantı bile değiştiremez). Planda yalnızca dekar başına miktar sütunu vardır. Türkçe arama için `tr_fold` (ör. "sukru" = "Şükrü"). "Bugün" filtresi İstanbul saatine göre.
 
+22. **E-posta doğrulama ve şifre yenileme 6 haneli kodla (2026-12-07, Faz 2):** Link yerine e-postaya 6 haneli kod gider; kullanıcı kodu uygulamaya/siteye yazar. Telefon, iPhone ve web'de aynı çalışır; e-postanın hangi cihazda açıldığı önemli değildir. Şifre en az 8 karakter. Kayıtta e-posta doğrulaması zorunlu. Şifre yenilemede oturum, yeni şifre kaydedildikten sonra açılır.
+23. **E-posta gönderimi Resend ile (2026-12-07, Ramazan onayı):** Supabase'in ücretsiz e-postası saatte birkaç e-postayla sınırlı olduğu için doğrulama/şifre kodları Resend (ücretsiz plan, ayda 3.000 e-posta) üzerinden aisaasavran.com alan adından gönderilir. DNS kayıtları Cloudflare'de.
+24. **Google ile giriş:** Google Cloud'da OAuth istemcisi Ramazan'ın Google hesabıyla açılır (Claude adım adım yönlendirir); istemci gizli anahtarı yalnız Supabase'e girilir, sohbete/repoya yazılmaz.
+
 ## Teknik (önceki kapsamdan korunan)
 
 - React Native + Expo + Supabase + RLS, tenant izolasyonu, service key mobilde yok.

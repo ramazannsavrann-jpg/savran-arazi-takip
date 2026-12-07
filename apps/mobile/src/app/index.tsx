@@ -1,34 +1,20 @@
 import { tr } from '@savran/i18n';
-import type { AppRole } from '@savran/shared';
 import { colors } from '@savran/theme';
-import { Redirect, router } from 'expo-router';
-import { useEffect, useState } from 'react';
+import { Redirect } from 'expo-router';
 import { ScrollView, View } from 'react-native';
 import { BigButton, TopBand } from '@/components/ui';
-import { loadRole, saveRole } from '@/lib/role-storage';
+import { useAuth } from '@/lib/auth';
+import { HOME } from '@/lib/routes';
 
-const HOME: Record<AppRole, '/dealer/plans' | '/farmer/plans'> = {
-  dealer: '/dealer/plans',
-  farmer: '/farmer/plans',
-};
-
-/** Açılış: "Bayi girişi" / "Çiftçi girişi". Seçim cihazda hatırlanır. */
+/**
+ * Açılış: "Bayi girişi" / "Çiftçi girişi". Seçim cihazda hatırlanır.
+ * Rol seçiliyse: oturum varsa rolün ana ekranı, yoksa giriş ekranı.
+ */
 export default function RoleSelect() {
-  const [role, setRole] = useState<AppRole | null | undefined>(undefined);
+  const { session, role, chooseRole } = useAuth();
 
-  useEffect(() => {
-    loadRole()
-      .then(setRole)
-      .catch(() => setRole(null));
-  }, []);
-
-  if (role === undefined) return null;
-  if (role) return <Redirect href={HOME[role]} />;
-
-  const choose = async (r: AppRole) => {
-    await saveRole(r);
-    router.replace(HOME[r]);
-  };
+  if (session === undefined || role === undefined) return null;
+  if (role) return <Redirect href={session ? HOME[role] : '/auth/sign-in'} />;
 
   return (
     <View style={{ flex: 1, backgroundColor: colors.page }}>
@@ -37,13 +23,13 @@ export default function RoleSelect() {
         <BigButton
           title={tr.roleSelect.dealer}
           hint={tr.roleSelect.dealerHint}
-          onPress={() => choose('dealer')}
+          onPress={() => chooseRole('dealer')}
         />
         <BigButton
           variant="secondary"
           title={tr.roleSelect.farmer}
           hint={tr.roleSelect.farmerHint}
-          onPress={() => choose('farmer')}
+          onPress={() => chooseRole('farmer')}
         />
       </ScrollView>
     </View>

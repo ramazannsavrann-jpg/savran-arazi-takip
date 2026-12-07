@@ -20,6 +20,8 @@ export function getSupabase(): SupabaseClient {
           autoRefreshToken: true,
           persistSession: true,
           detectSessionInUrl: false,
+          // Google girişi geri dönüşünde kod → oturum (PKCE); token adres çubuğunda taşınmaz.
+          flowType: 'pkce',
         },
       },
     );
