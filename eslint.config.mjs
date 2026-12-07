@@ -12,6 +12,7 @@ export default tseslint.config(
       '**/.expo/**',
       '**/web-build/**',
       '**/coverage/**',
+      'packages/supabase-client/src/database.types.ts',
       'apps/mobile/ios/**',
       'apps/mobile/android/**',
       'apps/mobile/expo-env.d.ts',
@@ -30,7 +31,7 @@ export default tseslint.config(
     },
   },
   {
-    files: ['scripts/**/*.mjs', '*.config.{js,mjs,ts}'],
+    files: ['scripts/**/*.mjs', 'supabase/tests/**/*.mjs', '*.config.{js,mjs,ts}'],
     languageOptions: { globals: globals.node },
   },
   prettier,

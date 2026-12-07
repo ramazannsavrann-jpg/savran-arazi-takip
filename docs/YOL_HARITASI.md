@@ -9,10 +9,10 @@ Fazlar sırayla yapılır. Her faz: plan → onay → branch → kod + test → 
 - [x] GitHub Actions: lint + tip + test + gizli anahtar ve yasaklı terim taraması + veritabanı testi
 
 ## Faz 1 — Veritabanı ve güvenlik
-- [ ] Tablolar: profiles (üye no sequence), dealers, dealer_members (owner/employee), farmers (bayi kaydı), farmer_links, fields, seasons, products (merkezi + bayi), fertilization_plans, plan_versions, plan_stages, plan_items, plan_shares, visits, push_tokens, notifications, admin_audit_log
-- [ ] RLS politikaları + otomatik izolasyon testleri
-- [ ] Gönderilmiş sürümü değiştirmeyi engelleyen kısıt/trigger
-- [ ] **Anlık senkron altyapısı:** ilgili tablolar `supabase_realtime` yayınına eklenir; RLS ile yalnız yetkili satırların değişikliği yayınlanır (testli)
+- [x] Tablolar: profiles (üye no sequence), dealers, dealer_members (owner/employee), farmers (bayi kaydı), farmer_links, link_codes, fields, seasons, products (merkezi + bayi), fertilization_plans, plan_versions, plan_stages, plan_items, plan_shares, visits, push_tokens, notifications, platform_admins, admin_audit_log
+- [x] RLS politikaları + otomatik izolasyon testleri (pgTAP, 227 test)
+- [x] Gönderilmiş sürümü değiştirmeyi engelleyen kısıt/trigger
+- [x] **Anlık senkron altyapısı:** ilgili tablolar `supabase_realtime` yayınına eklenir; RLS ile yalnız yetkili satırların değişikliği yayınlanır (uçtan uca Realtime testi CI'da)
 
 ## Faz 2 — Giriş
 - [x] Giriş yöntemi kararı: e-posta + şifre veya Google hesabı
@@ -51,7 +51,7 @@ Fazlar sırayla yapılır. Her faz: plan → onay → branch → kod + test → 
 
 ## Faz 10 — Çiftçi menüleri (aynı uygulama, çiftçi rolü)
 - [ ] Bağlantı kodu / QR / link (süreli, tek kullanımlık)
-- [ ] Planlarım, Arazilerim, Profil; çoklu bayi; "görüldü" kaydı
+- [ ] Planlarım, Arazilerim, Profil; çoklu bayi (görüldü kaydı yok — KARARLAR 20)
 
 ## Faz 11 — Push bildirimleri
 - [ ] Expo Push, izin akışı, token yönetimi

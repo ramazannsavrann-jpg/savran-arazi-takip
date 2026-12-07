@@ -1,0 +1,654 @@
+
+export type Json = string | number | boolean | null | { [key: string]: Json | undefined } | Json[]
+
+export type Database = {
+  
+  "graphql_public": {
+          Tables: {
+            [_ in never]: never
+          }
+          Views: {
+            [_ in never]: never
+          }
+          Functions: {
+            "graphql":
+{ Args: { "extensions"?: Json,"operationName"?: string,"query"?: string,"variables"?: Json }; Returns: Json
+                           }
+          }
+          Enums: {
+            [_ in never]: never
+          }
+          CompositeTypes: {
+            [_ in never]: never
+          }
+        },"public": {
+          Tables: {
+            "admin_audit_log": {
+                  Row: {
+                    "action": string,"admin_id": string | null,"created_at": string,"details": NonNullable<Json>,"id": number,"target_id": string | null,"target_table": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "action": string,"admin_id"?: string | null,"created_at"?: string,"details"?: NonNullable<Json>,"id"?: never,"target_id"?: string | null,"target_table": string
+                  }
+                  Update: {
+                    "action"?: string,"admin_id"?: string | null,"created_at"?: string,"details"?: NonNullable<Json>,"id"?: never,"target_id"?: string | null,"target_table"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "admin_audit_log_admin_id_fkey"
+      columns: ["admin_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"dealer_members": {
+                  Row: {
+                    "added_by": string | null,"created_at": string,"dealer_id": string,"is_active": boolean,"removed_at": string | null,"role": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "added_by"?: string | null,"created_at"?: string,"dealer_id": string,"is_active"?: boolean,"removed_at"?: string | null,"role": string,"user_id": string
+                  }
+                  Update: {
+                    "added_by"?: string | null,"created_at"?: string,"dealer_id"?: string,"is_active"?: boolean,"removed_at"?: string | null,"role"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "dealer_members_added_by_fkey"
+      columns: ["added_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "dealer_members_dealer_id_fkey"
+      columns: ["dealer_id"]
+isOneToOne: false
+      referencedRelation: "dealers"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "dealer_members_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"dealers": {
+                  Row: {
+                    "city": string | null,"created_at": string,"created_by": string | null,"district": string | null,"id": string,"name": string,"phone": string | null,"status": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "city"?: string | null,"created_at"?: string,"created_by"?: string | null,"district"?: string | null,"id"?: string,"name": string,"phone"?: string | null,"status"?: string,"updated_at"?: string
+                  }
+                  Update: {
+                    "city"?: string | null,"created_at"?: string,"created_by"?: string | null,"district"?: string | null,"id"?: string,"name"?: string,"phone"?: string | null,"status"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "dealers_created_by_fkey"
+      columns: ["created_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"farmer_links": {
+                  Row: {
+                    "dealer_id": string,"farmer_id": string,"linked_at": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "dealer_id": string,"farmer_id": string,"linked_at"?: string,"user_id": string
+                  }
+                  Update: {
+                    "dealer_id"?: string,"farmer_id"?: string,"linked_at"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "farmer_links_farmer_id_dealer_id_fkey"
+      columns: ["farmer_id","dealer_id"]
+isOneToOne: false
+      referencedRelation: "farmers"
+      referencedColumns: ["id","dealer_id"]
+    },{
+      foreignKeyName: "farmer_links_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"farmers": {
+                  Row: {
+                    "created_at": string,"created_by": string | null,"dealer_id": string,"district": string | null,"full_name": string,"id": string,"phone": string,"search_name": string | null,"updated_at": string,"village": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"created_by"?: string | null,"dealer_id": string,"district"?: string | null,"full_name": string,"id"?: string,"phone": string,"search_name"?: string | null,"updated_at"?: string,"village"?: string | null
+                  }
+                  Update: {
+                    "created_at"?: string,"created_by"?: string | null,"dealer_id"?: string,"district"?: string | null,"full_name"?: string,"id"?: string,"phone"?: string,"search_name"?: string | null,"updated_at"?: string,"village"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "farmers_created_by_fkey"
+      columns: ["created_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "farmers_dealer_id_fkey"
+      columns: ["dealer_id"]
+isOneToOne: false
+      referencedRelation: "dealers"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"fertilization_plans": {
+                  Row: {
+                    "cancelled_at": string | null,"cancelled_by": string | null,"created_at": string,"created_by": string | null,"crop": string | null,"dealer_id": string,"farmer_id": string,"field_id": string,"id": string,"status": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "cancelled_at"?: string | null,"cancelled_by"?: string | null,"created_at"?: string,"created_by"?: string | null,"crop"?: string | null,"dealer_id": string,"farmer_id": string,"field_id": string,"id"?: string,"status"?: string,"updated_at"?: string
+                  }
+                  Update: {
+                    "cancelled_at"?: string | null,"cancelled_by"?: string | null,"created_at"?: string,"created_by"?: string | null,"crop"?: string | null,"dealer_id"?: string,"farmer_id"?: string,"field_id"?: string,"id"?: string,"status"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "fertilization_plans_cancelled_by_fkey"
+      columns: ["cancelled_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "fertilization_plans_created_by_fkey"
+      columns: ["created_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "fertilization_plans_field_id_farmer_id_dealer_id_fkey"
+      columns: ["field_id","farmer_id","dealer_id"]
+isOneToOne: false
+      referencedRelation: "fields"
+      referencedColumns: ["id","farmer_id","dealer_id"]
+    }
+                  ]
+                },"fields": {
+                  Row: {
+                    "area_decare": number | null,"created_at": string,"created_by": string | null,"crop": string | null,"dealer_id": string,"farmer_id": string,"id": string,"latitude": number | null,"location_accuracy_m": number | null,"location_set_at": string | null,"location_set_by": string | null,"longitude": number | null,"name": string,"notes": string | null,"planted_on": string | null,"updated_at": string,"variety": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "area_decare"?: number | null,"created_at"?: string,"created_by"?: string | null,"crop"?: string | null,"dealer_id": string,"farmer_id": string,"id"?: string,"latitude"?: number | null,"location_accuracy_m"?: number | null,"location_set_at"?: string | null,"location_set_by"?: string | null,"longitude"?: number | null,"name": string,"notes"?: string | null,"planted_on"?: string | null,"updated_at"?: string,"variety"?: string | null
+                  }
+                  Update: {
+                    "area_decare"?: number | null,"created_at"?: string,"created_by"?: string | null,"crop"?: string | null,"dealer_id"?: string,"farmer_id"?: string,"id"?: string,"latitude"?: number | null,"location_accuracy_m"?: number | null,"location_set_at"?: string | null,"location_set_by"?: string | null,"longitude"?: number | null,"name"?: string,"notes"?: string | null,"planted_on"?: string | null,"updated_at"?: string,"variety"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "fields_created_by_fkey"
+      columns: ["created_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "fields_farmer_id_dealer_id_fkey"
+      columns: ["farmer_id","dealer_id"]
+isOneToOne: false
+      referencedRelation: "farmers"
+      referencedColumns: ["id","dealer_id"]
+    },{
+      foreignKeyName: "fields_location_set_by_fkey"
+      columns: ["location_set_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"link_codes": {
+                  Row: {
+                    "code_hash": string,"created_at": string,"created_by": string | null,"dealer_id": string,"expires_at": string,"farmer_id": string,"id": string,"used_at": string | null,"used_by": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "code_hash": string,"created_at"?: string,"created_by"?: string | null,"dealer_id": string,"expires_at": string,"farmer_id": string,"id"?: string,"used_at"?: string | null,"used_by"?: string | null
+                  }
+                  Update: {
+                    "code_hash"?: string,"created_at"?: string,"created_by"?: string | null,"dealer_id"?: string,"expires_at"?: string,"farmer_id"?: string,"id"?: string,"used_at"?: string | null,"used_by"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "link_codes_created_by_fkey"
+      columns: ["created_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "link_codes_farmer_id_dealer_id_fkey"
+      columns: ["farmer_id","dealer_id"]
+isOneToOne: false
+      referencedRelation: "farmers"
+      referencedColumns: ["id","dealer_id"]
+    },{
+      foreignKeyName: "link_codes_used_by_fkey"
+      columns: ["used_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"notifications": {
+                  Row: {
+                    "body": string,"created_at": string,"dealer_id": string | null,"id": string,"idempotency_key": string,"kind": string,"plan_id": string | null,"read_at": string | null,"sent_at": string | null,"title": string,"user_id": string,"version_id": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "body": string,"created_at"?: string,"dealer_id"?: string | null,"id"?: string,"idempotency_key": string,"kind": string,"plan_id"?: string | null,"read_at"?: string | null,"sent_at"?: string | null,"title": string,"user_id": string,"version_id"?: string | null
+                  }
+                  Update: {
+                    "body"?: string,"created_at"?: string,"dealer_id"?: string | null,"id"?: string,"idempotency_key"?: string,"kind"?: string,"plan_id"?: string | null,"read_at"?: string | null,"sent_at"?: string | null,"title"?: string,"user_id"?: string,"version_id"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "notifications_dealer_id_fkey"
+      columns: ["dealer_id"]
+isOneToOne: false
+      referencedRelation: "dealers"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "notifications_plan_id_fkey"
+      columns: ["plan_id"]
+isOneToOne: false
+      referencedRelation: "fertilization_plans"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "notifications_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "notifications_version_id_fkey"
+      columns: ["version_id"]
+isOneToOne: false
+      referencedRelation: "plan_versions"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"plan_items": {
+                  Row: {
+                    "brand": string | null,"created_at": string,"dealer_id": string,"dose_per_decare": number,"id": string,"position": number,"product_category": string | null,"product_formula": string | null,"product_id": string | null,"product_name": string,"stage_id": string,"unit": string,"version_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "brand"?: string | null,"created_at"?: string,"dealer_id": string,"dose_per_decare": number,"id"?: string,"position"?: number,"product_category"?: string | null,"product_formula"?: string | null,"product_id"?: string | null,"product_name": string,"stage_id": string,"unit": string,"version_id": string
+                  }
+                  Update: {
+                    "brand"?: string | null,"created_at"?: string,"dealer_id"?: string,"dose_per_decare"?: number,"id"?: string,"position"?: number,"product_category"?: string | null,"product_formula"?: string | null,"product_id"?: string | null,"product_name"?: string,"stage_id"?: string,"unit"?: string,"version_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "plan_items_product_id_fkey"
+      columns: ["product_id"]
+isOneToOne: false
+      referencedRelation: "products"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "plan_items_stage_id_version_id_dealer_id_fkey"
+      columns: ["stage_id","version_id","dealer_id"]
+isOneToOne: false
+      referencedRelation: "plan_stages"
+      referencedColumns: ["id","version_id","dealer_id"]
+    }
+                  ]
+                },"plan_shares": {
+                  Row: {
+                    "channel": string,"dealer_id": string,"id": string,"plan_id": string,"shared_at": string,"shared_by": string | null,"version_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "channel": string,"dealer_id": string,"id"?: string,"plan_id": string,"shared_at"?: string,"shared_by"?: string | null,"version_id": string
+                  }
+                  Update: {
+                    "channel"?: string,"dealer_id"?: string,"id"?: string,"plan_id"?: string,"shared_at"?: string,"shared_by"?: string | null,"version_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "plan_shares_shared_by_fkey"
+      columns: ["shared_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "plan_shares_version_id_plan_id_dealer_id_fkey"
+      columns: ["version_id","plan_id","dealer_id"]
+isOneToOne: false
+      referencedRelation: "plan_versions"
+      referencedColumns: ["id","plan_id","dealer_id"]
+    }
+                  ]
+                },"plan_stages": {
+                  Row: {
+                    "created_at": string,"dealer_id": string,"id": string,"stage_no": number,"version_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"dealer_id": string,"id"?: string,"stage_no": number,"version_id": string
+                  }
+                  Update: {
+                    "created_at"?: string,"dealer_id"?: string,"id"?: string,"stage_no"?: number,"version_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "plan_stages_version_id_dealer_id_fkey"
+      columns: ["version_id","dealer_id"]
+isOneToOne: false
+      referencedRelation: "plan_versions"
+      referencedColumns: ["id","dealer_id"]
+    }
+                  ]
+                },"plan_versions": {
+                  Row: {
+                    "created_at": string,"created_by": string | null,"dealer_id": string,"id": string,"locked_at": string | null,"note": string | null,"plan_id": string,"sent_at": string | null,"updated_at": string,"version_no": number,"whatsapp_shared_at": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"created_by"?: string | null,"dealer_id": string,"id"?: string,"locked_at"?: string | null,"note"?: string | null,"plan_id": string,"sent_at"?: string | null,"updated_at"?: string,"version_no": number,"whatsapp_shared_at"?: string | null
+                  }
+                  Update: {
+                    "created_at"?: string,"created_by"?: string | null,"dealer_id"?: string,"id"?: string,"locked_at"?: string | null,"note"?: string | null,"plan_id"?: string,"sent_at"?: string | null,"updated_at"?: string,"version_no"?: number,"whatsapp_shared_at"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "plan_versions_created_by_fkey"
+      columns: ["created_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "plan_versions_plan_id_dealer_id_fkey"
+      columns: ["plan_id","dealer_id"]
+isOneToOne: false
+      referencedRelation: "fertilization_plans"
+      referencedColumns: ["id","dealer_id"]
+    }
+                  ]
+                },"platform_admins": {
+                  Row: {
+                    "created_at": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"user_id": string
+                  }
+                  Update: {
+                    "created_at"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "platform_admins_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: true
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"products": {
+                  Row: {
+                    "aliases": (string)[],"category": string,"created_at": string,"created_by": string | null,"dealer_id": string | null,"default_unit": string,"display_name": string,"formula": string | null,"id": string,"is_active": boolean,"search_text": string | null,"sort_order": number,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "aliases"?: (string)[],"category": string,"created_at"?: string,"created_by"?: string | null,"dealer_id"?: string | null,"default_unit"?: string,"display_name": string,"formula"?: string | null,"id"?: string,"is_active"?: boolean,"search_text"?: string | null,"sort_order"?: number,"updated_at"?: string
+                  }
+                  Update: {
+                    "aliases"?: (string)[],"category"?: string,"created_at"?: string,"created_by"?: string | null,"dealer_id"?: string | null,"default_unit"?: string,"display_name"?: string,"formula"?: string | null,"id"?: string,"is_active"?: boolean,"search_text"?: string | null,"sort_order"?: number,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "products_created_by_fkey"
+      columns: ["created_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "products_dealer_id_fkey"
+      columns: ["dealer_id"]
+isOneToOne: false
+      referencedRelation: "dealers"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"profiles": {
+                  Row: {
+                    "created_at": string,"full_name": string | null,"id": string,"member_no": string,"phone": string | null,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"full_name"?: string | null,"id": string,"member_no"?: string,"phone"?: string | null,"updated_at"?: string
+                  }
+                  Update: {
+                    "created_at"?: string,"full_name"?: string | null,"id"?: string,"member_no"?: string,"phone"?: string | null,"updated_at"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"push_tokens": {
+                  Row: {
+                    "created_at": string,"disabled_at": string | null,"id": string,"last_seen_at": string,"platform": string,"token": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"disabled_at"?: string | null,"id"?: string,"last_seen_at"?: string,"platform": string,"token": string,"user_id": string
+                  }
+                  Update: {
+                    "created_at"?: string,"disabled_at"?: string | null,"id"?: string,"last_seen_at"?: string,"platform"?: string,"token"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "push_tokens_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"seasons": {
+                  Row: {
+                    "created_at": string,"created_by": string | null,"crop": string | null,"dealer_id": string,"ended_on": string | null,"field_id": string,"id": string,"name": string,"started_on": string | null,"updated_at": string,"variety": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"created_by"?: string | null,"crop"?: string | null,"dealer_id": string,"ended_on"?: string | null,"field_id": string,"id"?: string,"name": string,"started_on"?: string | null,"updated_at"?: string,"variety"?: string | null
+                  }
+                  Update: {
+                    "created_at"?: string,"created_by"?: string | null,"crop"?: string | null,"dealer_id"?: string,"ended_on"?: string | null,"field_id"?: string,"id"?: string,"name"?: string,"started_on"?: string | null,"updated_at"?: string,"variety"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "seasons_created_by_fkey"
+      columns: ["created_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "seasons_field_id_dealer_id_fkey"
+      columns: ["field_id","dealer_id"]
+isOneToOne: false
+      referencedRelation: "fields"
+      referencedColumns: ["id","dealer_id"]
+    }
+                  ]
+                },"visits": {
+                  Row: {
+                    "created_at": string,"dealer_id": string,"field_id": string,"id": string,"note": string | null,"visited_at": string,"visited_by": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"dealer_id": string,"field_id": string,"id"?: string,"note"?: string | null,"visited_at"?: string,"visited_by"?: string | null
+                  }
+                  Update: {
+                    "created_at"?: string,"dealer_id"?: string,"field_id"?: string,"id"?: string,"note"?: string | null,"visited_at"?: string,"visited_by"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "visits_field_id_dealer_id_fkey"
+      columns: ["field_id","dealer_id"]
+isOneToOne: false
+      referencedRelation: "fields"
+      referencedColumns: ["id","dealer_id"]
+    },{
+      foreignKeyName: "visits_visited_by_fkey"
+      columns: ["visited_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                }
+          }
+          Views: {
+            [_ in never]: never
+          }
+          Functions: {
+            "istanbul_day_range":
+{ Args: { "day": string }; Returns: unknown
+                           },
+"istanbul_today":
+{ Args: Record<PropertyKey, never>; Returns: string
+                           },
+"tr_fold":
+{ Args: { "input": string }; Returns: string
+                           }
+          }
+          Enums: {
+            [_ in never]: never
+          }
+          CompositeTypes: {
+            [_ in never]: never
+          }
+        }
+}
+
+type DatabaseWithoutInternals = Omit<Database, '__InternalSupabase'>
+
+type DefaultSchema = DatabaseWithoutInternals[Extract<keyof Database, "public">]
+
+export type Tables<
+  DefaultSchemaTableNameOrOptions extends
+    | keyof (DefaultSchema["Tables"] & DefaultSchema["Views"])
+    | { schema: keyof DatabaseWithoutInternals },
+  TableName extends DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
+        DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])
+    : never = never
+> = DefaultSchemaTableNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
+  ? (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
+      DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])[TableName] extends {
+      Row: infer R
+    }
+    ? R
+    : never
+  : DefaultSchemaTableNameOrOptions extends keyof (DefaultSchema["Tables"] & DefaultSchema["Views"])
+  ? (DefaultSchema["Tables"] & DefaultSchema["Views"])[DefaultSchemaTableNameOrOptions] extends {
+      Row: infer R
+    }
+    ? R
+    : never
+  : never
+
+export type TablesInsert<
+  DefaultSchemaTableNameOrOptions extends
+    | keyof DefaultSchema["Tables"]
+    | { schema: keyof DatabaseWithoutInternals },
+  TableName extends DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
+    : never = never
+> = DefaultSchemaTableNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
+  ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"][TableName] extends {
+      Insert: infer I
+    }
+    ? I
+    : never
+  : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema["Tables"]
+  ? DefaultSchema["Tables"][DefaultSchemaTableNameOrOptions] extends {
+      Insert: infer I
+    }
+    ? I
+    : never
+  : never
+
+export type TablesUpdate<
+  DefaultSchemaTableNameOrOptions extends
+    | keyof DefaultSchema["Tables"]
+    | { schema: keyof DatabaseWithoutInternals },
+  TableName extends DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
+    : never = never
+> = DefaultSchemaTableNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
+  ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"][TableName] extends {
+      Update: infer U
+    }
+    ? U
+    : never
+  : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema["Tables"]
+  ? DefaultSchema["Tables"][DefaultSchemaTableNameOrOptions] extends {
+      Update: infer U
+    }
+    ? U
+    : never
+  : never
+
+export type Enums<
+  DefaultSchemaEnumNameOrOptions extends
+    | keyof DefaultSchema["Enums"]
+    | { schema: keyof DatabaseWithoutInternals },
+  EnumName extends DefaultSchemaEnumNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"]
+    : never = never
+> = DefaultSchemaEnumNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
+  ? DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"][EnumName]
+  : DefaultSchemaEnumNameOrOptions extends keyof DefaultSchema["Enums"]
+  ? DefaultSchema["Enums"][DefaultSchemaEnumNameOrOptions]
+  : never
+
+export type CompositeTypes<
+  PublicCompositeTypeNameOrOptions extends
+    | keyof DefaultSchema["CompositeTypes"]
+    | { schema: keyof DatabaseWithoutInternals },
+  CompositeTypeName extends PublicCompositeTypeNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"]
+    : never = never
+> = PublicCompositeTypeNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
+  ? DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"][CompositeTypeName]
+  : PublicCompositeTypeNameOrOptions extends keyof DefaultSchema["CompositeTypes"]
+  ? DefaultSchema["CompositeTypes"][PublicCompositeTypeNameOrOptions]
+  : never
+
+export const Constants = {
+  "graphql_public": {
+          Enums: {
+            
+          }
+        },"public": {
+          Enums: {
+            
+          }
+        }
+} as const

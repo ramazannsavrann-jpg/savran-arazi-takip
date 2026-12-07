@@ -1,4 +1,5 @@
 import { createClient, type SupabaseClient, type SupabaseClientOptions } from '@supabase/supabase-js';
+import type { Database } from './database.types';
 
 /**
  * Supabase istemcisi. Yalnız URL + publishable (anon) anahtar kabul eder.
@@ -39,12 +40,14 @@ function decodeBase64Url(input: string): string {
 export function createSupabase(
   config: SupabaseConfig,
   options?: SupabaseClientOptions<'public'>,
-): SupabaseClient {
+): SupabaseClient<Database> {
   if (!config.url) {
     throw new Error('Supabase URL eksik');
   }
   assertPublishableKey(config.publishableKey);
-  return createClient(config.url, config.publishableKey, options);
+  return createClient<Database>(config.url, config.publishableKey, options);
 }
 
 export type { SupabaseClient };
+/** Veritabanı tipleri: `npx supabase gen types typescript --local` ile üretilir (CI farkı denetler). */
+export type { Database, Json, Tables, TablesInsert, TablesUpdate } from './database.types';

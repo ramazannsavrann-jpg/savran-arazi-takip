@@ -47,7 +47,7 @@ Bayi, seçilen arazi için plan oluşturur:
 
 **Durumlar:** Taslak → Gönderildi (uygulamaya) ve/veya WhatsApp'ta paylaşıldı → İptal edildi.
 
-**Sürümleme:** Gönderilmiş/paylaşılmış sürüm değişmez; düzenleme yeni sürüm açar, eskisi saklanır. İptal edilen planlar silinmez. Takip: oluşturan, gönderen, tarih, geçerli sürüm, çiftçinin görüp görmediği (uygulamada açtıysa).
+**Sürümleme:** Gönderilmiş/paylaşılmış sürüm değişmez; düzenleme yeni sürüm açar, eskisi saklanır. İptal edilen planlar silinmez. Takip: oluşturan, gönderen, tarih, geçerli sürüm. (Çiftçinin planı "görüldü" kaydı tutulmaz — KARARLAR madde 20.)
 
 ## 7. WhatsApp ile paylaşım
 
