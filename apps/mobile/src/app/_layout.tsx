@@ -1,0 +1,39 @@
+import { Inter_400Regular, Inter_700Bold, Inter_800ExtraBold, useFonts } from '@expo-google-fonts/inter';
+import { colors, fontFamily } from '@savran/theme';
+import { Stack } from 'expo-router';
+import * as SplashScreen from 'expo-splash-screen';
+import { StatusBar } from 'expo-status-bar';
+import { useEffect } from 'react';
+
+SplashScreen.preventAutoHideAsync().catch(() => {});
+
+export default function RootLayout() {
+  // Inter, tek aile adı altında üç kalınlık (400/700/800); fontWeight ile seçilir.
+  const [loaded, error] = useFonts([
+    {
+      fontFamily,
+      fontDefinitions: [
+        { path: Inter_400Regular, weight: 400 },
+        { path: Inter_700Bold, weight: 700 },
+        { path: Inter_800ExtraBold, weight: 800 },
+      ],
+    },
+  ]);
+
+  useEffect(() => {
+    if (loaded || error) {
+      SplashScreen.hideAsync().catch(() => {});
+    }
+  }, [loaded, error]);
+
+  if (!loaded && !error) {
+    return null;
+  }
+
+  return (
+    <>
+      <StatusBar style="light" />
+      <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.page } }} />
+    </>
+  );
+}
