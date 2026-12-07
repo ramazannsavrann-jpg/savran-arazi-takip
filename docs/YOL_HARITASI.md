@@ -31,7 +31,7 @@ Fazlar sırayla yapılır. Her faz: plan → onay → branch → kod + test → 
 - [x] "Yol tarifi" butonu (Android + iOS)
 
 ## Faz 6 — Gübre kataloğu
-- [ ] Seed verisi (`GUBRE_KATALOGU.md`), kategori → ürün seçimi, bayi ürünleri
+- [x] Seed verisi (`GUBRE_KATALOGU.md`, 32 ürün), kategori → ürün seçimi (ortak `CatalogList`), bayi ürünleri (ekle/düzenle/kaldır)
 
 ## Faz 7 — Gübreleme planlaması
 - [ ] Plan oluşturma: 1./2./3. Sulama aşamaları, kalemler (ürün + dekara miktar + birim; toplam yok)

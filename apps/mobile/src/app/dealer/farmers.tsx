@@ -9,6 +9,7 @@ import { Notice, TextField } from '@/components/form';
 import { BigButton, Body, TopBand } from '@/components/ui';
 import { useMyDealer } from '@/lib/auth';
 import { useLiveTable } from '@/lib/live';
+import { useLatest } from '@/lib/latest';
 import { getSupabase } from '@/lib/supabase';
 
 /** Bayi → Çiftçiler: arama (ad veya telefon), "Çiftçi ekle", liste. Başka cihazdaki değişiklik anında gelir. */
@@ -25,15 +26,16 @@ export default function Farmers() {
     return () => clearTimeout(t);
   }, [query]);
 
+  const latest = useLatest();
   const load = useCallback(() => {
     if (!dealerId) return;
-    listFarmers(getSupabase(), dealerId, debounced)
+    latest(listFarmers(getSupabase(), dealerId, debounced))
       .then((list) => {
         setFarmers(list);
         setFailed(false);
       })
       .catch(() => setFailed(true));
-  }, [dealerId, debounced]);
+  }, [dealerId, debounced, latest]);
 
   // Ekrana her dönüşte tazele + başka cihazdaki değişiklik anında gelsin.
   useFocusEffect(load);

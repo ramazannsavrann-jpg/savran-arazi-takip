@@ -4,6 +4,16 @@ Her oturum sonunda en üste tarihli not ekle: yapılanlar, kalanlar, açık soru
 
 ---
 
+## 2026-12-08 — Faz 6 — Gübre kataloğu tamamlandı
+
+- **Veritabanı (migration `20261207225743_gubre_katalogu`, canlıda uygulandı, yerel=uzak 10/10):** 32 merkezi ürün (kategori, formül, ek adlar, varsayılan birim, sıra); aynı-ad kuralı `tr_fold` ile Türkçe harfe duyarlı (merkezi ve bayi için ayrı).
+- **Mobil:** Diğer → Gübre kataloğu (kategori düğmeleri + arama + liste, bayi ürünü etiketi), "Kendi ürününü ekle", bayi ürününü düzenle / listeden kaldır / geri al. Ortak `CatalogList` bileşeni Faz 7'de ürün seçimi için kullanılacak (`onSelect`).
+- **Düzeltilen hatalar (testte bulundu):** (1) kategori sırası alfabetik geliyordu; (2) "Sıvı" vs "SIVI" aynı ad sayılmıyordu (Postgres `lower` Türkçe ı/İ bilmiyor); (3) hızlı filtre/aramada geç gelen eski cevap listeyi eziyordu → `useLatest` (katalog + Çiftçiler).
+- **Testler:** pgTAP 294 (yeni 08_gubre_katalogu), entegrasyon 57 (yeni katalog), birim 146; tarayıcıda Faz 6 8 adım (2 kez), Faz 4 tekrar geçti.
+- **Supabase onay soruları:** Canlıda `drop`/`update` içeren migration'larda Supabase bağlantısı Ramazan'a onay soruyordu; Ramazan "her zaman izin ver" yaptı (2026-12-08).
+- **Ortam notu:** Oturum yeniden başlayınca Docker kapanıyor; `/var/run/docker.pid` eski kalırsa silip `dockerd` yeniden başlatılır.
+- **Sıradaki adım:** **Faz 7 — Gübreleme planlaması** (plan oluştur: 1./2./3. Sulama + kalemler [ürün seç → dekara miktar + birim], sürümleme, iptal + İptal Edilenler, Planlar ekranı [Bugün/Dün/Tarih seç + çiftçi araması, iptaller hariç], plan detayı canlı, çiftçi Planlarım).
+
 ## 2026-12-08 — Faz 5 — Arazi tamamlandı
 
 - **Mobil:** Çiftçi detayında "Araziler" + "Arazi ekle"; Arazi formu (ad, dekar "5,5"/"5.5", ürün hızlı seçim + serbest, çeşit, ekim tarihi gün.ay.yıl, not); Arazi detayı: "Konumu işaretle" (ön plan, tek okuma, ± m, kötü doğrulukta uyarı), "Yol tarifi" (Android/web Google, iPhone Apple + Google seçimi), Düzenle, Sezonlar + "Yeni sezon"; Çiftçi rolü "Arazilerim" (bayi adıyla, salt okunur).
