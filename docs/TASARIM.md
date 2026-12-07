@@ -1,6 +1,6 @@
 # Görsel tasarım
 
-Durum: **Yön seçimi bekleniyor.** Ramazan'a 3 yön sunuldu:
+Durum: **Yön seçimi bekleniyor.** Ramazan'a 3 yön sunuldu (tasarım tuvali: https://claude.ai/artifact/PLJmFrq9StKcqwjbF8tVDy , gizli; sadece Ramazan açabilir):
 
 - **A — Ferah Gökyüzü:** beyaz zemin, parlak mavi vurgular, yumuşak köşeli büyük kartlar.
 - **B — Lacivert Güven:** lacivert üst bant, beyaz içerik, keskin ve resmi; büyük kalın rakamlar.
