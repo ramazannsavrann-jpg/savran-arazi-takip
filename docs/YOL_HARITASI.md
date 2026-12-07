@@ -3,7 +3,7 @@
 Fazlar sırayla yapılır. Her faz: plan → onay → branch → kod + test → PR → testler geçince merge → `ILERLEME.md` notu. `[ ]` bekliyor, `[x]` bitti.
 
 ## Faz 0 — Kurulum
-- [ ] Görsel tasarım yönü seçimi (`TASARIM.md`)
+- [x] Görsel tasarım yönü seçimi (`TASARIM.md`)
 - [ ] Expo (TypeScript, Expo Router) proje iskeleti, ESLint/Prettier, `.gitignore`, `.env.example`
 - [ ] Supabase projesi (onay ile), migration klasörü, yerel geliştirme
 - [ ] GitHub Actions: lint + test

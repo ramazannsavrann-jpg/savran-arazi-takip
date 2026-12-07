@@ -12,8 +12,10 @@ Bu dosya `KAPSAM.md` ile çelişirse **bu dosya geçerlidir.** Son güncelleme: 
 6. **Çuval sayısı yok.** Sadece dekar başı miktar ve toplam miktar.
 7. **Konum:** Bayi araziye gidince "Konumu işaretle" ile telefonun GPS'inden alır. Çiftçinin gönderdiği konum linkini ekleme özelliği **yok.**
 8. **Yol tarifi:** Kayıtlı konumdan telefonun harita uygulamasına yol tarifi açılır.
-9. **Gübre adı:** "Bot" değil **"Bor"**. "Şeker gübre" çiftçinin bildiği ad olarak kalır (bkz. katalog notu).
-10. **Görsel tasarım:** Mavi–beyaz; AI SaaSavran sitesiyle aynı tonda olmayacak. Yön Ramazan'ın seçimine göre `TASARIM.md`'de netleşir.
+9. **Gübre adı:** "Bot" değil **"Bor"**. **"Şeker gübre" = amonyum sülfat** (Ramazan teyit etti; çiftçiler bu adla biliyor). Ekranda "Şeker gübre (Amonyum sülfat)" görünür.
+10. **Görsel tasarım (seçildi):** B'nin lacivert üst bandı + C'nin mavi sulama şeritleri ve kalın büyük yazıları. Ayrıntı: `TASARIM.md`.
+11. **Katalogdaki "Potasyum", "Fosfor", "Kalsiyum" vb. kalemler listedeki haliyle kalır.** Kullanıcı testlerinde istek gelirse değiştirilir; geliştirmeyi bekletmez.
+12. **Repo herkese açık (public) kalacak.** Bu yüzden sır/anahtar/gerçek müşteri verisi kuralı kesindir.
 
 ## Teknik (önceki kapsamdan korunan)
 
@@ -34,6 +36,5 @@ Bu dosya `KAPSAM.md` ile çelişirse **bu dosya geçerlidir.** Son güncelleme: 
 
 1. **Giriş yöntemi:** Telefon + SMS kodu (yaşlı kullanıcıya en kolay, SMS ücretli) mi, e-posta mı? Öneri: telefon + SMS. Maliyet onayı gerekir.
 2. **Hesaplar:** Google Play geliştirici hesabı (tek seferlik ücret) ve Apple Developer hesabı (yıllık ücret) kimin adına açılacak?
-3. **Katalogda belirsiz kalemler:** "Potasyum", "Fosfor", "Kalsiyum" hangi ürünler? "Sitokinin" gübre kataloğunda kalmalı mı (bitki büyüme düzenleyicisi; mevzuatı kontrol edilmeli)?
-4. **Ölçü birimleri:** Önerilen set kg, g, L, ml (dekar başına). Ramazan onaylasın.
-5. **Repo görünürlüğü:** Repo şu an public. Ticari ürün için private yapılması önerilir.
+3. **Ölçü birimleri:** Önerilen set kg, g, L, ml (dekar başına). Ramazan onaylasın.
+4. **Sitokinin:** Bitki büyüme düzenleyicisi; şimdilik listede kalır, kullanıcı testinde/pilot öncesi mevzuat açısından tekrar sorulur.

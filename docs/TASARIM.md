@@ -1,17 +1,45 @@
 # Görsel tasarım
 
-Durum: **Yön seçimi bekleniyor.** Ramazan'a 3 yön sunuldu (tasarım tuvali: https://claude.ai/artifact/PLJmFrq9StKcqwjbF8tVDy , gizli; sadece Ramazan açabilir):
+Durum: **Seçildi (2026-12-07).** Ramazan'ın seçimi: **B'nin lacivert üst bandı + C'nin mavi sulama şeritleri, kalın çerçeveli kartları ve kalın büyük yazıları.**
 
-- **A — Ferah Gökyüzü:** beyaz zemin, parlak mavi vurgular, yumuşak köşeli büyük kartlar.
-- **B — Lacivert Güven:** lacivert üst bant, beyaz içerik, keskin ve resmi; büyük kalın rakamlar.
-- **C — Saha Kartı:** açık mavi-gri zemin, kalın kenarlı büyük butonlar, en yüksek kontrast; yaşlı kullanıcı ve güneş altında okunabilirlik odaklı.
+- Referans görsel: [`tasarim/secilen-tasarim.png`](tasarim/secilen-tasarim.png) (gübreleme planı ekranı)
+- Karşılaştırma: [`tasarim/oneriler-A-B-C.png`](tasarim/oneriler-A-B-C.png)
+- Kaynak HTML: [`tasarim/secilen-tasarim.dc.html`](tasarim/secilen-tasarim.dc.html)
 
-Seçim yapılınca bu dosyaya renk kodları, yazı tipleri, boyutlar ve bileşen kuralları işlenir.
+Bütün ekranlar bu dille yapılır.
+
+## Renkler
+
+| Rol | Renk |
+|---|---|
+| Üst bant, alt menü, kart çerçevesi, ikincil buton çerçevesi | Lacivert `#102A43` |
+| Sulama başlık şeridi, ana buton (WhatsApp ile Paylaş), vurgu | Mavi `#1769D2` |
+| Bant içi ayraç çizgileri, aktif menü alt çizgisi | Açık mavi `#45B6E8` |
+| Sayfa zemini | Açık mavi-gri `#EAF2F8` |
+| Kart zemini | Beyaz `#FFFFFF` |
+| Ana yazı | `#0B1B2B` |
+| İkincil yazı (kg/dekar vb.) | `#334E68` |
+| Bant içi soluk yazı | `#9FB3C8` |
+
+Koyu tema: zemin antrasit `#12161B`, kartlar `#1C232B`, yazı beyaz; mavi şeritler ve lacivert bant korunur.
+
+## Yazı
+
+- Yazı tipi: **Inter** (Türkçe karakter desteği tam).
+- Sayfa başlığı 30 / 800; sulama başlığı 20 / 800; ürün adı 19 / 700; ikincil 16 / 400.
+- **Toplam miktarlar 30 / 800** — ekranın en büyük rakamları.
+- Bant üst etiketi: 14 / 700, büyük harf, harf aralığı 1.2.
+- En küçük gövde yazısı 16; alt menü 13 / 700.
+
+## Bileşenler
+
+- **Üst bant (B):** lacivert; geri oku, büyük harfli ekran adı, büyük başlık, alt satır; altında 3 sütun bilgi (ör. Alan / Sürüm / Durum), her biri solda 3 px açık mavi çizgi.
+- **Sulama kartı (C):** beyaz, 2 px lacivert çerçeve, 14 px köşe; üstte mavi şerit "1. Sulama"; satırlarda solda ürün + "x kg/dekar", sağda büyük toplam.
+- **Butonlar:** yükseklik 62, köşe 14. Ana: mavi dolgu, beyaz kalın yazı. İkincil: beyaz, 2 px lacivert çerçeve.
+- **Alt menü:** lacivert; Çiftçiler · Ziyaret · Planlar · Harita · Diğer; aktif öğe beyaz + açık mavi alt çizgi.
+- Dokunma alanı en az 48×48 dp. Simgeler çizgi (stroke) stilinde; emoji yok.
 
 ## Sabit kurallar
 
-- Mavi–beyaz ana renkler; AI SaaSavran sitesiyle aynı ton kullanılmaz.
-- En küçük gövde yazısı 16 pt, rakamlar büyük ve kalın.
-- Dokunma alanı en az 48×48 dp.
-- Koyu tema desteği.
+- AI SaaSavran sitesiyle aynı ton kullanılmaz.
 - "Reçete" kelimesi yok; "Gübreleme Planlaması".

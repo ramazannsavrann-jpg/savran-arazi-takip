@@ -4,6 +4,12 @@ Her oturum sonunda en üste tarihli not ekle: yapılanlar, kalanlar, açık soru
 
 ---
 
+## 2026-12-07 — Tasarım seçildi
+
+- Ramazan tasarımı seçti: B'nin lacivert üst bandı + C'nin mavi sulama şeritleri ve kalın büyük yazıları (`docs/TASARIM.md`, `docs/tasarim/`).
+- Şeker gübre = amonyum sülfat teyit edildi. Potasyum/Fosfor/Kalsiyum vb. listedeki haliyle kalıyor. Repo public kalıyor.
+- Sıradaki adım: **Faz 0 — Kurulum** planını Ramazan'a sun, onay al, başla.
+
 ## 2026-12-07 — Başlangıç (claude.ai sohbeti)
 
 - Yapıldı: Kapsam incelendi, kararlar alındı, dokümanlar yazıldı (CLAUDE.md, KARARLAR, KAPSAM, GUBRE_KATALOGU, YOL_HARITASI, TASARIM).

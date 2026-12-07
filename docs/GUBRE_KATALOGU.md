@@ -29,7 +29,7 @@ Yönetici panelinden düzenlenebilir başlangıç verisi (seed). Formüller N-P�
 | Kalsiyum nitrat | 15,5-0-0 + CaO | eklendi |
 | Magnezyum nitrat | | |
 | Magnezyum sülfat | | |
-| Şeker gübre (Amonyum sülfat) | 21-0-0 + S | Çiftçi "şeker gübre" diye bilir; ekranda bu adla gösterilir, aramada "amonyum sülfat" ile de bulunur. Eşleşme Ramazan tarafından teyit edilecek. |
+| Şeker gübre (Amonyum sülfat) | 21-0-0 + S | Çiftçi "şeker gübre" diye bilir (Ramazan teyit etti). Ekranda bu adla gösterilir, aramada "amonyum sülfat" ile de bulunur. |
 
 ## 3. Mikro elementler (birim: kg veya L)
 
@@ -46,7 +46,9 @@ Yönetici panelinden düzenlenebilir başlangıç verisi (seed). Formüller N-P�
 - Amino asit
 - Deniz yosunu
 
-## 5. Netleşecek kalemler (Ramazan'a sorulacak)
+## 5. Listedeki haliyle kalan kalemler
+
+Ramazan kararı (2026-12-07): bu kalemler şimdilik listedeki adıyla kalır; kullanıcı testlerinde istek gelirse değiştirilir. Seed verisinde "Diğer ürünler" kategorisinde, varsayılan birim kg olarak eklenir.
 
 | Kalem | Soru |
 |---|---|
