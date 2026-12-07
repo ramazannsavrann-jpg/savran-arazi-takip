@@ -1,0 +1,160 @@
+/* Seçilen tasarım (docs/TASARIM.md): lacivert üst bant, büyük yazı, büyük dokunma alanı. */
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: Inter, system-ui, sans-serif;
+  background: #eaf2f8;
+  color: #0b1b2b;
+}
+.band {
+  background: #102a43;
+  color: #fff;
+  padding: 28px 24px;
+}
+.band-label {
+  margin: 0;
+  color: #9fb3c8;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+.band h1 {
+  margin: 12px 0 0;
+  font-size: 30px;
+  font-weight: 800;
+}
+.band p.sub {
+  margin: 6px 0 0;
+  font-size: 18px;
+  color: #dce6f0;
+}
+.wrap {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+label.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 18px;
+  font-weight: 700;
+}
+label.field input {
+  font: inherit;
+  font-weight: 400;
+  font-size: 20px;
+  min-height: 60px;
+  padding: 0 16px;
+  border: 2px solid #102a43;
+  border-radius: 14px;
+  background: #fff;
+  color: #0b1b2b;
+}
+label.field input.code {
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: 8px;
+}
+label.field input[aria-invalid='true'] {
+  border-color: #b42318;
+}
+.field-error {
+  font-size: 16px;
+  font-weight: 700;
+  color: #b42318;
+}
+.field-hint {
+  font-size: 16px;
+  font-weight: 400;
+  color: #334e68;
+}
+button.big {
+  font: inherit;
+  font-size: 22px;
+  font-weight: 800;
+  min-height: 62px;
+  border-radius: 14px;
+  cursor: pointer;
+  padding: 12px 20px;
+}
+button.primary {
+  background: #1769d2;
+  color: #fff;
+  border: none;
+}
+button.secondary {
+  background: #fff;
+  color: #102a43;
+  border: 2px solid #102a43;
+}
+button.big:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+button.link {
+  font: inherit;
+  font-size: 18px;
+  font-weight: 700;
+  color: #1769d2;
+  text-decoration: underline;
+  background: none;
+  border: none;
+  min-height: 48px;
+  cursor: pointer;
+  align-self: center;
+}
+button.link.left {
+  align-self: flex-start;
+  padding: 0;
+}
+.notice {
+  border: 2px solid;
+  border-radius: 14px;
+  padding: 16px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+.notice.error {
+  border-color: #b42318;
+  background: #fef3f2;
+  color: #7a271a;
+}
+.notice.info {
+  border-color: #1769d2;
+  background: #eaf4ff;
+  color: #102a43;
+}
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #334e68;
+  font-size: 16px;
+}
+.divider::before,
+.divider::after {
+  content: '';
+  flex: 1;
+  height: 2px;
+  background: #c9d6e2;
+}
+.card {
+  background: #fff;
+  border: 2px solid #102a43;
+  border-radius: 14px;
+  padding: 16px;
+  font-size: 18px;
+}
+.card .meta {
+  font-size: 16px;
+  color: #334e68;
+  margin-top: 4px;
+}

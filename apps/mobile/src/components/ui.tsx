@@ -1,3 +1,4 @@
+import { tr } from '@savran/i18n';
 import { colors, fontFamily, sizes, typography } from '@savran/theme';
 import type { ReactNode } from 'react';
 import { Pressable, StyleSheet, Text, View, type PressableProps } from 'react-native';
@@ -26,26 +27,40 @@ type ButtonProps = Omit<PressableProps, 'children'> & {
   hint?: string;
   variant?: 'primary' | 'secondary';
   icon?: ReactNode;
+  /** true iken buton pasif ve "Yükleniyor…" yazar (çift dokunmayı önler). */
+  busy?: boolean;
 };
 
 /** Büyük buton: yükseklik ≥ 62, köşe 14. Ana: mavi dolgu; ikincil: lacivert çerçeve. */
-export function BigButton({ title, hint, variant = 'primary', icon, style, ...rest }: ButtonProps) {
+export function BigButton({
+  title,
+  hint,
+  variant = 'primary',
+  icon,
+  style,
+  busy = false,
+  disabled,
+  ...rest
+}: ButtonProps) {
   const primary = variant === 'primary';
+  const shown = busy ? tr.common.loading : title;
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={hint ? `${title}. ${hint}` : title}
+      accessibilityLabel={hint ? `${shown}. ${hint}` : shown}
+      accessibilityState={{ disabled: busy || !!disabled, busy }}
+      disabled={busy || disabled}
       style={(state) => [
         styles.button,
         primary ? styles.buttonPrimary : styles.buttonSecondary,
-        state.pressed && { opacity: 0.85 },
+        (state.pressed || busy) && { opacity: 0.75 },
         typeof style === 'function' ? style(state) : style,
       ]}
       {...rest}
     >
       {icon}
       <View style={styles.buttonTextWrap}>
-        <Text style={[styles.buttonText, { color: primary ? colors.white : colors.navy }]}>{title}</Text>
+        <Text style={[styles.buttonText, { color: primary ? colors.white : colors.navy }]}>{shown}</Text>
         {hint ? (
           <Text style={[styles.buttonHint, { color: primary ? '#DCEBFA' : colors.textSecondary }]}>
             {hint}

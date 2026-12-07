@@ -1,23 +1,80 @@
 import { tr } from '@savran/i18n';
-import { colors, fontFamily } from '@savran/theme';
+import {
+  getMyDealerMemberships,
+  getMyProfile,
+  signOut,
+  type DealerMembership,
+  type MyProfile,
+  type Session,
+} from '@savran/supabase-client';
+import { useEffect, useState } from 'react';
+import { AuthScreens } from './Auth';
+import { getSupabase } from './supabase';
+import './styles.css';
 
-/** Faz 0 iskeleti. Tanıtım sayfası Faz 14'te yapılır. */
+/**
+ * arazi.aisaasavran.com — Faz 2: bayi girişi. Tanıtım sayfası ve bayi görünümü Faz 14'te.
+ */
 export function App() {
+  const [session, setSession] = useState<Session | null | undefined>(undefined);
+
+  useEffect(() => {
+    const supabase = getSupabase();
+    supabase.auth
+      .getSession()
+      .then(({ data }) => setSession(data.session))
+      .catch(() => setSession(null));
+    const { data } = supabase.auth.onAuthStateChange((_e, s) => setSession(s));
+    return () => data.subscription.unsubscribe();
+  }, []);
+
+  if (session === undefined) return null;
+  if (!session) return <AuthScreens />;
+  return <Home session={session} />;
+}
+
+type HomeData = { profile: MyProfile | null; memberships: DealerMembership[] | null };
+
+function Home({ session }: { session: Session }) {
+  const [data, setData] = useState<HomeData | undefined>(undefined);
+  const userId = session.user.id;
+
+  useEffect(() => {
+    let alive = true;
+    const supabase = getSupabase();
+    Promise.all([getMyProfile(supabase, userId), getMyDealerMemberships(supabase, userId).catch(() => null)])
+      .then(([profile, memberships]) => alive && setData({ profile, memberships }))
+      .catch(() => alive && setData({ profile: null, memberships: null }));
+    return () => {
+      alive = false;
+    };
+  }, [userId]);
+
+  const dealer = data?.memberships?.[0];
+  const name = data?.profile?.fullName || session.user.email || '';
+
   return (
-    <main
-      style={{
-        fontFamily: `${fontFamily}, system-ui, sans-serif`,
-        minHeight: '100vh',
-        background: colors.page,
-      }}
-    >
-      <header style={{ background: colors.navy, color: colors.white, padding: '32px 24px' }}>
-        <p style={{ margin: 0, color: colors.bandMuted, fontWeight: 700, letterSpacing: 1.2 }}>
-          {tr.plan.title.toLocaleUpperCase('tr-TR')}
-        </p>
-        <h1 style={{ margin: '12px 0 0', fontSize: 30, fontWeight: 800 }}>{tr.appName}</h1>
+    <main>
+      <header className="band">
+        <p className="band-label">{tr.appName}</p>
+        <h1>{dealer ? dealer.dealerName : tr.dealerPending.title}</h1>
       </header>
-      <p style={{ padding: 24, fontSize: 18, color: colors.text }}>{tr.common.comingSoon}</p>
+      <div className="wrap">
+        {data === undefined ? (
+          <p>{tr.common.loading}</p>
+        ) : dealer ? (
+          <div className="notice info">{tr.common.comingSoon}</div>
+        ) : (
+          <div className="notice info">{tr.dealerPending.body}</div>
+        )}
+        <div className="card">
+          {tr.auth.signedInAs(name)}
+          {data?.profile ? <div className="meta">{tr.auth.memberNo(data.profile.memberNo)}</div> : null}
+        </div>
+        <button type="button" className="big secondary" onClick={() => signOut(getSupabase())}>
+          {tr.auth.signOut}
+        </button>
+      </div>
     </main>
   );
 }

@@ -12,6 +12,7 @@
     "format:check": "prettier --check .",
     "typecheck": "npm run typecheck --workspaces --if-present",
     "test": "vitest run",
+    "test:auth": "vitest run -c vitest.integration.config.mts",
     "test:realtime": "node --test supabase/tests/realtime/anlik-senkron.test.mjs",
     "check:secrets": "node scripts/check-secrets.mjs",
     "check:terms": "node scripts/check-terms.mjs",
