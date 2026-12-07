@@ -18,6 +18,7 @@ Bu dosya `KAPSAM.md` ile çelişirse **bu dosya geçerlidir.** Son güncelleme: 
 12. **Repo herkese açık (public) kalacak.** Bu yüzden sır/anahtar/gerçek müşteri verisi kuralı kesindir.
 13. **Giriş/kayıt:** **E-posta + şifre** veya **Google hesabıyla giriş**. SMS yok. (Supabase Auth: email/password + Google OAuth.) Şifre sıfırlama e-postayla.
 14. **Hesaplar Ramazan Savran adına.** Google Play geliştirici hesabı **zaten var**. Apple Developer hesabı **daha sonra** alınacak; acelesi yok. iOS geliştirme ve testi sürer, App Store yayını hesap alınınca yapılır.
+16. **Planlar ekranı (bayi uygulaması):** Bayi sahibi ve **tüm çalışanlar**, bayi adına yazılmış bütün gübreleme planlamalarını görür. Açılışta **"Bugün"** yazılanlar listelenir. Tarih seçilebilir (Bugün / Dün / tarih seç). Üstte **çiftçi adı arama kutusu** vardır: çiftçi adı yazılınca o çiftçiye yazılmış tüm planlar (eskiler dahil) gelir. Listede her satır: çiftçi, arazi, ekili ürün, yazan çalışan, saat, durum (Gönderildi / WhatsApp'ta paylaşıldı / İptal). Satıra dokununca plan detayı açılır. Sadece kendi bayisinin planları (RLS).
 15. **Üç ürün hazırlanacak:** (1) **Bayi uygulaması**, (2) **Çiftçi uygulaması** — iki ayrı mobil uygulama, her biri Android + iOS; (3) **web sitesi** arazi.aisaasavran.com (tanıtım + yönetici paneli). Tek repo, ortak kod paylaşılır.
 
 ## Teknik (önceki kapsamdan korunan)

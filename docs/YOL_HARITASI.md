@@ -34,6 +34,7 @@ Fazlar sırayla yapılır. Her faz: plan → onay → branch → kod + test → 
 ## Faz 7 — Gübreleme planlaması
 - [ ] Plan oluşturma: 1./2./3. Sulama aşamaları, kalemler (ürün + dekara miktar + birim; toplam yok)
 - [ ] Sürümleme, iptal, iptal edilenler bölümü
+- [ ] **Planlar ekranı:** bayinin tüm planları; varsayılan "Bugün", Bugün/Dün/Tarih seç filtresi, çiftçi adına göre arama, satırda çiftçi/arazi/ürün/yazan çalışan/saat/durum; sahip ve tüm çalışanlar görür
 - [ ] Miktar biçimlendirme birim testleri
 
 ## Faz 8 — WhatsApp paylaşımı

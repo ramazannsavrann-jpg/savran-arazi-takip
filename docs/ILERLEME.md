@@ -9,6 +9,7 @@ Her oturum sonunda en üste tarihli not ekle: yapılanlar, kalanlar, açık soru
 - Toplam miktar kaldırıldı; sadece dekara miktar gösterilir (uygulama + WhatsApp).
 - Giriş: e-posta + şifre veya Google. Hesaplar Ramazan adına; Google Play hesabı var, Apple sonra.
 - Üç ürün: Bayi uygulaması, Çiftçi uygulaması (Android + iOS), web sitesi. Monorepo.
+- Eklendi: Bayi uygulamasında **Planlar ekranı** (bugün yazılanlar + tarih filtresi + çiftçi adına göre arama; tüm çalışanlar görür).
 - Sıradaki adım: **Faz 0 — Kurulum** planını Ramazan'a sun, onay al, başla.
 
 ## 2026-12-07 — Tasarım seçildi

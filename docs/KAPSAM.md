@@ -105,7 +105,16 @@ Giriş: e-posta + şifre veya Google hesabı.
 
 **Çiftçi:** Planlarım · Arazilerim · Profil (bağlı bayiler).
 
-**Bayi:** Çiftçiler · Ziyaretler · Planlar · Harita · Diğer. Hızlı işlemler: çiftçi ekle, arazi ekle, plan oluştur, gönder/paylaş, ziyaret kaydet (2–3 dokunuş).
+**Bayi:** Çiftçiler · Ziyaretler · Planlar · Harita · Diğer.
+
+**Planlar ekranı:** Bayi sahibi ve tüm çalışanlar, bayi adına yazılmış bütün gübreleme planlamalarını görür.
+
+- Açılışta **Bugün** yazılan planlar listelenir. Üstte hızlı filtre: Bugün · Dün · Tarih seç.
+- Üstte büyük **çiftçi arama kutusu**: çiftçi adı yazılınca o çiftçinin bütün planları (eski tarihler ve iptal edilenler dahil, en yeni üstte) gelir.
+- Her satır: çiftçi adı, arazi adı, ekili ürün, yazan çalışan, saat/tarih, durum (Gönderildi / WhatsApp'ta paylaşıldı / İptal).
+- Satıra dokununca plan detayı açılır (paylaşma ve düzenleme buradan).
+- Sadece kendi bayisinin planları görünür.
+ Hızlı işlemler: çiftçi ekle, arazi ekle, plan oluştur, gönder/paylaş, ziyaret kaydet (2–3 dokunuş).
 
 ## 12. Tasarım
 
