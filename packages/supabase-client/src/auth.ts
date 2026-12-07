@@ -145,7 +145,7 @@ export type MyProfile = { fullName: string | null; memberNo: string };
 export type DealerMembership = {
   dealerId: string;
   dealerName: string;
-  dealerStatus: 'pending' | 'active' | 'suspended';
+  dealerStatus: 'pending' | 'active' | 'suspended' | 'rejected';
   role: 'owner' | 'employee';
 };
 

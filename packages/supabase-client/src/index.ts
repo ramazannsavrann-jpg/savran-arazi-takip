@@ -4,3 +4,4 @@ export type { SupabaseClient } from '@supabase/supabase-js';
 export type { Database, Json, Tables, TablesInsert, TablesUpdate } from './database.types';
 export * from './auth';
 export type { Session } from '@supabase/supabase-js';
+export * from './dealer';

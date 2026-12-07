@@ -1,26 +1,120 @@
 import { tr } from '@savran/i18n';
+import { isValidPhone } from '@savran/shared';
+import { applyForDealer } from '@savran/supabase-client';
 import { colors } from '@savran/theme';
-import { Redirect, router } from 'expo-router';
+import { Redirect } from 'expo-router';
+import { useEffect, useState } from 'react';
 import { ScrollView, View } from 'react-native';
 import { AccountPanel } from '@/components/AccountPanel';
-import { Notice } from '@/components/form';
+import { FormScreen, Notice, TextField } from '@/components/form';
 import { BigButton, TopBand } from '@/components/ui';
-import { useAuth } from '@/lib/auth';
+import { useAuth, useMyDealer } from '@/lib/auth';
+import { dealerErrorText } from '@/lib/messages';
+import { getSupabase } from '@/lib/supabase';
 
-/** Bayi girişi yapıldı ama hesap bir bayiye bağlı değil (bayi başvurusu Faz 3'te). */
+/**
+ * Bayi rolü, onaylı bayi yok:
+ *  - üyelik yoksa → bayi başvuru formu (+ çalışanlar için üye numarası bilgisi)
+ *  - başvuru inceleniyorsa → bilgi ekranı; onaylanınca kendiliğinden bayi menüsüne geçer (canlı)
+ */
 export default function DealerPending() {
-  const { session } = useAuth();
-  if (session === undefined) return null;
+  const { profile } = useAuth();
+  const { session, membership, reload } = useMyDealer();
+
+  // Yönetici onaylayınca (Realtime) ekran kendiliğinden bayi menüsüne geçer.
+  const dealerId = membership?.dealerId;
+  useEffect(() => {
+    if (!dealerId) return;
+    const channel = getSupabase()
+      .channel(`bayi-durum-${dealerId}`)
+      .on(
+        'postgres_changes',
+        { event: 'UPDATE', schema: 'public', table: 'dealers', filter: `id=eq.${dealerId}` },
+        () => reload(),
+      )
+      .subscribe();
+    return () => {
+      void getSupabase().removeChannel(channel);
+    };
+  }, [dealerId, reload]);
+
+  if (session === undefined || membership === undefined) return null;
   if (!session) return <Redirect href="/auth/sign-in" />;
+  if (membership && membership.dealerStatus !== 'pending' && membership.dealerStatus !== 'rejected') {
+    return <Redirect href="/dealer/plans" />;
+  }
+
+  if (membership?.dealerStatus === 'pending') {
+    return (
+      <View style={{ flex: 1, backgroundColor: colors.page }}>
+        <TopBand label={tr.appName} title={tr.dealerPending.reviewTitle} />
+        <ScrollView contentContainerStyle={{ padding: 20, gap: 18 }}>
+          <Notice kind="info">{tr.dealerPending.reviewBody(membership.dealerName)}</Notice>
+          <BigButton title={tr.dealerPending.retry} onPress={reload} />
+          <AccountPanel />
+        </ScrollView>
+      </View>
+    );
+  }
+
+  return <ApplyForm memberNo={profile?.memberNo} onApplied={reload} />;
+}
+
+function ApplyForm({ memberNo, onApplied }: { memberNo?: string; onApplied: () => void }) {
+  const [name, setName] = useState('');
+  const [phone, setPhone] = useState('');
+  const [city, setCity] = useState('');
+  const [district, setDistrict] = useState('');
+  const [errs, setErrs] = useState<{ name?: string; phone?: string }>({});
+  const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+
+  const submit = async () => {
+    const next = {
+      name: name.trim().length >= 2 ? undefined : tr.dealer.validation.nameRequired,
+      phone: isValidPhone(phone) ? undefined : tr.dealer.validation.phoneInvalid,
+    };
+    setErrs(next);
+    setError(null);
+    if (next.name || next.phone) return;
+    setBusy(true);
+    const r = await applyForDealer(getSupabase(), { name, phone, city, district });
+    setBusy(false);
+    if (!r.ok) return setError(dealerErrorText(r.error));
+    onApplied();
+  };
 
   return (
-    <View style={{ flex: 1, backgroundColor: colors.page }}>
-      <TopBand label={tr.appName} title={tr.dealerPending.title} />
-      <ScrollView contentContainerStyle={{ padding: 20, gap: 18 }}>
-        <Notice kind="info">{tr.dealerPending.body}</Notice>
-        <BigButton title={tr.dealerPending.retry} onPress={() => router.replace('/dealer/plans')} />
-        <AccountPanel />
-      </ScrollView>
-    </View>
+    <FormScreen title={tr.dealerPending.title} subtitle={tr.dealerPending.body}>
+      {memberNo ? <Notice kind="info">{tr.dealerPending.employeeHint(memberNo)}</Notice> : null}
+      <Notice kind="info">{tr.dealerPending.applyHint}</Notice>
+      {error ? <Notice kind="error">{error}</Notice> : null}
+      <TextField
+        label={tr.dealer.name}
+        value={name}
+        onChangeText={setName}
+        error={errs.name}
+        autoCapitalize="words"
+      />
+      <TextField
+        label={tr.dealer.phone}
+        value={phone}
+        onChangeText={setPhone}
+        error={errs.phone}
+        placeholder={tr.dealer.phonePlaceholder}
+        keyboardType="phone-pad"
+        inputMode="tel"
+        autoComplete="tel"
+      />
+      <TextField label={tr.dealer.city} value={city} onChangeText={setCity} autoCapitalize="words" />
+      <TextField
+        label={tr.dealer.district}
+        value={district}
+        onChangeText={setDistrict}
+        autoCapitalize="words"
+      />
+      <BigButton title={tr.dealer.apply} onPress={submit} busy={busy} />
+      <AccountPanel />
+    </FormScreen>
   );
 }

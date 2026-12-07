@@ -103,5 +103,14 @@ export function useDealerMemberships(userId: string | undefined) {
     };
   }, [userId, key]);
   const memberships = loaded?.key === key ? loaded.value : undefined;
-  return { memberships, reload: () => setAttempt((n) => n + 1) };
+  const reload = useCallback(() => setAttempt((n) => n + 1), []);
+  return { memberships, reload };
+}
+
+/** Bayi rolündeki kullanıcının (tek) aktif bayi üyeliği. undefined: yükleniyor, null: yok/hata. */
+export function useMyDealer() {
+  const { session } = useAuth();
+  const { memberships, reload } = useDealerMemberships(session?.user.id);
+  const membership = memberships === undefined ? undefined : (memberships?.[0] ?? null);
+  return { session, membership, reload };
 }

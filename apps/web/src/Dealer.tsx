@@ -1,0 +1,175 @@
+import { tr } from '@savran/i18n';
+import { isValidPhone } from '@savran/shared';
+import {
+  applyForDealer,
+  listPendingApplications,
+  reviewDealerApplication,
+  type DealerApplication,
+} from '@savran/supabase-client';
+import { useCallback, useEffect, useId, useState, type FormEvent } from 'react';
+import { getSupabase } from './supabase';
+
+type ErrorKey = keyof typeof tr.dealer.errors;
+const dealerErrorText = (k: string) =>
+  k in tr.dealer.errors ? tr.dealer.errors[k as ErrorKey] : tr.dealer.errors.unknown;
+
+function Input(props: {
+  label: string;
+  value: string;
+  onChange: (v: string) => void;
+  error?: string;
+  type?: string;
+  placeholder?: string;
+}) {
+  const id = useId();
+  return (
+    <label className="field" htmlFor={id}>
+      {props.label}
+      <input
+        id={id}
+        type={props.type ?? 'text'}
+        value={props.value}
+        placeholder={props.placeholder}
+        aria-invalid={props.error ? true : undefined}
+        onChange={(e) => props.onChange(e.target.value)}
+      />
+      {props.error ? (
+        <span className="field-error" role="alert">
+          {props.error}
+        </span>
+      ) : null}
+    </label>
+  );
+}
+
+/** Bayiye bağlı olmayan kullanıcı: başvuru formu. */
+export function DealerApplyForm({ onApplied }: { onApplied: () => void }) {
+  const [name, setName] = useState('');
+  const [phone, setPhone] = useState('');
+  const [city, setCity] = useState('');
+  const [district, setDistrict] = useState('');
+  const [errs, setErrs] = useState<{ name?: string; phone?: string }>({});
+  const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+
+  const submit = async (e: FormEvent) => {
+    e.preventDefault();
+    const next = {
+      name: name.trim().length >= 2 ? undefined : tr.dealer.validation.nameRequired,
+      phone: isValidPhone(phone) ? undefined : tr.dealer.validation.phoneInvalid,
+    };
+    setErrs(next);
+    setError(null);
+    if (next.name || next.phone) return;
+    setBusy(true);
+    const r = await applyForDealer(getSupabase(), { name, phone, city, district });
+    setBusy(false);
+    if (!r.ok) return setError(dealerErrorText(r.error));
+    onApplied();
+  };
+
+  return (
+    <form onSubmit={submit} noValidate style={{ display: 'contents' }}>
+      <h2 style={{ margin: 0, fontSize: 22 }}>{tr.dealerPending.applyTitle}</h2>
+      <div className="notice info">{tr.dealerPending.applyHint}</div>
+      {error ? (
+        <div className="notice error" role="alert">
+          {error}
+        </div>
+      ) : null}
+      <Input label={tr.dealer.name} value={name} onChange={setName} error={errs.name} />
+      <Input
+        label={tr.dealer.phone}
+        type="tel"
+        value={phone}
+        onChange={setPhone}
+        error={errs.phone}
+        placeholder={tr.dealer.phonePlaceholder}
+      />
+      <Input label={tr.dealer.city} value={city} onChange={setCity} />
+      <Input label={tr.dealer.district} value={district} onChange={setDistrict} />
+      <button type="submit" className="big primary" disabled={busy}>
+        {busy ? tr.common.loading : tr.dealer.apply}
+      </button>
+    </form>
+  );
+}
+
+/** Sistem yöneticisi: bekleyen bayi başvuruları; Onayla / Reddet. Yeni başvuru canlı düşer. */
+export function AdminApplications() {
+  const [apps, setApps] = useState<DealerApplication[] | null>(null);
+  const [message, setMessage] = useState<{ kind: 'error' | 'info'; text: string } | null>(null);
+  const [busyId, setBusyId] = useState<string | null>(null);
+
+  const load = useCallback(() => {
+    listPendingApplications(getSupabase())
+      .then(setApps)
+      .catch(() => setMessage({ kind: 'error', text: tr.dealer.errors.network }));
+  }, []);
+
+  useEffect(() => {
+    load();
+    const supabase = getSupabase();
+    const channel = supabase
+      .channel('bayi-basvurulari')
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'dealers' }, load)
+      .subscribe();
+    return () => {
+      void supabase.removeChannel(channel);
+    };
+  }, [load]);
+
+  const review = async (a: DealerApplication, approve: boolean) => {
+    setBusyId(a.dealerId);
+    setMessage(null);
+    const r = await reviewDealerApplication(getSupabase(), a.dealerId, approve);
+    setBusyId(null);
+    if (!r.ok) return setMessage({ kind: 'error', text: dealerErrorText(r.error) });
+    setMessage({ kind: 'info', text: approve ? tr.admin.approved(a.name) : tr.admin.rejected(a.name) });
+    load();
+  };
+
+  return (
+    <section style={{ display: 'flex', flexDirection: 'column', gap: 14 }} aria-label={tr.admin.title}>
+      <h2 style={{ margin: 0, fontSize: 24 }}>{tr.admin.title}</h2>
+      {message ? (
+        <div className={`notice ${message.kind}`} role={message.kind === 'error' ? 'alert' : 'status'}>
+          {message.text}
+        </div>
+      ) : null}
+      {apps === null ? <p>{tr.common.loading}</p> : null}
+      {apps?.length === 0 ? <div className="notice info">{tr.admin.empty}</div> : null}
+      {apps?.map((a) => (
+        <div key={a.dealerId} className="card" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+          <strong style={{ fontSize: 20 }}>{a.name}</strong>
+          <div className="meta">
+            {[a.phone, a.district, a.city].filter(Boolean).join(' · ')}
+            {' · '}
+            {new Date(a.createdAt).toLocaleString('tr-TR', { timeZone: 'Europe/Istanbul' })}
+          </div>
+          <div className="meta">{tr.admin.applicant(a.applicantName ?? '—', a.applicantMemberNo ?? '—')}</div>
+          <div style={{ display: 'flex', gap: 12 }}>
+            <button
+              type="button"
+              className="big primary"
+              style={{ flex: 1 }}
+              disabled={busyId === a.dealerId}
+              onClick={() => review(a, true)}
+            >
+              {tr.admin.approve}
+            </button>
+            <button
+              type="button"
+              className="big secondary"
+              style={{ flex: 1 }}
+              disabled={busyId === a.dealerId}
+              onClick={() => review(a, false)}
+            >
+              {tr.admin.reject}
+            </button>
+          </div>
+        </div>
+      ))}
+    </section>
+  );
+}

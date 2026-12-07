@@ -77,19 +77,25 @@ isOneToOne: false
                   ]
                 },"dealers": {
                   Row: {
-                    "city": string | null,"created_at": string,"created_by": string | null,"district": string | null,"id": string,"name": string,"phone": string | null,"status": string,"updated_at": string
+                    "city": string | null,"created_at": string,"created_by": string | null,"district": string | null,"id": string,"name": string,"phone": string | null,"reviewed_at": string | null,"reviewed_by": string | null,"status": string,"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "city"?: string | null,"created_at"?: string,"created_by"?: string | null,"district"?: string | null,"id"?: string,"name": string,"phone"?: string | null,"status"?: string,"updated_at"?: string
+                    "city"?: string | null,"created_at"?: string,"created_by"?: string | null,"district"?: string | null,"id"?: string,"name": string,"phone"?: string | null,"reviewed_at"?: string | null,"reviewed_by"?: string | null,"status"?: string,"updated_at"?: string
                   }
                   Update: {
-                    "city"?: string | null,"created_at"?: string,"created_by"?: string | null,"district"?: string | null,"id"?: string,"name"?: string,"phone"?: string | null,"status"?: string,"updated_at"?: string
+                    "city"?: string | null,"created_at"?: string,"created_by"?: string | null,"district"?: string | null,"id"?: string,"name"?: string,"phone"?: string | null,"reviewed_at"?: string | null,"reviewed_by"?: string | null,"status"?: string,"updated_at"?: string
                   }
                   Relationships: [
                     {
       foreignKeyName: "dealers_created_by_fkey"
       columns: ["created_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "dealers_reviewed_by_fkey"
+      columns: ["reviewed_by"]
 isOneToOne: false
       referencedRelation: "profiles"
       referencedColumns: ["id"]
@@ -517,11 +523,23 @@ isOneToOne: false
             [_ in never]: never
           }
           Functions: {
-            "istanbul_day_range":
+            "add_dealer_employee":
+{ Args: { "p_dealer_id": string,"p_member_no": string }; Returns: Json
+                           },
+"apply_for_dealer":
+{ Args: { "p_city": string,"p_district": string,"p_name": string,"p_phone": string }; Returns: string
+                           },
+"istanbul_day_range":
 { Args: { "day": string }; Returns: unknown
                            },
 "istanbul_today":
 { Args: Record<PropertyKey, never>; Returns: string
+                           },
+"remove_dealer_employee":
+{ Args: { "p_dealer_id": string,"p_user_id": string }; Returns: undefined
+                           },
+"review_dealer_application":
+{ Args: { "p_approve": boolean,"p_dealer_id": string }; Returns: string
                            },
 "tr_fold":
 { Args: { "input": string }; Returns: string
