@@ -4,7 +4,7 @@ Fazlar sırayla yapılır. Her faz: plan → onay → branch → kod + test → 
 
 ## Faz 0 — Kurulum
 - [x] Görsel tasarım yönü seçimi (`TASARIM.md`)
-- [ ] Monorepo iskeleti: `apps/bayi`, `apps/ciftci` (Expo, TypeScript, Expo Router), `apps/web`, `packages/`, `supabase/`; ESLint/Prettier, `.gitignore`, `.env.example`
+- [ ] Repo iskeleti: `apps/mobile` (Expo, TypeScript, Expo Router; Android + iPhone), `apps/web`, `packages/`, `supabase/`; ESLint/Prettier, `.gitignore`, `.env.example`
 - [ ] Supabase projesi (onay ile), migration klasörü, yerel geliştirme
 - [ ] GitHub Actions: lint + test
 
@@ -15,7 +15,8 @@ Fazlar sırayla yapılır. Her faz: plan → onay → branch → kod + test → 
 
 ## Faz 2 — Giriş
 - [x] Giriş yöntemi kararı: e-posta + şifre veya Google hesabı
-- [ ] Supabase Auth: e-posta/şifre + Google OAuth, şifre sıfırlama; bayi ve çiftçi uygulamalarında giriş/kayıt ekranları
+- [ ] Açılış ekranı: "Bayi girişi" / "Çiftçi girişi" seçimi, cihazda hatırlama, rol değiştirme
+- [ ] Supabase Auth: e-posta/şifre + Google OAuth, şifre sıfırlama; role göre menüler
 
 ## Faz 3 — Bayi ve çalışan
 - [ ] Bayi başvurusu, sahip, çalışan ekleme/çıkarma
@@ -34,7 +35,8 @@ Fazlar sırayla yapılır. Her faz: plan → onay → branch → kod + test → 
 ## Faz 7 — Gübreleme planlaması
 - [ ] Plan oluşturma: 1./2./3. Sulama aşamaları, kalemler (ürün + dekara miktar + birim; toplam yok)
 - [ ] Sürümleme, iptal, iptal edilenler bölümü
-- [ ] **Planlar ekranı:** bayinin tüm planları; varsayılan "Bugün", Bugün/Dün/Tarih seç filtresi, çiftçi adına göre arama, satırda çiftçi/arazi/ürün/yazan çalışan/saat/durum; sahip ve tüm çalışanlar görür
+- [ ] **Planlar ekranı:** bayinin tüm planları; varsayılan "Bugün", Bugün/Dün/Tarih seç filtresi, çiftçi adına göre arama, satırda çiftçi/arazi/ürün/yazan çalışan/saat/durum; sahip ve tüm çalışanlar görür; **iptaller hariç**
+- [ ] **İptal Edilenler menüsü** (bayide Diğer altında; çiftçide Planlarım içinde ayrı bağlantı): tarih + çiftçi araması, sadece görüntüleme
 - [ ] Miktar biçimlendirme birim testleri
 
 ## Faz 8 — WhatsApp paylaşımı
@@ -45,7 +47,7 @@ Fazlar sırayla yapılır. Her faz: plan → onay → branch → kod + test → 
 ## Faz 9 — Ziyaret takibi
 - [ ] Ziyaret kaydı, son ziyaret, kaç gün, hiç ziyaret edilmeyenler
 
-## Faz 10 — Çiftçi uygulaması (ayrı uygulama: `apps/ciftci`)
+## Faz 10 — Çiftçi menüleri (aynı uygulama, çiftçi rolü)
 - [ ] Bağlantı kodu / QR / link (süreli, tek kullanımlık)
 - [ ] Planlarım, Arazilerim, Profil; çoklu bayi; "görüldü" kaydı
 

@@ -23,6 +23,7 @@ Bu repoda çalışan her Claude oturumu (farklı hesap/sohbet olabilir) bu dosya
 - Hedef kullanıcı küçük bayi ve çoğu ileri yaşta çiftçi: büyük yazı, büyük dokunma alanı, az menü, sık işler 2–3 dokunuş.
 - Özellik kalabalığı yapma. Kapsamda olmayan özelliği ekleme; öneri olarak Ramazan'a sun.
 - **Toplam miktar hesaplanmaz ve gösterilmez.** Planda her gübre için yalnızca **dekar başına miktar** yazılır (ör. "2 kg/dekar"). Çuval sayısı da yok (bayi bilir).
+- **İptal edilen planlar normal listelerde ve aramalarda gösterilmez**; ayrı **"İptal Edilenler"** menüsünde saklanır.
 - Konum yalnızca **bayi araziye gidince telefonla işaretler.** Çiftçinin attığı konum linkini ayrıştırma özelliği yapılmaz.
 - Sürekli/arka plan GPS takibi yok. Sadece ön planda, butona basınca konum alınır.
 - Gübreleme zamanı geldi diye otomatik hatırlatma bildirimi **gönderilmez.**
@@ -36,7 +37,7 @@ Bu repoda çalışan her Claude oturumu (farklı hesap/sohbet olabilir) bu dosya
 
 ## 5. Teknik kurallar
 
-- Ürünler: **Bayi uygulaması** ve **Çiftçi uygulaması** (iki ayrı mobil uygulama, her biri Android + iOS) + **web sitesi** (arazi.aisaasavran.com). Tek repo (monorepo), ortak kod `packages/` altında.
+- Ürünler: **Tek mobil uygulama (Android + iPhone)** + **web sitesi** (arazi.aisaasavran.com). Uygulamaya girişte kullanıcı **"Bayi" veya "Çiftçi"** seçer; her rol yalnızca kendi menülerini görür. Tek repo: `apps/mobile`, `apps/web`, ortak kod `packages/`.
 - Stack: React Native + Expo (TypeScript), Expo Router; Supabase (PostgreSQL, Auth, RLS, Edge Functions); push için Expo Push.
 - Gereksiz servis/mikroservis ekleme. Yeni bir ücretli servis = onay.
 - Mobil uygulamada **Supabase service_role anahtarı asla bulunmaz.** Sadece anon/publishable anahtar.

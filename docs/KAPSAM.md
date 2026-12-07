@@ -95,10 +95,9 @@ Kayıt: tarih-saat, ziyareti yapan çalışan, isteğe bağlı not. Bayi; son zi
 
 ## 11. Uygulamalar ve ekranlar
 
-İki ayrı mobil uygulama (her biri Android + iOS) ve bir web sitesi:
+Tek mobil uygulama (**Android ve iPhone**) ve bir web sitesi:
 
-- **Bayi uygulaması** — bayi sahibi ve çalışanlar.
-- **Çiftçi uygulaması** — ücretsiz, sadece görüntüleme.
+- **Mobil uygulama** — açılışta "Bayi girişi" / "Çiftçi girişi" seçimi; her rol yalnızca kendi menülerini görür. Seçim cihazda hatırlanır, Profil/Diğer'den değiştirilir.
 - **Web (arazi.aisaasavran.com)** — tanıtım sayfası + yönetici paneli.
 
 Giriş: e-posta + şifre veya Google hesabı.
@@ -110,8 +109,9 @@ Giriş: e-posta + şifre veya Google hesabı.
 **Planlar ekranı:** Bayi sahibi ve tüm çalışanlar, bayi adına yazılmış bütün gübreleme planlamalarını görür.
 
 - Açılışta **Bugün** yazılan planlar listelenir. Üstte hızlı filtre: Bugün · Dün · Tarih seç.
-- Üstte büyük **çiftçi arama kutusu**: çiftçi adı yazılınca o çiftçinin bütün planları (eski tarihler ve iptal edilenler dahil, en yeni üstte) gelir.
-- Her satır: çiftçi adı, arazi adı, ekili ürün, yazan çalışan, saat/tarih, durum (Gönderildi / WhatsApp'ta paylaşıldı / İptal).
+- Üstte büyük **çiftçi arama kutusu**: çiftçi adı yazılınca o çiftçinin bütün planları (eski tarihler dahil, en yeni üstte) gelir.
+- **İptal edilen planlar bu ekranda ve aramada görünmez.** Ayrı **Diğer → İptal Edilenler** menüsünde, kendi tarih ve çiftçi aramasıyla saklanır; sadece görüntülenir.
+- Her satır: çiftçi adı, arazi adı, ekili ürün, yazan çalışan, saat/tarih, durum (Gönderildi / WhatsApp'ta paylaşıldı).
 - Satıra dokununca plan detayı açılır (paylaşma ve düzenleme buradan).
 - Sadece kendi bayisinin planları görünür.
  Hızlı işlemler: çiftçi ekle, arazi ekle, plan oluştur, gönder/paylaş, ziyaret kaydet (2–3 dokunuş).

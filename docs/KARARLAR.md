@@ -18,8 +18,10 @@ Bu dosya `KAPSAM.md` ile çelişirse **bu dosya geçerlidir.** Son güncelleme: 
 12. **Repo herkese açık (public) kalacak.** Bu yüzden sır/anahtar/gerçek müşteri verisi kuralı kesindir.
 13. **Giriş/kayıt:** **E-posta + şifre** veya **Google hesabıyla giriş**. SMS yok. (Supabase Auth: email/password + Google OAuth.) Şifre sıfırlama e-postayla.
 14. **Hesaplar Ramazan Savran adına.** Google Play geliştirici hesabı **zaten var**. Apple Developer hesabı **daha sonra** alınacak; acelesi yok. iOS geliştirme ve testi sürer, App Store yayını hesap alınınca yapılır.
-16. **Planlar ekranı (bayi uygulaması):** Bayi sahibi ve **tüm çalışanlar**, bayi adına yazılmış bütün gübreleme planlamalarını görür. Açılışta **"Bugün"** yazılanlar listelenir. Tarih seçilebilir (Bugün / Dün / tarih seç). Üstte **çiftçi adı arama kutusu** vardır: çiftçi adı yazılınca o çiftçiye yazılmış tüm planlar (eskiler dahil) gelir. Listede her satır: çiftçi, arazi, ekili ürün, yazan çalışan, saat, durum (Gönderildi / WhatsApp'ta paylaşıldı / İptal). Satıra dokununca plan detayı açılır. Sadece kendi bayisinin planları (RLS).
-15. **Üç ürün hazırlanacak:** (1) **Bayi uygulaması**, (2) **Çiftçi uygulaması** — iki ayrı mobil uygulama, her biri Android + iOS; (3) **web sitesi** arazi.aisaasavran.com (tanıtım + yönetici paneli). Tek repo, ortak kod paylaşılır.
+16. **Planlar ekranı (bayi menüsü):** Bayi sahibi ve **tüm çalışanlar**, bayi adına yazılmış bütün gübreleme planlamalarını görür. Açılışta **"Bugün"** yazılanlar listelenir. Tarih seçilebilir (Bugün / Dün / tarih seç). Üstte **çiftçi adı arama kutusu** vardır: çiftçi adı yazılınca o çiftçiye yazılmış tüm planlar (eskiler dahil) gelir. Listede her satır: çiftçi, arazi, ekili ürün, yazan çalışan, saat, durum (Gönderildi / WhatsApp'ta paylaşıldı). **İptal edilenler bu listede ve aramada görünmez.**
+17. **İptal Edilenler menüsü:** İptal edilen planlar ayrı bir menüde saklanır (bayide "Diğer → İptal Edilenler", çiftçide "Planlarım" içinde ayrı "İptal Edilenler" bağlantısı). Gerekirse oradan açılıp bakılır; kendi içinde tarih ve çiftçi araması vardır. Silinmez, değiştirilemez, paylaşılamaz.
+18. **Tek mobil uygulama, girişte rol seçimi:** "2 mobil uygulama" = **Android ve iPhone**. Uygulama açılınca büyük iki buton: **"Bayi girişi"** / **"Çiftçi girişi"**. Seçilen role göre kayıt/giriş yapılır ve yalnızca o rolün menüleri görünür (bayi: Çiftçiler · Ziyaret · Planlar · Harita · Diğer; çiftçi: Planlarım · Arazilerim · Profil). Seçim cihazda hatırlanır; Profil/Diğer menüsünden "Rol değiştir / çıkış" ile değiştirilir. Yetki yine sunucuda (RLS) kontrol edilir; rol seçimi sadece arayüzü belirler. Satıra dokununca plan detayı açılır. Sadece kendi bayisinin planları (RLS).
+15. **Hazırlanacaklar:** (1) **Mobil uygulama — Android ve iPhone** (bayi ve çiftçi aynı uygulamada, girişte rol seçimi; bkz. madde 18); (2) **web sitesi** arazi.aisaasavran.com (tanıtım + yönetici paneli). Tek repo.
 
 ## Teknik (önceki kapsamdan korunan)
 
@@ -30,7 +32,7 @@ Bu dosya `KAPSAM.md` ile çelişirse **bu dosya geçerlidir.** Son güncelleme: 
 
 ## Varsayılanlar (Ramazan aksini söylemezse böyle yapılır)
 
-- **Repo yapısı (monorepo):** `apps/bayi` (Expo), `apps/ciftci` (Expo), `apps/web` (site + yönetici paneli), `packages/` (ortak tipler, Supabase istemcisi, i18n metinleri, tasarım bileşenleri, WhatsApp metni üretici), `supabase/` (migration, politika, Edge Function, testler).
+- **Repo yapısı:** `apps/mobile` (Expo; bayi ve çiftçi ekranları rol klasörlerinde), `apps/web` (site + yönetici paneli), `packages/` (ortak tipler, Supabase istemcisi, i18n metinleri, tasarım bileşenleri, WhatsApp metni üretici), `supabase/` (migration, politika, Edge Function, testler).
 - **WhatsApp teknik yöntem:** `whatsapp://send?text=...` (telefon numarası verilmez → WhatsApp kişi seçme ekranını açar). WhatsApp yoksa veya açılamazsa sistem paylaşım menüsü (`Share`). WhatsApp Business yüklü telefonlarda da test edilir. iOS için `LSApplicationQueriesSchemes` içine `whatsapp` eklenir.
 - **Paylaşım kaydı:** Paylaş butonuna basılınca plan sürümüne "WhatsApp'ta paylaşıldı" + tarih + kullanıcı kaydedilir (mesajın gerçekten gönderildiği doğrulanamaz).
 - **Güncellenen plan:** Yeni sürüm paylaşılırken metnin başında `GÜNCELLENDİ – Sürüm 2` yazar.
