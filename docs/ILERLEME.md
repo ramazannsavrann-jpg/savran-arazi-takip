@@ -4,6 +4,19 @@ Her oturum sonunda en üste tarihli not ekle: yapılanlar, kalanlar, açık soru
 
 ---
 
+## 2026-12-07 — Faz 2 — Giriş tamamlandı
+
+- **Uygulama (PR #3, main'de):** Açılışta Bayi/Çiftçi seçimi → giriş / hesap oluştur / e-postaya gelen **6 haneli kodla** doğrulama / şifremi unuttum (kod + yeni şifre) / **Google ile giriş** (PKCE). Bayi ve çiftçi bölümleri giriş ister; bayi üyeliği yoksa "Bayi kaydınız yok" ekranı (başvuru Faz 3). Profil/Diğer: ad, üye no, Rol değiştir, Çıkış yap. Web'de aynı akışla bayi girişi. Ortak mantık `@savran/supabase-client` (auth.ts) + `@savran/shared` (auth.ts).
+- **Bulunan ve düzeltilen hata:** Şifre yenilemede oturum, yeni şifre kaydedilmeden açılıyordu (çıkışla yarış). Artık ara adımlar geçici istemcide; oturum yalnız şifre kaydedilince açılır (testli).
+- **Testler:** Birim 84, giriş entegrasyonu 20 (gerçek Auth + Mailpit; CI'da), tarayıcıda uçtan uca (Playwright, yerel): mobil 16 adım, web 10 adım.
+- **Uzak Supabase ayarları (Management API ile, Claude yaptı):** site_url `https://arazi.aisaasavran.com`; izinli dönüş adresleri `savranarazi://**`, `exp://**`, site ve localhost; şifre ≥ 8; e-posta kodu **6 hane** (uzakta 8'di, düzeltildi); e-posta doğrulama zorunlu; Türkçe kodlu şablonlar (`supabase/templates/`).
+- **E-posta:** Resend ↔ Supabase entegrasyonu (Ramazan bağladı): `smtp.resend.com`, gönderen `noreply@aisaasavran.com` / "Savran Arazi Takip". Canlı gönderim testi başarılı (test kullanıcısı silindi). aisaasavran.com Resend'de zaten doğrulanmış (AI SaaSavran ile aynı alan adı; DNS'e dokunulmadı).
+- **Google:** Google Cloud projesi "Savran Arazi Takip", OAuth istemcisi (Web, dönüş: `https://votuyrcowabiflosbqxn.supabase.co/auth/v1/callback`); Supabase'de Google açık, Google giriş sayfası hatasız açılıyor.
+- **Erişimler (Default ortamında, proxy ile):** `api.supabase.com` (auth config okuma/yazma izinli kişisel anahtar), `api.resend.com` (yalnız gönderme izinli anahtar — alan adı yönetimi gerekirse Full access anahtar gerekir). Cloudflare bağlantısı ile aisaasavran.com DNS'i yönetilebilir.
+- **Açık / doğrulanmadı:** Google onay ekranının "Publish app" ile yayına alınıp alınmadığı buradan görülemiyor; yayında değilse yalnız Ramazan'ın hesabı Google ile girebilir — ilk gerçek kullanıcı testinde kontrol edilecek. Google girişi Expo Go'da dönüş adresi nedeniyle sorun çıkarabilir; geliştirme sürümüyle (EAS) denenecek. Resend ücretsiz plan: günde 100 / ayda 3.000 e-posta; Supabase e-posta sınırı saatte 25.
+- **Ramazan'ın isteği:** İşleri Claude yapsın, Ramazan'ı uğraştırmasın; yalnız hesabını gerektiren zorunlu adımlarda, en az adımla çağrılsın.
+- **Sıradaki adım:** **Faz 3 — Bayi ve çalışan** (bayi başvurusu, sahip, çalışan ekleme/çıkarma) planını sun, onay al.
+
 ## 2026-12-07 — Faz 1 — Veritabanı ve güvenlik tamamlandı
 
 - **Tablolar (4 migration, uzakta uygulandı, sürümler yerel dosya adlarıyla eşli):** profiles (üye no `ST000001`, sequence, değiştirilemez, istemci numara üretemez), dealers, dealer_members, platform_admins, admin_audit_log, farmers, farmer_links, link_codes (yalnız hash), fields (tek nokta konum), seasons, visits, products (merkezi + bayi), fertilization_plans, plan_versions, plan_stages, plan_items (yalnız dekar başına miktar + ürün kopyası), plan_shares, push_tokens, notifications.
