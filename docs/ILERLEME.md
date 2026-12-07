@@ -1,0 +1,13 @@
+# İlerleme ve devir notları
+
+Her oturum sonunda en üste tarihli not ekle: yapılanlar, kalanlar, açık sorunlar, sıradaki adım.
+
+---
+
+## 2026-12-07 — Başlangıç (claude.ai sohbeti)
+
+- Yapıldı: Kapsam incelendi, kararlar alındı, dokümanlar yazıldı (CLAUDE.md, KARARLAR, KAPSAM, GUBRE_KATALOGU, YOL_HARITASI, TASARIM).
+- Ekran tasarımı için 3 görsel yön hazırlandı (claude.ai Design artifact'ı); Ramazan seçecek.
+- Kod yok.
+- Açık sorular: `KARARLAR.md` → "Açık sorular" (giriş yöntemi, mağaza hesapları, belirsiz katalog kalemleri, birimler, repo görünürlüğü).
+- Sıradaki adım: Tasarım yönü seçilince `TASARIM.md`'ye işle, sonra **Faz 0 — Kurulum** planını Ramazan'a sun, onay al.

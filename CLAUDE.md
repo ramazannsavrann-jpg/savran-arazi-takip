@@ -1,0 +1,61 @@
+# CLAUDE.md — Savran Arazi Takip çalışma kuralları
+
+Bu repoda çalışan her Claude oturumu (farklı hesap/sohbet olabilir) bu dosyayı **ilk iş** olarak okur, sonra sırasıyla `docs/ILERLEME.md`, `docs/KARARLAR.md`, `docs/YOL_HARITASI.md` dosyalarını okur.
+
+## 1. İletişim
+
+- Ramazan'a **her zaman Türkçe** yaz (ara durum mesajları dahil).
+- Sen yönlendirirsin: ne yapılacağını sen önerirsin, Ramazan onaylar. İşi Ramazan'a devretme, elle adım yaptırma; araçlarınla kendin yap.
+- Erişimin/iznin yoksa sadece "yapamıyorum" deme; gereken erişimi hemen iste, sonra işi yap.
+- GitHub linklerini (PR, compare) tıklanabilir link olarak ver.
+- Uzun bekleyen işlerde (CI, build) kısa ara durum mesajı at, sessiz kalma.
+- Başka yere yapıştırılacak metni tek başına kod bloğunda ver.
+
+## 2. Onay kuralları
+
+- Yeni bir faza başlamadan önce kısa plan yaz ve onay al.
+- **Mutlaka onay al:** ücretli servis/hesap açma, üretim veritabanında geri döndürülemez işlem, mağaza (Play Store / App Store) yayını, alan adı/DNS değişikliği, kapsam değişikliği.
+- **Onay gerekmez:** branch açma, PR açma, testler geçtikten sonra PR'ı **kendin merge et** ve sonra raporla.
+
+## 3. Ürün kuralları (ihlal etme)
+
+- Kullanıcıya görünen hiçbir yerde **"reçete" kelimesi kullanılmaz.** Doğru terim: **"Gübreleme Planlaması"** (tekil kayıt: "gübreleme planı"). Aşama adları: **"1. Sulama", "2. Sulama", "3. Sulama"…**
+- Hedef kullanıcı küçük bayi ve çoğu ileri yaşta çiftçi: büyük yazı, büyük dokunma alanı, az menü, sık işler 2–3 dokunuş.
+- Özellik kalabalığı yapma. Kapsamda olmayan özelliği ekleme; öneri olarak Ramazan'a sun.
+- Çuval sayısı hesaplanmaz (bayi bilir).
+- Konum yalnızca **bayi araziye gidince telefonla işaretler.** Çiftçinin attığı konum linkini ayrıştırma özelliği yapılmaz.
+- Sürekli/arka plan GPS takibi yok. Sadece ön planda, butona basınca konum alınır.
+- Gübreleme zamanı geldi diye otomatik hatırlatma bildirimi **gönderilmez.**
+- Bayi mesajlarında yapay zekâ kullanılmaz.
+- Görsel tasarım: `docs/TASARIM.md` (Ramazan'ın seçtiği yön). Seçilmeden ekran tasarımına başlama.
+
+## 4. Kapsam dışı (şimdilik dokunma, eksik diye ekleme)
+
+- Hesap silme, KVKK veri saklama/silme süreçleri, bayi kapatma veri temizliği.
+- Çevrimdışı çalışma, senkronizasyon, çevrimdışı önbellek/kuyruk.
+
+## 5. Teknik kurallar
+
+- Stack: React Native + Expo (TypeScript), Expo Router; Supabase (PostgreSQL, Auth, RLS, Edge Functions); push için Expo Push.
+- Gereksiz servis/mikroservis ekleme. Yeni bir ücretli servis = onay.
+- Mobil uygulamada **Supabase service_role anahtarı asla bulunmaz.** Sadece anon/publishable anahtar.
+- **Repo herkese açık (public) olabilir.** Hiçbir sır, anahtar, `.env`, gerçek müşteri verisi commit edilmez. `.env*` dosyaları `.gitignore`'da olur; örnek için `.env.example`.
+- Tüm tablolarda RLS açık. Her bayi bir tenant'tır; bayiler birbirinin çiftçisini, ürününü, planını göremez.
+- Yetki kontrolü sunucu tarafında (RLS + gerektiğinde `security definer` fonksiyon / Edge Function). İstemciye güvenme.
+- Gönderilmiş/paylaşılmış gübreleme planı sürümü **değiştirilemez** (veritabanı seviyesinde engellenir). Değişiklik = yeni sürüm.
+- Geçmiş planlardaki ürün bilgisi kopya (snapshot) olarak saklanır; katalog değişse de eski plan değişmez.
+- Üye numarası: `ST000001` biçiminde, PostgreSQL `sequence` ile üretilir, değişmez, tekrar kullanılmaz. Teknik kimlik UUID'dir.
+- Alan birimi **dekar.** Sayı biçimi Türkçe (ondalık virgül: `37,5 kg`).
+- Kod içi isimler (tablo, değişken) İngilizce `snake_case`/`camelCase`; arayüz metinleri Türkçe ve tek bir dosyada (i18n) toplanır.
+
+## 6. Kalite
+
+- Başarı uydurma. "Çalışıyor" demeden önce test et, çıktıyı göster.
+- RLS için otomatik testler yaz: başka bayinin verisine erişim denemesi **başarısız** olmalı.
+- Gübre toplam hesaplaması için birim testi yaz (dekar × dekar başı miktar).
+- WhatsApp metni için snapshot testi yaz.
+- Android önceliklidir ama her özellik iOS'ta da çalışmalı.
+
+## 7. Oturum sonu (devir)
+
+Her oturumun sonunda `docs/ILERLEME.md` dosyasına tarihli kısa not ekle: ne yapıldı, ne kaldı, açık sorun, sıradaki adım. `docs/YOL_HARITASI.md` içindeki kutucukları güncelle. Başka hesaptan gelen oturum buradan devam eder.
