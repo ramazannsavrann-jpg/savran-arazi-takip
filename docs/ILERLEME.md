@@ -4,6 +4,15 @@ Her oturum sonunda en üste tarihli not ekle: yapılanlar, kalanlar, açık soru
 
 ---
 
+## 2026-12-08 — Faz 3 — Bayi ve çalışan tamamlandı
+
+- **Veritabanı (migration `20261207220406_bayi_calisan`, uzakta uygulandı, yerel=uzak parmak izi aynı):** `apply_for_dealer`, `review_dealer_application` (yalnız yönetici), `add_dealer_employee` (üye no ile), `remove_dealer_employee` fonksiyonları; bayi durumu `rejected` eklendi; onaysız/askıdaki bayi yazamaz (`my_active_dealer_ids`); tek sahip ve kişi başı tek aktif bayi (benzersiz indeks); `dealers` ve `dealer_members` Realtime yayınında.
+- **Mobil:** Bayi kaydı yoksa başvuru formu (+ çalışanlar için "üye numaranızı sahibe söyleyin"); "Başvurunuz inceleniyor" ekranı onaylanınca kendiliğinden bayi menüsüne geçer; Diğer → Çalışanlar (ekle/çıkar, canlı liste) ve Bayi bilgileri (yalnız sahip).
+- **Web:** Yönetici için "Bayi başvuruları" (Onayla/Reddet, canlı); bağlı olmayan kullanıcı için başvuru formu.
+- **Testler:** pgTAP 269 (yeni 06_bayi_calisan), bayi entegrasyonu 8 (toplam auth+bayi 28), birim 102; tarayıcıda 3 cihazlı uçtan uca test (sahip telefonu + yönetici web + çalışan telefonu) 12 adım geçti.
+- **Açık:** Ramazan'ın hesabı canlıda henüz yok → kayıt olunca `platform_admins`'e eklenecek (yönetici olur). Web sitesi henüz yayında değil (arazi.aisaasavran.com) → başvuru onayı için yayına alma (Cloudflare Pages + DNS) onay bekliyor. Uygulama telefonda denenmedi (Expo Go / EAS).
+- **Sıradaki adım:** Faz 4 — Çiftçi kaydı planı.
+
 ## 2026-12-07 — Faz 2 — Giriş tamamlandı
 
 - **Uygulama (PR #3, main'de):** Açılışta Bayi/Çiftçi seçimi → giriş / hesap oluştur / e-postaya gelen **6 haneli kodla** doğrulama / şifremi unuttum (kod + yeni şifre) / **Google ile giriş** (PKCE). Bayi ve çiftçi bölümleri giriş ister; bayi üyeliği yoksa "Bayi kaydınız yok" ekranı (başvuru Faz 3). Profil/Diğer: ad, üye no, Rol değiştir, Çıkış yap. Web'de aynı akışla bayi girişi. Ortak mantık `@savran/supabase-client` (auth.ts) + `@savran/shared` (auth.ts).

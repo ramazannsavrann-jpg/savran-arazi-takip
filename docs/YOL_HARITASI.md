@@ -20,7 +20,7 @@ Fazlar sırayla yapılır. Her faz: plan → onay → branch → kod + test → 
 - [x] Supabase Auth: e-posta/şifre + Google OAuth, şifre sıfırlama (6 haneli kod); role göre menüler; web bayi girişi; Resend e-postası
 
 ## Faz 3 — Bayi ve çalışan
-- [ ] Bayi başvurusu, sahip, çalışan ekleme/çıkarma
+- [x] Bayi başvurusu (form) + yönetici onayı (web "Bayi başvuruları"), tek sahip, çalışan ekleme (üye no)/çıkarma, bayi bilgileri; onaysız bayi yazamaz
 
 ## Faz 4 — Çiftçi kaydı
 - [ ] Çiftçi ekle/listele/ara
