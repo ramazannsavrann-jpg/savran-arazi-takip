@@ -16,8 +16,8 @@ Fazlar sırayla yapılır. Her faz: plan → onay → branch → kod + test → 
 
 ## Faz 2 — Giriş
 - [x] Giriş yöntemi kararı: e-posta + şifre veya Google hesabı
-- [ ] Açılış ekranı: "Bayi girişi" / "Çiftçi girişi" seçimi, cihazda hatırlama, rol değiştirme
-- [ ] Supabase Auth: e-posta/şifre + Google OAuth, şifre sıfırlama; role göre menüler
+- [x] Açılış ekranı: "Bayi girişi" / "Çiftçi girişi" seçimi, cihazda hatırlama, rol değiştirme
+- [x] Supabase Auth: e-posta/şifre + Google OAuth, şifre sıfırlama (6 haneli kod); role göre menüler; web bayi girişi; Resend e-postası
 
 ## Faz 3 — Bayi ve çalışan
 - [ ] Bayi başvurusu, sahip, çalışan ekleme/çıkarma
