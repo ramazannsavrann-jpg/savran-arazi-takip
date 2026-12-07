@@ -13,6 +13,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import { FormScreen, Notice, TextField, TextLink } from '@/components/form';
 import { BigButton } from '@/components/ui';
 import { useMyDealer } from '@/lib/auth';
+import { useLiveTable } from '@/lib/live';
 import { dealerErrorText } from '@/lib/messages';
 import { getSupabase } from '@/lib/supabase';
 
@@ -34,22 +35,9 @@ export default function DealerEmployees() {
       .catch(() => setMessage({ kind: 'error', text: tr.dealer.errors.network }));
   }, [dealerId]);
 
-  useEffect(() => {
-    if (!dealerId) return;
-    load();
-    // Başka cihazda (ör. web) yapılan ekleme/çıkarma da anında görünür.
-    const channel = getSupabase()
-      .channel(`calisanlar-${dealerId}`)
-      .on(
-        'postgres_changes',
-        { event: '*', schema: 'public', table: 'dealer_members', filter: `dealer_id=eq.${dealerId}` },
-        load,
-      )
-      .subscribe();
-    return () => {
-      void getSupabase().removeChannel(channel);
-    };
-  }, [dealerId, load]);
+  useEffect(load, [load]);
+  // Başka cihazda (ör. web) yapılan ekleme/çıkarma da anında görünür.
+  useLiveTable(dealerId && `calisanlar-${dealerId}`, 'dealer_members', `dealer_id=eq.${dealerId}`, load);
 
   if (session === undefined || membership === undefined) return null;
   if (!session) return <Redirect href="/auth/sign-in" />;
