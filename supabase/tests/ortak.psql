@@ -1,0 +1,138 @@
+-- Ortak test verisi ve yardımcılar (her test dosyası begin; sonrası \ir ile ekler; rollback ile silinir).
+--
+-- Bayi A: sahip a_owner, çalışan a_emp, çıkarılmış çalışan a_old
+-- Bayi B: sahip b_owner
+-- Çiftçi hesabı f1 → Bayi A'daki çiftçi kaydı (farmer_a) ile bağlı; f2 hiçbir yere bağlı değil.
+-- admin: sistem yöneticisi.
+
+create schema if not exists tests;
+
+create or replace function tests.as_user(p_user uuid) returns void language plpgsql as $$
+begin
+  perform set_config('request.jwt.claims',
+    json_build_object('sub', p_user, 'role', 'authenticated')::text, true);
+  perform set_config('role', 'authenticated', true);
+end;
+$$;
+
+create or replace function tests.as_anon() returns void language plpgsql as $$
+begin
+  perform set_config('request.jwt.claims', json_build_object('role', 'anon')::text, true);
+  perform set_config('role', 'anon', true);
+end;
+$$;
+
+-- Bir UPDATE/DELETE cümlesinin etkilediği satır sayısı (RLS'in sessizce 0 satır bırakmasını ölçmek için).
+create or replace function tests.affected(p_sql text) returns integer language plpgsql as $$
+declare n integer;
+begin
+  execute p_sql;
+  get diagnostics n = row_count;
+  return n;
+end;
+$$;
+
+-- Bir tablonun, oturumdaki kullanıcının görebildiği satır sayısı.
+create or replace function tests.visible(p_table text, p_where text default 'true') returns integer
+language plpgsql as $$
+declare n integer;
+begin
+  execute format('select count(*) from public.%I where %s', p_table, p_where) into n;
+  return n;
+end;
+$$;
+
+grant usage on schema tests to authenticated, anon;
+grant execute on all functions in schema tests to authenticated, anon;
+
+-- Kullanıcılar (profil + üye no trigger ile oluşur)
+insert into auth.users (id, email, raw_user_meta_data) values
+  ('a0000000-0000-0000-0000-000000000001', 'a_owner@test.local', '{"full_name":"Ali Sahip"}'),
+  ('a0000000-0000-0000-0000-000000000002', 'a_emp@test.local',   '{"full_name":"Ayşe Çalışan"}'),
+  ('a0000000-0000-0000-0000-000000000003', 'a_old@test.local',   '{"full_name":"Eski Çalışan"}'),
+  ('b0000000-0000-0000-0000-000000000001', 'b_owner@test.local', '{"full_name":"Bekir Sahip"}'),
+  ('f0000000-0000-0000-0000-000000000001', 'f1@test.local',      '{"full_name":"İsmail Çiftçi"}'),
+  ('f0000000-0000-0000-0000-000000000002', 'f2@test.local',      '{"full_name":"Bağsız Çiftçi"}'),
+  ('ad000000-0000-0000-0000-000000000001', 'admin@test.local',   '{"full_name":"Yönetici"}');
+
+insert into public.platform_admins (user_id) values ('ad000000-0000-0000-0000-000000000001');
+
+insert into public.dealers (id, name, status) values
+  ('da000000-0000-0000-0000-00000000000a', 'A Tarım', 'active'),
+  ('db000000-0000-0000-0000-00000000000b', 'B Tarım', 'active');
+
+insert into public.dealer_members (dealer_id, user_id, role, is_active, removed_at) values
+  ('da000000-0000-0000-0000-00000000000a', 'a0000000-0000-0000-0000-000000000001', 'owner', true, null),
+  ('da000000-0000-0000-0000-00000000000a', 'a0000000-0000-0000-0000-000000000002', 'employee', true, null),
+  ('da000000-0000-0000-0000-00000000000a', 'a0000000-0000-0000-0000-000000000003', 'employee', false, now()),
+  ('db000000-0000-0000-0000-00000000000b', 'b0000000-0000-0000-0000-000000000001', 'owner', true, null);
+
+insert into public.farmers (id, dealer_id, full_name, phone) values
+  ('fa000000-0000-0000-0000-00000000000a', 'da000000-0000-0000-0000-00000000000a', 'İSMAİL Şükrü Öztürk', '05550000001'),
+  ('fb000000-0000-0000-0000-00000000000b', 'db000000-0000-0000-0000-00000000000b', 'Bora Bayi-B Çiftçisi', '05550000001');
+
+insert into public.farmer_links (farmer_id, dealer_id, user_id) values
+  ('fa000000-0000-0000-0000-00000000000a', 'da000000-0000-0000-0000-00000000000a', 'f0000000-0000-0000-0000-000000000001');
+
+insert into public.fields (id, dealer_id, farmer_id, name, area_decare, crop) values
+  ('1a000000-0000-0000-0000-00000000000a', 'da000000-0000-0000-0000-00000000000a', 'fa000000-0000-0000-0000-00000000000a', 'Domates Serası', 5, 'Domates'),
+  ('1b000000-0000-0000-0000-00000000000b', 'db000000-0000-0000-0000-00000000000b', 'fb000000-0000-0000-0000-00000000000b', 'Biber Serası', 3, 'Biber');
+
+insert into public.seasons (dealer_id, field_id, name) values
+  ('da000000-0000-0000-0000-00000000000a', '1a000000-0000-0000-0000-00000000000a', '2026 Güz'),
+  ('db000000-0000-0000-0000-00000000000b', '1b000000-0000-0000-0000-00000000000b', '2026 Güz');
+
+insert into public.visits (dealer_id, field_id, note) values
+  ('da000000-0000-0000-0000-00000000000a', '1a000000-0000-0000-0000-00000000000a', 'A ziyaret'),
+  ('db000000-0000-0000-0000-00000000000b', '1b000000-0000-0000-0000-00000000000b', 'B ziyaret');
+
+insert into public.products (id, dealer_id, category, display_name, aliases, formula) values
+  ('9c000000-0000-0000-0000-000000000001', null, 'npk', '20-20-20', '{}', '20-20-20'),
+  ('9c000000-0000-0000-0000-000000000002', null, 'single_nutrient', 'Şeker gübre (Amonyum sülfat)', '{amonyum sülfat}', '21-0-0'),
+  ('9a000000-0000-0000-0000-00000000000a', 'da000000-0000-0000-0000-00000000000a', 'other', 'A Özel Sıvı', '{}', null),
+  ('9b000000-0000-0000-0000-00000000000b', 'db000000-0000-0000-0000-00000000000b', 'other', 'B Özel Sıvı', '{}', null);
+
+-- Planlar: her bayide 1 gönderilmiş (kilitli) plan + A'da 1 taslak plan.
+insert into public.fertilization_plans (id, dealer_id, farmer_id, field_id, crop) values
+  ('7a000000-0000-0000-0000-00000000000a', 'da000000-0000-0000-0000-00000000000a', 'fa000000-0000-0000-0000-00000000000a', '1a000000-0000-0000-0000-00000000000a', 'Domates'),
+  ('7a000000-0000-0000-0000-0000000000d0', 'da000000-0000-0000-0000-00000000000a', 'fa000000-0000-0000-0000-00000000000a', '1a000000-0000-0000-0000-00000000000a', 'Domates'),
+  ('7b000000-0000-0000-0000-00000000000b', 'db000000-0000-0000-0000-00000000000b', 'fb000000-0000-0000-0000-00000000000b', '1b000000-0000-0000-0000-00000000000b', 'Biber');
+
+insert into public.plan_versions (id, dealer_id, plan_id) values
+  ('8a000000-0000-0000-0000-00000000000a', 'da000000-0000-0000-0000-00000000000a', '7a000000-0000-0000-0000-00000000000a'),
+  ('8a000000-0000-0000-0000-0000000000d0', 'da000000-0000-0000-0000-00000000000a', '7a000000-0000-0000-0000-0000000000d0'),
+  ('8b000000-0000-0000-0000-00000000000b', 'db000000-0000-0000-0000-00000000000b', '7b000000-0000-0000-0000-00000000000b');
+
+insert into public.plan_stages (id, dealer_id, version_id, stage_no) values
+  ('5a000000-0000-0000-0000-00000000000a', 'da000000-0000-0000-0000-00000000000a', '8a000000-0000-0000-0000-00000000000a', 1),
+  ('5a000000-0000-0000-0000-0000000000d0', 'da000000-0000-0000-0000-00000000000a', '8a000000-0000-0000-0000-0000000000d0', 1),
+  ('5b000000-0000-0000-0000-00000000000b', 'db000000-0000-0000-0000-00000000000b', '8b000000-0000-0000-0000-00000000000b', 1);
+
+insert into public.plan_items (id, dealer_id, version_id, stage_id, product_id, dose_per_decare, unit) values
+  ('6a000000-0000-0000-0000-00000000000a', 'da000000-0000-0000-0000-00000000000a', '8a000000-0000-0000-0000-00000000000a', '5a000000-0000-0000-0000-00000000000a', '9c000000-0000-0000-0000-000000000001', 2, 'kg'),
+  ('6a000000-0000-0000-0000-0000000000d0', 'da000000-0000-0000-0000-00000000000a', '8a000000-0000-0000-0000-0000000000d0', '5a000000-0000-0000-0000-0000000000d0', '9c000000-0000-0000-0000-000000000001', 2.5, 'kg'),
+  ('6b000000-0000-0000-0000-00000000000b', 'db000000-0000-0000-0000-00000000000b', '8b000000-0000-0000-0000-00000000000b', '5b000000-0000-0000-0000-00000000000b', '9c000000-0000-0000-0000-000000000001', 3, 'kg');
+
+-- Gönderim → sürüm kilitlenir.
+insert into public.plan_shares (dealer_id, plan_id, version_id, channel) values
+  ('da000000-0000-0000-0000-00000000000a', '7a000000-0000-0000-0000-00000000000a', '8a000000-0000-0000-0000-00000000000a', 'app'),
+  ('db000000-0000-0000-0000-00000000000b', '7b000000-0000-0000-0000-00000000000b', '8b000000-0000-0000-0000-00000000000b', 'whatsapp');
+
+insert into public.notifications (user_id, dealer_id, plan_id, kind, title, body, idempotency_key) values
+  ('f0000000-0000-0000-0000-000000000001', 'da000000-0000-0000-0000-00000000000a', '7a000000-0000-0000-0000-00000000000a', 'plan_sent', 'A Tarım', 'Yeni gübreleme planlamanız hazır.', 'test-1');
+
+insert into public.push_tokens (user_id, token, platform) values
+  ('f0000000-0000-0000-0000-000000000001', 'ExponentPushToken[test-f1]', 'android');
+
+insert into public.link_codes (dealer_id, farmer_id, code_hash, expires_at) values
+  ('da000000-0000-0000-0000-00000000000a', 'fa000000-0000-0000-0000-00000000000a', 'hash-a', now() + interval '1 day'),
+  ('db000000-0000-0000-0000-00000000000b', 'fb000000-0000-0000-0000-00000000000b', 'hash-b', now() + interval '1 day');
+
+-- dealer_id sütunu olan bayi tabloları (izolasyon testleri bu listeyi dolaşır).
+create or replace function tests.dealer_tables() returns setof text language sql as $$
+  select unnest(array[
+    'dealer_members', 'farmers', 'farmer_links', 'link_codes', 'fields', 'seasons', 'visits',
+    'products', 'fertilization_plans', 'plan_versions', 'plan_stages', 'plan_items', 'plan_shares'
+  ]);
+$$;
+grant execute on all functions in schema tests to authenticated, anon;

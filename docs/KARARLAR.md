@@ -24,6 +24,9 @@ Bu dosya `KAPSAM.md` ile çelişirse **bu dosya geçerlidir.** Son güncelleme: 
 18. **Tek mobil uygulama, girişte rol seçimi:** "2 mobil uygulama" = **Android ve iPhone**. Uygulama açılınca büyük iki buton: **"Bayi girişi"** / **"Çiftçi girişi"**. Seçilen role göre kayıt/giriş yapılır ve yalnızca o rolün menüleri görünür (bayi: Çiftçiler · Ziyaret · Planlar · Harita · Diğer; çiftçi: Planlarım · Arazilerim · Profil). Seçim cihazda hatırlanır; Profil/Diğer menüsünden "Rol değiştir / çıkış" ile değiştirilir. Yetki yine sunucuda (RLS) kontrol edilir; rol seçimi sadece arayüzü belirler. Satıra dokununca plan detayı açılır. Sadece kendi bayisinin planları (RLS).
 19. **Anlık senkron (2026-12-07, Ramazan):** Bir cihazda yapılan işlem (ör. bayi çalışanı Android'de gübreleme planı yazdı) aynı bayinin diğer cihazlarında (iPhone, başka Android) ve bilgisayarda (web) **sayfa yenilemeden, anında** görünür. Yöntem: Supabase Realtime (Postgres değişiklik yayını; RLS'e uyar, her kullanıcı yalnız yetkili olduğu satırların değişikliğini alır). İlgili tablolar (planlar, sürümler, çiftçiler, araziler, ziyaretler) Faz 1'de `supabase_realtime` yayınına eklenir; ekranlar Faz 7'den itibaren canlı dinler. Bu yüzden web sitesinde (arazi.aisaasavran.com) **bayi girişi ve bayi görünümü** de olur (tanıtım + yönetici paneline ek olarak). Ücretsiz plan sınırları: 200 eşzamanlı bağlantı, ayda 2 milyon mesaj — pilot için yeterli.
 
+20. **"Görüldü" kaydı yok (2026-12-07, Ramazan):** Çiftçinin planı açıp açmadığı ("görüldü") kaydedilmez ve gösterilmez. Veritabanında böyle bir tablo yoktur.
+21. **Veritabanı yetki modeli (Faz 1, 2026-12-07):** Tüm tablolarda RLS açık; giriş yapmamış kullanıcı hiçbir tabloya erişemez. Bayi üyeleri (sahip + aktif çalışanlar) kendi bayisinin her kaydını görür; çıkarılan çalışanın erişimi anında kesilir. Çiftçi yalnızca bağlı olduğu kayıtları ve **gönderilmiş/paylaşılmış** planları görür, hiçbir şey yazamaz. Sistem yöneticisi bayileri ve merkezi kataloğu yönetir, bayilerin çiftçi/plan verisini doğrudan göremez; yönetici değişiklikleri `admin_audit_log`'a yazılır. Gönderilen/paylaşılan sürüm veritabanı trigger'ı ile kilitlenir (tam yetkili bağlantı bile değiştiremez). Planda yalnızca dekar başına miktar sütunu vardır. Türkçe arama için `tr_fold` (ör. "sukru" = "Şükrü"). "Bugün" filtresi İstanbul saatine göre.
+
 ## Teknik (önceki kapsamdan korunan)
 
 - React Native + Expo + Supabase + RLS, tenant izolasyonu, service key mobilde yok.
@@ -42,5 +45,5 @@ Bu dosya `KAPSAM.md` ile çelişirse **bu dosya geçerlidir.** Son güncelleme: 
 
 ## Açık sorular (bu kısımlara gelmeden Ramazan'a sor)
 
-1. **Ölçü birimleri:** Önerilen set kg, g, L, ml (dekar başına). Ramazan onaylasın.
+1. **Ölçü birimleri:** Önerilen set kg, g, L, ml (dekar başına). Ramazan onaylasın. (Veritabanında şimdilik bu 4 birim izinli; değişirse tek satırlık migration.)
 2. **Sitokinin:** Bitki büyüme düzenleyicisi; şimdilik listede kalır, kullanıcı testinde/pilot öncesi mevzuat açısından tekrar sorulur.

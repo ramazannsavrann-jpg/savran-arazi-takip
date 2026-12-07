@@ -52,7 +52,13 @@ jobs:
         run: npx supabase start -x studio,imgproxy,vector,logflare,edge-runtime,mailpit,storage-api,postgres-meta,supavisor
       - name: Migration'lar sıfırdan
         run: npx supabase db reset
-      - name: pgTAP testleri (RLS testleri Faz 1'de eklenir)
+      - name: pgTAP testleri (RLS izolasyonu, sürüm kilidi, çiftçi erişimi, arama)
         run: npx supabase test db
+      - name: Anlık senkron testi (Realtime + RLS, uçtan uca)
+        run: npm run test:realtime
+      - name: Veritabanı tipleri güncel mi
+        run: |
+          npx supabase gen types typescript --local > packages/supabase-client/src/database.types.ts
+          git diff --exit-code packages/supabase-client/src/database.types.ts
       - if: always()
         run: npx supabase stop --no-backup
