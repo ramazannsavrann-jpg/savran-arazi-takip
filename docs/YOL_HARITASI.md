@@ -4,14 +4,15 @@ Fazlar sırayla yapılır. Her faz: plan → onay → branch → kod + test → 
 
 ## Faz 0 — Kurulum
 - [x] Görsel tasarım yönü seçimi (`TASARIM.md`)
-- [ ] Repo iskeleti: `apps/mobile` (Expo, TypeScript, Expo Router; Android + iPhone), `apps/web`, `packages/`, `supabase/`; ESLint/Prettier, `.gitignore`, `.env.example`
-- [ ] Supabase projesi (onay ile), migration klasörü, yerel geliştirme
-- [ ] GitHub Actions: lint + test
+- [x] Repo iskeleti: `apps/mobile` (Expo, TypeScript, Expo Router; Android + iPhone), `apps/web`, `packages/`, `supabase/`; ESLint/Prettier, `.gitignore`, `.env.example`
+- [x] Supabase projesi (onay ile; `savran-arazi-takip`, ücretsiz), migration klasörü, yerel geliştirme (Docker), pgTAP testleri
+- [x] GitHub Actions: lint + tip + test + gizli anahtar ve yasaklı terim taraması + veritabanı testi
 
 ## Faz 1 — Veritabanı ve güvenlik
 - [ ] Tablolar: profiles (üye no sequence), dealers, dealer_members (owner/employee), farmers (bayi kaydı), farmer_links, fields, seasons, products (merkezi + bayi), fertilization_plans, plan_versions, plan_stages, plan_items, plan_shares, visits, push_tokens, notifications, admin_audit_log
 - [ ] RLS politikaları + otomatik izolasyon testleri
 - [ ] Gönderilmiş sürümü değiştirmeyi engelleyen kısıt/trigger
+- [ ] **Anlık senkron altyapısı:** ilgili tablolar `supabase_realtime` yayınına eklenir; RLS ile yalnız yetkili satırların değişikliği yayınlanır (testli)
 
 ## Faz 2 — Giriş
 - [x] Giriş yöntemi kararı: e-posta + şifre veya Google hesabı
@@ -37,7 +38,8 @@ Fazlar sırayla yapılır. Her faz: plan → onay → branch → kod + test → 
 - [ ] Sürümleme, iptal, iptal edilenler bölümü
 - [ ] **Planlar ekranı:** bayinin tüm planları; varsayılan "Bugün", Bugün/Dün/Tarih seç filtresi, çiftçi adına göre arama, satırda çiftçi/arazi/ürün/yazan çalışan/saat/durum; sahip ve tüm çalışanlar görür; **iptaller hariç**
 - [ ] **İptal Edilenler menüsü** (bayide Diğer altında; çiftçide Planlarım içinde ayrı bağlantı): tarih + çiftçi araması, sadece görüntüleme
-- [ ] Miktar biçimlendirme birim testleri
+- [x] Miktar biçimlendirme birim testleri (Faz 0'da `packages/shared`)
+- [ ] **Canlı güncelleme:** Planlar ekranı ve plan detayı Realtime dinler; başka cihazda yazılan plan yenilemeden görünür (Android ↔ iPhone ↔ web)
 
 ## Faz 8 — WhatsApp paylaşımı
 - [ ] "WhatsApp ile Paylaş" → rehberden kişi seçimi, hazır metin
@@ -66,6 +68,7 @@ Fazlar sırayla yapılır. Her faz: plan → onay → branch → kod + test → 
 
 ## Faz 14 — Web ve yönetici paneli (arazi.aisaasavran.com)
 - [ ] Tanıtım sayfası
+- [ ] **Bayi web görünümü:** bayi bilgisayardan giriş yapar; planlar, çiftçiler, araziler canlı (Realtime) görünür
 - [ ] Yönetici paneli: başvuru onayı, katalog, abonelik, üye no arama, erişim kayıtları
 
 ## Faz 15 — Abonelik

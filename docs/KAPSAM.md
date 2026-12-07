@@ -98,7 +98,9 @@ Kayıt: tarih-saat, ziyareti yapan çalışan, isteğe bağlı not. Bayi; son zi
 Tek mobil uygulama (**Android ve iPhone**) ve bir web sitesi:
 
 - **Mobil uygulama** — açılışta "Bayi girişi" / "Çiftçi girişi" seçimi; her rol yalnızca kendi menülerini görür. Seçim cihazda hatırlanır, Profil/Diğer'den değiştirilir.
-- **Web (arazi.aisaasavran.com)** — tanıtım sayfası + yönetici paneli.
+- **Web (arazi.aisaasavran.com)** — tanıtım sayfası + yönetici paneli + bayi görünümü.
+
+**Anlık senkron:** Bir cihazda yapılan işlem aynı bayinin diğer telefonlarında ve bilgisayarda yenilemeden görünür (Supabase Realtime, RLS'e uyar).
 
 Giriş: e-posta + şifre veya Google hesabı.
 

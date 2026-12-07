@@ -1,0 +1,77 @@
+/**
+ * Türkçe sayı ve miktar biçimlendirme.
+ * Kural: yalnızca dekara verilecek miktar gösterilir; toplam miktar hesaplanmaz.
+ * Hermes'in Intl desteği cihaza göre değiştiği için biçimlendirme elle yapılır.
+ */
+
+/** Dekar başına miktar birimleri (öneri seti; KARARLAR.md açık soru 1). */
+export const AMOUNT_UNITS = ['kg', 'g', 'L', 'ml'] as const;
+export type AmountUnit = (typeof AMOUNT_UNITS)[number];
+
+export function isAmountUnit(value: string): value is AmountUnit {
+  return (AMOUNT_UNITS as readonly string[]).includes(value);
+}
+
+/**
+ * Sayıyı Türkçe biçimde yazar: ondalık virgül, binlik nokta, en fazla `maxDecimals` hane,
+ * sondaki sıfırlar atılır. Örnek: 2.5 → "2,5", 37.50 → "37,5", 1250 → "1.250".
+ */
+export function formatNumberTr(value: number, maxDecimals = 2): string {
+  if (!Number.isFinite(value)) {
+    throw new RangeError('Geçersiz sayı');
+  }
+  const factor = 10 ** maxDecimals;
+  // (1 + EPSILON): 1.005 * 100 = 100.49999… gibi kayan nokta hatalarını düzeltir.
+  const rounded = Math.round(Math.abs(value) * factor * (1 + Number.EPSILON)) / factor;
+  const [intPart = '0', decPart = ''] = rounded.toFixed(maxDecimals).split('.');
+  const intWithDots = intPart.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  const trimmedDec = decPart.replace(/0+$/, '');
+  const sign = value < 0 && rounded !== 0 ? '-' : '';
+  return sign + intWithDots + (trimmedDec ? ',' + trimmedDec : '');
+}
+
+/** Ekranda büyük gösterilen kısım ve altındaki "/dekar" ayrı ayrı. */
+export interface AmountParts {
+  /** Örn. "2,5 kg" */
+  main: string;
+  /** Her zaman "/dekar" */
+  suffix: '/dekar';
+}
+
+function assertAmount(amount: number): void {
+  if (!Number.isFinite(amount) || amount <= 0) {
+    throw new RangeError('Miktar sıfırdan büyük olmalı');
+  }
+}
+
+export function amountPerDecareParts(amount: number, unit: AmountUnit): AmountParts {
+  assertAmount(amount);
+  return { main: `${formatNumberTr(amount)} ${unit}`, suffix: '/dekar' };
+}
+
+/** Tek satırlık metin: "2,5 kg/dekar" (WhatsApp metni ve listeler için). */
+export function formatAmountPerDecare(amount: number, unit: AmountUnit): string {
+  const { main, suffix } = amountPerDecareParts(amount, unit);
+  return main + suffix;
+}
+
+/** Arazi büyüklüğü: "5 dekar" / kısa: "5 da". */
+export function formatArea(decares: number, short = false): string {
+  if (!Number.isFinite(decares) || decares <= 0) {
+    throw new RangeError('Alan sıfırdan büyük olmalı');
+  }
+  return `${formatNumberTr(decares)} ${short ? 'da' : 'dekar'}`;
+}
+
+/**
+ * Kullanıcının yazdığı Türkçe sayıyı okur: "2,5" → 2.5, "1.250" → 1250, "1.250,75" → 1250.75.
+ * Geçersizse null döner.
+ */
+export function parseNumberTr(input: string): number | null {
+  const s = input.trim().replace(/\s/g, '');
+  if (!/^\d{1,3}(\.\d{3})*(,\d+)?$|^\d+(,\d+)?$/.test(s)) {
+    return null;
+  }
+  const n = Number(s.replace(/\./g, '').replace(',', '.'));
+  return Number.isFinite(n) ? n : null;
+}
