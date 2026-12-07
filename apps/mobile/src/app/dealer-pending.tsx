@@ -3,12 +3,13 @@ import { isValidPhone } from '@savran/shared';
 import { applyForDealer } from '@savran/supabase-client';
 import { colors } from '@savran/theme';
 import { Redirect } from 'expo-router';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { ScrollView, View } from 'react-native';
 import { AccountPanel } from '@/components/AccountPanel';
 import { FormScreen, Notice, TextField } from '@/components/form';
 import { BigButton, TopBand } from '@/components/ui';
 import { useAuth, useMyDealer } from '@/lib/auth';
+import { useLiveTable } from '@/lib/live';
 import { dealerErrorText } from '@/lib/messages';
 import { getSupabase } from '@/lib/supabase';
 
@@ -23,20 +24,7 @@ export default function DealerPending() {
 
   // Yönetici onaylayınca (Realtime) ekran kendiliğinden bayi menüsüne geçer.
   const dealerId = membership?.dealerId;
-  useEffect(() => {
-    if (!dealerId) return;
-    const channel = getSupabase()
-      .channel(`bayi-durum-${dealerId}`)
-      .on(
-        'postgres_changes',
-        { event: 'UPDATE', schema: 'public', table: 'dealers', filter: `id=eq.${dealerId}` },
-        () => reload(),
-      )
-      .subscribe();
-    return () => {
-      void getSupabase().removeChannel(channel);
-    };
-  }, [dealerId, reload]);
+  useLiveTable(dealerId && `bayi-durum-${dealerId}`, 'dealers', `id=eq.${dealerId}`, reload);
 
   if (session === undefined || membership === undefined) return null;
   if (!session) return <Redirect href="/auth/sign-in" />;

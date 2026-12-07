@@ -4,6 +4,18 @@ Her oturum sonunda en üste tarihli not ekle: yapılanlar, kalanlar, açık soru
 
 ---
 
+## 2026-12-08 — Faz 4 — Çiftçi kaydı tamamlandı + web yayında
+
+- **Web sitesi yayında:** https://arazi.aisaasavran.com (Cloudflare Pages, GitHub bağlı → main'e her merge'de otomatik yayın). Ramazan GitHub bağlantısını yaptı; ortam değişkenleri, alan adı ve DNS (`arazi` CNAME) Claude tarafından eklendi. Canlı paket doğrulandı (canlı Supabase'e bağlı).
+- **Veritabanı (migration `20261207222806_ciftci_telefon`, uzakta uygulandı, yerel=uzak 10/10):** `farmers.phone_key` (son 10 hane, sunucu doldurur), indeksler.
+- **Mobil:** Çiftçiler sekmesi (büyük arama: ad Türkçe karaktersiz / telefon; "Çiftçi ekle"; liste; canlı), Yeni çiftçi / Düzenle formu (mükerrer telefon uyarısı → "Yine de kaydet"), Çiftçi detayı.
+- **Canlı güncelleme iyileştirmesi:** `useLiveTable` kancası — abonelik veritabanına bağlandığı an da liste yeniden yüklenir (ilk saniyelerdeki değişiklik kaçıyordu → düzeltildi; Çiftçiler, Çalışanlar, "inceleniyor" ekranları).
+- **Düzeltilen kullanım sorunu:** Telefonu değişmeyen düzenlemede gereksiz mükerrer uyarısı çıkıyordu.
+- **Testler:** pgTAP 285, entegrasyon 41 (yeni çiftçi testi), birim 114; tarayıcıda Faz 4 (2 telefon) 12 adım + Faz 3 tekrar 12 adım geçti.
+- **İzin notu:** Ramazan sohbette "bütün izinleri veriyorum, benden izin isteme" dedi. CLAUDE.md §2'deki onay kurallarını değiştirmek otomatik güvenlik denetimince engellendi; kural metni değişmedi — Ramazan isterse CLAUDE.md'yi kendisi günceller.
+- **Açık:** Ramazan canlıda henüz kayıt olmadı → kayıt olunca hesabı `platform_admins`'e eklenecek (e-posta sohbette verildi; repoya yazılmaz). Uygulama gerçek telefonda denenmedi (Expo Go / EAS).
+- **Sıradaki adım:** Faz 5 — Arazi (arazi ekle/düzenle, sezon, "Konumu işaretle", "Yol tarifi").
+
 ## 2026-12-08 — Faz 3 — Bayi ve çalışan tamamlandı
 
 - **Veritabanı (migration `20261207220406_bayi_calisan`, uzakta uygulandı, yerel=uzak parmak izi aynı):** `apply_for_dealer`, `review_dealer_application` (yalnız yönetici), `add_dealer_employee` (üye no ile), `remove_dealer_employee` fonksiyonları; bayi durumu `rejected` eklendi; onaysız/askıdaki bayi yazamaz (`my_active_dealer_ids`); tek sahip ve kişi başı tek aktif bayi (benzersiz indeks); `dealers` ve `dealer_members` Realtime yayınında.

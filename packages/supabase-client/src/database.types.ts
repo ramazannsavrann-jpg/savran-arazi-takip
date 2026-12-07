@@ -129,14 +129,14 @@ isOneToOne: false
                   ]
                 },"farmers": {
                   Row: {
-                    "created_at": string,"created_by": string | null,"dealer_id": string,"district": string | null,"full_name": string,"id": string,"phone": string,"search_name": string | null,"updated_at": string,"village": string | null
+                    "created_at": string,"created_by": string | null,"dealer_id": string,"district": string | null,"full_name": string,"id": string,"phone": string,"phone_key": string | null,"search_name": string | null,"updated_at": string,"village": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "created_at"?: string,"created_by"?: string | null,"dealer_id": string,"district"?: string | null,"full_name": string,"id"?: string,"phone": string,"search_name"?: string | null,"updated_at"?: string,"village"?: string | null
+                    "created_at"?: string,"created_by"?: string | null,"dealer_id": string,"district"?: string | null,"full_name": string,"id"?: string,"phone": string,"phone_key"?: string | null,"search_name"?: string | null,"updated_at"?: string,"village"?: string | null
                   }
                   Update: {
-                    "created_at"?: string,"created_by"?: string | null,"dealer_id"?: string,"district"?: string | null,"full_name"?: string,"id"?: string,"phone"?: string,"search_name"?: string | null,"updated_at"?: string,"village"?: string | null
+                    "created_at"?: string,"created_by"?: string | null,"dealer_id"?: string,"district"?: string | null,"full_name"?: string,"id"?: string,"phone"?: string,"phone_key"?: string | null,"search_name"?: string | null,"updated_at"?: string,"village"?: string | null
                   }
                   Relationships: [
                     {
