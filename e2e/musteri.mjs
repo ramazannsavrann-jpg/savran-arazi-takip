@@ -612,6 +612,22 @@ try {
     },
   );
 
+  await step(
+    'Web: çiftçi sayfasında "Bağlantı kodu oluştur" → 4 rakam + QR + WhatsApp bağlantısı',
+    webDealer,
+    async () => {
+      await webDealer.goto(`${WEB}/#/ciftciler`);
+      await webDealer.getByText('Ali Yılmaz').filter({ visible: true }).first().click();
+      await webDealer.getByRole('button', { name: 'Bağlantı kodu oluştur' }).click();
+      const codeText = await webDealer.locator('.link-card .code').innerText({ timeout: 10000 });
+      const webCode = codeText.replace(/\s/g, '');
+      if (!/^\d{4}$/.test(webCode)) throw new Error(`kod yok: ${codeText}`);
+      await webDealer.locator('.link-card img').waitFor({ timeout: 10000 });
+      const wa = await webDealer.getByRole('link', { name: 'WhatsApp ile gönder' }).getAttribute('href');
+      if (!decodeURIComponent(wa ?? '').includes(webCode)) throw new Error('WhatsApp metninde kod yok');
+    },
+  );
+
   // ------------------------------------------------------------------ 15. Yönetici panel sekmeleri
   await step(
     'Yönetici: Bayiler / Çiftçiler / Abonelik / Üye no / Katalog / Erişim kayıtları',
