@@ -102,7 +102,15 @@ export function useDealerMemberships(userId: string | undefined) {
       alive = false;
     };
   }, [userId, key]);
-  const memberships = loaded?.key === key ? loaded.value : undefined;
+  // Yeniden yüklenirken (reload) aynı kullanıcının son bilgisi korunur: "yükleniyor"a (undefined) düşerse
+  // ekran boşalıyor, bayi kimliği kaybolduğu için canlı dinleme kapanıp yeniden açılıyor ve her açılış yeni
+  // bir yeniden yükleme başlatıyordu (başvurudan sonra sonsuz döngü, boş ekran — Ramazan'ın telefonunda bulundu).
+  const memberships =
+    loaded?.key === key
+      ? loaded.value
+      : loaded && loaded.key.startsWith(`${userId}:`)
+        ? loaded.value
+        : undefined;
   const reload = useCallback(() => setAttempt((n) => n + 1), []);
   return { memberships, reload };
 }
