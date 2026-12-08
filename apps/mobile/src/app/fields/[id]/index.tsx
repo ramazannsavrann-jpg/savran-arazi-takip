@@ -38,14 +38,16 @@ import { getSupabase } from '@/lib/supabase';
  * ziyaret geçmişi, Sezonlar. Şimdilik ziyaret = yeni plan yazılması (KARARLAR 37); canlı güncellenir.
  */
 export default function FieldDetail() {
-  const { id } = useLocalSearchParams<{ id: string }>();
+  const { id, located } = useLocalSearchParams<{ id: string; located?: string }>();
   const { session, membership } = useMyDealer();
   const [field, setField] = useState<Field | null | undefined>(undefined);
   const [seasons, setSeasons] = useState<Season[]>([]);
   const [plans, setPlans] = useState<PlanListItem[]>([]);
   const [visits, setVisits] = useState<Visit[]>([]);
   const [locating, setLocating] = useState(false);
-  const [message, setMessage] = useState<{ kind: 'error' | 'info'; text: string } | null>(null);
+  const [message, setMessage] = useState<{ kind: 'error' | 'info'; text: string } | null>(
+    located ? { kind: 'info', text: tr.map.fixSaved } : null,
+  );
 
   const load = useCallback(() => {
     let alive = true;
@@ -159,6 +161,11 @@ export default function FieldDetail() {
             onPress={() => openDirections(field.latitude!, field.longitude!)}
           />
         ) : null}
+        <BigButton
+          variant="secondary"
+          title={tr.map.fixButton}
+          onPress={() => router.push({ pathname: '/fields/[id]/locate', params: { id: field.id } })}
+        />
         <BigButton
           variant={hasLocation ? 'secondary' : 'primary'}
           title={
