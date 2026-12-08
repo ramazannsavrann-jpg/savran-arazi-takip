@@ -638,6 +638,20 @@ export const tr = {
       network: 'Bağlantı yok. İnternetinizi kontrol edip tekrar deneyin.',
     },
   },
+  /** Uygulama içi güncelleme (Android APK, KARARLAR 46). */
+  update: {
+    title: 'Yeni sürüm hazır',
+    body: 'Uygulamanın yeni sürümü var. Güncellemek bir dakika sürer; bilgileriniz silinmez.',
+    size: (mb: string) => `İndirme boyutu: ${mb}`,
+    now: 'Güncelle',
+    later: 'Sonra',
+    downloading: (percent: number) => `İndiriliyor… %${percent}`,
+    installHint: 'Açılan ekranda "Güncelle" ya da "Yükle"ye dokunun.',
+    permissionHint:
+      'İzin sorulursa "Bu kaynaktan izin ver"i açın, sonra geri gelip yeniden "Güncelle"ye dokunun.',
+    failed: 'Güncelleme indirilemedi. İnternetinizi kontrol edip yeniden deneyin.',
+    retry: 'Yeniden dene',
+  },
   /** WhatsApp ile paylaşılan hazır metin (KAPSAM §7). Toplam miktar yok; yalnız dekar başına. */
   whatsapp: {
     updated: 'GÜNCELLENDİ',

@@ -9,7 +9,9 @@ Her oturum sonunda en üste tarihli not ekle: yapılanlar, kalanlar, açık soru
 - **Expo/EAS:** Ramazan'ın Expo hesabı (`rmznsvrn`), proje `@rmznsvrn/savran-arazi-takip` (projectId app.json'da). `eas.json`: `preview` = APK (müşterilere dosya), `production` = AAB (Play, sonra). İmza anahtarı Expo'da (EAS yönetir). Supabase adresi + publishable anahtar EAS ortam değişkeni. Expo erişim anahtarı Default ortamda (proxy), repoda yok.
 - **Firebase (push):** proje `savran-arazi-takip-d00b3`; `google-services.json` EAS dosya değişkeni `GOOGLE_SERVICES_JSON` → `app.config.js` (repoya girmez; gizli anahtar taraması Google anahtarını engelliyor). FCM V1 servis hesabı anahtarını Ramazan Expo'ya yükledi (doğrulandı, Claude görmedi).
 - **iPhone testi (KARARLAR 45):** uygulamanın web sürümü `arazi.aisaasavran.com/uygulama` (site derlemesine eklendi; CI'daki ayrı "Mobil web çıktısı" adımı web derlemesine katıldı). Tarayıcıda iPhone 13 görünümünde 5 adım geçti (giriş, Planlar, Çiftçiler, yenileme, ana site). **iPhone uygulaması unutulmayacak** → YOL_HARITASI Faz 16.
-- **Açık:** APK derlemesi Expo kuyruğunda; bitince dosya Ramazan'a gönderilecek ve gerçek telefonda push denenecek.
+- **APK GitHub'da (KARARLAR 46):** Expo ücretsiz kuyruğu çok yavaştı → `.github/workflows/apk.yml` (eas build --local, Expo'daki imza anahtarı; `EXPO_TOKEN` GitHub gizli değeri). İlk APK (push'suz, google-services.json yerel derlemeye gelmemişti) Ramazan'a gönderildi; düzeltme: `eas env:pull` + APK'da Firebase denetimi. Expo kuyruğundaki derlemeler iptal edildi.
+- **Uygulama içi güncelleme (Savran Analiz yöntemi):** açılışta `version.json` → "Yeni sürüm hazır — Güncelle" → APK iner → Android kurulum ekranı. Ortak mantık `packages/shared/src/app-update.ts` (birim testli), uygulama `src/lib/app-update.ts` + `UpdatePrompt`; izin `REQUEST_INSTALL_PACKAGES`. APK yalnız arm mimarileri (küçülme).
+- **Açık:** Güncelleyicili APK'yı Ramazan bir kez elle kuracak; sonraki sürümler açılışta gelir. Gerçek telefonda push ve güncelleme denemesi Ramazan'ın telefonunda yapılacak.
 
 ## 2026-12-08 — Yönetici paneli: Çiftçiler + dağıtım kararı (APK)
 
