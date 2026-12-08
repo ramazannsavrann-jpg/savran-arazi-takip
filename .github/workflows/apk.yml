@@ -39,7 +39,21 @@ jobs:
           token: ${{ secrets.EXPO_TOKEN }}
       - name: APK derle (yerel EAS, uzak imza anahtarı)
         working-directory: apps/mobile
-        run: eas build --platform android --profile preview --local --non-interactive --output "$GITHUB_WORKSPACE/savran-arazi-takip.apk"
+        run: |
+          # EAS "preview" ortamı: Supabase adresi/anahtarı + google-services.json (dosya değişkeni; push için).
+          # Yerel derlemede dosya değişkenleri kendiliğinden gelmez → env:pull ile indirilir.
+          eas env:pull --environment preview --path .env.local --non-interactive
+          set -a; . ./.env.local; set +a
+          test -s "$GOOGLE_SERVICES_JSON" || { echo "google-services.json gelmedi"; exit 1; }
+          eas build --platform android --profile preview --local --non-interactive --output "$GITHUB_WORKSPACE/savran-arazi-takip.apk"
+      - name: APK içinde Firebase ayarı var mı
+        run: |
+          python3 - <<'PY'
+          import zipfile
+          arsc = zipfile.ZipFile('savran-arazi-takip.apk').read('resources.arsc')
+          assert b'616825697364' in arsc or '616825697364'.encode('utf-16-le') in arsc, 'Firebase ayarı APK içinde yok'
+          print('Firebase ayarı APK içinde.')
+          PY
       - name: Sürüm bilgisi
         id: v
         working-directory: apps/mobile
