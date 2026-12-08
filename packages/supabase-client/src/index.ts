@@ -11,3 +11,4 @@ export * from './products';
 export * from './plans';
 export * from './visits';
 export * from './linking';
+export * from './admin';

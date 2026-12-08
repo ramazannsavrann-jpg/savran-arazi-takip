@@ -6,6 +6,7 @@ import {
   VISIT_COLORS,
   visitAge,
   visitTone,
+  type MapPoint,
   type VisitTone,
 } from '@savran/shared';
 import { listMapFields, type MapField } from '@savran/supabase-client';
@@ -15,7 +16,6 @@ import { useCallback, useMemo, useRef, useState } from 'react';
 import { Linking, StyleSheet, Text, View } from 'react-native';
 import { Notice } from '@/components/form';
 import { MapView } from '@/components/map/MapView';
-import type { MapPoint } from '@/components/map/mapHtml';
 import type { MapCommand, MapEvent } from '@/components/map/types';
 import { BigButton, TopBand } from '@/components/ui';
 import { visitAgeText } from '@/components/VisitRow';

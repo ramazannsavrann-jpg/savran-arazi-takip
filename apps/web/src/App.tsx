@@ -10,14 +10,19 @@ import {
 } from '@savran/supabase-client';
 import { useEffect, useState } from 'react';
 import { AuthScreens } from './Auth';
-import { AdminApplications, DealerApplyForm } from './Dealer';
+import { ADMIN_TABS, AdminPanel, type AdminTab } from './Admin';
+import { DealerApplyForm } from './Dealer';
+import { FarmerDetail, FarmerList, FieldDetail, VisitsPage } from './Farmers';
 import { LinkLanding } from './LinkLanding';
-import { DealerPlans } from './Plans';
+import { MapPage } from './MapPage';
+import { DealerPlans, WebPlanDetail } from './Plans';
+import { href, useHashPath } from './route';
 import { getSupabase } from './supabase';
 import './styles.css';
 
 /**
- * arazi.aisaasavran.com — bayi girişi + (Faz 7) canlı Planlar listesi. Tanıtım sayfası ve tam bayi görünümü Faz 14'te.
+ * arazi.aisaasavran.com — giriş; bayi web görünümü (Faz 14: Planlar · Çiftçiler · Ziyaret · Harita ·
+ * İptal Edilenler; salt okunur, canlı) ve yönetici paneli. Tanıtım sayfası ve görsel tasarım en sonda (KARARLAR 31).
  */
 export function App() {
   if (window.location.pathname.replace(/\/+$/, '') === '/baglan') return <LinkLanding />;
@@ -68,10 +73,32 @@ function Home({ session }: { session: Session }) {
   const name = data?.profile?.fullName || session.user.email || '';
   const reload = () => setAttempt((n) => n + 1);
 
+  const dealerView = !!dealer && dealer.dealerStatus !== 'pending' && dealer.dealerStatus !== 'rejected';
+  const admin = !!data?.admin;
+  const path = useHashPath();
+
   let title: string = tr.dealerPending.title;
-  if (data?.admin && !dealer) title = tr.admin.title;
+  if (admin && !dealerView) title = tr.admin.panelTitle;
   else if (dealer?.dealerStatus === 'pending') title = tr.dealerPending.reviewTitle;
   else if (dealer) title = dealer.dealerName;
+
+  const tabs: [string, string][] = [];
+  if (dealerView)
+    tabs.push(
+      ['planlar', tr.web.tabs.plans],
+      ['ciftciler', tr.web.tabs.farmers],
+      ['ziyaret', tr.web.tabs.visits],
+      ['harita', tr.web.tabs.map],
+      ['iptal', tr.web.tabs.cancelled],
+    );
+  if (admin) for (const [t, label] of ADMIN_TABS) tabs.push([`yonetim/${t}`, label]);
+  const fallback = tabs[0]?.[0] ?? '';
+  const [p0 = '', p1 = ''] = path;
+  const known = tabs.some(([t]) => t.split('/')[0] === p0) || (dealerView && p0 === 'araziler');
+  const section = known ? p0 : (fallback.split('/')[0] ?? '');
+  const adminTab: AdminTab =
+    section === 'yonetim' && known && ADMIN_TABS.some(([t]) => t === p1) ? (p1 as AdminTab) : 'basvurular';
+  const activeTab = section === 'yonetim' ? `yonetim/${adminTab}` : section;
 
   return (
     <main>
@@ -79,10 +106,23 @@ function Home({ session }: { session: Session }) {
         <p className="band-label">{tr.appName}</p>
         <h1>{title}</h1>
       </header>
-      <div className="wrap">
+      {tabs.length > 1 ? (
+        <nav className="tabs" aria-label={title}>
+          {tabs.map(([t, label]) => (
+            <a
+              key={t}
+              href={href(...t.split('/'))}
+              className={activeTab === t || (t === 'ciftciler' && section === 'araziler') ? 'tab on' : 'tab'}
+              aria-current={activeTab === t ? 'page' : undefined}
+            >
+              {label}
+            </a>
+          ))}
+        </nav>
+      ) : null}
+      <div className={tabs.length > 0 ? 'wrap wide' : 'wrap'}>
         {data === undefined ? <p>{tr.common.loading}</p> : null}
-        {data?.admin ? <AdminApplications /> : null}
-        {data && !data.admin && !dealer ? (
+        {data && !admin && !dealer ? (
           <>
             {data.profile ? (
               <div className="notice info">{tr.dealerPending.employeeHint(data.profile.memberNo)}</div>
@@ -90,7 +130,7 @@ function Home({ session }: { session: Session }) {
             <DealerApplyForm onApplied={reload} />
           </>
         ) : null}
-        {dealer?.dealerStatus === 'pending' ? (
+        {dealer?.dealerStatus === 'pending' && !admin ? (
           <>
             <div className="notice info">{tr.dealerPending.reviewBody(dealer.dealerName)}</div>
             <button type="button" className="big primary" onClick={reload}>
@@ -98,9 +138,13 @@ function Home({ session }: { session: Session }) {
             </button>
           </>
         ) : null}
-        {dealer && dealer.dealerStatus !== 'pending' && dealer.dealerStatus !== 'rejected' ? (
-          <DealerPlans dealerId={dealer.dealerId} />
+        {dealerView && dealer.dealerStatus === 'suspended' && section !== 'yonetim' ? (
+          <div className="notice error">{tr.web.suspended}</div>
         ) : null}
+        {dealerView && section !== 'yonetim' ? (
+          <DealerSection dealerId={dealer.dealerId} section={section} id={known ? p1 : ''} />
+        ) : null}
+        {admin && section === 'yonetim' ? <AdminPanel tab={adminTab} /> : null}
         <div className="card">
           {tr.auth.signedInAs(name)}
           {data?.profile ? <div className="meta">{tr.auth.memberNo(data.profile.memberNo)}</div> : null}
@@ -110,5 +154,23 @@ function Home({ session }: { session: Session }) {
         </button>
       </div>
     </main>
+  );
+}
+
+/** Bayi web görünümü: adres (#/…) hangi ekranın açılacağını belirler; sayfa yenilenince aynı ekran gelir. */
+function DealerSection({ dealerId, section, id }: { dealerId: string; section: string; id: string }) {
+  if (section === 'ciftciler')
+    return id ? <FarmerDetail dealerId={dealerId} farmerId={id} /> : <FarmerList dealerId={dealerId} />;
+  if (section === 'araziler' && id) return <FieldDetail dealerId={dealerId} fieldId={id} />;
+  if (section === 'ziyaret') return <VisitsPage dealerId={dealerId} />;
+  if (section === 'harita') return <MapPage dealerId={dealerId} />;
+  if (section === 'iptal')
+    return id ? <WebPlanDetail planId={id} /> : <DealerPlans dealerId={dealerId} cancelled />;
+  if (section === 'planlar' && id) return <WebPlanDetail planId={id} />;
+  return (
+    <>
+      <div className="notice info">{tr.web.readOnly}</div>
+      <DealerPlans dealerId={dealerId} />
+    </>
   );
 }

@@ -1,6 +1,6 @@
 import { createElement, useEffect, useMemo, useRef } from 'react';
 import { View } from 'react-native';
-import { mapHtml } from './mapHtml';
+import { mapHtml } from '@savran/shared';
 import type { MapEvent, MapViewProps } from './types';
 
 /** Web: aynı harita sayfası iframe içinde (srcdoc). */

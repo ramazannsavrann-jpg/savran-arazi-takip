@@ -4,6 +4,16 @@ Her oturum sonunda en üste tarihli not ekle: yapılanlar, kalanlar, açık soru
 
 ---
 
+## 2026-12-08 — Faz 14 — Web bayi görünümü ve yönetici paneli (tasarımdan bağımsız kısım) tamamlandı
+
+- **PR #17 (Faz 13 iptali) zaten birleşmişti.**
+- **Bayi web görünümü (salt okunur, canlı):** sekmeler Planlar · Çiftçiler · Ziyaret · Harita · İptal Edilenler. Çiftçi detayı (bağlı mı, araziler + son ziyaret, planları), arazi detayı (bilgiler, Yol tarifi, son ziyaret + geçmiş, sezonlar, planları), plan detayı (sulamalar, dekara miktar, not). Harita mobildeki aynı sayfa (`mapHtml` → `packages/shared/src/map-html.ts`'e taşındı; mobil de oradan kullanıyor). Adres yönlendirmesi `#/…` (ek kütüphane yok; yenilemede aynı ekran, geri tuşu çalışır).
+- **Yönetici paneli:** Başvurular · Bayiler (askıya al onaylı / yeniden etkinleştir) · Üye no arama · Katalog (merkezi ürün) · Erişim kayıtları. Yeni istemci fonksiyonları `packages/supabase-client/src/admin.ts`; `parseMemberNoInput`, `classifyAudit` (`packages/shared`).
+- **Veritabanı:** değişiklik yok (yönetici izinleri Faz 1/3'teki RLS ile zaten vardı). Canlıda migration uygulanmadı.
+- **Testler:** birim 225 (yeni: üye no yazımı, erişim kaydı sınıflandırma), entegrasyon 81 (yeni `yonetici.test.ts`, 6 test: bayi başka bayiyi göremez/askıya alamaz, askıdaki bayi yazamaz, bayi merkezi ürün ekleyemez/değiştiremez, bayi erişim kayıtlarını göremez, yönetici çiftçi verisini göremez), pgTAP 447, Realtime 3; tarayıcıda (Playwright, yerel) 19 adım: bayi 12 + yönetici 7 (canlı çiftçi ekleme ve canlı iptal dahil).
+- **Kalan (Faz 14):** tanıtım sayfası ve web görsel tasarımı — tasarım yönü Ramazan'la netleşince (KARARLAR 31). Abonelik yönetimi Faz 15.
+- **Sıradaki adım:** **Faz 15 — Abonelik** planı (aylık/yıllık, ücretsiz tanımlama, süre bitince salt okunur) + telefona kurulum (Expo/EAS + Firebase, Ramazan'ın hesabıyla).
+
 ## 2026-12-08 — Faz 13 iptal edildi (Ramazan)
 
 - Faz 13 birleştirilmişti (PR #16); Ramazan "Mesaj gönder" fikrini iptal etti. Bayinin "Mesaj gönder" ekranı, çiftçinin "Bayi mesajları" ekranı, istemci fonksiyonları, metinler ve testler kaldırıldı. `send_dealer_message` canlıdan silindi (migration `20261208102129_bayi_mesaji_iptal`; canlıda gönderilmiş mesaj yoktu). KARARLAR 41 güncellendi. Plan bildirimleri aynen çalışıyor.

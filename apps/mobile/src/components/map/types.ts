@@ -1,4 +1,4 @@
-import type { MapInit } from './mapHtml';
+import type { MapInit, MapPoint } from '@savran/shared';
 
 export type MapEvent =
   | { type: 'ready' }
@@ -7,7 +7,7 @@ export type MapEvent =
   | { type: 'error'; message: string };
 
 export type MapCommand =
-  | { type: 'points'; points: import('./mapHtml').MapPoint[]; selected: string[]; fit?: boolean }
+  | { type: 'points'; points: MapPoint[]; selected: string[]; fit?: boolean }
   | { type: 'select'; selected: string[] }
   | { type: 'center'; lat: number; lng: number }
   | { type: 'focus'; lat: number; lng: number };
