@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { scan } from './check-secrets.mjs';
 import { findForbidden } from './check-terms.mjs';
-import { withAppRedirect } from './build-app-web.mjs';
+import { BASE, FALLBACK } from './build-app-web.mjs';
 
 const reader = (map) => (f) => map[f];
 
@@ -32,10 +32,8 @@ describe('check-terms', () => {
 });
 
 describe('build-app-web', () => {
-  it('/uygulama yönlendirmesini başa bir kez ekler, diğer kuralları korur', () => {
-    const rule = '/uygulama/* /uygulama/index.html 200';
-    expect(withAppRedirect('')).toBe(`${rule}\n`);
-    expect(withAppRedirect('/eski /yeni 301\n')).toBe(`${rule}\n/eski /yeni 301\n`);
-    expect(withAppRedirect(withAppRedirect('/eski /yeni 301'))).toBe(`${rule}\n/eski /yeni 301\n`);
+  it('uygulama /uygulama altında, yedek sayfa klasör içi 404.html', () => {
+    expect(BASE).toBe('/uygulama');
+    expect(FALLBACK).toBe('404.html');
   });
 });
