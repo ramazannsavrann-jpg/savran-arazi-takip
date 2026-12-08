@@ -93,7 +93,8 @@ Fazlar sırayla yapılır. Her faz: plan → onay → branch → kod + test → 
 - [ ] **Android APK** (EAS Build, Ramazan'ın Expo hesabı) — müşterilere dosya olarak gönderilir (KARARLAR 44)
 - [x] Push için Firebase (FCM) bağlantısı — Ramazan'ın Google hesabıyla
 - [ ] Google Play yayını — sonraki iş (onay ile)
-- [ ] iPhone dağıtımı / App Store — Apple Developer hesabı alındıktan sonra (onay ile)
+- [x] iPhone testi için uygulamanın web sürümü: arazi.aisaasavran.com/uygulama (KARARLAR 45)
+- [ ] **iPhone uygulaması (UNUTMA — Ramazan, 2026-12-08):** Apple Developer hesabı (yıllık ücretli, Ramazan alacak) → EAS ile iOS derlemesi → TestFlight testi → App Store yayını (onay ile)
 
 ## Son — Web sitesi tasarımı (Ramazan, 2026-12-08)
 - [ ] arazi.aisaasavran.com görsel tasarımını iyileştir ("AI SaaSavran gibi"; TASARIM.md kuralıyla birlikte netleştir)

@@ -6,6 +6,10 @@
  */
 module.exports = ({ config }) => ({
   ...config,
+  // Web sürümü sitenin alt yolunda yayınlanırken (arazi.aisaasavran.com/uygulama — iPhone testi) taban yol.
+  ...(process.env.EXPO_WEB_BASE_URL
+    ? { experiments: { ...config.experiments, baseUrl: process.env.EXPO_WEB_BASE_URL } }
+    : {}),
   android: {
     ...config.android,
     ...(process.env.GOOGLE_SERVICES_JSON ? { googleServicesFile: process.env.GOOGLE_SERVICES_JSON } : {}),

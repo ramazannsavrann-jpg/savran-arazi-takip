@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { scan } from './check-secrets.mjs';
 import { findForbidden } from './check-terms.mjs';
+import { withAppRedirect } from './build-app-web.mjs';
 
 const reader = (map) => (f) => map[f];
 
@@ -27,5 +28,14 @@ describe('check-terms', () => {
   });
   it('Gübreleme Planlaması serbest', () => {
     expect(findForbidden(['a.ts'], reader({ 'a.ts': "const t = 'Gübreleme Planlaması'" }))).toHaveLength(0);
+  });
+});
+
+describe('build-app-web', () => {
+  it('/uygulama yönlendirmesini başa bir kez ekler, diğer kuralları korur', () => {
+    const rule = '/uygulama/* /uygulama/index.html 200';
+    expect(withAppRedirect('')).toBe(`${rule}\n`);
+    expect(withAppRedirect('/eski /yeni 301\n')).toBe(`${rule}\n/eski /yeni 301\n`);
+    expect(withAppRedirect(withAppRedirect('/eski /yeni 301'))).toBe(`${rule}\n/eski /yeni 301\n`);
   });
 });
