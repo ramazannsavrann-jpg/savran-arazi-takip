@@ -1,6 +1,231 @@
 import { tr } from '@savran/i18n';
-import { Placeholder } from '@/components/Placeholder';
+import {
+  MAX_ROUTE_STOPS,
+  orderStops,
+  routeUrl,
+  VISIT_COLORS,
+  visitAge,
+  visitTone,
+  type VisitTone,
+} from '@savran/shared';
+import { listMapFields, type MapField } from '@savran/supabase-client';
+import { colors, fontFamily, sizes } from '@savran/theme';
+import { router, useFocusEffect } from 'expo-router';
+import { useCallback, useMemo, useRef, useState } from 'react';
+import { Linking, StyleSheet, Text, View } from 'react-native';
+import { Notice } from '@/components/form';
+import { MapView } from '@/components/map/MapView';
+import type { MapPoint } from '@/components/map/mapHtml';
+import type { MapCommand, MapEvent } from '@/components/map/types';
+import { BigButton, TopBand } from '@/components/ui';
+import { visitAgeText } from '@/components/VisitRow';
+import { useMyDealer } from '@/lib/auth';
+import { openDirections } from '@/lib/directions';
+import { useLiveTables } from '@/lib/live';
+import { captureLocation } from '@/lib/location';
+import { getSupabase } from '@/lib/supabase';
 
-export default function Screen() {
-  return <Placeholder label={tr.appName} title={tr.dealerTabs.map} />;
+/**
+ * Bayi → Harita (KAPSAM §10): konumu kayıtlı araziler, ziyaret durumuna göre renkli iğneler.
+ * İğneye dokununca altta arazi kartı (Araziyi aç · Yol tarifi · Rotaya ekle). Seçilen araziler en yakından
+ * başlayarak sıralanıp Google Haritalar'da çok duraklı rota olarak açılır. Yeni plan/konum canlı gelir.
+ */
+export default function MapScreen() {
+  const { membership } = useMyDealer();
+  const dealerId = membership?.dealerId;
+  const [data, setData] = useState<{ fields: MapField[]; withoutLocation: number } | null>(null);
+  const [failed, setFailed] = useState(false);
+  const [mapError, setMapError] = useState(false);
+  const [openId, setOpenId] = useState<string | null>(null);
+  const [route, setRoute] = useState<string[]>([]);
+  const [notice, setNotice] = useState<string | null>(null);
+  const cmd = useRef<((c: MapCommand) => void) | null>(null);
+  const ready = useRef(false);
+
+  const toPoints = useCallback(
+    (fields: MapField[]): MapPoint[] =>
+      fields.map((f) => ({
+        id: f.fieldId,
+        lat: f.lat,
+        lng: f.lng,
+        color: VISIT_COLORS[visitTone(visitAge(f.lastVisitAt))],
+        label: `${f.farmerName}, ${f.fieldName}`,
+      })),
+    [],
+  );
+
+  const load = useCallback(() => {
+    if (!dealerId) return;
+    listMapFields(getSupabase(), dealerId)
+      .then((d) => {
+        setData(d);
+        setFailed(false);
+        if (ready.current) cmd.current?.({ type: 'points', points: toPoints(d.fields), selected: route });
+      })
+      .catch(() => setFailed(true));
+  }, [dealerId, toPoints, route]);
+  useFocusEffect(load);
+  const tables = useMemo(
+    () => [
+      { table: 'fields', filter: `dealer_id=eq.${dealerId}` },
+      { table: 'visits', filter: `dealer_id=eq.${dealerId}` },
+    ],
+    [dealerId],
+  );
+  useLiveTables(dealerId ? `harita-${dealerId}` : undefined, tables, load);
+
+  const byId = useMemo(() => new Map((data?.fields ?? []).map((f) => [f.fieldId, f])), [data]);
+  const open = openId ? byId.get(openId) : undefined;
+
+  const onEvent = useCallback(
+    (e: MapEvent) => {
+      if (e.type === 'ready') {
+        ready.current = true;
+        if (data)
+          cmd.current?.({ type: 'points', points: toPoints(data.fields), selected: route, fit: true });
+      } else if (e.type === 'tap') {
+        setOpenId(e.id);
+        const f = byId.get(e.id);
+        // Kart açılınca harita küçülür: seçilen iğne görünür kalsın diye ortalanır.
+        if (f) setTimeout(() => cmd.current?.({ type: 'focus', lat: f.lat, lng: f.lng }), 50);
+      } else if (e.type === 'error') setMapError(true);
+    },
+    [data, toPoints, route, byId],
+  );
+
+  const setRouteAndShow = (next: string[]) => {
+    setRoute(next);
+    cmd.current?.({ type: 'select', selected: next });
+  };
+  const toggleRoute = (id: string) => {
+    setNotice(null);
+    if (route.includes(id)) return setRouteAndShow(route.filter((x) => x !== id));
+    if (route.length >= MAX_ROUTE_STOPS) return setNotice(tr.map.routeFull(MAX_ROUTE_STOPS));
+    setRouteAndShow([...route, id]);
+  };
+  const openRoute = async () => {
+    const stops = route.map((id) => byId.get(id)).filter((f): f is MapField => !!f);
+    if (stops.length === 0) return;
+    const here = await captureLocation();
+    const ordered = orderStops(stops, here.ok ? { lat: here.latitude, lng: here.longitude } : null);
+    await Linking.openURL(routeUrl(ordered));
+  };
+
+  const legend: [VisitTone, string][] = [
+    ['recent', tr.map.legendRecent],
+    ['stale', tr.map.legendStale],
+    ['never', tr.map.legendNever],
+  ];
+
+  return (
+    <View style={{ flex: 1, backgroundColor: colors.page }}>
+      <TopBand label={membership?.dealerName ?? tr.appName} title={tr.map.title} />
+      <View style={s.legend} accessibilityRole="summary">
+        {legend.map(([tone, text]) => (
+          <View key={tone} style={s.legendItem}>
+            <View style={[s.dot, { backgroundColor: VISIT_COLORS[tone] }]} />
+            <Text style={s.legendText}>{text}</Text>
+          </View>
+        ))}
+      </View>
+      {failed ? <Notice kind="error">{tr.visits.errors.network}</Notice> : null}
+      {mapError ? <Notice kind="error">{tr.map.loadError}</Notice> : null}
+      {data && data.fields.length === 0 ? (
+        <View style={{ padding: sizes.screenPadding, gap: 8 }}>
+          <Text style={s.body}>{tr.map.empty}</Text>
+        </View>
+      ) : null}
+      {data && data.fields.length > 0 ? (
+        <>
+          <View style={{ flex: 1 }}>
+            <MapView
+              init={{ mode: 'fields', points: toPoints(data.fields), selected: route }}
+              onEvent={onEvent}
+              commandRef={cmd}
+              label={tr.map.title}
+            />
+          </View>
+          <View style={s.panel}>
+            {notice ? <Notice kind="error">{notice}</Notice> : null}
+            {open ? (
+              <View style={{ gap: 10 }}>
+                <Text style={s.title}>{open.farmerName}</Text>
+                <Text style={s.body}>{[open.fieldName, open.crop].filter(Boolean).join(' · ')}</Text>
+                <Text
+                  style={[
+                    s.body,
+                    { fontWeight: '800', color: VISIT_COLORS[visitTone(visitAge(open.lastVisitAt))] },
+                  ]}
+                >
+                  {visitAgeText(visitAge(open.lastVisitAt))}
+                </Text>
+                <BigButton
+                  title={tr.map.directions}
+                  onPress={() => void openDirections(open.lat, open.lng)}
+                />
+                <View style={s.row}>
+                  <BigButton
+                    variant="secondary"
+                    title={route.includes(open.fieldId) ? tr.map.removeFromRoute : tr.map.addToRoute}
+                    onPress={() => toggleRoute(open.fieldId)}
+                    style={{ flex: 1 }}
+                  />
+                  <BigButton
+                    variant="secondary"
+                    title={tr.map.openField}
+                    onPress={() => router.push({ pathname: '/fields/[id]', params: { id: open.fieldId } })}
+                    style={{ flex: 1 }}
+                  />
+                </View>
+                <BigButton variant="secondary" title={tr.map.close} onPress={() => setOpenId(null)} />
+              </View>
+            ) : route.length > 0 ? (
+              <View style={{ gap: 10 }}>
+                <Text style={s.title}>{tr.map.routeTitle(route.length)}</Text>
+                <Text style={s.meta}>{tr.map.routeHint}</Text>
+                <BigButton title={tr.map.routeOpen} onPress={() => void openRoute()} />
+                <BigButton
+                  variant="secondary"
+                  title={tr.map.routeClear}
+                  onPress={() => setRouteAndShow([])}
+                />
+              </View>
+            ) : (
+              <Text style={s.meta}>
+                {tr.map.count(data.fields.length)}
+                {data.withoutLocation > 0 ? `  ·  ${tr.map.withoutLocation(data.withoutLocation)}` : ''}
+              </Text>
+            )}
+          </View>
+        </>
+      ) : null}
+    </View>
+  );
 }
+
+const s = StyleSheet.create({
+  legend: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 14,
+    paddingHorizontal: sizes.screenPadding,
+    paddingVertical: 10,
+    backgroundColor: colors.card,
+    borderBottomWidth: 1,
+    borderBottomColor: '#C9D6E2',
+  },
+  legendItem: { flexDirection: 'row', alignItems: 'center', gap: 6 },
+  dot: { width: 18, height: 18, borderRadius: 9, borderWidth: 2, borderColor: colors.white },
+  legendText: { fontFamily, fontSize: 16, fontWeight: '700', color: colors.text },
+  panel: {
+    padding: sizes.screenPadding,
+    backgroundColor: colors.card,
+    borderTopWidth: sizes.cardBorder,
+    borderTopColor: colors.navy,
+    gap: 8,
+  },
+  row: { flexDirection: 'row', gap: 10 },
+  title: { fontFamily, fontSize: 21, fontWeight: '800', color: colors.text },
+  body: { fontFamily, fontSize: 18, color: colors.text },
+  meta: { fontFamily, fontSize: 16, color: colors.textSecondary },
+});

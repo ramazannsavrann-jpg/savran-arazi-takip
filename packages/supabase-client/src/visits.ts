@@ -68,3 +68,31 @@ export async function listVisitsForField(client: Client, fieldId: string, limit 
     visitorName: (r.profiles as { full_name: string | null } | null)?.full_name ?? null,
   }));
 }
+
+export type MapField = FieldVisitSummary & { lat: number; lng: number };
+
+/**
+ * Harita (Faz 12): konumu kayıtlı araziler + son ziyaret (renk için). Konumsuz arazi sayısı ayrıca döner.
+ */
+export async function listMapFields(
+  client: Client,
+  dealerId: string,
+): Promise<{ fields: MapField[]; withoutLocation: number }> {
+  const [summary, located] = await Promise.all([
+    listFieldVisits(client, { dealerId }),
+    client
+      .from('fields')
+      .select('id, latitude, longitude')
+      .eq('dealer_id', dealerId)
+      .not('latitude', 'is', null)
+      .not('longitude', 'is', null),
+  ]);
+  if (located.error) throw located.error;
+  const pos = new Map((located.data ?? []).map((r) => [r.id, { lat: r.latitude!, lng: r.longitude! }]));
+  const fields: MapField[] = [];
+  for (const s of summary) {
+    const p = pos.get(s.fieldId);
+    if (p) fields.push({ ...s, ...p });
+  }
+  return { fields, withoutLocation: summary.length - fields.length };
+}

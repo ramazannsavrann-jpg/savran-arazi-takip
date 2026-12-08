@@ -64,14 +64,14 @@ Fazlar sırayla yapılır. Her faz: plan → onay → branch → kod + test → 
 - [x] Plan gönderilince bayi adıyla bildirim, dokununca plan açılır
 - [x] Bildirim kuralı (KARARLAR 34): ilk gönderimde anında; ilk gönderimden sonraki 24 saat içindeki düzeltmelerde yok; 24 saatten sonra gönderilen düzeltmede yeni bildirim; iptalde yok — sunucuda kontrol + test
 - [ ] Tekrar gönderim engeli
-- [ ] Gerçek telefonda push denemesi: Expo projesi (EAS) + Android için Firebase (FCM) bağlanınca
+- [ ] Gerçek telefonda push denemesi: Expo projesi (EAS) + Android için Firebase (FCM) — **Ramazan kararı: Faz 15'te telefona kurulumla birlikte**
 
 ## Faz 12 — Harita ve rota
-- [ ] Harita altyapısı kararı (Google Maps anahtarı / OpenStreetMap)
-- [ ] Haritada iğne sürükleyerek konum düzeltme (Faz 5'ten taşındı)
-- [ ] Uygulama içi harita, arazi iğneleri
-- [ ] Ziyaret durumuna göre renkler
-- [ ] Seçilen arazilerle çok duraklı yol tarifi
+- [x] Harita altyapısı kararı: MapLibre + OpenFreeMap (ücretsiz, anahtarsız — KARARLAR 40)
+- [x] Haritada iğne sürükleyerek konum düzeltme (Faz 5'ten taşındı)
+- [x] Uygulama içi harita, arazi iğneleri
+- [x] Ziyaret durumuna göre renkler
+- [x] Seçilen arazilerle çok duraklı yol tarifi (en fazla 10, en yakından sıralı)
 
 ## Faz 13 — Bayinin özel push mesajı
 - [ ] Bayi kısa metin yazar, seçili çiftçiye gönderir

@@ -4,6 +4,17 @@ Her oturum sonunda en üste tarihli not ekle: yapılanlar, kalanlar, açık soru
 
 ---
 
+## 2026-12-08 — Faz 12 — Harita ve rota tamamlandı
+
+- **Faz 11 birleştirildi** (PR #14). **Ramazan kararı:** Expo/Firebase bağlantısı (push'un gerçek telefona gelmesi) Faz 15'te telefona kurulumla birlikte yapılacak.
+- **Altyapı (KARARLAR 40):** MapLibre GL JS + OpenFreeMap — ücretsiz, hesap/anahtar yok. Aynı harita sayfası telefonda WebView (`react-native-webview`), webde iframe; kütüphane sabit sürüm + SRI.
+- **Harita sekmesi:** renkli iğneler (son 30 gün yeşil / 30+ turuncu / hiç kırmızı) + renk açıklaması, konumsuz arazi sayısı; iğne kartı (Yol tarifi · Rotaya ekle · Araziyi aç; dokunulan iğne ortalanır); rota (en fazla 10, en yakından sıralı, Google Haritalar çok duraklı bağlantı). Yeni konum/ziyaret canlı gelir.
+- **Arazi detayı:** "Haritada düzelt" → iğne sürükle / dokun → "Bu konumu kaydet".
+- **Veritabanı:** değişiklik yok (mevcut arazi + ziyaret verisi).
+- **Testler:** birim 221 (yeni map.test.ts: renk, mesafe, sıralama, rota bağlantısı); tarayıcıda 4 adım (iğne renkleri, kart, rota bağlantısı, haritaya dokunarak konum düzeltme ve kayıt).
+- **Not:** Telefonda harita WebView'de çalışır; gerçek cihaz denemesi Faz 15 kurulumunda. Uydu görüntüsü yok.
+- **Sıradaki adım:** **Faz 13 — Bayinin özel push mesajı.**
+
 ## 2026-12-08 — Faz 11 — Push bildirimleri (sunucu + uygulama) tamamlandı
 
 - **Faz 10 birleştirildi** (PR #13; canlıda `20261208082003_baglanti_kodu`).

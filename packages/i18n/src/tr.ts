@@ -413,6 +413,35 @@ export const tr = {
     approved: (name: string) => `${name} onaylandı.`,
     rejected: (name: string) => `${name} reddedildi.`,
   },
+  /** Harita (Faz 12). */
+  map: {
+    title: 'Harita',
+    loading: 'Harita yükleniyor…',
+    loadError: 'Harita açılamadı. İnternet bağlantınızı kontrol edin.',
+    legendRecent: 'Son 30 günde gidildi',
+    legendStale: '30 günden fazla',
+    legendNever: 'Hiç gidilmedi',
+    count: (n: number) => `${n} arazi haritada`,
+    withoutLocation: (n: number) => `${n} arazinin konumu yok (arazide "Konumu işaretle").`,
+    empty: 'Haritada gösterilecek arazi yok. Araziye gidince "Konumu işaretle" deyin.',
+    openField: 'Araziyi aç',
+    directions: 'Yol tarifi',
+    addToRoute: 'Rotaya ekle',
+    removeFromRoute: 'Rotadan çıkar',
+    routeTitle: (n: number) => `Rota: ${n} arazi`,
+    routeOpen: 'Rotayı haritada aç',
+    routeClear: 'Rotayı temizle',
+    routeFull: (max: number) => `Rotaya en fazla ${max} arazi eklenebilir.`,
+    routeHint: 'En yakın araziden başlayarak sıralanır.',
+    close: 'Kapat',
+    // Konum düzeltme
+    fixTitle: 'Konumu haritada düzelt',
+    fixButton: 'Haritada düzelt',
+    fixHint: 'İğneyi sürükleyin ya da haritada doğru yere dokunun.',
+    fixSave: 'Bu konumu kaydet',
+    fixSaved: 'Konum kaydedildi.',
+    fixMyLocation: 'Bulunduğum yere getir',
+  },
   /** Çiftçi bağlantı kodu (Faz 10). */
   link: {
     // Bayi
