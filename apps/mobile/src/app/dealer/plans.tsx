@@ -1,17 +1,19 @@
 import { tr } from '@savran/i18n';
 import { colors } from '@savran/theme';
-import { router } from 'expo-router';
 import { View } from 'react-native';
+import { DealerSummaryBottom, DealerSummaryTop, useDealerSummary } from '@/components/DealerSummary';
 import { PlanList } from '@/components/PlanList';
-import { BigButton, TopBand } from '@/components/ui';
+import { TopBand } from '@/components/ui';
 import { useMyDealer } from '@/lib/auth';
 
 /**
- * Bayi → Planlar: bayinin bütün gübreleme planları (sahip + tüm çalışanlar). Açılışta Bugün;
- * Bugün · Dün · Tarih seç; çiftçi adıyla arama. İptal edilenler burada yok (Diğer → İptal Edilenler).
+ * Bayinin açılış ekranı: Gübreleme Planlaması (Ramazan, 2026-12-09 — KARARLAR 55). Üstte "Yeni gübreleme planı"
+ * ve bugünün sayıları (dokununca liste), çalışanlar · bugün; ortada planlar (Bugün · Dün · Tarih seç + çiftçi
+ * araması; sahip + tüm çalışanlar görür, iptaller yok); altta çiftçi / uygulamada / gidilmeyen arazi.
  */
 export default function Plans() {
   const { membership } = useMyDealer();
+  const summary = useDealerSummary(membership?.dealerId);
   return (
     <View style={{ flex: 1, backgroundColor: colors.page }}>
       <TopBand label={membership?.dealerName ?? tr.appName} title={tr.plan.title} />
@@ -19,13 +21,8 @@ export default function Plans() {
         <PlanList
           mode="dealer"
           dealerId={membership.dealerId}
-          header={
-            <BigButton
-              title={tr.plan.newPlan}
-              hint={tr.plan.newPlanHint}
-              onPress={() => router.push('/plans/pick-field')}
-            />
-          }
+          header={<DealerSummaryTop data={summary} />}
+          footer={<DealerSummaryBottom data={summary} />}
         />
       ) : null}
     </View>

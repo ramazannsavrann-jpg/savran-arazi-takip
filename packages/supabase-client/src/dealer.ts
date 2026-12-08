@@ -172,8 +172,12 @@ export type DealerDashboard = {
 };
 
 /** Bayi ana sayfası özeti (RLS: yalnız kendi bayisi; KARARLAR 55). */
-export async function getDealerDashboard(client: Client, dealerId: string): Promise<DealerDashboard> {
-  const { data, error } = await client.rpc('dealer_dashboard', { p_dealer_id: dealerId });
+export async function getDealerDashboard(
+  client: Client,
+  dealerId: string,
+  staleDays = 7,
+): Promise<DealerDashboard> {
+  const { data, error } = await client.rpc('dealer_dashboard', { p_dealer_id: dealerId, p_stale_days: staleDays });
   if (error) throw error;
   const j = (data ?? {}) as Record<string, number | undefined>;
   const n = (k: string) => Number(j[k] ?? 0);

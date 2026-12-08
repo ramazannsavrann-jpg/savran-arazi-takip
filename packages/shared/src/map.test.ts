@@ -5,8 +5,8 @@ describe('harita', () => {
   it('ziyaret rengi', () => {
     expect(visitTone({ kind: 'never' })).toBe('never');
     expect(visitTone({ kind: 'today' })).toBe('recent');
-    expect(visitTone({ kind: 'days', days: 29 })).toBe('recent');
-    expect(visitTone({ kind: 'days', days: 30 })).toBe('stale');
+    expect(visitTone({ kind: 'days', days: 6 })).toBe('recent');
+    expect(visitTone({ kind: 'days', days: 7 })).toBe('stale');
   });
 
   it('mesafe: Antalya → Alanya ~115 km', () => {

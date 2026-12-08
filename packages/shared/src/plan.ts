@@ -107,6 +107,11 @@ export function istanbulToday(now: Date = new Date()): string {
   return new Date(now.getTime() + ISTANBUL_OFFSET_MS).toISOString().slice(0, 10);
 }
 
+/** Bir zaman damgasının İstanbul günü "YYYY-MM-DD". */
+export function istanbulDayOf(ts: string): string {
+  return istanbulToday(new Date(ts));
+}
+
 /** "2026-12-07" + (-1) → "2026-12-06" */
 export function addDays(isoDate: string, days: number): string {
   const d = new Date(`${isoDate}T00:00:00Z`);

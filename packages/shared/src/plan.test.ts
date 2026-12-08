@@ -7,6 +7,7 @@ import {
   toEditStages,
   type EditStage,
   formatTrTimeOfTimestamp,
+  istanbulDayOf,
   istanbulToday,
   parseDose,
   planErrorKey,
@@ -180,5 +181,12 @@ describe('plan yazma ekranı: toplu seçim + satırda miktar', () => {
     expect(st).toEqual([
       { items: [{ key: 'k', productId: 'a', productName: 'A', doseText: '2,5', unit: 'L', brand: '' }] },
     ]);
+  });
+});
+
+describe('istanbulDayOf', () => {
+  it('UTC 21:30 → İstanbul ertesi gün', () => {
+    expect(istanbulDayOf('2026-12-08T21:30:00Z')).toBe('2026-12-09');
+    expect(istanbulDayOf('2026-12-08T20:59:00Z')).toBe('2026-12-08');
   });
 });

@@ -1,3 +1,4 @@
+import { tr } from '@savran/i18n';
 import type { Farmer } from '@savran/supabase-client';
 import { colors, fontFamily, sizes } from '@savran/theme';
 import { Pressable, StyleSheet, Text } from 'react-native';
@@ -15,6 +16,7 @@ export function FarmerCard({ farmer, onPress }: { farmer: Farmer; onPress: () =>
       <Text style={s.name}>{farmer.fullName}</Text>
       {place ? <Text style={s.meta}>{place}</Text> : null}
       <Text style={s.meta}>{farmer.phone}</Text>
+      {farmer.linked ? <Text style={s.linked}>{tr.farmers.linkedBadge}</Text> : null}
     </Pressable>
   );
 }
@@ -31,4 +33,5 @@ const s = StyleSheet.create({
   },
   name: { fontFamily, fontSize: 20, fontWeight: '700', color: colors.text },
   meta: { fontFamily, fontSize: 17, color: colors.textSecondary },
+  linked: { fontFamily, fontSize: 15, fontWeight: '700', color: colors.blue },
 });

@@ -8,7 +8,8 @@ export type VisitAge =
   { kind: 'never' } | { kind: 'today' } | { kind: 'yesterday' } | { kind: 'days'; days: number };
 
 /** Uzun süredir gidilmeyen sınırı (gün). */
-export const STALE_VISIT_DAYS = 30;
+/** Seracılıkta 30 gün çok uzun: varsayılan 7 gün (Ramazan, 2026-12-09); bayi Ziyaret'te değiştirebilir. */
+export const STALE_VISIT_DAYS = 7;
 
 export function visitAge(lastVisitAt: string | null | undefined, now: Date = new Date()): VisitAge {
   if (!lastVisitAt) return { kind: 'never' };

@@ -12,20 +12,23 @@ export function visitAgeText(age: VisitAge): string {
 }
 
 /**
- * Ziyaret listesinde bir arazi: çiftçi, arazi · ürün · dekar, "12 gündür gidilmedi" (30 gün ve üstü /
+ * Ziyaret listesinde bir arazi: çiftçi, arazi · ürün · dekar, "12 gündür gidilmedi" (seçilen gün — varsayılan 7 — ve üstü /
  * hiç gidilmeyen kırmızı), son ziyareti yapan. Dokununca arazi detayı. (Ziyaret = yeni plan yazılması.)
  */
 export function VisitRow({
   item,
   showFarmer = true,
+  staleDays,
   onOpen,
 }: {
   item: FieldVisitSummary;
   showFarmer?: boolean;
+  /** Kırmızı yazı eşiği (gün); verilmezse varsayılan (7). */
+  staleDays?: number;
   onOpen: () => void;
 }) {
   const age = visitAge(item.lastVisitAt);
-  const stale = isVisitStale(age);
+  const stale = isVisitStale(age, staleDays);
   const place = [
     item.fieldName,
     item.crop,

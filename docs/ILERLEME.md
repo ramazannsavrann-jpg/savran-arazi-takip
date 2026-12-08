@@ -12,9 +12,9 @@ Limit dolarsa 07:02'de hatırlatma kurulu (trig_018gAxtoyPcnSvx8YFjf3pv7). Hafta
 
 İlerleme (sırayla):
 - [ ] 1. Taslaktaki işleri bağla: durum etiketleri, üstte geri, yeni plan seçimi, çiftçi arazileri hatası (yapıldı, test bekliyor)
-- [ ] 2. Bayi açılış = Gübreleme Planlaması (sayılar + bugünkü planlar + çalışanlar), sayılar tıklanır listeler
+- [x] 2. Bayi açılış = Gübreleme Planlaması (`dealer/plans.tsx` + `components/DealerSummary.tsx`), sayılar → `plans/filtered.tsx` (today/sent_today/drafts/author), Çiftçiler'de Uygulamada süzgeci, "Özet" sekmesi kaldırıldı
 - [ ] 3. Soldan açılan menü (bayi)
-- [ ] 4. Ziyaret 7 gün + bayinin seçtiği gün
+- [x] 4. Ziyaret 7 gün (`STALE_VISIT_DAYS=7`, harita renkleri, web) + Ziyaret'te gün seçimi (3/7/15/30 + Başka)
 - [ ] 5. Arazi ekranı: "Araziyi düzenle", "Konumu belirle" tek düğme, "işaretlendi" yazısı yok
 - [ ] 6. Plan ekranı: sulama renkleri, tarih bantta, "dekar başına" şeritte, çok sulama uyarısı (koyu turuncu)
 - [ ] 7. Çiftçi Planlarım: arazi başına en yeni plan, "Eski planlar"

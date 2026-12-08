@@ -4,7 +4,7 @@ import { NavyTabBar } from '@/components/TabBar';
 import { useMyDealer } from '@/lib/auth';
 
 /**
- * Bayi menüsü: Ana sayfa · Çiftçiler · Ziyaret · Planlar · Harita · Diğer.
+ * Bayi menüsü: Planlar (açılış) · Çiftçiler · Ziyaret · Harita · Diğer.
  * Giriş + bayi üyeliği gerekir; başvuru yoksa / onay bekliyorsa bilgi ekranına gider.
  */
 export default function DealerLayout() {
@@ -20,10 +20,9 @@ export default function DealerLayout() {
 
   return (
     <Tabs screenOptions={{ headerShown: false }} tabBar={(props) => <NavyTabBar {...props} />}>
-      <Tabs.Screen name="home" options={{ title: t.home }} />
+      <Tabs.Screen name="plans" options={{ title: t.plans }} />
       <Tabs.Screen name="farmers" options={{ title: t.farmers }} />
       <Tabs.Screen name="visits" options={{ title: t.visits }} />
-      <Tabs.Screen name="plans" options={{ title: t.plans }} />
       <Tabs.Screen name="map" options={{ title: t.map }} />
       <Tabs.Screen name="more" options={{ title: t.more }} />
     </Tabs>

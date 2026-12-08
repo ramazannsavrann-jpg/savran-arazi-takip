@@ -5,6 +5,7 @@ import {
   formatTrDateOfTimestamp,
   formatTrTimeOfTimestamp,
   isVisitStale,
+  STALE_VISIT_DAYS,
   visitAge,
   type VisitAge,
 } from '@savran/shared';
@@ -374,7 +375,7 @@ export function VisitsPage({ dealerId }: { dealerId: string }) {
             className={filter === f ? 'chip on' : 'chip'}
             onClick={() => setFilter(f)}
           >
-            {tr.visits.filters[f]}
+            {f === 'stale' ? tr.visits.filters.stale(STALE_VISIT_DAYS) : tr.visits.filters[f]}
           </button>
         ))}
       </div>

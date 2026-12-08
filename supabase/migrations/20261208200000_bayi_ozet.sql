@@ -1,7 +1,8 @@
--- Bayi ana sayfası (Ramazan, 2026-12-08 — KARARLAR 55): uygulama açılınca özet sayılar.
+-- Bayi ana sayfası (Ramazan, 2026-12-08/09 — KARARLAR 55): açılış ekranındaki özet sayılar.
+-- "Uzun süredir gidilmeyen" varsayılan 7 gün (seracılık; Ramazan), bayi değiştirebilir.
 -- security invoker: sayımlar çağıranın RLS'iyle yapılır (yalnız kendi bayisinin kayıtları; başka bayinin
 -- kimliği verilirse hepsi 0 döner). Günler İstanbul takvim gününe göre; iptal edilen planlar sayılmaz.
-create or replace function public.dealer_dashboard(p_dealer_id uuid)
+create or replace function public.dealer_dashboard(p_dealer_id uuid, p_stale_days integer default 7)
 returns jsonb
 language sql
 stable
@@ -40,8 +41,8 @@ as $$
       where s.dealer_id = p_dealer_id and s.shared_at <@ d.today_range
     ),
     'never_visited', (select count(*) from last_visit where at is null),
-    'stale_fields', (select count(*) from last_visit where at < now() - interval '30 days')
+    'stale_fields', (select count(*) from last_visit where at < now() - make_interval(days => greatest(coalesce(p_stale_days, 7), 1)))
   );
 $$;
-revoke execute on function public.dealer_dashboard(uuid) from public, anon;
-grant execute on function public.dealer_dashboard(uuid) to authenticated;
+revoke execute on function public.dealer_dashboard(uuid, integer) from public, anon;
+grant execute on function public.dealer_dashboard(uuid, integer) to authenticated;

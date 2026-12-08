@@ -38,7 +38,7 @@ export default function DealerPending() {
   if (session === undefined || membership === undefined) return null;
   if (!session) return <Redirect href="/auth/sign-in" />;
   if (membership && membership.dealerStatus !== 'pending' && membership.dealerStatus !== 'rejected') {
-    return <Redirect href="/dealer/home" />;
+    return <Redirect href="/dealer/plans" />;
   }
 
   if (membership?.dealerStatus === 'pending') {
