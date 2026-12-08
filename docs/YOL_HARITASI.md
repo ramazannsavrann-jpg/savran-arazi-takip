@@ -42,9 +42,10 @@ Fazlar sırayla yapılır. Her faz: plan → onay → branch → kod + test → 
 - [x] **Canlı güncelleme:** Planlar ekranı ve plan detayı Realtime dinler; başka cihazda yazılan plan yenilemeden görünür (Android ↔ iPhone ↔ web)
 
 ## Faz 8 — WhatsApp paylaşımı
-- [ ] "WhatsApp ile Paylaş" → rehberden kişi seçimi, hazır metin
-- [ ] Yoksa sistem paylaşım menüsü; WhatsApp Business testi
-- [ ] Paylaşım kaydı, "GÜNCELLENDİ" başlığı, metin snapshot testleri
+- [x] "WhatsApp ile Paylaş" → rehberden kişi seçimi, hazır metin
+- [x] Yoksa sistem paylaşım menüsü
+- [ ] WhatsApp Business ile gerçek telefonda test (cihaz derlemesi gerekiyor; Faz 15 mağaza öncesi)
+- [x] Paylaşım kaydı, "GÜNCELLENDİ" başlığı, metin snapshot testleri
 
 ## Faz 9 — Ziyaret takibi
 - [ ] Ziyaret kaydı, son ziyaret, kaç gün, hiç ziyaret edilmeyenler
@@ -56,6 +57,7 @@ Fazlar sırayla yapılır. Her faz: plan → onay → branch → kod + test → 
 ## Faz 11 — Push bildirimleri
 - [ ] Expo Push, izin akışı, token yönetimi
 - [ ] Plan gönderilince bayi adıyla bildirim, dokununca plan açılır
+- [ ] Bildirim kuralı (KARARLAR 34): ilk gönderimde anında; ilk gönderimden sonraki 24 saat içindeki düzeltmelerde yok; 24 saatten sonra gönderilen düzeltmede yeni bildirim; iptalde yok — sunucuda kontrol + test
 - [ ] Tekrar gönderim engeli
 
 ## Faz 12 — Harita ve rota

@@ -6,7 +6,8 @@
 import { execFileSync } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
 import { createClient } from '@supabase/supabase-js';
-import { istanbulToday, addDays, planStatus, type DraftStage } from '@savran/shared';
+import { istanbulToday, addDays, buildWhatsAppText, planStatus, type DraftStage } from '@savran/shared';
+import { tr } from '@savran/i18n';
 import {
   cancelPlan,
   createFarmer,
@@ -16,6 +17,7 @@ import {
   listPlans,
   listProducts,
   savePlanDraft,
+  recordWhatsAppShare,
   sendPlanToFarmer,
   toDraftStages,
   type Database,
@@ -258,6 +260,41 @@ describe('Gübreleme planlaması', () => {
     const farmerView = await getPlanDetail(farmerUser.client, planId);
     expect(farmerView!.version.versionNo).toBe(2);
     expect(farmerView!.versions.map((v) => v.versionNo)).toEqual([2, 1]);
+  });
+
+  it('WhatsApp ile Paylaş: kayıt "WhatsApp\'ta paylaşıldı" yapar; metin Sürüm 2 için GÜNCELLENDİ ile başlar', async () => {
+    const d = (await getPlanDetail(employee.client, planId))!;
+    expect(
+      await recordWhatsAppShare(B.client, { dealerId: A.dealerId, planId, versionId: d.version.id }),
+    ).toMatchObject({ ok: false });
+    expect(
+      await recordWhatsAppShare(employee.client, { dealerId: A.dealerId, planId, versionId: d.version.id }),
+    ).toEqual({ ok: true });
+    const after = (await getPlanDetail(A.client, planId))!;
+    expect(planStatus(after.version)).toBe('sent_shared');
+    const row = (await listPlans(A.client, { dealerId: A.dealerId, query: 'sukru' })).find(
+      (x) => x.planId === planId,
+    );
+    expect(row && planStatus(row)).toBe('sent_shared');
+
+    const text = buildWhatsAppText(
+      {
+        farmerName: after.farmerName ?? '',
+        fieldName: after.fieldName,
+        crop: after.crop,
+        areaDecare: after.areaDecare,
+        dealerName: after.dealerName,
+        versionNo: after.version.versionNo,
+        note: after.version.note,
+        stages: after.stages,
+      },
+      tr.whatsapp,
+      tr.plan.stage,
+    );
+    expect(text.startsWith('GÜNCELLENDİ – Sürüm 2\n\nMerhaba ')).toBe(true);
+    expect(text).toContain('3. Sulama');
+    expect(text).toMatch(/kg\/dekar|L\/dekar/);
+    expect(text).not.toMatch(/toplam|çuval/i);
   });
 
   it('çiftçi adıyla arama (Türkçe karaktersiz, eski tarihler dahil)', async () => {

@@ -4,6 +4,17 @@ Her oturum sonunda en üste tarihli not ekle: yapılanlar, kalanlar, açık soru
 
 ---
 
+## 2026-12-08 — Faz 8 — WhatsApp paylaşımı tamamlandı
+
+- **Faz 7 birleştirildi** (PR #9).
+- **Metin:** `packages/shared/src/whatsapp.ts` (kalıplar `tr.whatsapp`): KAPSAM §7 biçimi, yalnız "X kg/dekar", Sürüm 2+ için başta "GÜNCELLENDİ – Sürüm N", not, bayi adı, "Savran Arazi Takip". Snapshot testi.
+- **Mobil:** Plan detayında ana buton "WhatsApp ile Paylaş" → önce kayıt (sürüm kilitlenir), sonra WhatsApp numarasız açılır; açılamazsa sistem paylaşım menüsü; web'de wa.me. iOS `LSApplicationQueriesSchemes`'e `whatsapp` eklendi. "Çiftçiye gönder" ikincil buton oldu.
+- **Veritabanı:** Değişiklik yok (Faz 1'deki `plan_shares` yeterli) → canlıya migration yok.
+- **Testler:** pgTAP 362 (yeni 10_whatsapp_paylasimi, 16 test), entegrasyon 68, birim 190; tarayıcıda 8 adım (metin birebir, durum, çiftçiye canlı, Sürüm 2 GÜNCELLENDİ, iptalde buton kalkar).
+- **Yeni kural (Ramazan):** Push bildirim zamanlaması KAPSAM §8 + KARARLAR 34'e yazıldı; Faz 11'de uygulanacak.
+- **Açık:** WhatsApp Business ile gerçek telefonda deneme cihaz derlemesi gerektiriyor (Faz 15 öncesi). Hitap "Merhaba Ad Soyad," varsayılan (KARARLAR 35) — Ramazan "Bey/Hanım" isterse değişir.
+- **Sıradaki adım:** **Faz 9 — Ziyaret takibi.**
+
 ## 2026-12-08 — Faz 7 — Gübreleme planlaması tamamlandı
 
 - **Veritabanı (migration `20261207233331_gubreleme_planlamasi`, canlıda uygulandı; yerel ve canlı fonksiyon tanımı + izinleri md5 ile birebir aynı):** `save_plan_draft` (tek seferde kaydet: yeni plan / taslağı değiştir / kilitli sürümden yeni sürüm; içerik denetimi, eşzamanlı düzenlemede `plan_stale`) ve `list_plans` (Planlar / İptal Edilenler / Planlarım / arazinin planları; İstanbul günü, Türkçe harfsiz arama). İkisi de `security invoker` → RLS ve Faz 1 kilit trigger'ları aynen geçerli. Supabase güvenlik denetiminde yeni bulgu yok.

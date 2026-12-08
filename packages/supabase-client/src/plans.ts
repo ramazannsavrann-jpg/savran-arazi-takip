@@ -272,20 +272,31 @@ export function savePlanDraft(
   });
 }
 
-/** Çiftçiye (uygulamaya) gönder: sürüm kilitlenir, çiftçi Planlarım'da görür. */
-export function sendPlanToFarmer(
-  client: Client,
-  input: { dealerId: string; planId: string; versionId: string },
-) {
+type ShareInput = { dealerId: string; planId: string; versionId: string };
+
+function recordShare(client: Client, input: ShareInput, channel: 'app' | 'whatsapp') {
   return run(async () => {
     const { error } = await client.from('plan_shares').insert({
       dealer_id: input.dealerId,
       plan_id: input.planId,
       version_id: input.versionId,
-      channel: 'app',
+      channel,
     });
     return error ? { ok: false, error: planErrorKey(error) } : { ok: true };
   });
+}
+
+/** Çiftçiye (uygulamaya) gönder: sürüm kilitlenir, çiftçi Planlarım'da görür. */
+export function sendPlanToFarmer(client: Client, input: ShareInput) {
+  return recordShare(client, input, 'app');
+}
+
+/**
+ * "WhatsApp ile Paylaş" kaydı: sürüm kilitlenir, "WhatsApp'ta paylaşıldı" olur (ilk paylaşım zamanı).
+ * Mesajın gerçekten gönderildiği doğrulanamaz; kayıt butona basıldığını gösterir. Yeniden paylaşılabilir.
+ */
+export function recordWhatsAppShare(client: Client, input: ShareInput) {
+  return recordShare(client, input, 'whatsapp');
 }
 
 /** Planı iptal et (geri alınamaz; plan silinmez, İptal Edilenler'e geçer). */

@@ -79,6 +79,11 @@ Güncellenmiş sürümde başa `GÜNCELLENDİ – Sürüm 2` eklenir. İptal edi
 
 - Bayi planı çiftçiye uygulamadan gönderince push gider. Bildirimde **bayi adı** yer alır, dokununca ilgili plan açılır. Örnek: `A Tarım Bayisi – Yeni gübreleme planlamanız hazır. Domates Serası – 1. Sulama.`
 - Gübreleme zamanı için otomatik hatırlatma **yok.**
+- **Ne zaman push gider (Ramazan, 2026-12-08):**
+  - Plan ilk kez oluşturulup çiftçiye gönderilince → **anında bildirim.**
+  - İlk gönderimden sonraki **24 saat içinde** yapılan düzeltmeler (yeni sürüm gönderilse de) → **yeni bildirim yok.**
+  - İlk gönderimden **en az 24 saat sonra** yapılan düzeltme tamamlanıp gönderilince → **yeni bildirim** ("Güncellendi").
+  - Plan **iptal edilirse bildirim yok.**
 - Sonraki fazda: bayi kendi yazdığı kısa metni çiftçiye push olarak gönderebilir (yapay zekâ yok).
 - Altyapı: Expo Push. Tekrar gönderim engeli (idempotency), izin yönetimi, çoklu bayi/çoklu cihazda doğru kişiye gönderim, geçersiz token temizliği.
 

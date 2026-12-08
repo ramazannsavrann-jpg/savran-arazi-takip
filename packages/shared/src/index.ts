@@ -7,3 +7,4 @@ export * from './dealer';
 export * from './farmer';
 export * from './field';
 export * from './plan';
+export * from './whatsapp';
