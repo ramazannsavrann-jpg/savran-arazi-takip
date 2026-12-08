@@ -2,11 +2,13 @@ import { tr } from '@savran/i18n';
 import { Redirect, Tabs } from 'expo-router';
 import { NavyTabBar } from '@/components/TabBar';
 import { useAuth } from '@/lib/auth';
+import { usePushForFarmer } from '@/lib/push';
 
-/** Çiftçi menüsü: Planlarım · Arazilerim · Profil. Giriş gerekir. */
+/** Çiftçi menüsü: Planlarım · Arazilerim · Profil. Giriş gerekir. Push: izin + cihaz kaydı + dokununca plan. */
 export default function FarmerLayout() {
   const { session } = useAuth();
   const t = tr.farmerTabs;
+  usePushForFarmer(session?.user.id);
 
   if (session === undefined) return null;
   if (!session) return <Redirect href="/auth/sign-in" />;

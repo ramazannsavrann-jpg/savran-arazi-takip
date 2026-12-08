@@ -4,6 +4,16 @@ Her oturum sonunda en üste tarihli not ekle: yapılanlar, kalanlar, açık soru
 
 ---
 
+## 2026-12-08 — Faz 11 — Push bildirimleri (sunucu + uygulama) tamamlandı
+
+- **Faz 10 birleştirildi** (PR #13; canlıda `20261208082003_baglanti_kodu`).
+- **Veritabanı (migration `20261208083140_push_bildirimleri`, canlıya uygulandı; yerel = canlı md5):** `notify_plan_sent` tetikleyicisi (KARARLAR 34/39 kuralı, tekrar engeli), `dispatch_push` (pg_net → Edge Function; Vault'ta ayar yoksa atlanır), `register_push_token` / `unregister_push_token`, `check_push_dispatch_secret` (yalnız service_role).
+- **Edge Function `push-dispatch` (canlıda, verify_jwt kapalı, sırla korumalı):** Expo Push'a 100'lük parçalarla gönderir, kaldırılmış cihazı kapatır, hata olursa 5 kez dener. Sır veritabanında rastgele üretildi (Vault), kimse görmedi. Canlı deneme: anahtarsız 401, yanlış anahtar 401, veritabanından gerçek çağrı 200.
+- **Mobil:** `expo-notifications` + `expo-device`; çiftçi girişinden sonra izin + cihaz kaydı, bildirime dokununca plan açılır, çıkışta cihaz kapatılır.
+- **Testler:** pgTAP 447 (yeni 14, 28 test), entegrasyon 75 (yeni push.test.ts), birim 215 (gönderim çekirdeği 6 test, sahte Expo ile).
+- **Açık — Ramazan'ın hesabı gerekiyor:** Gerçek telefona bildirim gelmesi için Expo projesi (EAS, ücretsiz) ve Android için Firebase/FCM (ücretsiz) bağlanmalı; iPhone için Apple geliştirici hesabı (yıllık ücretli, mağaza aşaması). O zamana kadar uygulama izin istemez/kaydetmez (projectId yok), sunucu tarafı hazır bekler.
+- **Sıradaki adım:** Expo/Firebase bağlantısı için Ramazan'a en kısa adımlar; sonra **Faz 12 — Harita**.
+
 ## 2026-12-08 — Faz 10 — Çiftçi bağlantı kodu tamamlandı
 
 - **Toplu düzeltmeler birleştirildi** (PR #12; birim migration'ı canlıda `20261208080131`).
