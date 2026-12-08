@@ -12,6 +12,8 @@ Ramazan: "Her dediğimi aynı anda yapma, not al, toplu yaparız." Liste birikir
 - [ ] Arazi detayında Konum kartındaki "… tarihinde işaretlendi" yazısı kaldırılacak
 - [ ] **Özet'te her sayı tıklanır, ilgili listeye gider** (Ramazan): bugün yazılan → bugün yazılan planlar listesi; bugün gönderilen → bugün gönderilenler (hangi çiftçiye hangi plan); gönderilmeyi bekleyen → taslaklar; çiftçi → çiftçi listesi; uygulamaya bağlı → bağlı çiftçiler; hiç gidilmeyen / 30+ gün → o arazilerin listesi
 - [ ] **Özet'te çalışan bazında bugün yazılan plan sayısı** (ör. "Ayşe: 3 plan"); tıklayınca o çalışanın bugün hangi çiftçiye hangi planı yazdığı/gönderdiği listesi
+- [ ] **Ziyaret süresi 30 gün yerine 7 gün** (Ramazan: seracılıkta 30 gün olmaz): Ziyaret sekmesi filtresi, Özet'teki uyarı, Harita iğne renkleri (7+ gün turuncu) ve kırmızı yazı 7 güne iner (KARARLAR 37/40 değişir)
+- [ ] **Ziyaret süresi bayinin seçtiği gün sayısına göre:** Ziyaret sekmesinde "… günden uzun gidilmeyen" filtresinde gün sayısını bayi kendisi yazar/seçer (varsayılan 7); liste en uzun süredir gidilmeyenden başlar
 
 ## Faz 0 — Kurulum
 - [x] Görsel tasarım yönü seçimi (`TASARIM.md`)
