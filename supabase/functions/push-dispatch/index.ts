@@ -19,22 +19,29 @@ Deno.serve(async (req) => {
 
   const store: DispatchStore = {
     async pending(limit) {
-      const { data, error } = await db
-        .from('notifications')
-        .select('id, user_id, title, body, plan_id, attempts')
-        .is('sent_at', null)
-        .lt('attempts', MAX_ATTEMPTS) // deneme sınırına ulaşanlar kuyruğu tıkamasın
-        .order('created_at')
-        .limit(limit);
+      // Tekrar gönderim engeli: kayıtlar kilitlenerek üstlenilir; aynı anda gelen ikinci çağrı aynı kaydı almaz.
+      const { data, error } = await db.rpc('claim_push_notifications', {
+        p_limit: limit,
+        p_max_attempts: MAX_ATTEMPTS,
+      });
       if (error) throw error;
-      return (data ?? []).map((r) => ({
-        id: r.id,
-        userId: r.user_id,
-        title: r.title,
-        body: r.body,
-        planId: r.plan_id,
-        attempts: r.attempts,
-      }));
+      return (data ?? []).map(
+        (r: {
+          id: string;
+          user_id: string;
+          title: string;
+          body: string;
+          plan_id: string | null;
+          attempts: number;
+        }) => ({
+          id: r.id,
+          userId: r.user_id,
+          title: r.title,
+          body: r.body,
+          planId: r.plan_id,
+          attempts: r.attempts,
+        }),
+      );
     },
     async tokens(userIds) {
       const { data, error } = await db
@@ -48,11 +55,14 @@ Deno.serve(async (req) => {
     async markSent(id, note) {
       await db
         .from('notifications')
-        .update({ sent_at: new Date().toISOString(), last_error: note })
+        .update({ sent_at: new Date().toISOString(), last_error: note, claimed_until: null })
         .eq('id', id);
     },
     async markFailed(id, attempts, error) {
-      await db.from('notifications').update({ attempts, last_error: error }).eq('id', id);
+      await db
+        .from('notifications')
+        .update({ attempts, last_error: error, claimed_until: null })
+        .eq('id', id);
     },
     async disableTokens(tokens) {
       await db.from('push_tokens').update({ disabled_at: new Date().toISOString() }).in('token', tokens);
