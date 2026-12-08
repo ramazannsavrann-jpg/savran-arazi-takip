@@ -1,0 +1,57 @@
+# Android APK (KARARLAR 44): GitHub'da derlenir, Expo'daki AYNI imza anahtarıyla imzalanır (eas build --local),
+# GitHub Release olarak yayınlanır → kalıcı indirme bağlantısı (müşterilere gönderilir). Expo kuyruğu beklenmez.
+# Gerekli gizli değer: EXPO_TOKEN (Ramazan'ın Expo hesabı). Supabase adresi, publishable anahtar ve
+# google-services.json EAS "preview" ortamından gelir (repoya girmez).
+name: Android APK
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - .github/workflows/apk.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: apk-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  apk:
+    name: APK derle ve yayınla
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - run: npm ci
+      - uses: expo/expo-github-action@v8
+        with:
+          eas-version: latest
+          token: ${{ secrets.EXPO_TOKEN }}
+      - name: APK derle (yerel EAS, uzak imza anahtarı)
+        working-directory: apps/mobile
+        run: eas build --platform android --profile preview --local --non-interactive --output "$GITHUB_WORKSPACE/savran-arazi-takip.apk"
+      - name: Sürüm bilgisi
+        id: v
+        working-directory: apps/mobile
+        run: |
+          echo "version=$(node -p "require('./app.json').expo.version")" >> "$GITHUB_OUTPUT"
+          echo "tag=apk-$(date -u +%Y%m%d-%H%M)-${GITHUB_RUN_NUMBER}" >> "$GITHUB_OUTPUT"
+      - name: GitHub Release olarak yayınla
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${{ steps.v.outputs.tag }}" savran-arazi-takip.apk \
+            --target "${{ github.event.pull_request.head.sha || github.sha }}" \
+            --prerelease \
+            --title "Savran Arazi Takip — Android ${{ steps.v.outputs.version }} (${{ steps.v.outputs.tag }})" \
+            --notes "Android test sürümü (APK). Telefona indirip kurun; 'bilinmeyen kaynaklardan yükleme' izni istenirse verin. Önceki sürümün üstüne kurulur."
