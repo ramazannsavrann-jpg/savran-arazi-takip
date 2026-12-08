@@ -53,12 +53,6 @@ export default function FarmerDetail() {
             <LinkCard farmerId={farmer.id} />
             <BigButton
               variant="secondary"
-              title={tr.message.send}
-              hint={tr.message.sendHint}
-              onPress={() => router.push({ pathname: '/farmers/[id]/message', params: { id: farmer.id } })}
-            />
-            <BigButton
-              variant="secondary"
               title={tr.farmers.edit}
               onPress={() => router.push({ pathname: '/farmers/[id]/edit', params: { id: farmer.id } })}
             />

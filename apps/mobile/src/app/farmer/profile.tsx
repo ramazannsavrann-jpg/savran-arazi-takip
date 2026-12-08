@@ -27,7 +27,6 @@ export default function Profile() {
           title={dealers && dealers.length > 0 ? tr.link.addDealer : tr.link.enterTitle}
           onPress={() => router.push('/baglan')}
         />
-        <BigButton variant="secondary" title={tr.message.inbox} onPress={() => router.push('/messages')} />
         <AccountPanel />
       </ScrollView>
     </View>

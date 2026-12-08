@@ -16,9 +16,6 @@ import {
   redeemLinkCode,
   registerPushToken,
   savePlanDraft,
-  sendDealerMessage,
-  listMyMessages,
-  markMessagesRead,
   sendPlanToFarmer,
   unregisterPushToken,
   type Database,
@@ -176,32 +173,5 @@ describe('Push bildirimleri', () => {
     expect(after?.[0]?.disabled_at).not.toBeNull();
     const { data: other } = await A.client.from('push_tokens').select('token');
     expect(other).toEqual([]);
-  });
-
-  it('bayi mesajı: bağlı çiftçiye gider, çiftçi okur ve okundu işaretler; boş/uzun reddedilir', async () => {
-    const { data: link } = await A.client.from('farmer_links').select('farmer_id').limit(1).single();
-    const farmerId = link!.farmer_id;
-    expect(await sendDealerMessage(A.client, farmerId, '  Yarın   uğrayacağım ')).toEqual({
-      ok: true,
-      recipients: 1,
-    });
-    expect(await sendDealerMessage(A.client, farmerId, '   ')).toEqual({ ok: false, error: 'empty' });
-    expect(await sendDealerMessage(A.client, farmerId, 'x'.repeat(301))).toEqual({
-      ok: false,
-      error: 'too_long',
-    });
-    expect(await sendDealerMessage(farmerUser.client, farmerId, 'x')).toEqual({
-      ok: false,
-      error: 'not_allowed',
-    });
-    const inbox = await listMyMessages(farmerUser.client);
-    expect(inbox.map((m) => [m.dealerName, m.text, m.readAt])).toEqual([
-      [`A ${run}`, 'Yarın uğrayacağım', null],
-    ]);
-    await markMessagesRead(
-      farmerUser.client,
-      inbox.map((m) => m.id),
-    );
-    expect((await listMyMessages(farmerUser.client))[0]!.readAt).not.toBeNull();
   });
 });

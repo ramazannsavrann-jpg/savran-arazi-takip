@@ -4,6 +4,11 @@ Her oturum sonunda en üste tarihli not ekle: yapılanlar, kalanlar, açık soru
 
 ---
 
+## 2026-12-08 — Faz 13 iptal edildi (Ramazan)
+
+- Faz 13 birleştirilmişti (PR #16); Ramazan "Mesaj gönder" fikrini iptal etti. Bayinin "Mesaj gönder" ekranı, çiftçinin "Bayi mesajları" ekranı, istemci fonksiyonları, metinler ve testler kaldırıldı. `send_dealer_message` canlıdan silindi (migration `20261208102129_bayi_mesaji_iptal`; canlıda gönderilmiş mesaj yoktu). KARARLAR 41 güncellendi. Plan bildirimleri aynen çalışıyor.
+- **Sıradaki adım:** **Faz 14 — tasarımdan bağımsız web işleri** (bayi web görünümü + yönetici paneli).
+
 ## 2026-12-08 — Faz 13 — Bayinin özel mesajı tamamlandı
 
 - **Faz 12 birleştirildi** (PR #15).
