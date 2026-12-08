@@ -82,3 +82,15 @@ export async function getFarmerLink(client: Client, farmerId: string): Promise<{
   if (error) throw error;
   return data ? { linkedAt: data.linked_at } : null;
 }
+
+/** Push cihaz kaydı (Faz 11): Expo token bu hesaba yazılır; başka hesaptaysa bu hesaba geçer. */
+export async function registerPushToken(client: Client, token: string, platform: 'android' | 'ios') {
+  const { error } = await client.rpc('register_push_token', { p_token: token, p_platform: platform });
+  if (error) throw error;
+}
+
+/** Çıkışta bu cihazın bildirimleri kapatılır. */
+export async function unregisterPushToken(client: Client, token: string) {
+  const { error } = await client.rpc('unregister_push_token', { p_token: token });
+  if (error) throw error;
+}

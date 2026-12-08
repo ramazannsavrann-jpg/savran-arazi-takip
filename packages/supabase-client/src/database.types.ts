@@ -271,14 +271,14 @@ isOneToOne: false
                   ]
                 },"notifications": {
                   Row: {
-                    "body": string,"created_at": string,"dealer_id": string | null,"id": string,"idempotency_key": string,"kind": string,"plan_id": string | null,"read_at": string | null,"sent_at": string | null,"title": string,"user_id": string,"version_id": string | null
+                    "attempts": number,"body": string,"created_at": string,"dealer_id": string | null,"id": string,"idempotency_key": string,"kind": string,"last_error": string | null,"plan_id": string | null,"read_at": string | null,"sent_at": string | null,"title": string,"user_id": string,"version_id": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "body": string,"created_at"?: string,"dealer_id"?: string | null,"id"?: string,"idempotency_key": string,"kind": string,"plan_id"?: string | null,"read_at"?: string | null,"sent_at"?: string | null,"title": string,"user_id": string,"version_id"?: string | null
+                    "attempts"?: number,"body": string,"created_at"?: string,"dealer_id"?: string | null,"id"?: string,"idempotency_key": string,"kind": string,"last_error"?: string | null,"plan_id"?: string | null,"read_at"?: string | null,"sent_at"?: string | null,"title": string,"user_id": string,"version_id"?: string | null
                   }
                   Update: {
-                    "body"?: string,"created_at"?: string,"dealer_id"?: string | null,"id"?: string,"idempotency_key"?: string,"kind"?: string,"plan_id"?: string | null,"read_at"?: string | null,"sent_at"?: string | null,"title"?: string,"user_id"?: string,"version_id"?: string | null
+                    "attempts"?: number,"body"?: string,"created_at"?: string,"dealer_id"?: string | null,"id"?: string,"idempotency_key"?: string,"kind"?: string,"last_error"?: string | null,"plan_id"?: string | null,"read_at"?: string | null,"sent_at"?: string | null,"title"?: string,"user_id"?: string,"version_id"?: string | null
                   }
                   Relationships: [
                     {
@@ -571,6 +571,9 @@ isOneToOne: false
 "redeem_link_code":
 { Args: { "p_code": string }; Returns: Json
                            },
+"register_push_token":
+{ Args: { "p_platform": string,"p_token": string }; Returns: undefined
+                           },
 "remove_dealer_employee":
 { Args: { "p_dealer_id": string,"p_user_id": string }; Returns: undefined
                            },
@@ -582,6 +585,9 @@ isOneToOne: false
                            },
 "tr_fold":
 { Args: { "input": string }; Returns: string
+                           },
+"unregister_push_token":
+{ Args: { "p_token": string }; Returns: undefined
                            }
           }
           Enums: {

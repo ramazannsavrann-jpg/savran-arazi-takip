@@ -120,6 +120,8 @@ insert into public.plan_shares (dealer_id, plan_id, version_id, channel) values
   ('da000000-0000-0000-0000-00000000000a', '7a000000-0000-0000-0000-00000000000a', '8a000000-0000-0000-0000-00000000000a', 'app'),
   ('db000000-0000-0000-0000-00000000000b', '7b000000-0000-0000-0000-00000000000b', '8b000000-0000-0000-0000-00000000000b', 'whatsapp');
 
+-- Gönderim tetikleyicisinin (Faz 11) ürettiği bildirim yerine testler sabit bir kayıtla çalışır.
+delete from public.notifications;
 insert into public.notifications (user_id, dealer_id, plan_id, kind, title, body, idempotency_key) values
   ('f0000000-0000-0000-0000-000000000001', 'da000000-0000-0000-0000-00000000000a', '7a000000-0000-0000-0000-00000000000a', 'plan_sent', 'A Tarım', 'Yeni gübreleme planlamanız hazır.', 'test-1');
 

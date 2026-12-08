@@ -1,5 +1,6 @@
 import { tr } from '@savran/i18n';
 import { signOut } from '@savran/supabase-client';
+import { unregisterPush } from '@/lib/push';
 import { colors, fontFamily, sizes } from '@savran/theme';
 import { router } from 'expo-router';
 import { StyleSheet, Text, View } from 'react-native';
@@ -30,6 +31,7 @@ export function AccountPanel() {
         variant="secondary"
         title={tr.auth.signOut}
         onPress={async () => {
+          await unregisterPush(); // bu cihaz artık bu hesaba bildirim almaz
           await signOut(getSupabase());
           router.replace('/');
         }}

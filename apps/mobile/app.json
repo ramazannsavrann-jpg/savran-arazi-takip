@@ -49,6 +49,12 @@
           "isAndroidBackgroundLocationEnabled": false,
           "isAndroidForegroundServiceEnabled": false
         }
+      ],
+      [
+        "expo-notifications",
+        {
+          "color": "#1769D2"
+        }
       ]
     ],
     "scheme": "savranarazi",

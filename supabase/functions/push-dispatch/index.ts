@@ -1,0 +1,69 @@
+// Edge Function: push-dispatch (Faz 11). Veritabanı tetikleyicisi (pg_net) yeni bildirim kaydında çağırır.
+// Yetki: x-dispatch-secret başlığı Vault'taki 'push_dispatch_secret' ile karşılaştırılır (yalnız service_role).
+// JWT doğrulaması kapalı; doğru sır olmadan 401.
+// service_role anahtarı yalnız burada (sunucu) kullanılır; mobil uygulamada asla bulunmaz.
+import { createClient } from 'npm:@supabase/supabase-js@2';
+import { dispatch, expoSender, MAX_ATTEMPTS, type DispatchStore } from './core.ts';
+
+const EXPO_ACCESS_TOKEN = Deno.env.get('EXPO_ACCESS_TOKEN') ?? undefined;
+
+Deno.serve(async (req) => {
+  if (req.method !== 'POST') return new Response('method_not_allowed', { status: 405 });
+  const db = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!, {
+    auth: { persistSession: false },
+  });
+  const { data: allowed } = await db.rpc('check_push_dispatch_secret', {
+    p_secret: req.headers.get('x-dispatch-secret') ?? '',
+  });
+  if (allowed !== true) return new Response('unauthorized', { status: 401 });
+
+  const store: DispatchStore = {
+    async pending(limit) {
+      const { data, error } = await db
+        .from('notifications')
+        .select('id, user_id, title, body, plan_id, attempts')
+        .is('sent_at', null)
+        .lt('attempts', MAX_ATTEMPTS) // deneme sınırına ulaşanlar kuyruğu tıkamasın
+        .order('created_at')
+        .limit(limit);
+      if (error) throw error;
+      return (data ?? []).map((r) => ({
+        id: r.id,
+        userId: r.user_id,
+        title: r.title,
+        body: r.body,
+        planId: r.plan_id,
+        attempts: r.attempts,
+      }));
+    },
+    async tokens(userIds) {
+      const { data, error } = await db
+        .from('push_tokens')
+        .select('user_id, token')
+        .in('user_id', userIds)
+        .is('disabled_at', null);
+      if (error) throw error;
+      return (data ?? []).map((r) => ({ userId: r.user_id, token: r.token }));
+    },
+    async markSent(id, note) {
+      await db
+        .from('notifications')
+        .update({ sent_at: new Date().toISOString(), last_error: note })
+        .eq('id', id);
+    },
+    async markFailed(id, attempts, error) {
+      await db.from('notifications').update({ attempts, last_error: error }).eq('id', id);
+    },
+    async disableTokens(tokens) {
+      await db.from('push_tokens').update({ disabled_at: new Date().toISOString() }).in('token', tokens);
+    },
+  };
+
+  try {
+    const result = await dispatch(store, expoSender(fetch, EXPO_ACCESS_TOKEN));
+    return Response.json(result);
+  } catch (e) {
+    console.error('push-dispatch', e);
+    return new Response('error', { status: 500 });
+  }
+});

@@ -60,10 +60,11 @@ Fazlar sırayla yapılır. Her faz: plan → onay → branch → kod + test → 
 - [x] Planlarım, Arazilerim, Profil (bağlı bayiler + "Başka bayi ekle"); çoklu bayi (görüldü kaydı yok — KARARLAR 20)
 
 ## Faz 11 — Push bildirimleri
-- [ ] Expo Push, izin akışı, token yönetimi
-- [ ] Plan gönderilince bayi adıyla bildirim, dokununca plan açılır
-- [ ] Bildirim kuralı (KARARLAR 34): ilk gönderimde anında; ilk gönderimden sonraki 24 saat içindeki düzeltmelerde yok; 24 saatten sonra gönderilen düzeltmede yeni bildirim; iptalde yok — sunucuda kontrol + test
+- [x] Expo Push, izin akışı, token yönetimi (sunucu + uygulama kodu; gerçek telefonda deneme Expo/Firebase hesabı bağlanınca)
+- [x] Plan gönderilince bayi adıyla bildirim, dokununca plan açılır
+- [x] Bildirim kuralı (KARARLAR 34): ilk gönderimde anında; ilk gönderimden sonraki 24 saat içindeki düzeltmelerde yok; 24 saatten sonra gönderilen düzeltmede yeni bildirim; iptalde yok — sunucuda kontrol + test
 - [ ] Tekrar gönderim engeli
+- [ ] Gerçek telefonda push denemesi: Expo projesi (EAS) + Android için Firebase (FCM) bağlanınca
 
 ## Faz 12 — Harita ve rota
 - [ ] Harita altyapısı kararı (Google Maps anahtarı / OpenStreetMap)
