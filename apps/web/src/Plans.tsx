@@ -9,74 +9,102 @@ import {
   istanbulToday,
   planStatus,
 } from '@savran/shared';
-import { getPlanDetail, listPlans, type PlanDetail, type PlanListItem } from '@savran/supabase-client';
+import {
+  getPlanDetail,
+  listPlans,
+  PLAN_LIST_LIMIT,
+  type PlanDetail,
+  type PlanListItem,
+} from '@savran/supabase-client';
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { useDebounced, useLive } from './live';
+import { go, href } from './route';
 import { getSupabase } from './supabase';
 
+/** Plan satırı: çiftçi, arazi · ürün, yazan, durum. Dokununca plan detayı (#/planlar/<id>). */
+export function PlanRow({
+  p,
+  showDate,
+  showFarmer = true,
+}: {
+  p: PlanListItem;
+  showDate?: boolean;
+  showFarmer?: boolean;
+}) {
+  const cancelled = !!p.cancelledAt;
+  return (
+    <a className="card plan-row" href={href('planlar', p.planId)}>
+      <span className="plan-top">
+        <strong>{showFarmer ? p.farmerName : p.fieldName}</strong>
+        <span>
+          {showDate || cancelled ? `${formatTrDateOfTimestamp(p.activityAt)} ` : ''}
+          {formatTrTimeOfTimestamp(p.activityAt)}
+        </span>
+      </span>
+      <span>{[showFarmer ? p.fieldName : null, p.crop].filter(Boolean).join(' · ')}</span>
+      {p.authorName ? <span className="meta">{tr.plan.writtenBy(p.authorName)}</span> : null}
+      <span className="meta">
+        {cancelled
+          ? tr.plan.cancelledList.line(
+              formatTrDateOfTimestamp(p.cancelledAt),
+              formatTrTimeOfTimestamp(p.cancelledAt),
+              p.cancelledByName,
+            )
+          : `${tr.plan.status[planStatus(p)]}${p.versionNo > 1 ? ` · ${tr.plan.updated}` : ''}`}
+      </span>
+    </a>
+  );
+}
+
+const planTables = (dealerId: string) => [
+  { table: 'fertilization_plans', filter: `dealer_id=eq.${dealerId}` },
+  { table: 'plan_versions', filter: `dealer_id=eq.${dealerId}` },
+];
+
 /**
- * Web — bayi Planlar görünümü (salt okunur; plan yazma mobilde). Bugün · Dün · Tarih + çiftçi araması;
- * iptaller hariç. Telefonda yazılan/gönderilen/iptal edilen plan sayfa yenilemeden gelir (Realtime, RLS).
- * Tam bayi web görünümü Faz 14'te.
+ * Web — bayi Planlar görünümü (salt okunur; plan yazma mobilde). Bugün · Dün · Tarih + çiftçi araması.
+ * cancelled: "İptal Edilenler" (Tümü · Bugün · Dün · Tarih). Telefonda yazılan/gönderilen/iptal edilen plan
+ * sayfa yenilemeden gelir (Realtime, RLS). İptaller normal listede ve aramada görünmez.
  */
-export function DealerPlans({ dealerId }: { dealerId: string }) {
-  const [day, setDay] = useState(istanbulToday());
+export function DealerPlans({ dealerId, cancelled = false }: { dealerId: string; cancelled?: boolean }) {
+  const [day, setDay] = useState<string | null>(cancelled ? null : istanbulToday());
   const [query, setQuery] = useState('');
-  const [debounced, setDebounced] = useState('');
+  const debounced = useDebounced(query.trim());
   const [plans, setPlans] = useState<PlanListItem[] | null>(null);
   const [failed, setFailed] = useState(false);
-  const [openId, setOpenId] = useState<string | null>(null);
   const seq = useRef(0);
-
-  useEffect(() => {
-    const t = setTimeout(() => setDebounced(query.trim()), 250);
-    return () => clearTimeout(t);
-  }, [query]);
 
   const load = useCallback(() => {
     const mine = ++seq.current;
-    listPlans(getSupabase(), { dealerId, day: debounced ? null : day, query: debounced })
+    listPlans(getSupabase(), { dealerId, day: debounced ? null : day, query: debounced, cancelled })
       .then((list) => {
         if (mine !== seq.current) return;
         setPlans(list);
         setFailed(false);
       })
       .catch(() => mine === seq.current && setFailed(true));
-  }, [dealerId, day, debounced]);
-
-  useEffect(() => {
-    load();
-    const supabase = getSupabase();
-    const channel = supabase
-      .channel(`web-planlar-${dealerId}`)
-      .on(
-        'postgres_changes',
-        { event: '*', schema: 'public', table: 'fertilization_plans', filter: `dealer_id=eq.${dealerId}` },
-        load,
-      )
-      .on(
-        'postgres_changes',
-        { event: '*', schema: 'public', table: 'plan_versions', filter: `dealer_id=eq.${dealerId}` },
-        load,
-      )
-      .on('system', {}, (p: { extension?: string; status?: string }) => {
-        if (p?.extension === 'postgres_changes' && p?.status === 'ok') load();
-      })
-      .subscribe();
-    return () => {
-      void supabase.removeChannel(channel);
-    };
-  }, [dealerId, load]);
-
-  if (openId) return <WebPlanDetail planId={openId} onBack={() => setOpenId(null)} />;
+  }, [dealerId, day, debounced, cancelled]);
+  useEffect(load, [load]);
+  useLive(`web-planlar-${cancelled ? 'iptal' : 'aktif'}-${dealerId}`, planTables(dealerId), load);
 
   const today = istanbulToday();
   const yesterday = addDays(today, -1);
-  const label =
-    day === today ? tr.plan.list.today : day === yesterday ? tr.plan.list.yesterday : formatTrDate(day);
+  const label = !day
+    ? tr.plan.cancelledList.all
+    : day === today
+      ? tr.plan.list.today
+      : day === yesterday
+        ? tr.plan.list.yesterday
+        : formatTrDate(day);
+  const picked = !!day && day !== today && day !== yesterday;
+
+  let empty: string = tr.plan.list.emptyDay(label);
+  if (debounced) empty = tr.plan.list.noResult(debounced);
+  else if (cancelled) empty = day ? tr.plan.cancelledList.emptyDay(label) : tr.plan.cancelledList.empty;
 
   return (
-    <section className="plans" aria-label={tr.plan.title}>
-      <h2>{tr.plan.title}</h2>
+    <section className="plans" aria-label={cancelled ? tr.plan.cancelled : tr.plan.title}>
+      <h2>{cancelled ? tr.plan.cancelled : tr.plan.title}</h2>
       <label className="field">
         {tr.plan.list.search}
         <input
@@ -88,6 +116,11 @@ export function DealerPlans({ dealerId }: { dealerId: string }) {
       </label>
       {!debounced ? (
         <div className="chips">
+          {cancelled ? (
+            <button type="button" className={!day ? 'chip on' : 'chip'} onClick={() => setDay(null)}>
+              {tr.plan.cancelledList.all}
+            </button>
+          ) : null}
           <button type="button" className={day === today ? 'chip on' : 'chip'} onClick={() => setDay(today)}>
             {tr.plan.list.today}
           </button>
@@ -98,9 +131,14 @@ export function DealerPlans({ dealerId }: { dealerId: string }) {
           >
             {tr.plan.list.yesterday}
           </button>
-          <label className={day !== today && day !== yesterday ? 'chip on' : 'chip'}>
+          <label className={picked ? 'chip on' : 'chip'}>
             {tr.plan.list.pickDate}
-            <input type="date" value={day} onChange={(e) => e.target.value && setDay(e.target.value)} />
+            <input
+              type="date"
+              value={day ?? ''}
+              aria-label={tr.plan.list.pickDate}
+              onChange={(e) => e.target.value && setDay(e.target.value)}
+            />
           </label>
         </div>
       ) : null}
@@ -109,77 +147,50 @@ export function DealerPlans({ dealerId }: { dealerId: string }) {
           {tr.plan.errors.network}
         </div>
       ) : null}
+      {plans === null && !failed ? <p>{tr.common.loading}</p> : null}
       {plans ? (
         <p className="count" aria-live="polite">
           {debounced ? tr.plan.list.searchTitle(plans.length) : tr.plan.list.dayTitle(label, plans.length)}
         </p>
       ) : null}
-      {plans?.length === 0 ? (
-        <p>{debounced ? tr.plan.list.noResult(debounced) : tr.plan.list.emptyDay(label)}</p>
-      ) : null}
+      {plans?.length === 0 ? <p>{empty}</p> : null}
       {plans?.map((p) => (
-        <button type="button" key={p.planId} className="card plan-row" onClick={() => setOpenId(p.planId)}>
-          <span className="plan-top">
-            <strong>{p.farmerName}</strong>
-            <span>
-              {debounced ? `${formatTrDateOfTimestamp(p.activityAt)} ` : ''}
-              {formatTrTimeOfTimestamp(p.activityAt)}
-            </span>
-          </span>
-          <span>{[p.fieldName, p.crop].filter(Boolean).join(' · ')}</span>
-          {p.authorName ? <span className="meta">{tr.plan.writtenBy(p.authorName)}</span> : null}
-          <span className="meta">
-            {tr.plan.status[planStatus(p)]}
-            {p.versionNo > 1 ? ` · ${tr.plan.updated}` : ''}
-          </span>
-        </button>
+        <PlanRow key={p.planId} p={p} showDate={!!debounced || !day} />
       ))}
+      {plans && plans.length >= PLAN_LIST_LIMIT ? <p className="meta">{tr.plan.list.tooMany}</p> : null}
     </section>
   );
 }
 
-function WebPlanDetail({ planId, onBack }: { planId: string; onBack: () => void }) {
+/** Plan detayı (salt okunur, canlı). Telefonda düzenlenince/iptal edilince kendiliğinden yenilenir. */
+export function WebPlanDetail({ planId }: { planId: string }) {
   const [plan, setPlan] = useState<PlanDetail | null | undefined>(undefined);
   const load = useCallback(() => {
     getPlanDetail(getSupabase(), planId)
       .then(setPlan)
       .catch(() => setPlan(null));
   }, [planId]);
-  useEffect(() => {
-    load();
-    const supabase = getSupabase();
-    const channel = supabase
-      .channel(`web-plan-${planId}`)
-      .on(
-        'postgres_changes',
-        { event: '*', schema: 'public', table: 'fertilization_plans', filter: `id=eq.${planId}` },
-        load,
-      )
-      .on(
-        'postgres_changes',
-        { event: '*', schema: 'public', table: 'plan_versions', filter: `plan_id=eq.${planId}` },
-        load,
-      )
-      .on('system', {}, (p: { extension?: string; status?: string }) => {
-        if (p?.extension === 'postgres_changes' && p?.status === 'ok') load();
-      })
-      .subscribe();
-    return () => {
-      void supabase.removeChannel(channel);
-    };
-  }, [planId, load]);
+  useEffect(load, [load]);
+  useLive(
+    `web-plan-${planId}`,
+    [
+      { table: 'fertilization_plans', filter: `id=eq.${planId}` },
+      { table: 'plan_versions', filter: `plan_id=eq.${planId}` },
+    ],
+    load,
+  );
 
-  if (plan === undefined) return <p>{tr.common.loading}</p>;
   const back = (
-    <button type="button" className="link left" onClick={onBack}>
+    <button type="button" className="link left" onClick={() => window.history.back()}>
       {tr.common.back}
     </button>
   );
+  if (plan === undefined) return <p>{tr.common.loading}</p>;
   if (!plan)
     return (
       <>
-        <div className="notice error">{tr.plan.notFound}</div>
         {back}
+        <div className="notice error">{tr.plan.notFound}</div>
       </>
     );
   const v = plan.version;
@@ -200,6 +211,11 @@ function WebPlanDetail({ planId, onBack }: { planId: string; onBack: () => void 
         {v.versionNo > 1 ? `${tr.plan.updated} · ` : ''}
         {plan.status === 'cancelled' ? tr.plan.status.cancelled : tr.plan.status[planStatus(v)]}
       </p>
+      {plan.status === 'cancelled' && plan.cancelledAt ? (
+        <div className="notice error">
+          {tr.plan.cancelledNotice(formatTrDateOfTimestamp(plan.cancelledAt), null)}
+        </div>
+      ) : null}
       {plan.stages.map((st) => (
         <div className="stage" key={st.id}>
           <div className="stage-strip">{tr.plan.stage(st.stageNo)}</div>
@@ -226,6 +242,9 @@ function WebPlanDetail({ planId, onBack }: { planId: string; onBack: () => void 
           <div>{v.note}</div>
         </div>
       ) : null}
+      <button type="button" className="big secondary" onClick={() => go('ciftciler', plan.farmerId)}>
+        {tr.web.openFarmer}
+      </button>
     </section>
   );
 }

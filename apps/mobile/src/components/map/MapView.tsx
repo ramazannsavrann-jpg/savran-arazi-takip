@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, type ComponentType, type Ref } from 'react';
 import { View, type StyleProp, type ViewStyle } from 'react-native';
 import { WebView as RNWebView } from 'react-native-webview';
-import { mapHtml } from './mapHtml';
+import { mapHtml } from '@savran/shared';
 import type { MapEvent, MapViewProps } from './types';
 
 type WebViewHandle = { injectJavaScript: (script: string) => void };

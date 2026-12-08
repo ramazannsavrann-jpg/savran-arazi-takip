@@ -285,3 +285,151 @@ a.link-button {
   background: #1769d2;
   color: #fff;
 }
+
+/* Faz 14 — bayi web görünümü ve yönetici paneli (görsel tasarım en sonda — KARARLAR 31) */
+.wrap.wide {
+  max-width: 880px;
+}
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  background: #102a43;
+  padding: 0 16px 12px;
+}
+.tab {
+  font-size: 18px;
+  font-weight: 800;
+  color: #dce6f0;
+  text-decoration: none;
+  min-height: 52px;
+  padding: 0 16px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+}
+.tab:hover {
+  background: #243b53;
+}
+.tab.on {
+  background: #fff;
+  color: #102a43;
+}
+.plans h3 {
+  margin: 10px 0 0;
+  font-size: 21px;
+}
+a.plan-row {
+  text-decoration: none;
+}
+a.plan-row:hover,
+a.plan-row:focus-visible {
+  border-color: #1769d2;
+  outline: none;
+  box-shadow: 0 0 0 3px #bcd8fb;
+}
+.row-title {
+  font-size: 20px;
+  font-weight: 800;
+}
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.row > * {
+  flex: 1 1 200px;
+}
+.age {
+  font-weight: 800;
+}
+.age.stale {
+  color: #b42318;
+}
+.age.ok {
+  color: #2e7d32;
+}
+.status {
+  font-size: 16px;
+  font-weight: 800;
+  border-radius: 10px;
+  padding: 4px 10px;
+  align-self: flex-start;
+  background: #eaf4ff;
+  color: #102a43;
+}
+.status.active {
+  background: #e6f4ea;
+  color: #1e5c23;
+}
+.status.pending {
+  background: #fff4e5;
+  color: #8a3b00;
+}
+.status.suspended,
+.status.rejected {
+  background: #fef3f2;
+  color: #7a271a;
+}
+.card.inactive {
+  opacity: 0.75;
+  border-style: dashed;
+}
+button.danger {
+  background: #b42318;
+  color: #fff;
+  border: none;
+}
+label.field select {
+  font: inherit;
+  font-weight: 400;
+  font-size: 20px;
+  min-height: 60px;
+  padding: 0 12px;
+  border: 2px solid #102a43;
+  border-radius: 14px;
+  background: #fff;
+  color: #0b1b2b;
+}
+a.link-button.secondary {
+  background: #fff;
+  color: #102a43;
+  border: 2px solid #102a43;
+}
+a.link-inline {
+  font-size: 19px;
+  font-weight: 700;
+  color: #1769d2;
+}
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 17px;
+  font-weight: 700;
+}
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 1px #9fb3c8;
+}
+.map-frame {
+  width: 100%;
+  height: 62vh;
+  min-height: 360px;
+  border: 2px solid #102a43;
+  border-radius: 14px;
+  background: #e8eef5;
+}

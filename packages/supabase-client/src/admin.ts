@@ -1,0 +1,240 @@
+/**
+ * Yönetici paneli (Faz 14, web): bayiler, üye no arama, merkezi katalog, erişim kayıtları.
+ * Yetki sunucuda (RLS): yönetici olmayan bu fonksiyonlarla başka bayinin/kişinin verisini göremez;
+ * bayilerin çiftçi/plan verisine yönetici de erişemez (KARARLAR 21). Yönetici değişiklikleri
+ * veritabanı tetikleyicisiyle admin_audit_log'a yazılır.
+ */
+import { parseMemberNoInput } from '@savran/shared';
+import type { SupabaseClient } from '@supabase/supabase-js';
+import type { Database, Json } from './database.types';
+import type { Product, ProductInput, ProductResult } from './products';
+
+type Client = SupabaseClient<Database>;
+
+export type DealerStatus = 'pending' | 'active' | 'suspended' | 'rejected';
+
+export type AdminDealer = {
+  dealerId: string;
+  name: string;
+  phone: string | null;
+  city: string | null;
+  district: string | null;
+  status: DealerStatus;
+  createdAt: string;
+  ownerName: string | null;
+  ownerMemberNo: string | null;
+  /** Aktif üye sayısı (sahip + çalışanlar). */
+  memberCount: number;
+};
+
+type MemberRow = {
+  role: string;
+  is_active: boolean;
+  profiles: { full_name: string | null; member_no: string } | null;
+};
+
+/** Yönetici: tüm bayiler (başvurular dahil), yeniden eskiye. */
+export async function listAllDealers(client: Client): Promise<AdminDealer[]> {
+  const { data, error } = await client
+    .from('dealers')
+    .select(
+      'id, name, phone, city, district, status, created_at, dealer_members(role, is_active, profiles!dealer_members_user_id_fkey(full_name, member_no))',
+    )
+    .order('created_at', { ascending: false })
+    .limit(500);
+  if (error) throw error;
+  return (data ?? []).map((d) => {
+    const members = (d.dealer_members ?? []) as MemberRow[];
+    const owner = members.find((m) => m.role === 'owner' && m.is_active);
+    return {
+      dealerId: d.id,
+      name: d.name,
+      phone: d.phone,
+      city: d.city,
+      district: d.district,
+      status: d.status as DealerStatus,
+      createdAt: d.created_at,
+      ownerName: owner?.profiles?.full_name ?? null,
+      ownerMemberNo: owner?.profiles?.member_no ?? null,
+      memberCount: members.filter((m) => m.is_active).length,
+    };
+  });
+}
+
+export type AdminResult = { ok: true } | { ok: false; error: 'not_allowed' | 'network' | 'unknown' };
+
+function failKey(error: { message?: string; code?: string } | null) {
+  if (!error) return 'unknown' as const;
+  if (error.code === '42501') return 'not_allowed' as const;
+  if (/network|failed to fetch|fetch failed/i.test(error.message ?? '')) return 'network' as const;
+  return 'unknown' as const;
+}
+
+/**
+ * Yönetici: onaylı bayiyi askıya alır ya da askıdakini yeniden etkinleştirir.
+ * Askıdaki bayi verisini görür ama yazamaz. Yalnız active ↔ suspended geçişi; başvurular ayrı akışta.
+ */
+export async function setDealerSuspended(
+  client: Client,
+  dealerId: string,
+  suspended: boolean,
+): Promise<AdminResult> {
+  try {
+    const { data, error } = await client
+      .from('dealers')
+      .update({ status: suspended ? 'suspended' : 'active' })
+      .eq('id', dealerId)
+      .eq('status', suspended ? 'active' : 'suspended')
+      .select('id');
+    if (error) return { ok: false, error: failKey(error) };
+    return data.length === 1 ? { ok: true } : { ok: false, error: 'not_allowed' };
+  } catch (e) {
+    return { ok: false, error: failKey(e as { message?: string }) };
+  }
+}
+
+export type MemberLookup = {
+  userId: string;
+  fullName: string | null;
+  memberNo: string;
+  createdAt: string;
+  memberships: { dealerName: string; role: 'owner' | 'employee'; isActive: boolean }[];
+  isAdmin: boolean;
+};
+
+/**
+ * Yönetici: üye numarasıyla kişi bulur ("ST000012", "st12", "12" kabul). Yoksa null.
+ * Yönetici olmayan kullanıcı yalnız kendini ve aynı bayideki kişileri görebilir (RLS).
+ */
+export async function findMemberByNo(client: Client, input: string): Promise<MemberLookup | null> {
+  const memberNo = parseMemberNoInput(input);
+  if (!memberNo) return null;
+  const { data, error } = await client
+    .from('profiles')
+    .select('id, full_name, member_no, created_at')
+    .eq('member_no', memberNo)
+    .maybeSingle();
+  if (error) throw error;
+  if (!data) return null;
+  const [members, admins] = await Promise.all([
+    client.from('dealer_members').select('role, is_active, dealers(name)').eq('user_id', data.id),
+    client.from('platform_admins').select('user_id').eq('user_id', data.id),
+  ]);
+  if (members.error) throw members.error;
+  return {
+    userId: data.id,
+    fullName: data.full_name,
+    memberNo: data.member_no,
+    createdAt: data.created_at,
+    memberships: (members.data ?? []).map((m) => ({
+      dealerName: (m.dealers as { name: string } | null)?.name ?? '—',
+      role: m.role as 'owner' | 'employee',
+      isActive: m.is_active,
+    })),
+    isAdmin: (admins.data ?? []).length > 0,
+  };
+}
+
+const PRODUCT_COLUMNS = 'id, dealer_id, category, display_name, formula, default_unit, is_active';
+
+/** Yönetici: merkezi kataloğa ürün ekler (listenin sonuna). Aynı ad (Türkçe harfe duyarsız) engellenir. */
+export async function createCentralProduct(
+  client: Client,
+  input: ProductInput,
+): Promise<ProductResult<{ product: Product }>> {
+  try {
+    const { data, error } = await client
+      .from('products')
+      .insert({
+        dealer_id: null,
+        category: input.category,
+        display_name: input.displayName.trim().replace(/\s+/g, ' '),
+        formula: input.formula.trim() || null,
+        default_unit: input.defaultUnit,
+        sort_order: 900,
+      })
+      .select(PRODUCT_COLUMNS)
+      .single();
+    if (error || !data) return { ok: false, error: productFail(error) };
+    return {
+      ok: true,
+      product: {
+        id: data.id,
+        dealerId: null,
+        category: data.category as Product['category'],
+        displayName: data.display_name,
+        formula: data.formula,
+        defaultUnit: data.default_unit as Product['defaultUnit'],
+        isActive: data.is_active,
+        own: false,
+      },
+    };
+  } catch (e) {
+    return { ok: false, error: productFail(e as { message?: string }) };
+  }
+}
+
+function productFail(error: { message?: string; code?: string } | null) {
+  if (error?.code === '23505') return 'duplicate' as const;
+  return failKey(error);
+}
+
+/** Yönetici: merkezi ürünü düzenler / listeden kaldırır / geri alır. Eski planlar etkilenmez (kopya). */
+export async function updateCentralProduct(
+  client: Client,
+  id: string,
+  patch: Partial<ProductInput> & { isActive?: boolean },
+): Promise<ProductResult> {
+  try {
+    const row: Database['public']['Tables']['products']['Update'] = {};
+    if (patch.category) row.category = patch.category;
+    if (patch.displayName !== undefined) row.display_name = patch.displayName.trim().replace(/\s+/g, ' ');
+    if (patch.formula !== undefined) row.formula = patch.formula.trim() || null;
+    if (patch.defaultUnit) row.default_unit = patch.defaultUnit;
+    if (patch.isActive !== undefined) row.is_active = patch.isActive;
+    const { data, error } = await client
+      .from('products')
+      .update(row)
+      .eq('id', id)
+      .is('dealer_id', null)
+      .select('id');
+    if (error) return { ok: false, error: productFail(error) };
+    return data.length === 1 ? { ok: true } : { ok: false, error: 'not_allowed' };
+  } catch (e) {
+    return { ok: false, error: productFail(e as { message?: string }) };
+  }
+}
+
+export type AuditEntry = {
+  id: number;
+  adminName: string | null;
+  adminMemberNo: string | null;
+  action: string;
+  targetTable: string;
+  targetId: string | null;
+  details: Json;
+  createdAt: string;
+};
+
+export const AUDIT_LIST_LIMIT = 200;
+
+/** Yönetici: erişim kayıtları, en yeni önce. Yönetici olmayan boş liste alır (RLS). */
+export async function listAuditLog(client: Client, limit = AUDIT_LIST_LIMIT): Promise<AuditEntry[]> {
+  const { data, error } = await client
+    .from('admin_audit_log')
+    .select('id, action, target_table, target_id, details, created_at, profiles(full_name, member_no)')
+    .order('created_at', { ascending: false })
+    .order('id', { ascending: false })
+    .limit(limit);
+  if (error) throw error;
+  return (data ?? []).map((r) => ({
+    id: r.id,
+    adminName: (r.profiles as { full_name: string | null } | null)?.full_name ?? null,
+    adminMemberNo: (r.profiles as { member_no: string } | null)?.member_no ?? null,
+    action: r.action,
+    targetTable: r.target_table,
+    targetId: r.target_id,
+    details: r.details,
+    createdAt: r.created_at,
+  }));
+}

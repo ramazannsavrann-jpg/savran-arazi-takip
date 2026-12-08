@@ -77,9 +77,10 @@ Fazlar sırayla yapılır. Her faz: plan → onay → branch → kod + test → 
 - [x] ~~Bayi kısa metin yazar, seçili çiftçiye gönderir~~ — yapıldı, sonra Ramazan'ın kararıyla kaldırıldı
 
 ## Faz 14 — Web ve yönetici paneli (arazi.aisaasavran.com)
-- [ ] Tanıtım sayfası
-- [ ] **Bayi web görünümü:** bayi bilgisayardan giriş yapar; planlar, çiftçiler, araziler canlı (Realtime) görünür
-- [ ] Yönetici paneli: başvuru onayı, katalog, abonelik, üye no arama, erişim kayıtları
+- [ ] Tanıtım sayfası — tasarım yönü Ramazan'la netleşince (KARARLAR 31)
+- [x] **Bayi web görünümü:** bayi bilgisayardan giriş yapar; Planlar · Çiftçiler (→ çiftçi → arazi) · Ziyaret · Harita · İptal Edilenler, salt okunur, canlı (Realtime) — KARARLAR 42
+- [x] Yönetici paneli: başvuru onayı, bayiler (askıya al / yeniden etkinleştir), merkezi katalog, üye no arama, erişim kayıtları
+- [ ] Yönetici paneli: abonelik — Faz 15 ile
 
 ## Faz 15 — Abonelik
 - [ ] Aylık/yıllık, ücretsiz tanımlama, süre bitince salt okunur mod
