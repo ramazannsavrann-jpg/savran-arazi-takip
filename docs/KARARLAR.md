@@ -60,7 +60,7 @@ Bu dosya `KAPSAM.md` ile çelişirse **bu dosya geçerlidir.** Son güncelleme: 
 - **Repo yapısı:** `apps/mobile` (Expo; bayi ve çiftçi ekranları rol klasörlerinde), `apps/web` (site + yönetici paneli), `packages/` (ortak tipler, Supabase istemcisi, i18n metinleri, tasarım bileşenleri, WhatsApp metni üretici), `supabase/` (migration, politika, Edge Function, testler).
 - **WhatsApp teknik yöntem:** `whatsapp://send?text=...` (telefon numarası verilmez → WhatsApp kişi seçme ekranını açar). WhatsApp yoksa veya açılamazsa sistem paylaşım menüsü (`Share`). WhatsApp Business yüklü telefonlarda da test edilir. iOS için `LSApplicationQueriesSchemes` içine `whatsapp` eklenir.
 - **Paylaşım kaydı:** Paylaş butonuna basılınca plan sürümüne "WhatsApp'ta paylaşıldı" + tarih + kullanıcı kaydedilir (mesajın gerçekten gönderildiği doğrulanamaz).
-- **Güncellenen plan:** Yeni sürüm paylaşılırken metnin başında `GÜNCELLENDİ – Sürüm 2` yazar.
+- **Güncellenen plan:** Yeni hâli paylaşılırken metnin başında yalnız `GÜNCELLENDİ` yazar (KARARLAR 36).
 - **Web (arazi.aisaasavran.com):** Tanıtım sayfası + yönetici paneli + bayi görünümü (madde 19). **Vite + React** ile ayrı uygulama (`apps/web`; tanıtım sayfası arama motorlarında iyi görünsün diye Expo web yerine). Renkler, metinler, Supabase istemcisi ve biçimlendirme `packages/` içinden mobil ile ortak (Ramazan onayı, 2026-12-07).
 - **Supabase projesi:** `savran-arazi-takip` (ref `votuyrcowabiflosbqxn`, Frankfurt `eu-central-1`, ücretsiz plan, SaaSavran organizasyonu). AI SaaSavran veritabanından tamamen ayrı.
 

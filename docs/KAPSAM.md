@@ -73,7 +73,7 @@ A Tarım Bayisi
 Savran Arazi Takip
 ```
 
-Güncellenmiş sürümde başa `GÜNCELLENDİ – Sürüm 2` eklenir. İptal edilen plan paylaşılamaz.
+Güncellenmiş planda başa yalnız `GÜNCELLENDİ` eklenir (sürüm numarası yazılmaz; KARARLAR 36). İptal edilen plan paylaşılamaz.
 
 ## 8. Push bildirimleri
 

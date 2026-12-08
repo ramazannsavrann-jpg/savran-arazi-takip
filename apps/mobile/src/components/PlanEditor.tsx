@@ -1,6 +1,7 @@
 import { tr } from '@savran/i18n';
 import {
   AMOUNT_UNITS,
+  DEFAULT_UNIT,
   formatNumberTr,
   parseDose,
   validateStages,
@@ -71,7 +72,7 @@ export function PlanEditor(props: PlanEditorProps) {
         productId: p.id,
         productName: p.displayName,
         formula: p.formula,
-        unit: p.defaultUnit,
+        unit: DEFAULT_UNIT, // ürünün birimi bilinmiyor: her zaman kg, bayi isterse L (KARARLAR 36)
         doseText: picking.keep?.doseText ?? '',
         brand: picking.keep?.brand ?? '',
       });

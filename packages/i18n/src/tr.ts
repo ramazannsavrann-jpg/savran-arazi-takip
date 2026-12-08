@@ -33,26 +33,28 @@ export const tr = {
     shareWhatsApp: 'WhatsApp ile Paylaş',
     shareHint: 'WhatsApp açılır, kişiyi rehberinizden seçersiniz.',
     shareNoWhatsApp: 'WhatsApp açılamadı. Başka bir uygulamayla paylaşabilirsiniz.',
-    shareDone: "WhatsApp açıldı. Plan 'WhatsApp'ta paylaşıldı' olarak kaydedildi.",
-    shareSystemDone: "Paylaşım menüsü açıldı. Plan 'WhatsApp'ta paylaşıldı' olarak kaydedildi.",
+    shareDone: 'WhatsApp açıldı. Kişiyi seçip gönderin.',
+    shareSystemDone: 'Paylaşım menüsü açıldı. Uygulamayı ve kişiyi seçip gönderin.',
     edit: 'Düzenle',
     cancelled: 'İptal Edilenler',
     status: {
       draft: 'Taslak',
       sent: 'Gönderildi',
-      shared: "WhatsApp'ta paylaşıldı",
-      sent_shared: "Gönderildi · WhatsApp'ta paylaşıldı",
+      // Ekranda "WhatsApp'ta paylaşıldı" gösterilmez (KARARLAR 36): paylaşılan plan da "Gönderildi".
+      shared: 'Gönderildi',
+      sent_shared: 'Gönderildi',
       cancelled: 'İptal edildi',
     },
-    version: (n: number) => `Sürüm ${n}`,
+    /** Ekranda "Sürüm N" gösterilmez; güncellenmiş planda yalnız bu yazar (KARARLAR 36). */
+    updated: 'Güncellendi',
     write: 'Gübreleme planı yaz',
     writeHint: 'Sulama sulama gübre ve dekara miktar',
     fieldPlans: 'Gübreleme planları',
     fieldPlansEmpty: 'Bu araziye henüz plan yazılmadı.',
     newTitle: 'Yeni gübreleme planı',
-    editTitle: (n: number) => `Sürüm ${n} hazırlanıyor`,
-    editNewVersion: (sent: number, next: number) =>
-      `Sürüm ${sent} gönderildiği için değiştirilemez. Kaydedince Sürüm ${next} oluşur; eskisi saklanır.`,
+    editTitle: 'Planı düzenle',
+    editNewVersion:
+      'Bu plan gönderildiği için değiştirilemez. Kaydedince güncellenmiş plan oluşur; eskisi saklanır.',
     addStage: 'Sulama ekle',
     removeStage: 'Bu sulamayı sil',
     removeStageConfirm: 'Bu sulama ve içindeki gübreler silinsin mi?',
@@ -77,11 +79,11 @@ export const tr = {
     saved: 'Plan kaydedildi.',
     sendToFarmer: 'Çiftçiye gönder',
     sendHint: "Çiftçi uygulamada Planlarım'da görür",
-    sendAgainHint: 'Bu sürüm zaten gönderildi.',
+    sendAgainHint: 'Bu plan zaten gönderildi.',
     sentDone: 'Plan çiftçiye gönderildi.',
     draftNotice: 'Bu plan henüz çiftçiye gönderilmedi.',
-    draftNewerNotice: (sent: number) => `Bu sürüm henüz gönderilmedi. Çiftçi Sürüm ${sent}'i görüyor.`,
-    lockedNotice: 'Gönderilen plan değiştirilemez. "Düzenle" yeni sürüm açar, eskisi saklanır.',
+    draftNewerNotice: 'Bu değişiklik henüz gönderilmedi. Çiftçi önceki gönderilen planı görüyor.',
+    lockedNotice: 'Gönderilen plan değiştirilemez. "Düzenle" ile güncellenir, eskisi saklanır.',
     cancelPlan: 'Planı iptal et',
     cancelConfirm:
       'Plan iptal edilsin mi? İptal edilen plan silinmez, "İptal Edilenler" bölümünde saklanır. Geri alınamaz.',
@@ -92,13 +94,11 @@ export const tr = {
       by
         ? `Bu plan ${date} tarihinde ${by} tarafından iptal edildi.`
         : `Bu plan ${date} tarihinde iptal edildi.`,
-    versions: 'Sürümler',
-    viewingOld: (n: number) => `Eski sürüm gösteriliyor (Sürüm ${n}).`,
-    showLatest: 'Son sürümü göster',
-    versionLine: (n: number, date: string, time: string, status: string) =>
-      `Sürüm ${n} · ${date} ${time} · ${status}`,
+    versions: 'Geçmiş',
+    viewingOld: (date: string) => `Planın eski hâli gösteriliyor (${date}).`,
+    showLatest: 'Güncel hâlini göster',
+    versionLine: (date: string, time: string, status: string) => `${date} ${time} · ${status}`,
     area: 'Alan',
-    versionLabel: 'Sürüm',
     statusLabel: 'Durum',
     farmer: 'Çiftçi',
     writtenBy: (name: string) => `Yazan: ${name}`,
@@ -130,7 +130,7 @@ export const tr = {
     mine: {
       empty: 'Size gönderilmiş gübreleme planı henüz yok.',
       sentOn: (date: string) => `Gönderildi: ${date}`,
-      updated: (n: number) => `Güncellendi – Sürüm ${n}`,
+      updated: 'Güncellendi',
     },
     errors: {
       plan_empty: 'En az bir gübre ekleyin.',
@@ -389,7 +389,6 @@ export const tr = {
     namePlaceholder: 'ör. Sıvı Kalsiyum Plus',
     formula: 'Formül',
     formulaPlaceholder: 'ör. 13-0-46',
-    unit: 'Birim',
     optional: 'İsteğe bağlı',
     save: 'Kaydet',
     saved: 'Ürün kaydedildi.',
@@ -440,7 +439,7 @@ export const tr = {
   },
   /** WhatsApp ile paylaşılan hazır metin (KAPSAM §7). Toplam miktar yok; yalnız dekar başına. */
   whatsapp: {
-    updated: (versionNo: number) => `GÜNCELLENDİ – Sürüm ${versionNo}`,
+    updated: 'GÜNCELLENDİ',
     greeting: (farmerName: string) => `Merhaba ${farmerName},`,
     intro: (fieldLabel: string) => `${fieldLabel} için gübreleme planlamanız hazırlanmıştır.`,
     introNoField: 'Gübreleme planlamanız hazırlanmıştır.',

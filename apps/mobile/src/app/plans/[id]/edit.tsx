@@ -41,12 +41,11 @@ export default function EditPlan() {
   }
   const latest = plan.versions[0]!;
   const locked = latest.lockedAt !== null;
-  const next = locked ? latest.versionNo + 1 : latest.versionNo;
   return (
     <PlanEditor
       dealerId={membership.dealerId}
       label={plan.farmerName ?? membership.dealerName}
-      title={tr.plan.editTitle(next)}
+      title={tr.plan.editTitle}
       subtitle={[
         plan.fieldName,
         plan.crop,
@@ -54,7 +53,7 @@ export default function EditPlan() {
       ]
         .filter(Boolean)
         .join(' · ')}
-      notice={locked ? tr.plan.editNewVersion(latest.versionNo, next) : undefined}
+      notice={locked ? tr.plan.editNewVersion : undefined}
       planId={plan.id}
       baseVersionNo={latest.versionNo}
       initialStages={toDraftStages(plan)}

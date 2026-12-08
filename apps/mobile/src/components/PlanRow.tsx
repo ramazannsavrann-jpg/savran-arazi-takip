@@ -50,12 +50,14 @@ export function PlanRow({
       <View style={{ flexDirection: 'row', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
         {mode === 'farmer' ? (
           plan.versionNo > 1 ? (
-            <Text style={s.updated}>{tr.plan.mine.updated(plan.versionNo)}</Text>
+            <Text style={s.updated}>{tr.plan.mine.updated}</Text>
           ) : null
         ) : (
           <>
             <StatusPill flags={plan} cancelled={mode === 'cancelled'} />
-            {plan.versionNo > 1 ? <Text style={s.meta}>{tr.plan.version(plan.versionNo)}</Text> : null}
+            {plan.versionNo > 1 && mode !== 'cancelled' ? (
+              <Text style={s.meta}>{tr.plan.updated}</Text>
+            ) : null}
           </>
         )}
       </View>
