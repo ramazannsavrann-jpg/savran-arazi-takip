@@ -96,7 +96,20 @@ export function FieldForm({
             );
           })}
         </View>
-        <TextField label={tr.fields.cropOther} value={crop} onChangeText={setCrop} autoCapitalize="words" />
+        {/* "Diğer ürün" yalnız listede olmayan ürün içindir: hızlı seçimdeki ürün buraya tekrar yazılmaz
+            (Ramazan, 2026-12-08). Buraya yazmak hızlı seçimi kaldırır. */}
+        <TextField
+          label={tr.fields.cropOther}
+          value={
+            CROP_SUGGESTIONS.some(
+              (c) => c.toLocaleLowerCase('tr-TR') === crop.trim().toLocaleLowerCase('tr-TR'),
+            )
+              ? ''
+              : crop
+          }
+          onChangeText={setCrop}
+          autoCapitalize="words"
+        />
       </View>
       <TextField
         label={tr.fields.variety}

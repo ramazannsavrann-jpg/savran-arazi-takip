@@ -22,11 +22,14 @@ export function CatalogList({
   includeInactive = false,
   header,
   reloadKey = 0,
+  selected,
 }: {
   onSelect: (p: Product) => void;
   includeInactive?: boolean;
   header?: ReactElement;
   reloadKey?: number;
+  /** Verilirse çoklu seçim: satırda seçili işareti görünür, dokunmak seçimi değiştirir (plan yazma). */
+  selected?: ReadonlySet<string>;
 }) {
   const [category, setCategory] = useState<ProductCategory | undefined>(undefined);
   const [query, setQuery] = useState('');
@@ -83,7 +86,11 @@ export function CatalogList({
         return (
           <View style={{ gap: 10 }}>
             {showHeading ? <Text style={s.heading}>{tr.catalog.categories[item.category]}</Text> : null}
-            <ProductRow product={item} onPress={() => onSelect(item)} />
+            <ProductRow
+              product={item}
+              onPress={() => onSelect(item)}
+              selected={selected ? selected.has(item.id) : undefined}
+            />
           </View>
         );
       }}
@@ -106,22 +113,44 @@ function Chip({ label, on, onPress }: { label: string; on: boolean; onPress: () 
   );
 }
 
-export function ProductRow({ product, onPress }: { product: Product; onPress?: () => void }) {
-  const meta = [
-    product.formula,
-    product.own ? tr.catalog.own : null,
-    product.isActive ? null : tr.catalog.inactive,
-  ]
+export function ProductRow({
+  product,
+  onPress,
+  selected,
+}: {
+  product: Product;
+  onPress?: () => void;
+  /** undefined: seçim yok; true/false: çoklu seçimde işaret kutusu */
+  selected?: boolean;
+}) {
+  // Formül ekranda yazılmaz (Ramazan, 2026-12-08: "18-18-18" altında yine "18-18-18" gereksiz); aramada kullanılır.
+  const meta = [product.own ? tr.catalog.own : null, product.isActive ? null : tr.catalog.inactive]
     .filter(Boolean)
     .join(' · ');
   return (
     <Pressable
-      accessibilityRole="button"
+      accessibilityRole={selected === undefined ? 'button' : 'checkbox'}
+      accessibilityState={selected === undefined ? undefined : { checked: selected }}
       onPress={onPress}
-      style={({ pressed }) => [s.row, !product.isActive && { opacity: 0.6 }, pressed && { opacity: 0.8 }]}
+      style={({ pressed }) => [
+        s.row,
+        selected && s.rowOn,
+        !product.isActive && { opacity: 0.6 },
+        pressed && { opacity: 0.8 },
+      ]}
     >
-      <Text style={s.name}>{product.displayName}</Text>
-      {meta ? <Text style={s.meta}>{meta}</Text> : null}
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 14 }}>
+        {selected === undefined ? null : (
+          <View style={[s.box, selected && s.boxOn]}>{selected ? <Text style={s.tick}>✓</Text> : null}</View>
+        )}
+        <View style={{ flex: 1, gap: 2 }}>
+          <Text style={s.name}>{product.displayName}</Text>
+          {meta ? <Text style={s.meta}>{meta}</Text> : null}
+          {selected ? (
+            <Text style={[s.meta, { color: colors.blue, fontWeight: '700' }]}>{tr.plan.selected}</Text>
+          ) : null}
+        </View>
+      </View>
     </Pressable>
   );
 }
@@ -150,6 +179,19 @@ const s = StyleSheet.create({
     minHeight: 60,
     justifyContent: 'center',
   },
+  rowOn: { borderColor: colors.blue, borderWidth: 3, backgroundColor: '#EAF4FF' },
+  box: {
+    width: 34,
+    height: 34,
+    borderRadius: 8,
+    borderWidth: sizes.cardBorder,
+    borderColor: colors.navy,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: colors.card,
+  },
+  boxOn: { backgroundColor: colors.blue, borderColor: colors.blue },
+  tick: { fontFamily, fontSize: 22, fontWeight: '800', color: colors.white, lineHeight: 26 },
   name: { fontFamily, fontSize: 19, fontWeight: '700', color: colors.text },
   meta: { fontFamily, fontSize: 16, color: colors.textSecondary },
 });

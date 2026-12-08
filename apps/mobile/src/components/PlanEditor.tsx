@@ -1,35 +1,28 @@
 import { tr } from '@savran/i18n';
 import {
+  addProductsToStage,
   AMOUNT_UNITS,
   DEFAULT_UNIT,
   formatNumberTr,
-  parseDose,
+  fromEditStages,
+  toEditStages,
   validateStages,
   type AmountUnit,
   type DraftStage,
+  type EditItem,
+  type EditStage,
 } from '@savran/shared';
 import { savePlanDraft, type Product } from '@savran/supabase-client';
 import { colors, fontFamily, sizes } from '@savran/theme';
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { CatalogList } from './CatalogList';
 import { FormScreen, Notice, TextField, TextLink } from './form';
 import { StageCard } from './PlanView';
 import { BigButton, TopBand } from './ui';
 import { getSupabase } from '@/lib/supabase';
-
-type Amount = {
-  stage: number;
-  /** null: yeni gübre; sayı: düzenlenen satır */
-  index: number | null;
-  productId: string;
-  productName: string;
-  formula: string | null;
-  unit: AmountUnit;
-  doseText: string;
-  brand: string;
-};
 
 export type PlanEditorProps = {
   dealerId: string;
@@ -47,151 +40,141 @@ export type PlanEditorProps = {
   baseVersionNo?: number;
 };
 
+/** Satır anahtarı (yalnız ekranda; sunucuya gitmez). */
+let keySeq = 0;
+const newKey = () => `i${++keySeq}`;
+
+/** Seçim ekranı: çoklu (sulamaya ekle) ya da tek (bir satırın gübresini değiştir). */
+type Picking = { stage: number; replaceKey?: string };
+
 /**
- * Gübreleme planı yazma/düzenleme: 1. Sulama, 2. Sulama… ; her sulamada "Gübre ekle" → katalogdan seç →
- * dekara miktar + birim (+ isteğe bağlı marka). Toplam miktar hesaplanmaz. "Kaydet" → plan detayı.
+ * Gübreleme planı yazma/düzenleme (Ramazan, 2026-12-08 sadeleştirmesi):
+ * 1. Sulama, 2. Sulama… ; "Gübre ekle" → katalogda birden çok gübre işaretlenir → "N gübreyi ekle" →
+ * her gübrenin yanında dekara miktar kutusu + kg/L. Marka ve gübre değiştirme satırın ayrıntısında.
+ * Toplam miktar hesaplanmaz. "Kaydet" → plan detayı.
  */
 export function PlanEditor(props: PlanEditorProps) {
-  const [stages, setStages] = useState<DraftStage[]>(
-    props.initialStages.length ? props.initialStages : [{ items: [] }],
-  );
+  const [stages, setStages] = useState<EditStage[]>(() => {
+    const initial = toEditStages(props.initialStages, newKey, (d) => formatNumberTr(d, 3));
+    return initial.length ? initial : [{ items: [] }];
+  });
   const [note, setNote] = useState(props.initialNote);
-  const [picking, setPicking] = useState<{ stage: number; keep?: Amount } | null>(null);
-  const [amount, setAmount] = useState<Amount | null>(null);
-  const [doseError, setDoseError] = useState<string | null>(null);
+  const [picking, setPicking] = useState<Picking | null>(null);
+  const [chosen, setChosen] = useState<Map<string, string>>(new Map());
+  const [detail, setDetail] = useState<{ stage: number; key: string } | null>(null);
+  const [invalid, setInvalid] = useState<Set<string>>(new Set());
   const [confirmStage, setConfirmStage] = useState<number | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const insets = useSafeAreaInsets();
 
-  // --- 1) Katalogdan gübre seçimi ---------------------------------------------------------------
+  const updateItem = (stage: number, key: string, patch: Partial<EditItem>) =>
+    setStages((all) =>
+      all.map((st, i) =>
+        i === stage ? { items: st.items.map((it) => (it.key === key ? { ...it, ...patch } : it)) } : st,
+      ),
+    );
+  const removeItem = (stage: number, key: string) =>
+    setStages((all) =>
+      all.map((st, i) => (i === stage ? { items: st.items.filter((it) => it.key !== key) } : st)),
+    );
+
+  // --- 1) Katalogdan seçim ----------------------------------------------------------------------
   if (picking) {
-    const choose = (p: Product) => {
-      setAmount({
-        stage: picking.stage,
-        index: picking.keep?.index ?? null,
-        productId: p.id,
-        productName: p.displayName,
-        formula: p.formula,
-        unit: DEFAULT_UNIT, // ürünün birimi bilinmiyor: her zaman kg, bayi isterse L (KARARLAR 36)
-        doseText: picking.keep?.doseText ?? '',
-        brand: picking.keep?.brand ?? '',
-      });
-      setDoseError(null);
+    const single = picking.replaceKey !== undefined;
+    const close = () => {
       setPicking(null);
+      setChosen(new Map());
+    };
+    const toggle = (p: Product) => {
+      if (single) {
+        updateItem(picking.stage, picking.replaceKey!, { productId: p.id, productName: p.displayName });
+        close();
+        return;
+      }
+      setChosen((m) => {
+        const next = new Map(m);
+        if (next.has(p.id)) next.delete(p.id);
+        else next.set(p.id, p.displayName);
+        return next;
+      });
+    };
+    const addChosen = () => {
+      const products = [...chosen].map(([id, name]) => ({ id, name }));
+      // Ürünün birimi bilinmiyor: her zaman kg gelir, bayi isterse L seçer (KARARLAR 36).
+      setStages((all) => addProductsToStage(all, picking.stage, products, newKey, DEFAULT_UNIT));
+      setError(null);
+      close();
     };
     return (
       <View style={{ flex: 1, backgroundColor: colors.page }}>
-        <TopBand label={props.label} title={tr.plan.pickTitle(picking.stage + 1)} />
-        <CatalogList
-          onSelect={choose}
-          header={<TextLink title={tr.plan.discard} onPress={() => setPicking(null)} align="left" />}
+        <TopBand
+          label={props.label}
+          title={tr.plan.pickTitle(picking.stage + 1)}
+          subtitle={single ? undefined : tr.plan.pickHint}
         />
+        <View style={{ flex: 1 }}>
+          <CatalogList
+            onSelect={toggle}
+            selected={single ? undefined : new Set(chosen.keys())}
+            header={<TextLink title={tr.plan.discard} onPress={close} align="left" />}
+          />
+        </View>
+        {single ? null : (
+          <View style={[s.bottomBar, { paddingBottom: 12 + insets.bottom }]}>
+            <BigButton
+              title={tr.plan.addSelected(chosen.size, picking.stage + 1)}
+              onPress={addChosen}
+              disabled={chosen.size === 0}
+            />
+          </View>
+        )}
       </View>
     );
   }
 
-  // --- 2) Dekara miktar + birim -----------------------------------------------------------------
-  if (amount) {
-    const set = (patch: Partial<Amount>) => setAmount({ ...amount, ...patch });
-    const apply = () => {
-      const dose = parseDose(amount.doseText);
-      if (dose === null) return setDoseError(tr.plan.errors.invalid_dose);
-      const item = {
-        productId: amount.productId,
-        productName: amount.productName,
-        dose,
-        unit: amount.unit,
-        brand: amount.brand.trim() || null,
-      };
-      setStages((all) =>
-        all.map((st, i) => {
-          if (i !== amount.stage) return st;
-          const items = [...st.items];
-          if (amount.index === null) items.push(item);
-          else items[amount.index] = item;
-          return { items };
-        }),
-      );
-      setAmount(null);
-      setError(null);
-    };
-    const remove = () => {
-      setStages((all) =>
-        all.map((st, i) =>
-          i === amount.stage ? { items: st.items.filter((_, j) => j !== amount.index) } : st,
-        ),
-      );
-      setAmount(null);
-    };
+  // --- 2) Satır ayrıntısı: marka, gübreyi değiştir, çıkar ------------------------------------------
+  const detailItem = detail ? stages[detail.stage]?.items.find((it) => it.key === detail.key) : undefined;
+  if (detail && detailItem) {
     return (
-      <FormScreen label={props.label} title={tr.plan.stage(amount.stage + 1)}>
+      <FormScreen label={props.label} title={tr.plan.itemTitle} subtitle={tr.plan.stage(detail.stage + 1)}>
         <View style={s.productBox}>
-          <Text style={s.productName}>{amount.productName}</Text>
-          {amount.formula ? <Text style={s.meta}>{amount.formula}</Text> : null}
+          <Text style={s.productName}>{detailItem.productName}</Text>
         </View>
         <TextLink
           title={tr.plan.changeProduct}
-          onPress={() => {
-            setPicking({ stage: amount.stage, keep: amount });
-            setAmount(null);
-          }}
+          onPress={() => setPicking({ stage: detail.stage, replaceKey: detail.key })}
           align="left"
         />
         <TextField
-          label={tr.plan.dose}
-          placeholder={tr.plan.dosePlaceholder}
-          value={amount.doseText}
-          onChangeText={(t) => {
-            set({ doseText: t });
-            setDoseError(null);
-          }}
-          keyboardType="decimal-pad"
-          inputMode="decimal"
-          autoFocus={amount.index === null}
-          error={doseError}
-          style={{ fontSize: 30, fontWeight: '800' }}
-          onSubmitEditing={apply}
-        />
-        <View style={{ gap: 6 }}>
-          <Text style={s.label}>{tr.plan.unit}</Text>
-          <View style={s.units}>
-            {AMOUNT_UNITS.map((u) => (
-              <Pressable
-                key={u}
-                accessibilityRole="button"
-                accessibilityState={{ selected: amount.unit === u }}
-                accessibilityLabel={`${tr.plan.unit}: ${u}`}
-                onPress={() => set({ unit: u })}
-                style={[s.unit, amount.unit === u && s.unitOn]}
-              >
-                <Text style={[s.unitText, amount.unit === u && { color: colors.white }]}>{u}</Text>
-              </Pressable>
-            ))}
-          </View>
-          <Text style={s.meta}>{tr.plan.perDecare}</Text>
-        </View>
-        <TextField
           label={`${tr.plan.brand} (${tr.plan.optional})`}
-          value={amount.brand}
-          onChangeText={(t) => set({ brand: t })}
+          value={detailItem.brand}
+          onChangeText={(t) => updateItem(detail.stage, detail.key, { brand: t })}
           maxLength={80}
         />
+        <BigButton title={tr.plan.updateItem} onPress={() => setDetail(null)} />
         <BigButton
-          title={amount.index === null ? tr.plan.addToStage(amount.stage + 1) : tr.plan.updateItem}
-          onPress={apply}
+          variant="secondary"
+          title={tr.plan.removeItem}
+          onPress={() => {
+            removeItem(detail.stage, detail.key);
+            setDetail(null);
+          }}
         />
-        {amount.index !== null ? (
-          <BigButton variant="secondary" title={tr.plan.removeItem} onPress={remove} />
-        ) : null}
-        <TextLink title={tr.plan.discard} onPress={() => setAmount(null)} />
       </FormScreen>
     );
   }
 
-  // --- 3) Plan: sulamalar, not, kaydet ----------------------------------------------------------
+  // --- 3) Plan: sulamalar (satırda miktar + birim), not, kaydet ------------------------------------
   const save = async () => {
-    const invalid = validateStages(stages);
-    if (invalid) return setError(tr.plan.errors[invalid]);
+    const { stages: draft, invalidKeys } = fromEditStages(stages);
+    if (invalidKeys.length) {
+      setInvalid(new Set(invalidKeys));
+      return setError(tr.plan.doseMissing);
+    }
+    const bad = validateStages(draft);
+    if (bad) return setError(tr.plan.errors[bad]);
+    setInvalid(new Set());
     setError(null);
     setBusy(true);
     const r = await savePlanDraft(getSupabase(), {
@@ -200,7 +183,7 @@ export function PlanEditor(props: PlanEditorProps) {
       planId: props.planId,
       baseVersionNo: props.baseVersionNo,
       note,
-      stages,
+      stages: draft,
     });
     setBusy(false);
     if (!r.ok) return setError(tr.plan.errors[r.error]);
@@ -214,29 +197,30 @@ export function PlanEditor(props: PlanEditorProps) {
         <StageCard
           key={si}
           stageNo={si + 1}
-          empty={tr.plan.stageEmpty}
-          lines={st.items.map((it, ii) => ({
-            key: `${si}-${ii}`,
-            name: it.productName,
-            meta: it.brand,
-            dose: it.dose,
-            unit: it.unit,
-            onPress: () => {
-              setDoseError(null);
-              setAmount({
-                stage: si,
-                index: ii,
-                productId: it.productId,
-                productName: it.productName,
-                formula: null,
-                unit: it.unit,
-                doseText: formatNumberTr(it.dose, 3),
-                brand: it.brand ?? '',
-              });
-            },
-          }))}
+          empty={st.items.length === 0 ? tr.plan.stageEmpty : undefined}
+          lines={[]}
           footer={
             <>
+              {st.items.map((it) => (
+                <ItemRow
+                  key={it.key}
+                  item={it}
+                  invalid={invalid.has(it.key)}
+                  onDose={(t) => {
+                    updateItem(si, it.key, { doseText: t });
+                    if (invalid.has(it.key)) {
+                      setInvalid((v) => {
+                        const n = new Set(v);
+                        n.delete(it.key);
+                        return n;
+                      });
+                    }
+                  }}
+                  onUnit={(u) => updateItem(si, it.key, { unit: u })}
+                  onDetails={() => setDetail({ stage: si, key: it.key })}
+                  onRemove={() => removeItem(si, it.key)}
+                />
+              ))}
               <BigButton
                 variant="secondary"
                 title={tr.plan.addItem}
@@ -296,6 +280,69 @@ export function PlanEditor(props: PlanEditorProps) {
   );
 }
 
+/** Sulama içindeki bir gübre: adı, dekara miktar kutusu, kg / L, "/dekar"; ayrıntı ve çıkar. */
+function ItemRow({
+  item,
+  invalid,
+  onDose,
+  onUnit,
+  onDetails,
+  onRemove,
+}: {
+  item: EditItem;
+  invalid: boolean;
+  onDose: (t: string) => void;
+  onUnit: (u: AmountUnit) => void;
+  onDetails: () => void;
+  onRemove: () => void;
+}) {
+  return (
+    <View style={[s.item, invalid && s.itemInvalid]}>
+      <View style={{ flexDirection: 'row', alignItems: 'flex-start', gap: 10 }}>
+        <View style={{ flex: 1, gap: 2 }}>
+          <Text style={s.itemName}>{item.productName}</Text>
+          {item.brand.trim() ? <Text style={s.meta}>{item.brand.trim()}</Text> : null}
+        </View>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={`${item.productName}: ${tr.plan.removeShort}`}
+          onPress={onRemove}
+          hitSlop={8}
+          style={s.removeBtn}
+        >
+          <Text style={s.removeText}>{tr.plan.removeShort}</Text>
+        </Pressable>
+      </View>
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+        <TextInput
+          accessibilityLabel={`${item.productName}: ${tr.plan.dose}`}
+          placeholder={tr.plan.dosePlaceholder}
+          placeholderTextColor="#7B8794"
+          value={item.doseText}
+          onChangeText={onDose}
+          keyboardType="decimal-pad"
+          inputMode="decimal"
+          style={[s.dose, invalid && { borderColor: '#B42318' }]}
+        />
+        {AMOUNT_UNITS.map((u) => (
+          <Pressable
+            key={u}
+            accessibilityRole="button"
+            accessibilityState={{ selected: item.unit === u }}
+            accessibilityLabel={`${item.productName}: ${tr.plan.unit} ${u}`}
+            onPress={() => onUnit(u)}
+            style={[s.unit, item.unit === u && s.unitOn]}
+          >
+            <Text style={[s.unitText, item.unit === u && { color: colors.white }]}>{u}</Text>
+          </Pressable>
+        ))}
+        <Text style={s.meta}>{tr.plan.perDecare}</Text>
+      </View>
+      <TextLink title={tr.plan.itemDetails} onPress={onDetails} align="left" />
+    </View>
+  );
+}
+
 const s = StyleSheet.create({
   productBox: {
     backgroundColor: colors.card,
@@ -306,11 +353,41 @@ const s = StyleSheet.create({
     gap: 4,
   },
   productName: { fontFamily, fontSize: 24, fontWeight: '800', color: colors.text },
-  label: { fontFamily, fontSize: 18, fontWeight: '700', color: colors.text },
   meta: { fontFamily, fontSize: 16, color: colors.textSecondary },
-  units: { flexDirection: 'row', gap: 10, flexWrap: 'wrap' },
+  item: {
+    borderWidth: 1,
+    borderColor: '#C9D6E2',
+    borderRadius: sizes.radius,
+    padding: 12,
+    gap: 8,
+    backgroundColor: colors.card,
+  },
+  itemInvalid: { borderColor: '#B42318', borderWidth: 2, backgroundColor: '#FEF3F2' },
+  itemName: { fontFamily, fontSize: 19, fontWeight: '700', color: colors.text },
+  removeBtn: { minHeight: sizes.minTouch, justifyContent: 'center', paddingHorizontal: 6 },
+  removeText: {
+    fontFamily,
+    fontSize: 16,
+    fontWeight: '700',
+    color: '#B42318',
+    textDecorationLine: 'underline',
+  },
+  dose: {
+    flex: 1,
+    minWidth: 90,
+    minHeight: 60,
+    borderWidth: sizes.cardBorder,
+    borderColor: colors.navy,
+    borderRadius: sizes.radius,
+    paddingHorizontal: 14,
+    fontFamily,
+    fontSize: 26,
+    fontWeight: '800',
+    color: colors.text,
+    backgroundColor: colors.card,
+  },
   unit: {
-    minWidth: 72,
+    minWidth: 56,
     minHeight: 56,
     alignItems: 'center',
     justifyContent: 'center',
@@ -320,5 +397,12 @@ const s = StyleSheet.create({
     backgroundColor: colors.card,
   },
   unitOn: { backgroundColor: colors.blue, borderColor: colors.blue },
-  unitText: { fontFamily, fontSize: 22, fontWeight: '800', color: colors.navy },
+  unitText: { fontFamily, fontSize: 20, fontWeight: '800', color: colors.navy },
+  bottomBar: {
+    paddingHorizontal: sizes.screenPadding,
+    paddingTop: 12,
+    backgroundColor: colors.page,
+    borderTopWidth: 1,
+    borderTopColor: '#C9D6E2',
+  },
 });

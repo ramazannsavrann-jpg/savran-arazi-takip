@@ -121,3 +121,76 @@ export function formatTrTimeOfTimestamp(ts: string | null | undefined): string {
   if (!Number.isFinite(ms)) return '';
   return new Date(ms + ISTANBUL_OFFSET_MS).toISOString().slice(11, 16);
 }
+
+/**
+ * Plan yazma ekranı (Ramazan, 2026-12-08): gübreler katalogdan topluca seçilir, dekara miktar her gübrenin
+ * yanına yazılır. Ekranda miktar henüz yazılmamış olabilir; bu yüzden metin olarak tutulur.
+ */
+export type EditItem = {
+  key: string;
+  productId: string;
+  productName: string;
+  doseText: string;
+  unit: AmountUnit;
+  brand: string;
+};
+export type EditStage = { items: EditItem[] };
+
+export function toEditStages(
+  stages: DraftStage[],
+  newKey: () => string,
+  format: (n: number) => string,
+): EditStage[] {
+  return stages.map((s) => ({
+    items: s.items.map((i) => ({
+      key: newKey(),
+      productId: i.productId,
+      productName: i.productName,
+      doseText: format(i.dose),
+      unit: i.unit,
+      brand: i.brand ?? '',
+    })),
+  }));
+}
+
+/** Seçilen ürünleri sulamaya ekler (aynı sulamada zaten olan ürün tekrar eklenmez). Birim her zaman kg (KARARLAR 36). */
+export function addProductsToStage(
+  stages: EditStage[],
+  stageIndex: number,
+  products: { id: string; name: string }[],
+  newKey: () => string,
+  unit: AmountUnit,
+): EditStage[] {
+  return stages.map((s, i) => {
+    if (i !== stageIndex) return s;
+    const have = new Set(s.items.map((it) => it.productId));
+    const added = products
+      .filter((p) => !have.has(p.id))
+      .map((p) => ({ key: newKey(), productId: p.id, productName: p.name, doseText: '', unit, brand: '' }));
+    return { items: [...s.items, ...added] };
+  });
+}
+
+/** Kaydetmeden önce: miktarı boş/geçersiz satırların anahtarları ve sunucuya gidecek plan. */
+export function fromEditStages(stages: EditStage[]): { stages: DraftStage[]; invalidKeys: string[] } {
+  const invalidKeys: string[] = [];
+  const out = stages.map((s) => ({
+    items: s.items.flatMap((it) => {
+      const dose = parseDose(it.doseText);
+      if (dose === null) {
+        invalidKeys.push(it.key);
+        return [];
+      }
+      return [
+        {
+          productId: it.productId,
+          productName: it.productName,
+          dose,
+          unit: it.unit,
+          brand: it.brand.trim() || null,
+        },
+      ];
+    }),
+  }));
+  return { stages: out, invalidKeys };
+}

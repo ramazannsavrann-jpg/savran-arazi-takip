@@ -2,6 +2,10 @@ import { describe, expect, it } from 'vitest';
 import { formatAmountPerDecare } from './format';
 import {
   addDays,
+  addProductsToStage,
+  fromEditStages,
+  toEditStages,
+  type EditStage,
   formatTrTimeOfTimestamp,
   istanbulToday,
   parseDose,
@@ -116,5 +120,65 @@ describe('İstanbul günü ve saati', () => {
     expect(formatTrTimeOfTimestamp('2026-12-07T22:30:00+00:00')).toBe('01:30');
     expect(formatTrTimeOfTimestamp(null)).toBe('');
     expect(formatTrTimeOfTimestamp('bozuk')).toBe('');
+  });
+});
+
+describe('plan yazma ekranı: toplu seçim + satırda miktar', () => {
+  let n = 0;
+  const key = () => `k${++n}`;
+  it('seçilen ürünler kg ile, miktarı boş eklenir; aynı ürün tekrar eklenmez', () => {
+    let st: EditStage[] = [{ items: [] }, { items: [] }];
+    st = addProductsToStage(
+      st,
+      0,
+      [
+        { id: 'a', name: '20-20-20' },
+        { id: 'b', name: 'MAP' },
+      ],
+      key,
+      'kg',
+    );
+    st = addProductsToStage(
+      st,
+      0,
+      [
+        { id: 'a', name: '20-20-20' },
+        { id: 'c', name: 'Bor' },
+      ],
+      key,
+      'kg',
+    );
+    expect(st[0]!.items.map((i) => [i.productId, i.doseText, i.unit])).toEqual([
+      ['a', '', 'kg'],
+      ['b', '', 'kg'],
+      ['c', '', 'kg'],
+    ]);
+    expect(st[1]!.items).toEqual([]);
+  });
+  it('kaydederken miktarı boş/geçersiz satırlar işaretlenir; geçerliler "2,5" okunur', () => {
+    const st: EditStage[] = [
+      {
+        items: [
+          { key: 'x', productId: 'a', productName: 'A', doseText: '2,5', unit: 'kg', brand: ' Yara ' },
+          { key: 'y', productId: 'b', productName: 'B', doseText: '', unit: 'L', brand: '' },
+          { key: 'z', productId: 'c', productName: 'C', doseText: '0', unit: 'kg', brand: '' },
+        ],
+      },
+    ];
+    const r = fromEditStages(st);
+    expect(r.invalidKeys).toEqual(['y', 'z']);
+    expect(r.stages[0]!.items).toEqual([
+      { productId: 'a', productName: 'A', dose: 2.5, unit: 'kg', brand: 'Yara' },
+    ]);
+  });
+  it('düzenlemede kayıtlı plan metne çevrilir', () => {
+    const st = toEditStages(
+      [{ items: [{ productId: 'a', productName: 'A', dose: 2.5, unit: 'L', brand: null }] }],
+      () => 'k',
+      (d) => String(d).replace('.', ','),
+    );
+    expect(st).toEqual([
+      { items: [{ key: 'k', productId: 'a', productName: 'A', doseText: '2,5', unit: 'L', brand: '' }] },
+    ]);
   });
 });

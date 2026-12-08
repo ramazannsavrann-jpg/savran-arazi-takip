@@ -4,6 +4,13 @@ Her oturum sonunda en üste tarihli not ekle: yapılanlar, kalanlar, açık soru
 
 ---
 
+## 2026-12-08 — Ramazan'ın telefon denemesi: düzeltmeler (KARARLAR 52)
+
+- **Çalışanlar (Ramazan'ın telefonunda):** başvuru → onay, harita, yol tarifi (Google Haritalar), WhatsApp ile paylaş.
+- **Düzeltilenler:** plan yazmada toplu gübre seçimi + satırda miktar/birim; katalogda formül satırı kaldırıldı; arazi formunda "Diğer ürün" tekrarı; "Haritada düzelt" telefonun konumuyla açılır, "Bulunduğum yere getir" kaldırıldı; web'de yönetici+bayi sahibinin bayi sekmeleri onaydan sonra kendiliğinden gelir.
+- **Testler:** uçtan uca 37/37 (yeni plan akışı: iki gübre birlikte seçim, boş miktar uyarısı, L birimi; "Diğer ürün" boş kalır), birim testleri (toplu ekleme/miktar okuma).
+- **Sıradaki adım:** Ramazan'ın telefon kontrolleri (push, QR, güncelleme, büyük yazı, iPhone web) → Tasarım.
+
 ## 2026-12-08 — Faz 16 — Müşteri gibi uçtan uca kontrol
 
 - **Yeni test `e2e/musteri.mjs` (KARARLAR 51):** temiz veritabanında 37 adım, 4 cihaz (bayi sahibi telefonu, çalışan telefonu, çiftçi telefonu, yönetici bilgisayarı) + web bayi görünümü. Hepsi geçti. CI'a ayrı iş olarak eklendi ("Müşteri gibi uçtan uca"); hata olursa ekran görüntüleri iş çıktısında.

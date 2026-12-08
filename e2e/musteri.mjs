@@ -238,6 +238,9 @@ try {
       .filter({ visible: true })
       .fill('5,5');
     await emp.getByText('Domates', { exact: true }).filter({ visible: true }).first().click();
+    // Hızlı seçilen ürün "Diğer ürün" kutusuna tekrar yazılmaz (Ramazan, 2026-12-08).
+    if ((await emp.getByLabel('Diğer ürün').filter({ visible: true }).inputValue()) !== '')
+      throw new Error('Diğer ürün kutusu doldu');
     await emp
       .getByRole('button', { name: /Kaydet/ })
       .filter({ visible: true })
@@ -252,65 +255,66 @@ try {
   });
 
   // ------------------------------------------------------------------ 5. Gübreleme planı
-  await step('Arazi → "Gübreleme planı yaz" → 1. Sulama: 20-20-20, 2,5 kg/dekar', emp, async () => {
-    await emp.getByText('Domates Serası').filter({ visible: true }).first().click();
-    await emp.getByText('Gübreleme planı yaz').filter({ visible: true }).first().click();
-    await emp.getByText('Yeni gübreleme planı').filter({ visible: true }).first().waitFor({ timeout: 10000 });
-    await emp.getByRole('button', { name: 'Gübre ekle' }).filter({ visible: true }).first().click();
-    await emp
-      .getByText(/1\. Sulama için gübre seçin/)
-      .filter({ visible: true })
-      .first()
-      .waitFor({ timeout: 10000 });
-    await emp.getByLabel('Gübre ara').filter({ visible: true }).fill('20-20-20');
-    await emp.getByText('20-20-20', { exact: true }).filter({ visible: true }).first().click();
-    await emp
-      .getByLabel(/Dekara miktar/)
-      .filter({ visible: true })
-      .fill('2,5');
-    await emp
-      .getByRole('button', { name: /1\. Sulamaya ekle/ })
-      .filter({ visible: true })
-      .click();
-    await emp
-      .getByText(/2,5 kg/)
-      .filter({ visible: true })
-      .first()
-      .waitFor();
-  });
-  await step('2. Sulama: "şeker" araması → Şeker gübre, 3 kg; not; Kaydet → Taslak', emp, async () => {
-    await emp.getByRole('button', { name: 'Sulama ekle' }).filter({ visible: true }).first().click();
-    await emp.getByRole('button', { name: 'Gübre ekle' }).filter({ visible: true }).last().click();
-    await emp
-      .getByText(/2\. Sulama için gübre seçin/)
-      .filter({ visible: true })
-      .first()
-      .waitFor({ timeout: 10000 });
-    await emp.getByLabel('Gübre ara').filter({ visible: true }).fill('şeker');
-    await emp
-      .getByText(/Şeker gübre/)
-      .filter({ visible: true })
-      .first()
-      .click();
-    await emp
-      .getByLabel(/Dekara miktar/)
-      .filter({ visible: true })
-      .fill('3');
-    await emp
-      .getByRole('button', { name: /2\. Sulamaya ekle/ })
-      .filter({ visible: true })
-      .click();
-    await emp.getByLabel(/^Not/).filter({ visible: true }).fill('Gübrelemeyi sabah erken saatlerde yapınız.');
-    await emp
-      .getByRole('button', { name: /^Kaydet$/ })
-      .filter({ visible: true })
-      .click();
-    await emp
-      .getByText('Bu plan henüz çiftçiye gönderilmedi.')
-      .filter({ visible: true })
-      .first()
-      .waitFor({ timeout: 10000 });
-  });
+  const v = (loc) => loc.filter({ visible: true });
+  await step(
+    'Arazi → "Gübreleme planı yaz" → katalogda 2 gübre birlikte seçilir → miktarlar satırlara yazılır',
+    emp,
+    async () => {
+      await v(emp.getByText('Domates Serası')).first().click();
+      await v(emp.getByText('Gübreleme planı yaz')).first().click();
+      await v(emp.getByText('Yeni gübreleme planı')).first().waitFor({ timeout: 10000 });
+      await v(emp.getByRole('button', { name: 'Gübre ekle' }))
+        .first()
+        .click();
+      await v(emp.getByText(/1\. Sulama için gübre seçin/))
+        .first()
+        .waitFor({ timeout: 10000 });
+      await v(emp.getByLabel('Gübre ara')).fill('20-20-20');
+      await v(emp.getByRole('checkbox', { name: /20-20-20/ }))
+        .first()
+        .click();
+      await v(emp.getByLabel('Gübre ara')).fill('12-61-0');
+      await v(emp.getByRole('checkbox', { name: /MAP/ }))
+        .first()
+        .click();
+      await v(emp.getByRole('button', { name: '2 gübreyi 1. Sulamaya ekle' })).click();
+      await v(emp.getByLabel('20-20-20: Dekara miktar')).fill('2,5');
+      await v(emp.getByLabel(/MAP.*: Dekara miktar/)).fill('1');
+      await v(emp.getByLabel(/MAP.*: Birim L/)).click();
+    },
+  );
+  await step(
+    '2. Sulama: "şeker" → Şeker gübre; miktar boşken Kaydet → kırmızı uyarı; 3 kg; not; Kaydet → Taslak',
+    emp,
+    async () => {
+      await v(emp.getByRole('button', { name: 'Sulama ekle' }))
+        .first()
+        .click();
+      await v(emp.getByRole('button', { name: 'Gübre ekle' }))
+        .last()
+        .click();
+      await v(emp.getByText(/2\. Sulama için gübre seçin/))
+        .first()
+        .waitFor({ timeout: 10000 });
+      await v(emp.getByLabel('Gübre ara')).fill('şeker');
+      await v(emp.getByRole('checkbox', { name: /Şeker gübre/ }))
+        .first()
+        .click();
+      await v(emp.getByRole('button', { name: '1 gübreyi 2. Sulamaya ekle' })).click();
+      await v(emp.getByRole('button', { name: /^Kaydet$/ })).click();
+      await v(emp.getByText(/Kırmızı çerçeveli gübrelerin dekara miktarını yazın/))
+        .first()
+        .waitFor({ timeout: 5000 });
+      await v(emp.getByLabel(/Şeker gübre.*: Dekara miktar/)).fill('3');
+      await v(emp.getByLabel(/^Not/)).fill('Gübrelemeyi sabah erken saatlerde yapınız.');
+      await v(emp.getByRole('button', { name: /^Kaydet$/ })).click();
+      await v(emp.getByText('Bu plan henüz çiftçiye gönderilmedi.')).first().waitFor({ timeout: 10000 });
+      const t = await text(emp);
+      for (const x of ['20-20-20', 'MAP', 'Şeker gübre'])
+        if (!t.includes(x)) throw new Error(`planda yok: ${x}`);
+      if (!/1\s*L/.test(t)) throw new Error('MAP 1 L değil');
+    },
+  );
   await step('Sahibin Planlar ekranında (Bugün) taslak yenilemeden görünür', owner, async () => {
     await owner.goto(`${APP}/dealer/plans`);
     await owner.getByText('Mehmet Yılmaz').filter({ visible: true }).first().waitFor({ timeout: 15000 });
@@ -420,12 +424,7 @@ try {
         .filter({ visible: true })
         .first()
         .waitFor({ timeout: 10000 });
-      await emp.getByText('20-20-20').filter({ visible: true }).first().click();
-      await emp
-        .getByLabel(/Dekara miktar/)
-        .filter({ visible: true })
-        .fill('3');
-      await emp.getByRole('button', { name: 'Değişikliği kaydet' }).filter({ visible: true }).click();
+      await emp.getByLabel('20-20-20: Dekara miktar').filter({ visible: true }).fill('3');
       await emp
         .getByRole('button', { name: /^Kaydet$/ })
         .filter({ visible: true })
