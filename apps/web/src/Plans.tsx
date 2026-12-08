@@ -1,3 +1,4 @@
+import { stageColor } from '@savran/theme';
 import { tr } from '@savran/i18n';
 import {
   addDays,
@@ -216,9 +217,15 @@ export function WebPlanDetail({ planId }: { planId: string }) {
           {tr.plan.cancelledNotice(formatTrDateOfTimestamp(plan.cancelledAt), null)}
         </div>
       ) : null}
+      {plan.stages.length > 1 ? (
+        <div className="multi-stage">{tr.plan.multiStage(plan.stages.length)}</div>
+      ) : null}
       {plan.stages.map((st) => (
         <div className="stage" key={st.id}>
-          <div className="stage-strip">{tr.plan.stage(st.stageNo)}</div>
+          <div className="stage-strip" style={{ background: stageColor(st.stageNo) }}>
+            <span>{tr.plan.stage(st.stageNo)}</span>
+            <small>{tr.plan.perDecareStrip}</small>
+          </div>
           {st.items.map((it) => {
             const a = amountPerDecareParts(it.dose, it.unit);
             return (
@@ -227,10 +234,7 @@ export function WebPlanDetail({ planId }: { planId: string }) {
                   <strong>{it.productName}</strong>
                   {it.brand ? <span className="meta"> · {it.brand}</span> : null}
                 </span>
-                <span className="amount">
-                  {a.main}
-                  <small>{a.suffix}</small>
-                </span>
+                <span className="amount">{a.main}</span>
               </div>
             );
           })}

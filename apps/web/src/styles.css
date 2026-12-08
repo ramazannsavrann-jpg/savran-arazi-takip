@@ -241,6 +241,22 @@ button.link.left {
   font-size: 20px;
   font-weight: 800;
   padding: 12px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.stage-strip small {
+  font-size: 16px;
+  font-weight: 700;
+}
+.multi-stage {
+  background: #c2410c;
+  color: #fff;
+  font-size: 19px;
+  font-weight: 800;
+  padding: 14px 16px;
+  border-radius: 14px;
 }
 .stage-row {
   display: flex;

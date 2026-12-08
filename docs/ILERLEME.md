@@ -13,12 +13,12 @@ Limit dolarsa 07:02'de hatırlatma kurulu (trig_018gAxtoyPcnSvx8YFjf3pv7). Hafta
 İlerleme (sırayla):
 - [ ] 1. Taslaktaki işleri bağla: durum etiketleri, üstte geri, yeni plan seçimi, çiftçi arazileri hatası (yapıldı, test bekliyor)
 - [x] 2. Bayi açılış = Gübreleme Planlaması (`dealer/plans.tsx` + `components/DealerSummary.tsx`), sayılar → `plans/filtered.tsx` (today/sent_today/drafts/author), Çiftçiler'de Uygulamada süzgeci, "Özet" sekmesi kaldırıldı
-- [ ] 3. Soldan açılan menü (bayi)
+- [x] 3. Soldan açılan menü (bayi): `components/DealerMenu.tsx` (+ `Icon.tsx`, logo `assets/logo-sade.png`), alt sekme çubuğu gizli; "Diğer" → "Hesabım"
 - [x] 4. Ziyaret 7 gün (`STALE_VISIT_DAYS=7`, harita renkleri, web) + Ziyaret'te gün seçimi (3/7/15/30 + Başka)
-- [ ] 5. Arazi ekranı: "Araziyi düzenle", "Konumu belirle" tek düğme, "işaretlendi" yazısı yok
-- [ ] 6. Plan ekranı: sulama renkleri, tarih bantta, "dekar başına" şeritte, çok sulama uyarısı (koyu turuncu)
-- [ ] 7. Çiftçi Planlarım: arazi başına en yeni plan, "Eski planlar"
-- [ ] 8. Yazı boyutu (bayi normal + ayar, çiftçi büyük) + tasarım sistemi (ince kartlar, logo)
+- [x] 5. Arazi ekranı: tek bilgi kartı + "Araziyi düzenle", tek "Konumu belirle" (GPS'te açılır, kayıtlı konum gri işaret; `map-html` `saved`), "işaretlendi" yazısı yok
+- [x] 6. Plan ekranı: sulama renkleri (`stageColor`), tarih bantta, "dekar başına" şeritte, çok sulama uyarısı (koyu turuncu) + "Planın sonu"; web bayi plan görünümü de aynı
+- [x] 7. Çiftçi Planlarım: arazi başına en yeni plan (`splitLatestPerField`, birim testli), "Eski planlar (n)" → `plans/old.tsx`
+- [ ] 8. Yazı boyutu (bayi normal + ayar, çiftçi büyük) + tasarım sistemi (ince kartlar, logo) — yazı boyutu YAPILDI (`components/Text.tsx`, `lib/text-size.tsx`, `app/text-size.tsx`, çiftçi Profil'de düğme); kalan: ince kartlar
 - [ ] 9. Web tanıtım sayfası (fotoğrafsız)
 - [ ] 10. Testler (birim, pgTAP, e2e), canlı migration (bayi_ozet), PR → CI → merge, APK
 

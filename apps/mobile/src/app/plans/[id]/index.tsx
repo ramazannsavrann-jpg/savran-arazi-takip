@@ -19,7 +19,7 @@ import { useCallback, useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { Text } from '@/components/Text';
 import { Notice, TextLink } from '@/components/form';
-import { StageCard, statusText } from '@/components/PlanView';
+import { MultiStageAlert, PlanEnd, StageCard, statusText } from '@/components/PlanView';
 import { BigButton, TopBand } from '@/components/ui';
 import { useAuth, useMyDealer } from '@/lib/auth';
 import { useLatest } from '@/lib/latest';
@@ -146,6 +146,7 @@ export default function PlanDetailScreen() {
 
   const status = active ? statusText(shown) : tr.plan.status.cancelled;
   const facts = [
+    { label: tr.plan.date, value: formatTrDateOfTimestamp(shown.createdAt) },
     ...(plan.areaDecare
       ? [{ label: tr.plan.area, value: tr.fields.areaShort(formatNumberTr(plan.areaDecare)) }]
       : []),
@@ -187,6 +188,7 @@ export default function PlanDetailScreen() {
           <Text style={s.updated}>{tr.plan.mine.updated}</Text>
         ) : null}
 
+        <MultiStageAlert count={plan.stages.length} />
         {plan.stages.map((st) => (
           <StageCard
             key={st.id}
@@ -208,6 +210,7 @@ export default function PlanDetailScreen() {
             <Text style={s.body}>{shown.note}</Text>
           </View>
         ) : null}
+        {plan.stages.length > 1 ? <PlanEnd /> : null}
 
         {asDealer && active && isLatest ? (
           <>

@@ -1,6 +1,5 @@
 import { tr } from '@savran/i18n';
 import {
-  formatAccuracy,
   formatNumberTr,
   formatTrDate,
   formatTrDateOfTimestamp,
@@ -13,7 +12,6 @@ import {
   listPlans,
   listSeasons,
   listVisitsForField,
-  setFieldLocation,
   type Field,
   type PlanListItem,
   type Season,
@@ -31,12 +29,12 @@ import { visitAgeText } from '@/components/VisitRow';
 import { useMyDealer } from '@/lib/auth';
 import { openDirections } from '@/lib/directions';
 import { useLiveTables } from '@/lib/live';
-import { captureLocation, POOR_ACCURACY_M } from '@/lib/location';
 import { getSupabase } from '@/lib/supabase';
 
 /**
- * Arazi detayı: Gübreleme planı yaz, son ziyaret, bilgiler, Konumu işaretle, Yol tarifi, Düzenle, planlar,
- * ziyaret geçmişi, Sezonlar. Şimdilik ziyaret = yeni plan yazılması (KARARLAR 37); canlı güncellenir.
+ * Arazi detayı: Gübreleme planı yaz, son ziyaret, tek bilgi kartı (+ "Araziyi düzenle"), Yol tarifi, tek
+ * "Konumu belirle" (harita telefonun konumunda açılır; Ramazan, 2026-12-09), planlar, ziyaret geçmişi, Sezonlar.
+ * Şimdilik ziyaret = yeni plan yazılması (KARARLAR 37); canlı güncellenir.
  */
 export default function FieldDetail() {
   const { id, located } = useLocalSearchParams<{ id: string; located?: string }>();
@@ -45,10 +43,7 @@ export default function FieldDetail() {
   const [seasons, setSeasons] = useState<Season[]>([]);
   const [plans, setPlans] = useState<PlanListItem[]>([]);
   const [visits, setVisits] = useState<Visit[]>([]);
-  const [locating, setLocating] = useState(false);
-  const [message, setMessage] = useState<{ kind: 'error' | 'info'; text: string } | null>(
-    located ? { kind: 'info', text: tr.map.fixSaved } : null,
-  );
+  const message = located ? tr.map.fixSaved : null;
 
   const load = useCallback(() => {
     let alive = true;
@@ -97,26 +92,6 @@ export default function FieldDetail() {
   const hasLocation = field.latitude !== null && field.longitude !== null;
   const age = visitAge(visits[0]?.visitedAt);
 
-  const mark = async () => {
-    setMessage(null);
-    setLocating(true);
-    const pos = await captureLocation();
-    if (!pos.ok) {
-      setLocating(false);
-      return setMessage({ kind: 'error', text: tr.fields.locationErrors[pos.error] });
-    }
-    const r = await setFieldLocation(getSupabase(), field.id, pos.latitude, pos.longitude, pos.accuracy);
-    setLocating(false);
-    if (!r.ok) return setMessage({ kind: 'error', text: tr.fields.errors[r.error] });
-    setField(r.field);
-    const acc = formatAccuracy(pos.accuracy);
-    setMessage(
-      pos.accuracy !== null && pos.accuracy > POOR_ACCURACY_M
-        ? { kind: 'error', text: tr.fields.poorAccuracy(acc) }
-        : { kind: 'info', text: tr.fields.locationSaved(acc) },
-    );
-  };
-
   const meta = [
     field.crop,
     field.variety,
@@ -134,7 +109,7 @@ export default function FieldDetail() {
         subtitle={meta || undefined}
       />
       <ScrollView contentContainerStyle={{ padding: sizes.screenPadding, gap: 16, paddingBottom: 48 }}>
-        {message ? <Notice kind={message.kind}>{message.text}</Notice> : null}
+        {message ? <Notice kind="info">{message}</Notice> : null}
 
         <BigButton
           title={tr.plan.write}
@@ -149,17 +124,25 @@ export default function FieldDetail() {
         </View>
 
         <View style={s.card}>
-          <Text style={s.heading}>{tr.fields.location}</Text>
-          {hasLocation ? (
-            <Text style={s.meta}>
-              {tr.fields.locationSetOn(
-                formatTrDateOfTimestamp(field.locationSetAt),
-                formatAccuracy(field.accuracyM),
-              )}
-            </Text>
-          ) : (
-            <Text style={s.meta}>{tr.fields.noLocation}</Text>
-          )}
+          <Text style={s.heading}>{tr.fields.info}</Text>
+          <InfoLine label={tr.fields.crop} value={field.crop} />
+          <InfoLine label={tr.fields.variety} value={field.variety} />
+          <InfoLine
+            label={tr.fields.area}
+            value={field.areaDecare ? formatNumberTr(field.areaDecare) : null}
+          />
+          <InfoLine
+            label={tr.fields.plantedOn}
+            value={field.plantedOn ? formatTrDate(field.plantedOn) : null}
+          />
+          <InfoLine label={tr.fields.location} value={hasLocation ? tr.fields.locationSet : null} />
+          {!hasLocation ? <Text style={s.meta}>{tr.fields.noLocation}</Text> : null}
+          {field.notes ? <Text style={s.meta}>{field.notes}</Text> : null}
+          <BigButton
+            variant="secondary"
+            title={tr.fields.editTitle}
+            onPress={() => router.push({ pathname: '/fields/[id]/edit', params: { id: field.id } })}
+          />
         </View>
         {hasLocation ? (
           <BigButton
@@ -168,34 +151,10 @@ export default function FieldDetail() {
           />
         ) : null}
         <BigButton
-          variant="secondary"
-          title={tr.map.fixButton}
-          onPress={() => router.push({ pathname: '/fields/[id]/locate', params: { id: field.id } })}
-        />
-        <BigButton
           variant={hasLocation ? 'secondary' : 'primary'}
-          title={
-            locating ? tr.fields.locating : hasLocation ? tr.fields.remarkLocation : tr.fields.markLocation
-          }
-          hint={hasLocation ? undefined : tr.fields.markHint}
-          onPress={mark}
-          busy={locating}
-        />
-
-        {field.plantedOn || field.notes ? (
-          <View style={s.card}>
-            {field.plantedOn ? (
-              <Text style={s.meta}>
-                {tr.fields.plantedOn}: {formatTrDate(field.plantedOn)}
-              </Text>
-            ) : null}
-            {field.notes ? <Text style={s.meta}>{field.notes}</Text> : null}
-          </View>
-        ) : null}
-        <BigButton
-          variant="secondary"
-          title={tr.fields.edit}
-          onPress={() => router.push({ pathname: '/fields/[id]/edit', params: { id: field.id } })}
+          title={tr.fields.setLocation}
+          hint={tr.fields.setLocationHint}
+          onPress={() => router.push({ pathname: '/fields/[id]/locate', params: { id: field.id } })}
         />
 
         <Text style={s.section}>{tr.plan.fieldPlans}</Text>
@@ -251,11 +210,20 @@ export default function FieldDetail() {
   );
 }
 
+function InfoLine({ label, value }: { label: string; value: string | null | undefined }) {
+  if (!value) return null;
+  return (
+    <Text style={s.meta}>
+      {label}: <Text style={s.value}>{value}</Text>
+    </Text>
+  );
+}
+
 const s = StyleSheet.create({
   card: {
     backgroundColor: colors.card,
-    borderWidth: sizes.cardBorder,
-    borderColor: colors.navy,
+    borderWidth: 1,
+    borderColor: colors.line,
     borderRadius: sizes.radius,
     padding: 16,
     gap: 6,
@@ -263,5 +231,6 @@ const s = StyleSheet.create({
   heading: { fontFamily, fontSize: 19, fontWeight: '700', color: colors.text },
   section: { fontFamily, fontSize: 22, fontWeight: '800', color: colors.text, marginTop: 8 },
   meta: { fontFamily, fontSize: 17, color: colors.textSecondary, lineHeight: 24 },
+  value: { fontFamily, fontWeight: '700', color: colors.text },
   age: { fontFamily, fontSize: 20, fontWeight: '800', color: colors.text },
 });

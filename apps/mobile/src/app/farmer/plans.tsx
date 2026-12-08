@@ -8,7 +8,8 @@ import { Body, BigButton, TopBand } from '@/components/ui';
 import { useMyDealers } from '@/lib/dealers';
 
 /**
- * Çiftçi → Planlarım: bayilerinin gönderdiği planlar (yalnız görüntüleme); iptaller ayrı bağlantıda.
+ * Çiftçi → Planlarım: her arazinin en yeni planı (yalnız görüntüleme); aynı arazinin eski planları
+ * "Eski planlar"da, iptaller "İptal Edilenler"de (Ramazan, 2026-12-09).
  * Hiç bayisi yoksa en üstte büyük "Bayi kodunu gir".
  */
 export default function MyPlans() {
@@ -29,7 +30,14 @@ export default function MyPlans() {
       ) : (
         <PlanList
           mode="farmer"
-          footer={<TextLink title={tr.plan.cancelled} onPress={() => router.push('/plans/cancelled')} />}
+          footer={(older) => (
+            <View style={{ gap: 4, marginTop: 8 }}>
+              {older > 0 ? (
+                <TextLink title={tr.plan.mine.older(older)} onPress={() => router.push('/plans/old')} />
+              ) : null}
+              <TextLink title={tr.plan.cancelled} onPress={() => router.push('/plans/cancelled')} />
+            </View>
+          )}
         />
       )}
     </View>
