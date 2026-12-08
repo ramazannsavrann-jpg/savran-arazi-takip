@@ -4,6 +4,24 @@ Her oturum sonunda en üste tarihli not ekle: yapılanlar, kalanlar, açık soru
 
 ---
 
+## Toplu düzeltme listesi 2 — çalışma notu (başlangıç: 2026-12-09 02:35, Ramazan "başla" dedi)
+
+Devralan oturum/hesap buradan devam eder. Dal: `claude/toplu-duzeltme-2-1796760328`, taslak PR #29. Liste: YOL_HARITASI "Toplu düzeltme listesi 2" (madde bitince [x]).
+Ramazan kararları: bayide soldan açılan menü (☰ + "Menü" yazısı), çiftçide alttaki 3 sekme kalır; bayi açılış ekranı = Gübreleme Planlaması (ayrı "Özet" sekmesi yok); bayi yazıları bir kademe küçük + "Yazı boyutu" ile büyütülebilir, çiftçi tarafı büyük; fotoğraf yok; uyarı koyu turuncu.
+Limit dolarsa 07:02'de hatırlatma kurulu (trig_018gAxtoyPcnSvx8YFjf3pv7). Haftalık limit dolarsa Ramazan başka hesaptan devam eder.
+
+İlerleme (sırayla):
+- [ ] 1. Taslaktaki işleri bağla: durum etiketleri, üstte geri, yeni plan seçimi, çiftçi arazileri hatası (yapıldı, test bekliyor)
+- [ ] 2. Bayi açılış = Gübreleme Planlaması (sayılar + bugünkü planlar + çalışanlar), sayılar tıklanır listeler
+- [ ] 3. Soldan açılan menü (bayi)
+- [ ] 4. Ziyaret 7 gün + bayinin seçtiği gün
+- [ ] 5. Arazi ekranı: "Araziyi düzenle", "Konumu belirle" tek düğme, "işaretlendi" yazısı yok
+- [ ] 6. Plan ekranı: sulama renkleri, tarih bantta, "dekar başına" şeritte, çok sulama uyarısı (koyu turuncu)
+- [ ] 7. Çiftçi Planlarım: arazi başına en yeni plan, "Eski planlar"
+- [ ] 8. Yazı boyutu (bayi normal + ayar, çiftçi büyük) + tasarım sistemi (ince kartlar, logo)
+- [ ] 9. Web tanıtım sayfası (fotoğrafsız)
+- [ ] 10. Testler (birim, pgTAP, e2e), canlı migration (bayi_ozet), PR → CI → merge, APK
+
 ## 2026-12-08 — Ramazan'ın telefon denemesi: düzeltmeler (KARARLAR 52)
 
 - **Çalışanlar (Ramazan'ın telefonunda):** başvuru → onay, harita, yol tarifi (Google Haritalar), WhatsApp ile paylaş.
