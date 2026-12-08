@@ -4,6 +4,14 @@ Her oturum sonunda en üste tarihli not ekle: yapılanlar, kalanlar, açık soru
 
 ---
 
+## 2026-12-08 — Faz 13 — Bayinin özel mesajı tamamlandı
+
+- **Faz 12 birleştirildi** (PR #15).
+- **Veritabanı (migration `20261208091053_bayi_mesaji`, canlıya uygulandı; yerel = canlı md5):** `send_dealer_message` (aktif bayi üyesi; 1–300 karakter; bağlı her çiftçi hesabına bildirim; 24 saatte en fazla 5).
+- **Mobil:** Bayi çiftçi detayında "Mesaj gönder" (kalan karakter sayacı; bağlı değilse açıklama). Çiftçi Profil → "Bayi mesajları" (canlı, açınca okundu); mesaj bildirimine dokununca bu liste açılır.
+- **Testler:** pgTAP 461 (yeni 15, 14 test), entegrasyon 76, birim 221; tarayıcıda 5 adım (iki cihaz, canlı).
+- **Sıradaki adım:** **Faz 14 — Web ve yönetici paneli** (web tasarımı en sona — KARARLAR 31).
+
 ## 2026-12-08 — Faz 12 — Harita ve rota tamamlandı
 
 - **Faz 11 birleştirildi** (PR #14). **Ramazan kararı:** Expo/Firebase bağlantısı (push'un gerçek telefona gelmesi) Faz 15'te telefona kurulumla birlikte yapılacak.

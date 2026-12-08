@@ -11,3 +11,4 @@ export * from './whatsapp';
 export * from './visit';
 export * from './link';
 export * from './map';
+export * from './message';
