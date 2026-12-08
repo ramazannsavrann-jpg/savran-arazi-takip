@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { scan } from './check-secrets.mjs';
 import { findForbidden } from './check-terms.mjs';
+import { BASE, FALLBACK } from './build-app-web.mjs';
 
 const reader = (map) => (f) => map[f];
 
@@ -27,5 +28,12 @@ describe('check-terms', () => {
   });
   it('Gübreleme Planlaması serbest', () => {
     expect(findForbidden(['a.ts'], reader({ 'a.ts': "const t = 'Gübreleme Planlaması'" }))).toHaveLength(0);
+  });
+});
+
+describe('build-app-web', () => {
+  it('uygulama /uygulama altında, yedek sayfa klasör içi 404.html', () => {
+    expect(BASE).toBe('/uygulama');
+    expect(FALLBACK).toBe('404.html');
   });
 });

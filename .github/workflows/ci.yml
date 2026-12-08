@@ -31,11 +31,8 @@ jobs:
       - run: npm run format:check
       - run: npm run typecheck
       - run: npm test
-      - name: Web derleme
+      - name: Web derleme (site + /uygulama — mobil uygulamanın web sürümü)
         run: npm run build --workspace @savran/web
-      - name: Mobil web çıktısı (derleme kontrolü)
-        working-directory: apps/mobile
-        run: npx expo export --platform web
 
   database:
     name: Veritabanı (migration + pgTAP)

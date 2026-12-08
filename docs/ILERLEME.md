@@ -4,6 +4,13 @@ Her oturum sonunda en üste tarihli not ekle: yapılanlar, kalanlar, açık soru
 
 ---
 
+## 2026-12-08 — APK (EAS) + Firebase push + iPhone için web sürümü
+
+- **Expo/EAS:** Ramazan'ın Expo hesabı (`rmznsvrn`), proje `@rmznsvrn/savran-arazi-takip` (projectId app.json'da). `eas.json`: `preview` = APK (müşterilere dosya), `production` = AAB (Play, sonra). İmza anahtarı Expo'da (EAS yönetir). Supabase adresi + publishable anahtar EAS ortam değişkeni. Expo erişim anahtarı Default ortamda (proxy), repoda yok.
+- **Firebase (push):** proje `savran-arazi-takip-d00b3`; `google-services.json` EAS dosya değişkeni `GOOGLE_SERVICES_JSON` → `app.config.js` (repoya girmez; gizli anahtar taraması Google anahtarını engelliyor). FCM V1 servis hesabı anahtarını Ramazan Expo'ya yükledi (doğrulandı, Claude görmedi).
+- **iPhone testi (KARARLAR 45):** uygulamanın web sürümü `arazi.aisaasavran.com/uygulama` (site derlemesine eklendi; CI'daki ayrı "Mobil web çıktısı" adımı web derlemesine katıldı). Tarayıcıda iPhone 13 görünümünde 5 adım geçti (giriş, Planlar, Çiftçiler, yenileme, ana site). **iPhone uygulaması unutulmayacak** → YOL_HARITASI Faz 16.
+- **Açık:** APK derlemesi Expo kuyruğunda; bitince dosya Ramazan'a gönderilecek ve gerçek telefonda push denenecek.
+
 ## 2026-12-08 — Yönetici paneli: Çiftçiler + dağıtım kararı (APK)
 
 - **Ramazan isteği:** Yönetici panelinde bayiler ve çiftçiler görünsün → **Çiftçiler** sekmesi (bayi seçimi, ad/telefon araması, bayi, arazi sayısı, uygulamaya bağlı mı); Bayiler kartında çiftçi sayısı + "Çiftçilerini gör". Yalnız okuma; planlar ve ziyaretler yöneticiye kapalı (KARARLAR 43).
