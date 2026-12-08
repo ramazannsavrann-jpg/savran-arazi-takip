@@ -1,5 +1,4 @@
 import { tr } from '@savran/i18n';
-import { AMOUNT_UNITS, type AmountUnit } from '@savran/shared';
 import { PRODUCT_CATEGORIES, type ProductCategory, type ProductInput } from '@savran/supabase-client';
 import { colors, fontFamily, sizes } from '@savran/theme';
 import { useState } from 'react';
@@ -7,7 +6,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { Notice, TextField } from './form';
 import { BigButton } from './ui';
 
-/** Bayi ürünü formu: kategori, ad, formül (isteğe bağlı), birim. */
+/** Bayi ürünü formu: kategori, ad, formül (isteğe bağlı). Birim sorulmaz (planda kg / L seçilir). */
 export function ProductForm({
   initial,
   onSave,
@@ -18,7 +17,7 @@ export function ProductForm({
   const [category, setCategory] = useState<ProductCategory>(initial?.category ?? 'other');
   const [displayName, setName] = useState(initial?.displayName ?? '');
   const [formula, setFormula] = useState(initial?.formula ?? '');
-  const [unit, setUnit] = useState<AmountUnit>(initial?.defaultUnit ?? 'kg');
+  const unit = initial?.defaultUnit ?? 'kg';
   const [nameError, setNameError] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -56,12 +55,6 @@ export function ProductForm({
         value={formula}
         onChangeText={setFormula}
         autoCapitalize="none"
-      />
-      <Options
-        label={tr.catalog.unit}
-        options={AMOUNT_UNITS.map((u) => ({ value: u, label: u }))}
-        value={unit}
-        onChange={setUnit}
       />
       <BigButton title={tr.catalog.save} onPress={save} busy={busy} />
     </View>

@@ -130,7 +130,7 @@ export function DealerPlans({ dealerId }: { dealerId: string }) {
           {p.authorName ? <span className="meta">{tr.plan.writtenBy(p.authorName)}</span> : null}
           <span className="meta">
             {tr.plan.status[planStatus(p)]}
-            {p.versionNo > 1 ? ` · ${tr.plan.version(p.versionNo)}` : ''}
+            {p.versionNo > 1 ? ` · ${tr.plan.updated}` : ''}
           </span>
         </button>
       ))}
@@ -197,7 +197,7 @@ function WebPlanDetail({ planId, onBack }: { planId: string; onBack: () => void 
           .join(' · ')}
       </p>
       <p className="meta">
-        {tr.plan.version(v.versionNo)} ·{' '}
+        {v.versionNo > 1 ? `${tr.plan.updated} · ` : ''}
         {plan.status === 'cancelled' ? tr.plan.status.cancelled : tr.plan.status[planStatus(v)]}
       </p>
       {plan.stages.map((st) => (

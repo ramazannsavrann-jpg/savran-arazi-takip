@@ -45,7 +45,7 @@ describe('WhatsApp metni', () => {
     `);
   });
 
-  it('güncellenmiş sürüm başta "GÜNCELLENDİ – Sürüm 2"; not ve ürün/alan yoksa satır yok', () => {
+  it('güncellenmiş plan başta yalnız "GÜNCELLENDİ" (sürüm numarası yok); not ve ürün/alan yoksa satır yok', () => {
     expect(
       build({
         ...base,
@@ -55,18 +55,18 @@ describe('WhatsApp metni', () => {
         areaDecare: null,
         stages: [
           { stageNo: 2, items: [{ productName: 'Bor', dose: 0.25, unit: 'L' }] },
-          { stageNo: 1, items: [{ productName: 'MAP  12-61-0', dose: 1250, unit: 'g' }] },
+          { stageNo: 1, items: [{ productName: 'MAP  12-61-0', dose: 1250, unit: 'kg' }] },
         ],
       }),
     ).toMatchInlineSnapshot(`
-      "GÜNCELLENDİ – Sürüm 2
+      "GÜNCELLENDİ
 
       Merhaba Ahmet Yılmaz,
 
       Domates Serası için gübreleme planlamanız hazırlanmıştır.
 
       1. Sulama
-      - MAP 12-61-0: 1.250 g/dekar
+      - MAP 12-61-0: 1.250 kg/dekar
 
       2. Sulama
       - Bor: 0,25 L/dekar

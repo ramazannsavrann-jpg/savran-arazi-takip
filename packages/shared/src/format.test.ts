@@ -39,9 +39,8 @@ describe('formatAmountPerDecare (yalnız dekara miktar)', () => {
     [2, 'kg', '2 kg/dekar'],
     [2.5, 'kg', '2,5 kg/dekar'],
     [3, 'kg', '3 kg/dekar'],
-    [500, 'g', '500 g/dekar'],
     [1.5, 'L', '1,5 L/dekar'],
-    [250, 'ml', '250 ml/dekar'],
+    [0.25, 'L', '0,25 L/dekar'],
   ] as const)('%s %s → %s', (amount, unit, expected) => {
     expect(formatAmountPerDecare(amount, unit)).toBe(expected);
   });

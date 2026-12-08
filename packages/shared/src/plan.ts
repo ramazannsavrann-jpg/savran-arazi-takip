@@ -58,7 +58,7 @@ export type VersionFlags = {
   whatsappSharedAt: string | null;
 };
 
-/** Sürümün durumu: taslak → gönderildi ve/veya WhatsApp'ta paylaşıldı. */
+/** Sürümün durumu: taslak → gönderildi ve/veya WhatsApp'ta paylaşıldı (ekranda ikisi de "Gönderildi"). */
 export type PlanStatus = 'draft' | 'sent' | 'shared' | 'sent_shared';
 
 export function planStatus(v: VersionFlags): PlanStatus {

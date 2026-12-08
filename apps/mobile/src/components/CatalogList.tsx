@@ -109,7 +109,6 @@ function Chip({ label, on, onPress }: { label: string; on: boolean; onPress: () 
 export function ProductRow({ product, onPress }: { product: Product; onPress?: () => void }) {
   const meta = [
     product.formula,
-    product.defaultUnit,
     product.own ? tr.catalog.own : null,
     product.isActive ? null : tr.catalog.inactive,
   ]

@@ -3,11 +3,12 @@ import { formatAmountPerDecare, formatNumberTr, type AmountUnit } from './format
 /**
  * WhatsApp ile paylaşılan hazır metin (KAPSAM §7, KARARLAR varsayılanları).
  * Kurallar: yalnız dekar başına miktar ("2,5 kg/dekar"); toplam ve çuval YOK.
- * Güncellenmiş sürümde (Sürüm 2+) en başta "GÜNCELLENDİ – Sürüm N".
+ * Güncellenmiş planda (ikinci ve sonraki hâller) en başta yalnız "GÜNCELLENDİ" (KARARLAR 36).
  * Metin kalıpları @savran/i18n `tr.whatsapp` içindedir; burada yalnız birleştirilir.
  */
 export type WhatsAppTexts = {
-  updated: (versionNo: number) => string;
+  /** Güncellenmiş planda en baştaki başlık ("GÜNCELLENDİ"; sürüm numarası yazılmaz). */
+  updated: string;
   greeting: (farmerName: string) => string;
   intro: (fieldLabel: string) => string;
   introNoField: string;
@@ -35,7 +36,7 @@ export function buildWhatsAppText(
   stageTitle: (n: number) => string,
 ): string {
   const blocks: string[] = [];
-  if (plan.versionNo > 1) blocks.push(t.updated(plan.versionNo));
+  if (plan.versionNo > 1) blocks.push(t.updated);
 
   const farmer = clean(plan.farmerName);
   const field = clean(plan.fieldName);

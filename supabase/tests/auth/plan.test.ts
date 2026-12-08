@@ -277,7 +277,7 @@ describe('Gübreleme planlaması', () => {
     expect(farmerView!.versions.map((v) => v.versionNo)).toEqual([2, 1]);
   });
 
-  it('WhatsApp ile Paylaş: kayıt "WhatsApp\'ta paylaşıldı" yapar; metin Sürüm 2 için GÜNCELLENDİ ile başlar', async () => {
+  it('WhatsApp ile Paylaş: kayıt "WhatsApp\'ta paylaşıldı" yapar; güncellenmiş planın metni GÜNCELLENDİ ile başlar', async () => {
     const d = (await getPlanDetail(employee.client, planId))!;
     expect(
       await recordWhatsAppShare(B.client, { dealerId: A.dealerId, planId, versionId: d.version.id }),
@@ -306,7 +306,8 @@ describe('Gübreleme planlaması', () => {
       tr.whatsapp,
       tr.plan.stage,
     );
-    expect(text.startsWith('GÜNCELLENDİ – Sürüm 2\n\nMerhaba ')).toBe(true);
+    expect(text.startsWith('GÜNCELLENDİ\n\nMerhaba ')).toBe(true);
+    expect(text).not.toContain('Sürüm');
     expect(text).toContain('3. Sulama');
     expect(text).toMatch(/kg\/dekar|L\/dekar/);
     expect(text).not.toMatch(/toplam|çuval/i);

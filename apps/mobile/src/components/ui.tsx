@@ -14,7 +14,7 @@ export function TopBand({
   label?: string;
   title: string;
   subtitle?: string;
-  /** Bant altında 3 sütun bilgi (ör. Alan / Sürüm / Durum), solda açık mavi çizgi. */
+  /** Bant altında 3 sütun bilgi (ör. Alan / Durum), solda açık mavi çizgi. */
   facts?: { label: string; value: string }[];
 }) {
   const insets = useSafeAreaInsets();

@@ -148,7 +148,6 @@ export default function PlanDetailScreen() {
     ...(plan.areaDecare
       ? [{ label: tr.plan.area, value: tr.fields.areaShort(formatNumberTr(plan.areaDecare)) }]
       : []),
-    { label: tr.plan.versionLabel, value: String(shown.versionNo) },
     ...(asDealer ? [{ label: tr.plan.statusLabel, value: status }] : []),
   ];
 
@@ -169,17 +168,19 @@ export default function PlanDetailScreen() {
         ) : null}
         {!isLatest ? (
           <View style={{ gap: 4 }}>
-            <Notice kind="info">{tr.plan.viewingOld(shown.versionNo)}</Notice>
+            <Notice kind="info">
+              {tr.plan.viewingOld(
+                `${formatTrDateOfTimestamp(shown.lockedAt ?? shown.createdAt)} ${formatTrTimeOfTimestamp(shown.lockedAt ?? shown.createdAt)}`,
+              )}
+            </Notice>
             <TextLink title={tr.plan.showLatest} onPress={() => openVersion(null)} align="left" />
           </View>
         ) : null}
         {asDealer && active && isLatest && !shown.lockedAt ? (
-          <Notice kind="info">
-            {lastSent ? tr.plan.draftNewerNotice(lastSent.versionNo) : tr.plan.draftNotice}
-          </Notice>
+          <Notice kind="info">{lastSent ? tr.plan.draftNewerNotice : tr.plan.draftNotice}</Notice>
         ) : null}
         {!asDealer && shown.versionNo > 1 && isLatest ? (
-          <Text style={s.updated}>{tr.plan.mine.updated(shown.versionNo)}</Text>
+          <Text style={s.updated}>{tr.plan.mine.updated}</Text>
         ) : null}
 
         {plan.stages.map((st) => (
@@ -258,7 +259,6 @@ export default function PlanDetailScreen() {
               >
                 <Text style={[s.body, ver.id === shown.id && { fontWeight: '800' }]}>
                   {tr.plan.versionLine(
-                    ver.versionNo,
                     formatTrDateOfTimestamp(ver.lockedAt ?? ver.createdAt),
                     formatTrTimeOfTimestamp(ver.lockedAt ?? ver.createdAt),
                     asDealer ? tr.plan.status[planStatus(ver)] : tr.plan.status.sent,

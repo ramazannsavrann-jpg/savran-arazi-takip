@@ -4,8 +4,9 @@
  * Hermes'in Intl desteği cihaza göre değiştiği için biçimlendirme elle yapılır.
  */
 
-/** Dekar başına miktar birimleri (öneri seti; KARARLAR.md açık soru 1). */
-export const AMOUNT_UNITS = ['kg', 'g', 'L', 'ml'] as const;
+/** Dekar başına miktar birimleri: yalnız kg ve L (KARARLAR 36). Yeni kalemde varsayılan kg. */
+export const AMOUNT_UNITS = ['kg', 'L'] as const;
+export const DEFAULT_UNIT: AmountUnit = 'kg';
 export type AmountUnit = (typeof AMOUNT_UNITS)[number];
 
 export function isAmountUnit(value: string): value is AmountUnit {

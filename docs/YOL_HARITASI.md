@@ -47,9 +47,9 @@ Fazlar sırayla yapılır. Her faz: plan → onay → branch → kod + test → 
 - [x] Paylaşım kaydı, "GÜNCELLENDİ" başlığı, metin snapshot testleri
 
 ## Toplu düzeltme listesi (Ramazan, 2026-12-08 — Faz 9'dan sonra birlikte yapılacak)
-- [ ] Birimler yalnız **kg** ve **L**; g ve ml kaldırılır (veritabanı kısıtı + arayüz). Yeni kalemde birim her zaman **kg** gelir (katalogdaki varsayılan birim kullanılmaz — ürünlerin birimi bilinmiyor); bayi isterse L seçer.
-- [ ] Ekranlarda **"WhatsApp'ta paylaşıldı"** durumu gösterilmez (liste, detay, durum etiketi). Paylaşım kaydı arka planda kalır.
-- [ ] Ekranlarda **"Sürüm 1 / Sürüm 2"** gösterilmez; güncellenmiş planda yalnız **"Güncellendi"** yazar (bayi ve çiftçi ekranları, sürüm listesi). WhatsApp metninin başı da yalnız **"GÜNCELLENDİ"** olur.
+- [x] Birimler yalnız **kg** ve **L**; g ve ml kaldırılır (veritabanı kısıtı + arayüz). Yeni kalemde birim her zaman **kg** gelir (katalogdaki varsayılan birim kullanılmaz — ürünlerin birimi bilinmiyor); bayi isterse L seçer.
+- [x] Ekranlarda **"WhatsApp'ta paylaşıldı"** durumu gösterilmez (liste, detay, durum etiketi). Paylaşım kaydı arka planda kalır.
+- [x] Ekranlarda **"Sürüm 1 / Sürüm 2"** gösterilmez; güncellenmiş planda yalnız **"Güncellendi"** yazar (bayi ve çiftçi ekranları, sürüm listesi). WhatsApp metninin başı da yalnız **"GÜNCELLENDİ"** olur.
 - [x] WhatsApp Business ile ayrı test gerekmez (bayi "WhatsApp ile Paylaş" der, rehberindeki kişiye atar).
 
 ## Faz 9 — Ziyaret takibi

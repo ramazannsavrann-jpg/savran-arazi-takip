@@ -4,6 +4,16 @@ Her oturum sonunda en üste tarihli not ekle: yapılanlar, kalanlar, açık soru
 
 ---
 
+## 2026-12-08 — Toplu düzeltmeler (Ramazan'ın listesi)
+
+- **Faz 9 birleştirildi** (PR #11).
+- **Birimler yalnız kg ve L:** veritabanı kısıtları + `save_plan_draft` (migration `birim_kg_l`), uygulamada birim seçeneği kg / L; yeni gübrede **her zaman kg** seçili (katalog birimi kullanılmaz; ürün formunda ve katalog satırında birim kaldırıldı).
+- **"WhatsApp'ta paylaşıldı" ekranda yok:** paylaşılan plan da "Gönderildi" görünür; paylaşım mesajı "WhatsApp açıldı. Kişiyi seçip gönderin."
+- **"Sürüm N" ekranda yok:** güncellenmiş planda yalnız "Güncellendi" (bayi listesi, çiftçi Planlarım, detay, web); düzenleme başlığı "Planı düzenle"; geçmiş listesi tarih-saat ile. WhatsApp metninin başı yalnız "GÜNCELLENDİ".
+- **Testler:** pgTAP 395 (yeni 12_birim_kg_l), entegrasyon 69, birim 200, realtime 3; tarayıcıda 10 adım (L varsayılanlı "İz element" seçilince de kg geliyor).
+- **Açık:** `birim_kg_l` migration'ı canlıya uygulanırken Supabase onay sorusu cevapsız kaldı (zaman aşımı) → Ramazan onaylayınca uygulanacak, PR ondan sonra birleşir.
+- **Sıradaki adım:** **Faz 10 — Çiftçi menüleri** (bağlantı kodu / QR / link).
+
 ## 2026-12-08 — Faz 9 — Ziyaret takibi tamamlandı
 
 - **Faz 8 birleştirildi** (PR #10).
