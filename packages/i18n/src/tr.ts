@@ -414,6 +414,30 @@ export const tr = {
     approved: (name: string) => `${name} onaylandı.`,
     rejected: (name: string) => `${name} reddedildi.`,
   },
+  /** Ziyaret takibi (Faz 9). */
+  visits: {
+    title: 'Ziyaret',
+    search: 'Çiftçi veya arazi adıyla ara',
+    searchPlaceholder: 'ör. Ahmet',
+    filters: { all: 'Tümü', never: 'Hiç gidilmeyen', stale: '30 günden eski' },
+    count: (n: number) => `${n} arazi`,
+    empty: 'Henüz arazi yok. Çiftçiler sekmesinden arazi ekleyin.',
+    emptyFilter: 'Bu listede arazi yok.',
+    noResult: (q: string) => `"${q}" için sonuç yok.`,
+    never: 'Hiç ziyaret edilmedi',
+    today: 'Bugün ziyaret edildi',
+    yesterday: 'Dün ziyaret edildi',
+    daysAgo: (n: number) => `${n} gündür gidilmedi`,
+    lastBy: (name: string) => `Son ziyaret: ${name}`,
+    lastVisit: 'Son ziyaret',
+    history: 'Ziyaret geçmişi',
+    historyEmpty: 'Bu araziye henüz ziyaret yok. Gübreleme planı yazılınca ziyaret sayılır.',
+    historyLine: (date: string, time: string) => `${date} · ${time}`,
+    by: (name: string) => `Ziyaret eden: ${name}`,
+    errors: {
+      network: 'Bağlantı yok. İnternetinizi kontrol edip tekrar deneyin.',
+    },
+  },
   /** WhatsApp ile paylaşılan hazır metin (KAPSAM §7). Toplam miktar yok; yalnız dekar başına. */
   whatsapp: {
     updated: (versionNo: number) => `GÜNCELLENDİ – Sürüm ${versionNo}`,

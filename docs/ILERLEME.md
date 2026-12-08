@@ -4,6 +4,16 @@ Her oturum sonunda en üste tarihli not ekle: yapılanlar, kalanlar, açık soru
 
 ---
 
+## 2026-12-08 — Faz 9 — Ziyaret takibi tamamlandı
+
+- **Faz 8 birleştirildi** (PR #10).
+- **Karar (Ramazan):** Şimdilik ayrı ziyaret kaydı yok; **yeni plan yazılınca** o araziye ziyaret sayılır, yeni sürüm sayılmaz (KARARLAR 37). İlk yazdığım "Ziyaret kaydet" ekranı kaldırıldı.
+- **Veritabanı (migration `20261208032314_ziyaret_takibi`, canlıya uygulandı; yerel = canlı (md5)):** `list_field_visits` (son ziyaret, ziyaret eden, sayı; Tümü/Hiç gidilmeyen/30 günden eski; arama; yalnız bayi üyeleri) + yeni plan → ziyaret tetikleyicisi.
+- **Mobil:** Ziyaret sekmesi (arama, filtreler, canlı), arazi detayında "Son ziyaret" + "Ziyaret geçmişi". Ortak `Chip` bileşeni.
+- **Testler:** pgTAP 390 (yeni 11, 28 test), entegrasyon 69, birim 199; tarayıcıda 6 adım (başka telefonda yazılan plan Ziyaret ekranına canlı geldi).
+- **Ramazan'ın toplu düzeltme listesi** (kg/L, "WhatsApp'ta paylaşıldı" ve "Sürüm N" ekrandan kalkar, yalnız "Güncellendi") YOL_HARITASI'nda; **sıradaki iş bu.**
+- **Sıradaki adım:** Toplu düzeltmeler → sonra **Faz 10 — Çiftçi menüleri** (bağlantı kodu).
+
 ## 2026-12-08 — Faz 8 — WhatsApp paylaşımı tamamlandı
 
 - **Faz 7 birleştirildi** (PR #9).

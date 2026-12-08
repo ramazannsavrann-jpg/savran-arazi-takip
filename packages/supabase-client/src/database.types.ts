@@ -535,6 +535,11 @@ isOneToOne: false
 "istanbul_today":
 { Args: Record<PropertyKey, never>; Returns: string
                            },
+"list_field_visits":
+{ Args: { "p_dealer_id": string,"p_farmer_id"?: string,"p_filter"?: string,"p_limit"?: number,"p_query"?: string,"p_stale_days"?: number }; Returns: {
+              "area_decare": number,"crop": string,"farmer_id": string,"farmer_name": string,"field_id": string,"field_name": string,"last_note": string,"last_visit_at": string,"last_visitor_name": string,"visit_count": number
+            }[]
+                           },
 "list_plans":
 { Args: { "p_as_farmer"?: boolean,"p_cancelled"?: boolean,"p_day"?: string,"p_dealer_id"?: string,"p_field_id"?: string,"p_limit"?: number,"p_query"?: string }; Returns: {
               "activity_at": string,"author_name": string,"cancelled_at": string,"cancelled_by_name": string,"crop": string,"dealer_id": string,"dealer_name": string,"farmer_id": string,"farmer_name": string,"field_id": string,"field_name": string,"locked_at": string,"plan_created_at": string,"plan_id": string,"sent_at": string,"version_created_at": string,"version_id": string,"version_no": number,"whatsapp_shared_at": string
