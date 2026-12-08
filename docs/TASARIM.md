@@ -43,3 +43,10 @@ Koyu tema: zemin antrasit `#12161B`, kartlar `#1C232B`, yazı beyaz; mavi şerit
 
 - AI SaaSavran sitesiyle aynı ton kullanılmaz.
 - "Reçete" kelimesi yok; "Gübreleme Planlaması".
+
+## Logo (taslak — Ramazan, 2026-12-08)
+
+- Dosya: [`tasarim/logo-taslak.png`](tasarim/logo-taslak.png) — mavi yapraklı fide, toprak altında devre kökleri. Renkleri uygulama renkleriyle uyumlu.
+- Tasarım aşamasında (YOL_HARITASI "Son"): vektöre (SVG) çevrilecek, renkler tam uygulama renklerine eşitlenecek, simetri düzeltilecek.
+- İki sürüm: **tam logo** (web, tanıtım sayfası, açılış ekranı) ve **sade simge** (telefon simgesi, sekme simgesi: yapraklar + gövde + 3–5 kalın kök, lacivert zemin). 48 px denemede devre kökleri okunmuyor.
+- Android simgesinde güvenli alan (kenarlar kırpılır) gözetilir. Önce-sonra görüntüleriyle Ramazan'a sunulur, onayla uygulanır.
