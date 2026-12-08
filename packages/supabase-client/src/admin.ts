@@ -1,10 +1,10 @@
 /**
  * Yönetici paneli (Faz 14, web): bayiler, üye no arama, merkezi katalog, erişim kayıtları.
- * Yetki sunucuda (RLS): yönetici olmayan bu fonksiyonlarla başka bayinin/kişinin verisini göremez;
- * bayilerin çiftçi/plan verisine yönetici de erişemez (KARARLAR 21). Yönetici değişiklikleri
+ * Yetki sunucuda (RLS): yönetici olmayan bu fonksiyonlarla başka bayinin/kişinin verisini göremez.
+ * Yönetici bütün çiftçileri yalnız okur; planlar ve ziyaretler yöneticiye kapalıdır (KARARLAR 43). Yönetici değişiklikleri
  * veritabanı tetikleyicisiyle admin_audit_log'a yazılır.
  */
-import { parseMemberNoInput } from '@savran/shared';
+import { farmerSearch, parseMemberNoInput } from '@savran/shared';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Database, Json } from './database.types';
 import type { Product, ProductInput, ProductResult } from './products';
@@ -25,6 +25,8 @@ export type AdminDealer = {
   ownerMemberNo: string | null;
   /** Aktif üye sayısı (sahip + çalışanlar). */
   memberCount: number;
+  /** Bayinin kayıtlı çiftçi sayısı. */
+  farmerCount: number;
 };
 
 type MemberRow = {
@@ -38,7 +40,7 @@ export async function listAllDealers(client: Client): Promise<AdminDealer[]> {
   const { data, error } = await client
     .from('dealers')
     .select(
-      'id, name, phone, city, district, status, created_at, dealer_members(role, is_active, profiles!dealer_members_user_id_fkey(full_name, member_no))',
+      'id, name, phone, city, district, status, created_at, farmers(count), dealer_members(role, is_active, profiles!dealer_members_user_id_fkey(full_name, member_no))',
     )
     .order('created_at', { ascending: false })
     .limit(500);
@@ -57,6 +59,7 @@ export async function listAllDealers(client: Client): Promise<AdminDealer[]> {
       ownerName: owner?.profiles?.full_name ?? null,
       ownerMemberNo: owner?.profiles?.member_no ?? null,
       memberCount: members.filter((m) => m.is_active).length,
+      farmerCount: (d.farmers as unknown as { count: number }[] | null)?.[0]?.count ?? 0,
     };
   });
 }
@@ -236,5 +239,54 @@ export async function listAuditLog(client: Client, limit = AUDIT_LIST_LIMIT): Pr
     targetId: r.target_id,
     details: r.details,
     createdAt: r.created_at,
+  }));
+}
+
+export type AdminFarmer = {
+  farmerId: string;
+  fullName: string;
+  phone: string;
+  village: string | null;
+  district: string | null;
+  createdAt: string;
+  dealerId: string;
+  dealerName: string;
+  fieldCount: number;
+  /** Çiftçi uygulamaya bağlı mı (bağlantı kodu ile). */
+  linked: boolean;
+};
+
+export const ADMIN_FARMER_LIMIT = 300;
+
+/**
+ * Yönetici: bütün bayilerin çiftçileri (KARARLAR 43; yalnız okuma). Arama: ad (Türkçe karaktersiz) veya
+ * telefon; dealerId verilirse yalnız o bayi. Planlar yöneticiye kapalıdır.
+ */
+export async function listAllFarmers(
+  client: Client,
+  opts: { query?: string; dealerId?: string } = {},
+): Promise<AdminFarmer[]> {
+  const search = farmerSearch(opts.query ?? '');
+  let q = client
+    .from('farmers')
+    .select(
+      'id, full_name, phone, village, district, created_at, dealer_id, dealers(name), fields(count), farmer_links(user_id)',
+    );
+  if (opts.dealerId) q = q.eq('dealer_id', opts.dealerId);
+  if (search.kind === 'name') q = q.like('search_name', search.pattern);
+  if (search.kind === 'phone') q = q.like('phone_key', search.pattern);
+  const { data, error } = await q.order('search_name').limit(ADMIN_FARMER_LIMIT);
+  if (error) throw error;
+  return (data ?? []).map((f) => ({
+    farmerId: f.id,
+    fullName: f.full_name,
+    phone: f.phone,
+    village: f.village,
+    district: f.district,
+    createdAt: f.created_at,
+    dealerId: f.dealer_id,
+    dealerName: (f.dealers as { name: string } | null)?.name ?? '—',
+    fieldCount: (f.fields as unknown as { count: number }[] | null)?.[0]?.count ?? 0,
+    linked: ((f.farmer_links as unknown as unknown[] | null) ?? []).length > 0,
   }));
 }

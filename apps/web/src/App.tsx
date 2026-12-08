@@ -144,7 +144,9 @@ function Home({ session }: { session: Session }) {
         {dealerView && section !== 'yonetim' ? (
           <DealerSection dealerId={dealer.dealerId} section={section} id={known ? p1 : ''} />
         ) : null}
-        {admin && section === 'yonetim' ? <AdminPanel tab={adminTab} /> : null}
+        {admin && section === 'yonetim' ? (
+          <AdminPanel tab={adminTab} id={section === 'yonetim' ? (path[2] ?? '') : ''} />
+        ) : null}
         <div className="card">
           {tr.auth.signedInAs(name)}
           {data?.profile ? <div className="meta">{tr.auth.memberNo(data.profile.memberNo)}</div> : null}

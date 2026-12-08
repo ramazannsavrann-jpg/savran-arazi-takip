@@ -136,11 +136,26 @@ select throws_ok(
   '42501', null, 'Çıkarılan çalışan kayıt ekleyemez');
 reset role;
 
--- Yönetici: bayi onayı kayıt altına alınır; bayilerin çiftçi/plan verisini doğrudan görmez.
+-- Yönetici: bayi onayı kayıt altına alınır. Bütün çiftçileri, bağlantıları ve arazileri YALNIZ OKUR
+-- (KARARLAR 43); planları ve ziyaretleri göremez; çiftçi ekleyemez/değiştiremez.
+create temp table admin_counts on commit drop as
+  select (select count(*) from public.farmers)::int as farmers,
+         (select count(*) from public.fields)::int as fields,
+         (select count(*) from public.farmer_links)::int as links;
+grant select on admin_counts to authenticated;
 select tests.as_user('ad000000-0000-0000-0000-000000000001');
 select is(tests.visible('dealers'), 2, 'Yönetici tüm bayileri görür');
-select is(tests.visible('farmers'), 0, 'Yönetici bayilerin çiftçilerini doğrudan göremez');
+select is(tests.visible('farmers'), (select farmers from admin_counts), 'Yönetici bütün çiftçileri görür');
+select is(tests.visible('fields'), (select fields from admin_counts), 'Yönetici bütün arazileri görür');
+select is(tests.visible('farmer_links'), (select links from admin_counts), 'Yönetici çiftçi bağlantılarını görür');
+select cmp_ok((select farmers from admin_counts), '>', 0, 'Test verisinde çiftçi var (test anlamlı)');
 select is(tests.visible('fertilization_plans'), 0, 'Yönetici bayilerin planlarını doğrudan göremez');
+select is(tests.visible('visits'), 0, 'Yönetici ziyaretleri göremez');
+select is(tests.affected($$update public.farmers set full_name = 'Değişti' where true$$), 0,
+  'Yönetici çiftçi bilgisini değiştiremez');
+select throws_ok(
+  $$insert into public.farmers (dealer_id, full_name, phone) values ('da000000-0000-0000-0000-00000000000a', 'Sahte', '05550000008')$$,
+  '42501', null, 'Yönetici çiftçi ekleyemez');
 select is(tests.affected($$update public.dealers set status = 'suspended' where id = 'db000000-0000-0000-0000-00000000000b'$$), 1,
   'Yönetici bayi durumunu değiştirebilir');
 select is(tests.visible('admin_audit_log', $$target_table = 'dealers' and action = 'update'$$), 1,
