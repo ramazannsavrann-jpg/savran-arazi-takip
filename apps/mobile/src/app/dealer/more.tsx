@@ -3,11 +3,10 @@ import { colors } from '@savran/theme';
 import { router } from 'expo-router';
 import { ScrollView, View } from 'react-native';
 import { AccountPanel } from '@/components/AccountPanel';
-import { Notice } from '@/components/form';
 import { BigButton, TopBand } from '@/components/ui';
 import { useMyDealer } from '@/lib/auth';
 
-/** Diğer: Gübre kataloğu, İptal Edilenler, (sahipse) Çalışanlar, Bayi bilgileri; herkes için hesap paneli. */
+/** Diğer: Gübre kataloğu, İptal Edilenler, (sahipse) Çalışanlar, Bayi bilgileri; Abonelik; herkes için hesap paneli. */
 export default function More() {
   const { membership } = useMyDealer();
   const owner = membership?.role === 'owner';
@@ -15,9 +14,6 @@ export default function More() {
     <View style={{ flex: 1, backgroundColor: colors.page }}>
       <TopBand label={membership?.dealerName ?? tr.appName} title={tr.dealerTabs.more} />
       <ScrollView contentContainerStyle={{ padding: 20, gap: 18 }}>
-        {membership?.dealerStatus === 'suspended' ? (
-          <Notice kind="error">{tr.dealerPending.suspendedBody}</Notice>
-        ) : null}
         <BigButton title={tr.catalog.title} onPress={() => router.push('/catalog')} />
         <BigButton
           variant="secondary"
@@ -38,6 +34,11 @@ export default function More() {
             />
           </>
         ) : null}
+        <BigButton
+          variant="secondary"
+          title={tr.subscription.title}
+          onPress={() => router.push('/dealer-subscription')}
+        />
         <AccountPanel />
       </ScrollView>
     </View>

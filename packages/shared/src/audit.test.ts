@@ -55,4 +55,29 @@ describe('erişim kaydı sınıflandırma', () => {
       name: '',
     });
   });
+
+  it('abonelik', () => {
+    const row = { kind: 'yearly', starts_on: '2026-12-08', ends_on: '2027-12-07' };
+    expect(
+      classifyAudit({
+        action: 'insert',
+        targetTable: 'dealer_subscriptions',
+        details: { old: null, new: row },
+      }),
+    ).toEqual({ kind: 'subscription_added', plan: 'yearly', from: '2026-12-08', to: '2027-12-07' });
+    expect(
+      classifyAudit({
+        action: 'delete',
+        targetTable: 'dealer_subscriptions',
+        details: { old: row, new: null },
+      }).kind,
+    ).toBe('subscription_removed');
+    const setting = (a: boolean, b: boolean) => ({
+      action: 'update',
+      targetTable: 'app_settings',
+      details: { old: { subscriptions_enforced: a }, new: { subscriptions_enforced: b } },
+    });
+    expect(classifyAudit(setting(false, true)).kind).toBe('subscriptions_on');
+    expect(classifyAudit(setting(true, false)).kind).toBe('subscriptions_off');
+  });
 });

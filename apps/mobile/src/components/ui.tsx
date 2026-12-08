@@ -2,7 +2,43 @@ import { tr } from '@savran/i18n';
 import { colors, fontFamily, sizes, typography } from '@savran/theme';
 import type { ReactNode } from 'react';
 import { Pressable, StyleSheet, Text, View, type PressableProps } from 'react-native';
+import { subscriptionView } from '@savran/shared';
+import { router } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useDealerStatus } from '@/lib/dealer-status';
+
+/**
+ * Bayi rolünde üst bandın altındaki durum şeridi (Faz 15): askı / abonelik bitti (kırmızı) veya son 7 gün (sarı).
+ * Dokununca Abonelik ekranı açılır. Çiftçi rolünde ve normal durumda hiçbir şey göstermez.
+ */
+function DealerStatusStrip() {
+  const { membership, subscription } = useDealerStatus();
+  let text: string | null = null;
+  let error = true;
+  if (membership?.dealerStatus === 'suspended') text = tr.subscription.suspendedBanner;
+  else if (subscription) {
+    const v = subscriptionView(subscription);
+    if (v.state === 'expired') text = tr.subscription.expiredBanner;
+    else if (v.state === 'active' && v.endingSoon) {
+      text = tr.subscription.endingBanner(v.daysLeft);
+      error = false;
+    }
+  }
+  if (!text) return null;
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityHint={tr.subscription.title}
+      onPress={() => router.push('/dealer-subscription')}
+      style={[
+        styles.strip,
+        { backgroundColor: error ? '#FEF3F2' : '#FFF8E1', borderColor: error ? '#B42318' : '#B54708' },
+      ]}
+    >
+      <Text style={[styles.stripText, { color: error ? '#7A271A' : '#7A2E0E' }]}>{text}</Text>
+    </Pressable>
+  );
+}
 
 /** Lacivert üst bant (TASARIM.md "Üst bant (B)"). */
 export function TopBand({
@@ -39,6 +75,7 @@ export function TopBand({
           ))}
         </View>
       ) : null}
+      <DealerStatusStrip />
     </View>
   );
 }
@@ -123,6 +160,15 @@ export const styles = StyleSheet.create({
   fact: { flex: 1, borderLeftWidth: sizes.bandDivider, borderLeftColor: colors.lightBlue, paddingLeft: 10 },
   factLabel: { ...typography.bandLabel, fontSize: 13, fontFamily, color: colors.bandMuted },
   factValue: { fontFamily, fontSize: 19, fontWeight: '800', color: colors.white, marginTop: 4 },
+  strip: {
+    marginTop: 18,
+    borderWidth: 2,
+    borderRadius: 14,
+    paddingVertical: 14,
+    paddingHorizontal: 16,
+    minHeight: 56,
+  },
+  stripText: { fontFamily, fontSize: 17, fontWeight: '700', lineHeight: 24 },
   button: {
     minHeight: sizes.buttonHeight + 22,
     borderRadius: sizes.radius,

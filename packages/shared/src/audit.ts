@@ -12,6 +12,10 @@ export type AuditKind =
   | { kind: 'product_removed'; name: string }
   | { kind: 'product_restored'; name: string }
   | { kind: 'product_updated'; name: string }
+  | { kind: 'subscription_added'; plan: string; from: string; to: string }
+  | { kind: 'subscription_removed'; plan: string; from: string; to: string }
+  | { kind: 'subscriptions_on' }
+  | { kind: 'subscriptions_off' }
   | { kind: 'other'; action: string; table: string };
 
 type Row = Record<string, unknown> | null | undefined;
@@ -43,6 +47,21 @@ export function classifyAudit(entry: { action: string; targetTable: string; deta
       if (was === false && is === true) return { kind: 'product_restored', name };
       return { kind: 'product_updated', name };
     }
+  }
+  if (
+    entry.targetTable === 'dealer_subscriptions' &&
+    (entry.action === 'insert' || entry.action === 'delete')
+  ) {
+    const row = newRow ?? oldRow;
+    const period = { plan: str(row?.kind), from: str(row?.starts_on), to: str(row?.ends_on) };
+    return entry.action === 'insert'
+      ? { kind: 'subscription_added', ...period }
+      : { kind: 'subscription_removed', ...period };
+  }
+  if (entry.targetTable === 'app_settings' && entry.action === 'update') {
+    const was = oldRow?.subscriptions_enforced;
+    const is = newRow?.subscriptions_enforced;
+    if (was !== is) return { kind: is === true ? 'subscriptions_on' : 'subscriptions_off' };
   }
   return { kind: 'other', action: entry.action, table: entry.targetTable };
 }

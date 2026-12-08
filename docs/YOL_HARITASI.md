@@ -63,7 +63,7 @@ Fazlar sırayla yapılır. Her faz: plan → onay → branch → kod + test → 
 - [x] Expo Push, izin akışı, token yönetimi (sunucu + uygulama kodu; gerçek telefonda deneme Expo/Firebase hesabı bağlanınca)
 - [x] Plan gönderilince bayi adıyla bildirim, dokununca plan açılır
 - [x] Bildirim kuralı (KARARLAR 34): ilk gönderimde anında; ilk gönderimden sonraki 24 saat içindeki düzeltmelerde yok; 24 saatten sonra gönderilen düzeltmede yeni bildirim; iptalde yok — sunucuda kontrol + test
-- [ ] Tekrar gönderim engeli
+- [x] Tekrar gönderim engeli (teslimde kilitli üstlenme — KARARLAR 48)
 - [x] Expo projesi (EAS, @rmznsvrn/savran-arazi-takip) + Android için Firebase (FCM V1 anahtarı Expo'da)
 - [ ] Gerçek telefonda push denemesi (APK kurulunca)
 
@@ -78,14 +78,17 @@ Fazlar sırayla yapılır. Her faz: plan → onay → branch → kod + test → 
 - [x] ~~Bayi kısa metin yazar, seçili çiftçiye gönderir~~ — yapıldı, sonra Ramazan'ın kararıyla kaldırıldı
 
 ## Faz 14 — Web ve yönetici paneli (arazi.aisaasavran.com)
-- [ ] Tanıtım sayfası — tasarım yönü Ramazan'la netleşince (KARARLAR 31)
+- [ ] Tanıtım sayfası — en sonda tasarımla birlikte (KARARLAR 31/49, "Son" bölümü)
 - [x] **Bayi web görünümü:** bayi bilgisayardan giriş yapar; Planlar · Çiftçiler (→ çiftçi → arazi) · Ziyaret · Harita · İptal Edilenler, salt okunur, canlı (Realtime) — KARARLAR 42
 - [x] Yönetici paneli: başvuru onayı, bayiler (askıya al / yeniden etkinleştir), merkezi katalog, üye no arama, erişim kayıtları
 - [x] Yönetici paneli: **Çiftçiler** (bütün bayiler, yalnız okuma — KARARLAR 43)
-- [ ] Yönetici paneli: abonelik — Faz 15 ile
+- [x] Yönetici paneli: **Abonelik** (kontrol anahtarı, dönem ekle/sil, bayi durumları — KARARLAR 47)
 
 ## Faz 15 — Abonelik
-- [ ] Aylık/yıllık, ücretsiz tanımlama, süre bitince salt okunur mod
+- [x] Aylık/yıllık, ücretsiz tanımlama, süre bitince salt okunur mod (KARARLAR 47; ödeme uygulama dışında, yönetici tanımlar)
+- [x] Abonelik kontrolü anahtarı (varsayılan kapalı — pilot)
+- [x] Bayi telefonunda uyarı şeridi (bitti / son 7 gün) + Diğer → Abonelik ekranı
+- [ ] Abonelik kontrolünü açmak — Ramazan'ın kararıyla (pilot sonrası)
 
 ## Faz 16 — Test ve pilot
 - [ ] Eski/küçük ekranlı Android, iOS, büyük yazı boyutu, yaşlı kullanıcı testleri
@@ -97,5 +100,10 @@ Fazlar sırayla yapılır. Her faz: plan → onay → branch → kod + test → 
 - [x] iPhone testi için uygulamanın web sürümü: arazi.aisaasavran.com/uygulama (KARARLAR 45)
 - [ ] **iPhone uygulaması (UNUTMA — Ramazan, 2026-12-08):** Apple Developer hesabı (yıllık ücretli, Ramazan alacak) → EAS ile iOS derlemesi → TestFlight testi → App Store yayını (onay ile)
 
-## Son — Web sitesi tasarımı (Ramazan, 2026-12-08)
-- [ ] arazi.aisaasavran.com görsel tasarımını iyileştir ("AI SaaSavran gibi"; TASARIM.md kuralıyla birlikte netleştir)
+## Son — Tasarım: mobil uygulama + web sitesi (Ramazan, 2026-12-08 — KARARLAR 49)
+Bütün özellikler bittikten sonra yapılır.
+- [ ] AI SaaSavran reposundaki tasarım dosyalarını incele (yalnız okuma), `TASARIM.md` ve KARARLAR 31 ile karşılaştır
+- [ ] Ramazan'a kısa öneri sun, onay al ("AI SaaSavran ile aynı ton kullanılmaz" kuralını netleştir)
+- [ ] Mobil uygulama ekranları ve görselleri (simge, açılış görseli dahil)
+- [ ] Web sitesi: tanıtım sayfası, bayi görünümü, yönetici paneli
+- [ ] Hedef kullanıcı kuralları: büyük yazı, büyük dokunma alanı, az menü

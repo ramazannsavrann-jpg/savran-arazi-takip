@@ -43,6 +43,20 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"app_settings": {
+                  Row: {
+                    "id": boolean,"subscriptions_enforced": boolean,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "id"?: boolean,"subscriptions_enforced"?: boolean,"updated_at"?: string
+                  }
+                  Update: {
+                    "id"?: boolean,"subscriptions_enforced"?: boolean,"updated_at"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
                 },"dealer_members": {
                   Row: {
                     "added_by": string | null,"created_at": string,"dealer_id": string,"is_active": boolean,"removed_at": string | null,"role": string,"user_id": string
@@ -72,6 +86,32 @@ isOneToOne: false
       columns: ["user_id"]
 isOneToOne: false
       referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"dealer_subscriptions": {
+                  Row: {
+                    "amount_try": number | null,"created_at": string,"created_by": string | null,"dealer_id": string,"ends_on": string,"id": string,"kind": string,"note": string | null,"starts_on": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "amount_try"?: number | null,"created_at"?: string,"created_by"?: string | null,"dealer_id": string,"ends_on": string,"id"?: string,"kind": string,"note"?: string | null,"starts_on": string
+                  }
+                  Update: {
+                    "amount_try"?: number | null,"created_at"?: string,"created_by"?: string | null,"dealer_id"?: string,"ends_on"?: string,"id"?: string,"kind"?: string,"note"?: string | null,"starts_on"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "dealer_subscriptions_created_by_fkey"
+      columns: ["created_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "dealer_subscriptions_dealer_id_fkey"
+      columns: ["dealer_id"]
+isOneToOne: false
+      referencedRelation: "dealers"
       referencedColumns: ["id"]
     }
                   ]
@@ -271,14 +311,14 @@ isOneToOne: false
                   ]
                 },"notifications": {
                   Row: {
-                    "attempts": number,"body": string,"created_at": string,"dealer_id": string | null,"id": string,"idempotency_key": string,"kind": string,"last_error": string | null,"plan_id": string | null,"read_at": string | null,"sent_at": string | null,"title": string,"user_id": string,"version_id": string | null
+                    "attempts": number,"body": string,"claimed_until": string | null,"created_at": string,"dealer_id": string | null,"id": string,"idempotency_key": string,"kind": string,"last_error": string | null,"plan_id": string | null,"read_at": string | null,"sent_at": string | null,"title": string,"user_id": string,"version_id": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "attempts"?: number,"body": string,"created_at"?: string,"dealer_id"?: string | null,"id"?: string,"idempotency_key": string,"kind": string,"last_error"?: string | null,"plan_id"?: string | null,"read_at"?: string | null,"sent_at"?: string | null,"title": string,"user_id": string,"version_id"?: string | null
+                    "attempts"?: number,"body": string,"claimed_until"?: string | null,"created_at"?: string,"dealer_id"?: string | null,"id"?: string,"idempotency_key": string,"kind": string,"last_error"?: string | null,"plan_id"?: string | null,"read_at"?: string | null,"sent_at"?: string | null,"title": string,"user_id": string,"version_id"?: string | null
                   }
                   Update: {
-                    "attempts"?: number,"body"?: string,"created_at"?: string,"dealer_id"?: string | null,"id"?: string,"idempotency_key"?: string,"kind"?: string,"last_error"?: string | null,"plan_id"?: string | null,"read_at"?: string | null,"sent_at"?: string | null,"title"?: string,"user_id"?: string,"version_id"?: string | null
+                    "attempts"?: number,"body"?: string,"claimed_until"?: string | null,"created_at"?: string,"dealer_id"?: string | null,"id"?: string,"idempotency_key"?: string,"kind"?: string,"last_error"?: string | null,"plan_id"?: string | null,"read_at"?: string | null,"sent_at"?: string | null,"title"?: string,"user_id"?: string,"version_id"?: string | null
                   }
                   Relationships: [
                     {
@@ -546,11 +586,21 @@ isOneToOne: false
             "add_dealer_employee":
 { Args: { "p_dealer_id": string,"p_member_no": string }; Returns: Json
                            },
+"admin_dealer_subscriptions":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "dealer_id": string,"ends_on": string,"kind": string,"last_ends_on": string,"next_starts_on": string
+            }[]
+                           },
 "apply_for_dealer":
 { Args: { "p_city": string,"p_district": string,"p_name": string,"p_phone": string }; Returns: string
                            },
 "check_push_dispatch_secret":
 { Args: { "p_secret": string }; Returns: boolean
+                           },
+"claim_push_notifications":
+{ Args: { "p_limit": number,"p_max_attempts": number }; Returns: {
+              "attempts": number,"body": string,"id": string,"plan_id": string,"title": string,"user_id": string
+            }[]
                            },
 "create_link_code":
 { Args: { "p_farmer_id": string }; Returns: Json
@@ -570,6 +620,9 @@ isOneToOne: false
 { Args: { "p_as_farmer"?: boolean,"p_cancelled"?: boolean,"p_day"?: string,"p_dealer_id"?: string,"p_field_id"?: string,"p_limit"?: number,"p_query"?: string }; Returns: {
               "activity_at": string,"author_name": string,"cancelled_at": string,"cancelled_by_name": string,"crop": string,"dealer_id": string,"dealer_name": string,"farmer_id": string,"farmer_name": string,"field_id": string,"field_name": string,"locked_at": string,"plan_created_at": string,"plan_id": string,"sent_at": string,"version_created_at": string,"version_id": string,"version_no": number,"whatsapp_shared_at": string
             }[]
+                           },
+"my_dealer_subscription":
+{ Args: { "p_dealer_id": string }; Returns: Json
                            },
 "redeem_link_code":
 { Args: { "p_code": string }; Returns: Json
