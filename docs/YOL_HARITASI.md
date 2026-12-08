@@ -15,6 +15,7 @@ Ramazan: "Her dediğimi aynı anda yapma, not al, toplu yaparız." Liste birikir
 - [ ] **Ziyaret süresi 30 gün yerine 7 gün** (Ramazan: seracılıkta 30 gün olmaz): Ziyaret sekmesi filtresi, Özet'teki uyarı, Harita iğne renkleri (7+ gün turuncu) ve kırmızı yazı 7 güne iner (KARARLAR 37/40 değişir)
 - [ ] **Ziyaret süresi bayinin seçtiği gün sayısına göre:** Ziyaret sekmesinde "… günden uzun gidilmeyen" filtresinde gün sayısını bayi kendisi yazar/seçer (varsayılan 7); liste en uzun süredir gidilmeyenden başlar
 - [ ] **Uygulama içinde "Yazı boyutu" ayarı** (Ramazan: yazılar ona büyük geliyor): Diğer / Profil'de Küçük · Normal · Büyük; seçim telefonda hatırlanır. Şu an uygulama telefonun yazı boyutu ayarına uyuyor; varsayılan boyutlar ileri yaştaki kullanıcı için bilerek büyük (TASARIM.md)
+- [ ] **Arazi detayındaki "Düzenle" belirsiz** (Ramazan: sadece ekim tarihini düzeltecekmiş gibi duruyor): adı **"Araziyi düzenle"** olacak; arazi bilgileri (ad, alan, ekili ürün, çeşit, ekim tarihi, not) tek kartta toplanıp düğme o kartın içine/hemen altına gelecek
 
 ## Faz 0 — Kurulum
 - [x] Görsel tasarım yönü seçimi (`TASARIM.md`)
