@@ -31,6 +31,10 @@ export const tr = {
     stage: (n: number) => `${n}. Sulama`,
     perDecare: '/dekar',
     shareWhatsApp: 'WhatsApp ile Paylaş',
+    shareHint: 'WhatsApp açılır, kişiyi rehberinizden seçersiniz.',
+    shareNoWhatsApp: 'WhatsApp açılamadı. Başka bir uygulamayla paylaşabilirsiniz.',
+    shareDone: "WhatsApp açıldı. Plan 'WhatsApp'ta paylaşıldı' olarak kaydedildi.",
+    shareSystemDone: "Paylaşım menüsü açıldı. Plan 'WhatsApp'ta paylaşıldı' olarak kaydedildi.",
     edit: 'Düzenle',
     cancelled: 'İptal Edilenler',
     status: {
@@ -409,6 +413,16 @@ export const tr = {
     reject: 'Reddet',
     approved: (name: string) => `${name} onaylandı.`,
     rejected: (name: string) => `${name} reddedildi.`,
+  },
+  /** WhatsApp ile paylaşılan hazır metin (KAPSAM §7). Toplam miktar yok; yalnız dekar başına. */
+  whatsapp: {
+    updated: (versionNo: number) => `GÜNCELLENDİ – Sürüm ${versionNo}`,
+    greeting: (farmerName: string) => `Merhaba ${farmerName},`,
+    intro: (fieldLabel: string) => `${fieldLabel} için gübreleme planlamanız hazırlanmıştır.`,
+    introNoField: 'Gübreleme planlamanız hazırlanmıştır.',
+    area: (area: string) => `${area} dekar`,
+    note: (note: string) => `Not: ${note}`,
+    footer: 'Savran Arazi Takip',
   },
 } as const;
 

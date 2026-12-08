@@ -1,6 +1,18 @@
 import { tr } from '@savran/i18n';
-import { formatNumberTr, formatTrDateOfTimestamp, formatTrTimeOfTimestamp, planStatus } from '@savran/shared';
-import { cancelPlan, getPlanDetail, sendPlanToFarmer, type PlanDetail } from '@savran/supabase-client';
+import {
+  buildWhatsAppText,
+  formatNumberTr,
+  formatTrDateOfTimestamp,
+  formatTrTimeOfTimestamp,
+  planStatus,
+} from '@savran/shared';
+import {
+  cancelPlan,
+  getPlanDetail,
+  recordWhatsAppShare,
+  sendPlanToFarmer,
+  type PlanDetail,
+} from '@savran/supabase-client';
 import { colors, fontFamily, sizes } from '@savran/theme';
 import { Redirect, router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useMemo, useState } from 'react';
@@ -12,6 +24,7 @@ import { useAuth, useMyDealer } from '@/lib/auth';
 import { useLatest } from '@/lib/latest';
 import { useLiveTables } from '@/lib/live';
 import { getSupabase } from '@/lib/supabase';
+import { openWhatsApp } from '@/lib/whatsapp';
 
 /**
  * Plan detayı (bayi ve çiftçi). Bayi: Çiftçiye gönder, Düzenle (gönderilmişse yeni sürüm), Planı iptal et,
@@ -27,7 +40,7 @@ export default function PlanDetailScreen() {
   const [message, setMessage] = useState<{ kind: 'error' | 'info'; text: string } | null>(
     saved ? { kind: 'info', text: tr.plan.saved } : null,
   );
-  const [busy, setBusy] = useState<'send' | 'cancel' | null>(null);
+  const [busy, setBusy] = useState<'send' | 'share' | 'cancel' | null>(null);
   const [confirmCancel, setConfirmCancel] = useState(false);
 
   const latest = useLatest();
@@ -75,6 +88,47 @@ export default function PlanDetailScreen() {
     setBusy(null);
     if (!r.ok) return setMessage({ kind: 'error', text: tr.plan.errors[r.error] });
     setMessage({ kind: 'info', text: tr.plan.sentDone });
+    load();
+  };
+  /**
+   * WhatsApp ile Paylaş: önce kayıt (sürüm kilitlenir; iptal/eski sürüm sunucuda reddedilir), sonra
+   * WhatsApp açılır. Kayıt başarısızsa WhatsApp açılmaz — paylaşılmamış plan "paylaşıldı" görünmesin.
+   */
+  const share = async () => {
+    setMessage(null);
+    setBusy('share');
+    const r = await recordWhatsAppShare(getSupabase(), {
+      dealerId: plan.dealerId,
+      planId: plan.id,
+      versionId: shown.id,
+    });
+    if (!r.ok) {
+      setBusy(null);
+      return setMessage({ kind: 'error', text: tr.plan.errors[r.error] });
+    }
+    const text = buildWhatsAppText(
+      {
+        farmerName: plan.farmerName ?? '',
+        fieldName: plan.fieldName,
+        crop: plan.crop,
+        areaDecare: plan.areaDecare,
+        dealerName: plan.dealerName,
+        versionNo: shown.versionNo,
+        note: shown.note,
+        stages: plan.stages,
+      },
+      tr.whatsapp,
+      tr.plan.stage,
+    );
+    const outcome = await openWhatsApp(text);
+    setBusy(null);
+    setMessage(
+      outcome === 'whatsapp'
+        ? { kind: 'info', text: tr.plan.shareDone }
+        : outcome === 'system'
+          ? { kind: 'info', text: tr.plan.shareSystemDone }
+          : { kind: 'error', text: tr.plan.shareNoWhatsApp },
+    );
     load();
   };
   const cancel = async () => {
@@ -152,16 +206,24 @@ export default function PlanDetailScreen() {
 
         {asDealer && active && isLatest ? (
           <>
-            {!shown.lockedAt ? (
+            <BigButton
+              title={tr.plan.shareWhatsApp}
+              hint={tr.plan.shareHint}
+              onPress={share}
+              busy={busy === 'share'}
+              disabled={busy !== null}
+            />
+            {!shown.sentAt ? (
               <BigButton
+                variant="secondary"
                 title={tr.plan.sendToFarmer}
                 hint={tr.plan.sendHint}
                 onPress={send}
                 busy={busy === 'send'}
+                disabled={busy !== null}
               />
-            ) : (
-              <Notice kind="info">{tr.plan.lockedNotice}</Notice>
-            )}
+            ) : null}
+            {shown.lockedAt ? <Notice kind="info">{tr.plan.lockedNotice}</Notice> : null}
             <BigButton
               variant="secondary"
               title={tr.plan.edit}
