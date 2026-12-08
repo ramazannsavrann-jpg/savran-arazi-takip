@@ -6,6 +6,7 @@ import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 import { UpdatePrompt } from '@/components/UpdatePrompt';
 import { AuthProvider } from '@/lib/auth';
+import { DealerStatusProvider } from '@/lib/dealer-status';
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
 
@@ -34,9 +35,11 @@ export default function RootLayout() {
 
   return (
     <AuthProvider>
-      <StatusBar style="light" />
-      <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.page } }} />
-      <UpdatePrompt />
+      <DealerStatusProvider>
+        <StatusBar style="light" />
+        <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.page } }} />
+        <UpdatePrompt />
+      </DealerStatusProvider>
     </AuthProvider>
   );
 }

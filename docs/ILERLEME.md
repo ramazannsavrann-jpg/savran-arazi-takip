@@ -4,6 +4,17 @@ Her oturum sonunda en üste tarihli not ekle: yapılanlar, kalanlar, açık soru
 
 ---
 
+## 2026-12-08 — Faz 15 — Abonelik + push tekrar gönderim engeli tamamlandı
+
+- **Abonelik (KARARLAR 47):** Ödeme uygulamada alınmaz; yönetici panelinde **Abonelik** sekmesi: kontrol anahtarı (varsayılan **kapalı**, açarken onay + kaç bayinin etkileneceği), bayi durumları (Tümü / Aboneliği yok / 7 gün içinde bitecek / Süren, arama), bayi başına "Abonelik ekle / geçmiş": Aylık / Yıllık / Ücretsiz (gün), başlangıç (süren dönemin ertesi günü), bitiş otomatik, tutar + not isteğe bağlı, geçmiş ve onaylı silme. Erişim kayıtlarında Türkçe satırlar.
+- **Salt okunur:** kontrol açıkken dönemi olmayan bayi veritabanında yazamaz (tek kaynak `private.my_active_dealer_ids`), okur; çiftçi etkilenmez. Telefonda üst bantta şerit (bitti/askı kırmızı, son 7 gün sarı; Realtime ile yenilemeden gelir/gider), Diğer → **Abonelik** ekranı (tutar ve geçmiş yalnız sahibe). **Ramazan kararı:** süresi biten bayiye iletişim/yenileme bilgisi yazılmaz. Yazma hatası metni: "Yetkiniz yok ya da bayi hesabınız şu an yalnız görüntülemeye açık."
+- **Push tekrar gönderim engeli (KARARLAR 48):** `claim_push_notifications` (kilitli üstlenme); `push-dispatch` Edge Function canlıda sürüm 2.
+- **Veritabanı:** migration `20261208181004_abonelik` canlıya uygulandı; yerel = canlı (parmak izi aynı, 319 öğe). Yeni güvenlik uyarısı yalnız bilinçli SECURITY DEFINER (2 fonksiyon).
+- **Testler:** pgTAP 496 (yeni `15_abonelik`, 43 test), birim 243 (yeni `subscription.test.ts`, audit), entegrasyon 81, Realtime 3; tarayıcıda 9 adım (yönetici web + bayi çalışanı telefonu: kontrolü aç → şerit, kayıt reddi, yıllık abonelik → şerit kalkar/kayıt olur, Abonelik ekranı tutarsız, erişim kayıtları, silme → şerit geri, kontrol kapat).
+- **Kararlar:** KARARLAR 47–49 (49: tasarım en sona — mobil + web + tanıtım; AI SaaSavran dosyaları incelenip öneri sunulacak). YOL_HARITASI "Son" bölümü güncellendi.
+- **Açık:** Abonelik kontrolü canlıda **kapalı**; Ramazan isteyince açılır (önce bayilere dönem tanımlanmalı). Gerçek telefonda push ve güncelleme denemesi Ramazan'da.
+- **Sıradaki adım:** Faz 16 testleri (küçük ekran, büyük yazı, çoklu bayi/çiftçi senaryoları) → en son Tasarım (KARARLAR 49).
+
 ## 2026-12-08 — APK (EAS) + Firebase push + iPhone için web sürümü
 
 - **Expo/EAS:** Ramazan'ın Expo hesabı (`rmznsvrn`), proje `@rmznsvrn/savran-arazi-takip` (projectId app.json'da). `eas.json`: `preview` = APK (müşterilere dosya), `production` = AAB (Play, sonra). İmza anahtarı Expo'da (EAS yönetir). Supabase adresi + publishable anahtar EAS ortam değişkeni. Expo erişim anahtarı Default ortamda (proxy), repoda yok.

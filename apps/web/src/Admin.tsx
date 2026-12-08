@@ -1,12 +1,28 @@
 import { tr } from '@savran/i18n';
 import {
   classifyAudit,
+  daysBetween,
+  formatDateTr,
   formatTrDateOfTimestamp,
   formatTrTimeOfTimestamp,
+  formatTry,
+  isYmd,
+  nextSubscriptionStart,
   parseMemberNoInput,
+  parseNumberTr,
+  SUBSCRIPTION_KINDS,
+  SUBSCRIPTION_WARN_DAYS,
+  subscriptionEndDate,
   trFold,
+  type SubscriptionKind,
 } from '@savran/shared';
 import {
+  addSubscriptionPeriod,
+  adminSubscriptionOverview,
+  deleteSubscriptionPeriod,
+  listSubscriptionPeriods,
+  setSubscriptionsEnforced,
+  type SubscriptionPeriod,
   createCentralProduct,
   findMemberByNo,
   ADMIN_FARMER_LIMIT,
@@ -45,11 +61,12 @@ function Message({ msg }: { msg: Msg }) {
   );
 }
 
-export type AdminTab = 'basvurular' | 'bayiler' | 'ciftciler' | 'uye' | 'katalog' | 'kayitlar';
+export type AdminTab = 'basvurular' | 'bayiler' | 'ciftciler' | 'abonelik' | 'uye' | 'katalog' | 'kayitlar';
 export const ADMIN_TABS: [AdminTab, string][] = [
   ['basvurular', tr.admin.tabs.applications],
   ['bayiler', tr.admin.tabs.dealers],
   ['ciftciler', tr.admin.tabs.farmers],
+  ['abonelik', tr.admin.tabs.subscriptions],
   ['uye', tr.admin.tabs.member],
   ['katalog', tr.admin.tabs.catalog],
   ['kayitlar', tr.admin.tabs.audit],
@@ -59,6 +76,7 @@ export const ADMIN_TABS: [AdminTab, string][] = [
 export function AdminPanel({ tab, id = '' }: { tab: AdminTab; id?: string }) {
   if (tab === 'bayiler') return <DealersAdmin />;
   if (tab === 'ciftciler') return <FarmersAdmin dealerId={id} />;
+  if (tab === 'abonelik') return <SubscriptionsAdmin dealerId={id} />;
   if (tab === 'uye') return <MemberSearch />;
   if (tab === 'katalog') return <CentralCatalog />;
   if (tab === 'kayitlar') return <AuditLog />;
@@ -579,8 +597,15 @@ function CentralCatalog() {
 
 export function auditText(e: Pick<AuditEntry, 'action' | 'targetTable' | 'details'>): string {
   const k = classifyAudit(e);
-  if (k.kind === 'other') return tr.admin.audit.kinds.other(k.action, k.table);
-  return tr.admin.audit.kinds[k.kind](k.name || '—');
+  const kinds = tr.admin.audit.kinds;
+  if (k.kind === 'other') return kinds.other(k.action, k.table);
+  if (k.kind === 'subscriptions_on' || k.kind === 'subscriptions_off') return kinds[k.kind];
+  if (k.kind === 'subscription_added' || k.kind === 'subscription_removed') {
+    const plan = k.plan in tr.subscription.kinds ? tr.subscription.kinds[k.plan as SubscriptionKind] : k.plan;
+    const d = (v: string) => (isYmd(v) ? formatDateTr(v) : v || '—');
+    return kinds[k.kind](plan, d(k.from), d(k.to));
+  }
+  return kinds[k.kind](k.name || '—');
 }
 
 function AuditLog() {
@@ -620,5 +645,335 @@ function AuditLog() {
         </div>
       ))}
     </section>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Abonelik (Faz 15, KARARLAR 47): kontrol anahtarı, bayi durumu, dönem ekle / sil
+// ---------------------------------------------------------------------------
+
+type SubFilter = 'all' | 'none' | 'soon' | 'active';
+
+function SubscriptionsAdmin({ dealerId }: { dealerId: string }) {
+  const t = tr.admin.subscriptions;
+  const [dealers, setDealers] = useState<AdminDealer[] | null>(null);
+  const [overview, setOverview] = useState<Awaited<ReturnType<typeof adminSubscriptionOverview>> | null>(
+    null,
+  );
+  const [filter, setFilter] = useState<SubFilter>('all');
+  const [query, setQuery] = useState('');
+  const q = trFold(useDebounced(query.trim()));
+  const [msg, setMsg] = useState<Msg>(null);
+  const [confirmOn, setConfirmOn] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [openId, setOpenId] = useState<string | null>(dealerId || null);
+
+  const load = useCallback(() => {
+    const supabase = getSupabase();
+    Promise.all([listAllDealers(supabase), adminSubscriptionOverview(supabase)])
+      .then(([d, o]) => {
+        setDealers(d.filter((x) => x.status === 'active' || x.status === 'suspended'));
+        setOverview(o);
+      })
+      .catch(() => setMsg({ kind: 'error', text: tr.admin.errors.network }));
+  }, []);
+  useEffect(load, [load]);
+  useLive(
+    'yonetim-abonelik',
+    [{ table: 'dealers' }, { table: 'dealer_subscriptions' }, { table: 'app_settings' }],
+    load,
+  );
+
+  const byDealer = new Map((overview?.rows ?? []).map((r) => [r.dealerId, r]));
+  const today = overview?.today ?? '';
+  const stateOf = (id: string): Exclude<SubFilter, 'all'> => {
+    const r = byDealer.get(id);
+    if (!r?.endsOn || !today) return 'none';
+    return daysBetween(today, r.endsOn) < SUBSCRIPTION_WARN_DAYS ? 'soon' : 'active';
+  };
+  const withoutSub = (dealers ?? []).filter(
+    (d) => d.status === 'active' && stateOf(d.dealerId) === 'none',
+  ).length;
+
+  const toggle = async (on: boolean) => {
+    setBusy(true);
+    setMsg(null);
+    const r = await setSubscriptionsEnforced(getSupabase(), on);
+    setBusy(false);
+    setConfirmOn(false);
+    if (!r.ok) return setMsg({ kind: 'error', text: adminError(r.error) });
+    setMsg({ kind: 'info', text: on ? t.turnedOn : t.turnedOff });
+    load();
+  };
+
+  const shown = (dealers ?? []).filter(
+    (d) =>
+      (filter === 'all' || stateOf(d.dealerId) === filter) &&
+      (!q || (trFold([d.name, d.city, d.district, d.ownerName].filter(Boolean).join(' ')) ?? '').includes(q)),
+  );
+  const filters: SubFilter[] = ['all', 'none', 'soon', 'active'];
+
+  return (
+    <section className="plans" aria-label={t.title}>
+      <h2>{t.title}</h2>
+      <p className="meta">{t.hint}</p>
+      {overview ? (
+        <div className="card stack">
+          <strong>{overview.enforced ? t.checkOn : t.checkOff}</strong>
+          {overview.enforced ? (
+            <button
+              type="button"
+              className="big secondary"
+              disabled={busy}
+              onClick={() => void toggle(false)}
+            >
+              {t.turnOff}
+            </button>
+          ) : confirmOn ? (
+            <>
+              <div className="notice error">{t.confirmOn(withoutSub)}</div>
+              <div className="row">
+                <button
+                  type="button"
+                  className="big danger"
+                  disabled={busy}
+                  onClick={() => void toggle(true)}
+                >
+                  {t.confirmYes}
+                </button>
+                <button type="button" className="big secondary" onClick={() => setConfirmOn(false)}>
+                  {t.confirmNo}
+                </button>
+              </div>
+            </>
+          ) : (
+            <button type="button" className="big primary" onClick={() => setConfirmOn(true)}>
+              {t.turnOn}
+            </button>
+          )}
+        </div>
+      ) : null}
+      <label className="field">
+        {t.search}
+        <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} />
+      </label>
+      <div className="chips">
+        {filters.map((f) => (
+          <button
+            key={f}
+            type="button"
+            className={filter === f ? 'chip on' : 'chip'}
+            onClick={() => setFilter(f)}
+          >
+            {t.filters[f]}
+          </button>
+        ))}
+      </div>
+      <Message msg={msg} />
+      {dealers === null ? <p>{tr.common.loading}</p> : null}
+      {dealers ? (
+        <p className="count" aria-live="polite">
+          {t.count(shown.length)}
+        </p>
+      ) : null}
+      {dealers && dealers.length === 0 ? <p>{t.empty}</p> : null}
+      {shown.map((d) => {
+        const r = byDealer.get(d.dealerId);
+        const st = stateOf(d.dealerId);
+        return (
+          <div key={d.dealerId} className="card stack">
+            <span className="plan-top">
+              <strong>{d.name}</strong>
+              {d.status === 'suspended' ? (
+                <span className="status suspended">{tr.admin.dealers.status.suspended}</span>
+              ) : null}
+            </span>
+            <span className={st === 'none' ? 'meta warn' : 'meta'}>
+              {r?.endsOn && r.kind
+                ? t.active(
+                    tr.subscription.kinds[r.kind],
+                    formatDateTr(r.endsOn),
+                    daysBetween(today, r.endsOn),
+                  )
+                : r?.lastEndsOn
+                  ? t.ended(formatDateTr(r.lastEndsOn))
+                  : t.none}
+            </span>
+            {r?.nextStartsOn ? <span className="meta">{t.next(formatDateTr(r.nextStartsOn))}</span> : null}
+            {openId === d.dealerId ? (
+              <SubscriptionEditor
+                dealer={d}
+                today={today}
+                currentEndsOn={r?.endsOn ?? null}
+                onDone={(text) => {
+                  setMsg({ kind: 'info', text });
+                  load();
+                }}
+                onClose={() => setOpenId(null)}
+              />
+            ) : (
+              <button type="button" className="big secondary" onClick={() => setOpenId(d.dealerId)}>
+                {t.manage}
+              </button>
+            )}
+          </div>
+        );
+      })}
+    </section>
+  );
+}
+
+function SubscriptionEditor({
+  dealer,
+  today,
+  currentEndsOn,
+  onDone,
+  onClose,
+}: {
+  dealer: AdminDealer;
+  today: string;
+  currentEndsOn: string | null;
+  onDone: (text: string) => void;
+  onClose: () => void;
+}) {
+  const t = tr.admin.subscriptions;
+  const [kind, setKind] = useState<SubscriptionKind>('yearly');
+  const [startsOn, setStartsOn] = useState(() => (today ? nextSubscriptionStart(currentEndsOn, today) : ''));
+  const [freeDays, setFreeDays] = useState('30');
+  const [amount, setAmount] = useState('');
+  const [note, setNote] = useState('');
+  const [periods, setPeriods] = useState<SubscriptionPeriod[] | null>(null);
+  const [msg, setMsg] = useState<Msg>(null);
+  const [busy, setBusy] = useState(false);
+  const [confirmId, setConfirmId] = useState<string | null>(null);
+
+  const loadPeriods = useCallback(() => {
+    listSubscriptionPeriods(getSupabase(), dealer.dealerId)
+      .then(setPeriods)
+      .catch(() => setPeriods([]));
+  }, [dealer.dealerId]);
+  useEffect(loadPeriods, [loadPeriods]);
+
+  const days = Number.parseInt(freeDays, 10);
+  const endsOn =
+    isYmd(startsOn) && (kind !== 'free' || (days >= 1 && days <= 3650))
+      ? subscriptionEndDate(kind, startsOn, days)
+      : null;
+
+  const save = async (e: FormEvent) => {
+    e.preventDefault();
+    setMsg(null);
+    const amountTry = kind === 'free' || !amount.trim() ? null : parseNumberTr(amount);
+    if (!endsOn || (amount.trim() && kind !== 'free' && (amountTry === null || amountTry < 0))) {
+      return setMsg({ kind: 'error', text: t.invalid });
+    }
+    setBusy(true);
+    const r = await addSubscriptionPeriod(getSupabase(), {
+      dealerId: dealer.dealerId,
+      kind,
+      startsOn,
+      endsOn,
+      amountTry,
+      note,
+    });
+    setBusy(false);
+    if (!r.ok)
+      return setMsg({ kind: 'error', text: r.error === 'invalid' ? t.invalid : adminError(r.error) });
+    setAmount('');
+    setNote('');
+    loadPeriods();
+    onDone(t.saved(dealer.name));
+  };
+
+  const remove = async (id: string) => {
+    setConfirmId(null);
+    const r = await deleteSubscriptionPeriod(getSupabase(), id);
+    if (!r.ok) return setMsg({ kind: 'error', text: adminError(r.error) });
+    setMsg({ kind: 'info', text: t.removed });
+    loadPeriods();
+    onDone(t.removed);
+  };
+
+  return (
+    <div className="stack">
+      <form className="stack" onSubmit={(e) => void save(e)}>
+        <fieldset className="chips" aria-label={t.kind}>
+          {SUBSCRIPTION_KINDS.map((k) => (
+            <button
+              key={k}
+              type="button"
+              className={kind === k ? 'chip on' : 'chip'}
+              onClick={() => setKind(k)}
+            >
+              {tr.subscription.kinds[k]}
+            </button>
+          ))}
+        </fieldset>
+        <label className="field">
+          {t.startsOn}
+          <input type="date" value={startsOn} onChange={(e) => setStartsOn(e.target.value)} required />
+        </label>
+        {kind === 'free' ? (
+          <label className="field">
+            {t.freeDays}
+            <input inputMode="numeric" value={freeDays} onChange={(e) => setFreeDays(e.target.value)} />
+          </label>
+        ) : (
+          <label className="field">
+            {t.amount}
+            <input inputMode="decimal" value={amount} onChange={(e) => setAmount(e.target.value)} />
+          </label>
+        )}
+        <label className="field">
+          {t.note}
+          <input
+            value={note}
+            maxLength={500}
+            placeholder={t.notePlaceholder}
+            onChange={(e) => setNote(e.target.value)}
+          />
+        </label>
+        {endsOn ? <strong>{t.endsOn(formatDateTr(endsOn))}</strong> : null}
+        <Message msg={msg} />
+        <button type="submit" className="big primary" disabled={busy || !endsOn}>
+          {busy ? tr.common.loading : t.save}
+        </button>
+      </form>
+      <h3>{t.history}</h3>
+      {periods && periods.length === 0 ? <p className="meta">{t.noHistory}</p> : null}
+      {(periods ?? []).map((p) => (
+        <div key={p.id} className="stack history-row">
+          <span>
+            <strong>{tr.subscription.kinds[p.kind]}</strong>{' '}
+            {tr.subscription.period(formatDateTr(p.startsOn), formatDateTr(p.endsOn))}
+          </span>
+          {p.amountTry !== null || p.note ? (
+            <span className="meta">
+              {[p.amountTry !== null ? formatTry(p.amountTry) : null, p.note].filter(Boolean).join(' · ')}
+            </span>
+          ) : null}
+          {confirmId === p.id ? (
+            <>
+              <div className="notice error">{t.confirmRemove}</div>
+              <div className="row">
+                <button type="button" className="big danger" onClick={() => void remove(p.id)}>
+                  {t.removeYes}
+                </button>
+                <button type="button" className="big secondary" onClick={() => setConfirmId(null)}>
+                  {t.confirmNo}
+                </button>
+              </div>
+            </>
+          ) : (
+            <button type="button" className="big secondary" onClick={() => setConfirmId(p.id)}>
+              {t.remove}
+            </button>
+          )}
+        </div>
+      ))}
+      <button type="button" className="big secondary" onClick={onClose}>
+        {t.close}
+      </button>
+    </div>
   );
 }
