@@ -11,6 +11,7 @@ import {
 import { useEffect, useState } from 'react';
 import { AuthScreens } from './Auth';
 import { AdminApplications, DealerApplyForm } from './Dealer';
+import { LinkLanding } from './LinkLanding';
 import { DealerPlans } from './Plans';
 import { getSupabase } from './supabase';
 import './styles.css';
@@ -19,6 +20,11 @@ import './styles.css';
  * arazi.aisaasavran.com — bayi girişi + (Faz 7) canlı Planlar listesi. Tanıtım sayfası ve tam bayi görünümü Faz 14'te.
  */
 export function App() {
+  if (window.location.pathname.replace(/\/+$/, '') === '/baglan') return <LinkLanding />;
+  return <MainApp />;
+}
+
+function MainApp() {
   const [session, setSession] = useState<Session | null | undefined>(undefined);
 
   useEffect(() => {

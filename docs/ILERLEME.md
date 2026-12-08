@@ -4,6 +4,17 @@ Her oturum sonunda en üste tarihli not ekle: yapılanlar, kalanlar, açık soru
 
 ---
 
+## 2026-12-08 — Faz 10 — Çiftçi bağlantı kodu tamamlandı
+
+- **Toplu düzeltmeler birleştirildi** (PR #12; birim migration'ı canlıda `20261208080131`).
+- **Veritabanı (migration `20261208082003_baglanti_kodu`, canlıya uygulandı; yerel = canlı):** `create_link_code` (bayi; 4 rakam, 30 dakika, tek kullanımlık, yalnız SHA-256 özeti saklanır, eski kod geçersiz olur), `redeem_link_code` (çiftçi; 15 dk'da 5 yanlış deneme sınırı, `link_code_attempts`), `farmer_links` Realtime yayınına eklendi.
+- **Mobil:** Bayi çiftçi detayında "Uygulamaya bağla" (büyük kod, QR, "WhatsApp ile gönder", canlı "Uygulamaya bağlı"); çiftçi "Bayi kodunu gir" ekranı (`/baglan?kod=` ile hazır yazılı), bayisi yoksa Planlarım'da büyük düğme, Profil'de bağlı bayiler + "Başka bayi ekle". QR için `react-native-qrcode-svg` + `react-native-svg` (ücretsiz, açık kaynak).
+- **Web:** `arazi.aisaasavran.com/baglan?kod=…` sayfası (kodu gösterir, "Uygulamada aç").
+- **Testler:** pgTAP 419 (yeni 13, 24 test), entegrasyon 73 (yeni baglanti.test.ts), birim 209; tarayıcıda 8 adım (2 telefon + web).
+- **Not:** Uygulama mağazada yokken "Uygulamada aç" (savranarazi://) yalnız uygulama yüklü telefonda çalışır; web sayfası kodu gösterdiği için çiftçi kodu elle de yazabilir. Universal/App Links mağaza yayınında (Faz 15) eklenebilir.
+- **Ortam notu:** Bu sanal makinede yerel 54322 portu dolu; yerel testlerde `config.jsonc` portu geçici 54332 (commit edilmedi).
+- **Sıradaki adım:** **Faz 11 — Push bildirimleri** (KARARLAR 34 kuralı).
+
 ## 2026-12-08 — Toplu düzeltmeler (Ramazan'ın listesi)
 
 - **Faz 9 birleştirildi** (PR #11).

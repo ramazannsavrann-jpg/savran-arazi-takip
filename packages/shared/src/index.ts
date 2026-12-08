@@ -9,3 +9,4 @@ export * from './field';
 export * from './plan';
 export * from './whatsapp';
 export * from './visit';
+export * from './link';

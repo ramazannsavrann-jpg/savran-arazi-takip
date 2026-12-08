@@ -413,6 +413,52 @@ export const tr = {
     approved: (name: string) => `${name} onaylandı.`,
     rejected: (name: string) => `${name} reddedildi.`,
   },
+  /** Çiftçi bağlantı kodu (Faz 10). */
+  link: {
+    // Bayi
+    title: 'Uygulamaya bağla',
+    hint: 'Çiftçi kodu kendi telefonuna yazınca planlarını uygulamada görür.',
+    linked: (date: string) => `Uygulamaya bağlı (${date})`,
+    notLinked: 'Henüz uygulamaya bağlı değil.',
+    create: 'Bağlantı kodu oluştur',
+    newCode: 'Yeni kod oluştur',
+    codeLabel: 'Bağlantı kodu',
+    validUntil: (time: string) => `${time}'e kadar geçerli (30 dakika). Tek kullanımlık.`,
+    qrHint: 'Çiftçi bu kareyi telefon kamerasıyla okutabilir.',
+    sendWhatsApp: 'WhatsApp ile gönder',
+    message: (code: string, url: string) =>
+      `Savran Arazi Takip bağlantı kodunuz: ${code}\n\nUygulamayı açın → "Çiftçi girişi" → "Bayi kodunu gir" ve kodu yazın. Ya da bu bağlantıya dokunun:\n${url}\n\nKod 30 dakika geçerlidir.`,
+    // Çiftçi
+    enterTitle: 'Bayi kodunu gir',
+    enterHint: 'Bayinizden aldığınız 4 rakamlı kodu yazın.',
+    codeInput: 'Bağlantı kodu',
+    codePlaceholder: 'ör. 4829',
+    submit: 'Bağlan',
+    noDealer: 'Henüz bir bayiye bağlı değilsiniz.',
+    noDealerHint: 'Planlarınızı görmek için bayinizden bağlantı kodu isteyin.',
+    addDealer: 'Başka bayi ekle',
+    myDealers: 'Bağlı olduğum bayiler',
+    done: (dealer: string) => `${dealer} bayisine bağlandınız. Planlarınız burada görünecek.`,
+    already: (dealer: string) => `Zaten ${dealer} bayisine bağlısınız.`,
+    errors: {
+      invalid_code: 'Kod hatalı ya da kullanılmış. Bayinizden yeni kod isteyin.',
+      code_expired: 'Kodun süresi dolmuş (30 dakika). Bayinizden yeni kod isteyin.',
+      too_many_attempts: 'Çok fazla hatalı deneme. 15 dakika sonra tekrar deneyin.',
+      farmer_taken: 'Bu kayıt başka bir hesaba bağlı. Bayinizle görüşün.',
+      dealer_linked: 'Bu bayiye zaten bağlısınız.',
+      not_allowed: 'Bu işlem için yetkiniz yok.',
+      network: 'Bağlantı yok. İnternetinizi kontrol edip tekrar deneyin.',
+      unknown: 'Bir sorun oluştu. Lütfen tekrar deneyin.',
+      format: 'Kodu 4 rakam olarak yazın.',
+    },
+    // Web (/baglan)
+    webTitle: 'Bayinize bağlanın',
+    webSteps:
+      'Telefonunuzda Savran Arazi Takip uygulamasını açın → "Çiftçi girişi" → "Bayi kodunu gir" ve bu kodu yazın:',
+    webOpenApp: 'Uygulamada aç',
+    webNoCode: 'Bağlantı kodu bulunamadı. Bayinizden yeni kod isteyin.',
+    webValid: 'Kod 30 dakika geçerlidir ve yalnız bir kez kullanılır.',
+  },
   /** Ziyaret takibi (Faz 9). */
   visits: {
     title: 'Ziyaret',

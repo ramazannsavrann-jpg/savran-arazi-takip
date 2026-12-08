@@ -5,12 +5,13 @@ import { Redirect, router, useFocusEffect, useLocalSearchParams } from 'expo-rou
 import { useCallback, useState } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { FieldCard } from '@/components/FieldCard';
+import { LinkCard } from '@/components/LinkCard';
 import { Notice, TextLink } from '@/components/form';
 import { BigButton, TopBand } from '@/components/ui';
 import { useMyDealer } from '@/lib/auth';
 import { getSupabase } from '@/lib/supabase';
 
-/** Çiftçi detayı: bilgiler + Düzenle. Araziler Faz 5'te, planlar Faz 7'de buraya gelir. */
+/** Çiftçi detayı: bilgiler, Uygulamaya bağla (kod / QR), Düzenle, araziler. */
 export default function FarmerDetail() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const { session, membership } = useMyDealer();
@@ -49,6 +50,7 @@ export default function FarmerDetail() {
               <Row label={tr.farmers.village} value={farmer.village} />
               <Row label={tr.farmers.district} value={farmer.district} />
             </View>
+            <LinkCard farmerId={farmer.id} />
             <BigButton
               variant="secondary"
               title={tr.farmers.edit}

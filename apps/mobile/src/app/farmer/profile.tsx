@@ -1,6 +1,48 @@
 import { tr } from '@savran/i18n';
-import { Placeholder } from '@/components/Placeholder';
+import { formatTrDateOfTimestamp } from '@savran/shared';
+import { colors, fontFamily, sizes } from '@savran/theme';
+import { router } from 'expo-router';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { AccountPanel } from '@/components/AccountPanel';
+import { Body, BigButton, TopBand } from '@/components/ui';
+import { useMyDealers } from '@/lib/dealers';
 
-export default function Screen() {
-  return <Placeholder label={tr.appName} title={tr.farmerTabs.profile} showAccount />;
+/** Çiftçi → Profil: bağlı olduğu bayiler, "Başka bayi ekle" (kod gir), hesap. */
+export default function Profile() {
+  const dealers = useMyDealers();
+  return (
+    <View style={{ flex: 1, backgroundColor: colors.page }}>
+      <TopBand label={tr.appName} title={tr.farmerTabs.profile} />
+      <ScrollView contentContainerStyle={{ padding: sizes.screenPadding, gap: 16, paddingBottom: 48 }}>
+        <Text style={s.section}>{tr.link.myDealers}</Text>
+        {dealers && dealers.length === 0 ? <Body>{tr.link.noDealer}</Body> : null}
+        {dealers?.map((d) => (
+          <View key={d.dealerId} style={s.card}>
+            <Text style={s.title}>{d.dealerName}</Text>
+            <Text style={s.meta}>{formatTrDateOfTimestamp(d.linkedAt)}</Text>
+          </View>
+        ))}
+        <BigButton
+          variant={dealers && dealers.length > 0 ? 'secondary' : 'primary'}
+          title={dealers && dealers.length > 0 ? tr.link.addDealer : tr.link.enterTitle}
+          onPress={() => router.push('/baglan')}
+        />
+        <AccountPanel />
+      </ScrollView>
+    </View>
+  );
 }
+
+const s = StyleSheet.create({
+  section: { fontFamily, fontSize: 22, fontWeight: '800', color: colors.text },
+  card: {
+    backgroundColor: colors.card,
+    borderWidth: sizes.cardBorder,
+    borderColor: colors.navy,
+    borderRadius: sizes.radius,
+    padding: 16,
+    gap: 4,
+  },
+  title: { fontFamily, fontSize: 20, fontWeight: '800', color: colors.text },
+  meta: { fontFamily, fontSize: 16, color: colors.textSecondary },
+});
