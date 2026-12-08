@@ -19,7 +19,7 @@ Limit dolarsa 07:02'de hatırlatma kurulu (trig_018gAxtoyPcnSvx8YFjf3pv7). Hafta
 - [x] 6. Plan ekranı: sulama renkleri (`stageColor`), tarih bantta, "dekar başına" şeritte, çok sulama uyarısı (koyu turuncu) + "Planın sonu"; web bayi plan görünümü de aynı
 - [x] 7. Çiftçi Planlarım: arazi başına en yeni plan (`splitLatestPerField`, birim testli), "Eski planlar (n)" → `plans/old.tsx`
 - [x] 8. Yazı boyutu (`components/Text.tsx`, `lib/text-size.tsx`, `app/text-size.tsx`; bayi Normal=0,88, çiftçi Normal=1) + ince kartlar (1 px `colors.line`) + bantta logo; e2e 41/41 (menü, açılış sayıları, yazı boyutu, plan uyarısı)
-- [ ] 9. Web tanıtım sayfası (fotoğrafsız)
+- [x] 9. Web tanıtım sayfası (fotoğrafsız): `apps/web/src/Intro.tsx` giriş formunun üstünde; Android indir (`APK_LATEST_URL`), iPhone'da aç (`/uygulama/`), 4 özellik, Bayi başvurusu; logo `public/logo.png`
 - [ ] 10. Testler (birim, pgTAP, e2e), canlı migration (bayi_ozet), PR → CI → merge, APK
 
 ## 2026-12-08 — Ramazan'ın telefon denemesi: düzeltmeler (KARARLAR 52)

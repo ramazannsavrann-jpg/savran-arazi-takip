@@ -177,7 +177,10 @@ export async function getDealerDashboard(
   dealerId: string,
   staleDays = 7,
 ): Promise<DealerDashboard> {
-  const { data, error } = await client.rpc('dealer_dashboard', { p_dealer_id: dealerId, p_stale_days: staleDays });
+  const { data, error } = await client.rpc('dealer_dashboard', {
+    p_dealer_id: dealerId,
+    p_stale_days: staleDays,
+  });
   if (error) throw error;
   const j = (data ?? {}) as Record<string, number | undefined>;
   const n = (k: string) => Number(j[k] ?? 0);

@@ -5,6 +5,8 @@
  * Dosya, GitHub Release'in "son sürüm" bağlantısından okunur (API değil → istek sınırı yok).
  */
 export const UPDATE_REPO = 'ramazannsavrann-jpg/savran-arazi-takip';
+/** Her zaman en son APK (sitedeki "Android için indir"). */
+export const APK_LATEST_URL = `https://github.com/${UPDATE_REPO}/releases/latest/download/savran-arazi-takip.apk`;
 export const VERSION_JSON_URL = `https://github.com/${UPDATE_REPO}/releases/latest/download/version.json`;
 export const APK_ASSET_NAME = 'savran-arazi-takip.apk';
 const APK_URL_PREFIX = `https://github.com/${UPDATE_REPO}/releases/download/`;

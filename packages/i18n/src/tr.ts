@@ -651,6 +651,24 @@ export const tr = {
   },
   /** Web bayi görünümü (Faz 14): salt okunur, canlı. Kayıt ve plan yazma mobil uygulamada. */
   web: {
+    /** Tanıtım (giriş sayfasının üstü; fotoğrafsız — Ramazan, 2026-12-09). */
+    intro: {
+      lead: 'Bayiler için gübreleme planı, çiftçi ve arazi takibi. Çiftçi planını telefonunda büyük yazıyla görür.',
+      android: 'Android için indir',
+      androidHint: 'İndirilen dosyayı açıp "Yükle"ye dokunun.',
+      iphone: "iPhone'da aç",
+      iphoneHint: 'Uygulama tarayıcıda açılır; Paylaş → "Ana Ekrana Ekle" ile simge olarak ekleyebilirsiniz.',
+      signIn: 'Giriş yap',
+      featuresTitle: 'Neler yapılır?',
+      features: [
+        'Gübreleme planı yazın: sulama sulama, dekar başına miktarla.',
+        'Planı çiftçinin uygulamasına gönderin ya da WhatsApp ile paylaşın.',
+        'Çiftçileriniz ve arazileri tek yerde; arazinin konumu ve yol tarifi.',
+        'Hangi araziye kaç gündür gidilmediğini görün.',
+      ],
+      apply: 'Bayi başvurusu',
+      applyHint: 'Hesap oluşturun, bayi bilgilerinizi yazın; onaylanınca kullanmaya başlarsınız.',
+    },
     readOnly: 'Bu sayfada yalnız görüntüleme yapılır. Kayıt ve gübreleme planı yazma mobil uygulamada.',
     suspended: 'Bayiniz askıya alındı: kayıtları görebilirsiniz, yeni kayıt yapılamaz.',
     tabs: {
@@ -680,8 +698,8 @@ export const tr = {
     legendStale: '7 günden fazla',
     legendNever: 'Hiç gidilmedi',
     count: (n: number) => `${n} arazi haritada`,
-    withoutLocation: (n: number) => `${n} arazinin konumu yok (arazide "Konumu işaretle").`,
-    empty: 'Haritada gösterilecek arazi yok. Araziye gidince "Konumu işaretle" deyin.',
+    withoutLocation: (n: number) => `${n} arazinin konumu yok (arazide "Konumu belirle").`,
+    empty: 'Haritada gösterilecek arazi yok. Araziye gidince "Konumu belirle"ye basın.',
     openField: 'Araziyi aç',
     directions: 'Yol tarifi',
     addToRoute: 'Rotaya ekle',

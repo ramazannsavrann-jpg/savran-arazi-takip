@@ -486,3 +486,44 @@ a.big {
   text-decoration: none;
   align-self: stretch;
 }
+
+/* Tanıtım (giriş sayfası üstü; fotoğrafsız) */
+.band-label.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.band-label.brand img {
+  background: #fff;
+  border-radius: 50%;
+  padding: 3px;
+}
+.intro {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.intro-lead {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.4;
+  margin: 0;
+}
+.intro-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.intro-actions a.big {
+  text-decoration: none;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.intro-features {
+  margin: 0;
+  padding-left: 22px;
+  font-size: 19px;
+  line-height: 1.5;
+}
