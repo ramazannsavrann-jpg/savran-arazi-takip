@@ -67,7 +67,7 @@ export function TopBand({
   const openMenu = useDealerMenu();
   const menu = !onBack && openMenu;
   return (
-    <View style={[styles.band, { paddingTop: insets.top + (onBack || menu ? 4 : 20) }]}>
+    <View style={[styles.band, { paddingTop: insets.top + (onBack || menu ? 12 : 20) }]}>
       {menu ? (
         <View style={styles.menuRow}>
           <Pressable
@@ -215,7 +215,20 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   logo: { width: 34, height: 34 },
-  back: { minHeight: 52, minWidth: 96, justifyContent: 'center', alignSelf: 'flex-start', marginBottom: 4 },
+  // Geri / Menü: yazı gibi değil düğme gibi görünsün (Ramazan, 2026-12-09): açık zemin + beyaz çerçeve.
+  back: {
+    minHeight: 52,
+    minWidth: 104,
+    justifyContent: 'center',
+    alignItems: 'center',
+    alignSelf: 'flex-start',
+    marginBottom: 8,
+    paddingHorizontal: 16,
+    borderRadius: 12,
+    borderWidth: 2,
+    borderColor: 'rgba(255,255,255,0.85)',
+    backgroundColor: 'rgba(255,255,255,0.14)',
+  },
   backText: { fontFamily, fontSize: 20, fontWeight: '800', color: colors.white },
   strip: {
     marginTop: 18,

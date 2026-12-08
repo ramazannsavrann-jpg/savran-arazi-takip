@@ -57,7 +57,6 @@ const browser = await chromium.launch();
 const phone = async () =>
   (await browser.newContext({ viewport: { width: 390, height: 844 }, locale: 'tr-TR' })).newPage();
 const text = (p) => p.innerText('body');
-const tapText = async (p, t) => p.getByText(t, { exact: true }).filter({ visible: true }).last().click();
 /** Bayi: soldan açılan menüden bir öğe (Ramazan, 2026-12-09: alt sekmeler yerine menü). */
 async function openMenu(p, item) {
   await p.getByRole('button', { name: 'Menü', exact: true }).filter({ visible: true }).first().click();
@@ -380,7 +379,8 @@ try {
     await openMenu(owner, 'Yazı boyutu');
     const sample = v(owner.getByText(/^Örnek: 1\. Sulama/)).first();
     await sample.waitFor({ timeout: 10000 });
-    const size = async () => parseFloat(await sample.evaluate((e) => getComputedStyle(e).fontSize));
+    const size = async () =>
+      parseFloat(await sample.evaluate((e) => e.ownerDocument.defaultView.getComputedStyle(e).fontSize));
     const before = await size();
     await v(owner.getByRole('radio', { name: 'Büyük' }))
       .first()
