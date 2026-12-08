@@ -8,12 +8,13 @@ import {
   type MyProfile,
   type Session,
 } from '@savran/supabase-client';
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { AuthScreens } from './Auth';
 import { ADMIN_TABS, AdminPanel, type AdminTab } from './Admin';
 import { DealerApplyForm } from './Dealer';
 import { FarmerDetail, FarmerList, FieldDetail, VisitsPage } from './Farmers';
 import { LinkLanding } from './LinkLanding';
+import { useLive } from './live';
 import { MapPage } from './MapPage';
 import { DealerPlans, WebPlanDetail } from './Plans';
 import { href, useHashPath } from './route';
@@ -71,7 +72,15 @@ function Home({ session }: { session: Session }) {
 
   const dealer = data?.memberships?.[0];
   const name = data?.profile?.fullName || session.user.email || '';
-  const reload = () => setAttempt((n) => n + 1);
+  const reload = useCallback(() => setAttempt((n) => n + 1), []);
+  // Başvuru onaylanınca / çalışan olarak eklenince bayi sekmeleri kendiliğinden gelir. Yönetici kendi başvurusunu
+  // onayladığında sayfa eski bilgide kalıyordu ve yalnız yönetici paneli görünüyordu (Ramazan'ın denemesinde bulundu).
+  // Yenilerken eski bilgi korunur (data sıfırlanmaz), bu yüzden döngü oluşmaz.
+  useLive(
+    `web-uyelik-${userId}`,
+    [{ table: 'dealer_members', filter: `user_id=eq.${userId}` }, { table: 'dealers' }],
+    reload,
+  );
 
   const dealerView = !!dealer && dealer.dealerStatus !== 'pending' && dealer.dealerStatus !== 'rejected';
   const admin = !!data?.admin;

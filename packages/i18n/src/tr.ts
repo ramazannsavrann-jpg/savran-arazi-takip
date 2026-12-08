@@ -62,6 +62,15 @@ export const tr = {
     addItem: 'Gübre ekle',
     stageEmpty: 'Bu sulamaya henüz gübre eklenmedi.',
     pickTitle: (n: number) => `${n}. Sulama için gübre seçin`,
+    /** Toplu seçim (Ramazan, 2026-12-08): önce gübreler seçilir, miktar sonra satırlara yazılır. */
+    pickHint: 'Gübrelere dokunarak seçin. Bitince alttaki düğmeye basın.',
+    addSelected: (n: number, stage: number) =>
+      n === 0 ? 'Önce gübre seçin' : `${n} gübreyi ${stage}. Sulamaya ekle`,
+    selected: 'Seçildi',
+    doseMissing: 'Kırmızı çerçeveli gübrelerin dekara miktarını yazın (ör. 2 veya 2,5).',
+    itemDetails: 'Marka ekle / gübreyi değiştir',
+    removeShort: 'Çıkar',
+    itemTitle: 'Gübre ayrıntısı',
     dose: 'Dekara miktar',
     dosePlaceholder: 'ör. 2,5',
     unit: 'Birim',
@@ -634,7 +643,6 @@ export const tr = {
     fixHint: 'İğneyi sürükleyin ya da haritada doğru yere dokunun.',
     fixSave: 'Bu konumu kaydet',
     fixSaved: 'Konum kaydedildi.',
-    fixMyLocation: 'Bulunduğum yere getir',
   },
   /** Çiftçi bağlantı kodu (Faz 10). */
   link: {
