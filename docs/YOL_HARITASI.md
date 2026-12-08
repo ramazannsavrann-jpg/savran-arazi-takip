@@ -88,17 +88,19 @@ Fazlar sırayla yapılır. Her faz: plan → onay → branch → kod + test → 
 - [x] Aylık/yıllık, ücretsiz tanımlama, süre bitince salt okunur mod (KARARLAR 47; ödeme uygulama dışında, yönetici tanımlar)
 - [x] Abonelik kontrolü anahtarı (varsayılan kapalı — pilot)
 - [x] Bayi telefonunda uyarı şeridi (bitti / son 7 gün) + Diğer → Abonelik ekranı
-- [ ] Abonelik kontrolünü açmak — Ramazan'ın kararıyla (pilot sonrası)
+- [ ] Abonelik kontrolünü açmak — **yalnız Ramazan söyleyince** (en az 2–3 ay kapalı — KARARLAR 50)
 
 ## Faz 16 — Test ve pilot
+- [ ] **Müşteri gibi uçtan uca kontrol (Claude):** bütün akışlar sıfırdan (yeni bayi kaydı → başvuru → onay → çalışan → çiftçi/arazi → plan → paylaşım; çiftçi kaydı → bağlantı kodu → Planlarım; yönetici paneli; iki cihaz canlı), ekran görüntülü; kalıcı otomatik test olarak CI'a
+- [ ] Ramazan'ın telefon kontrolleri (push, GPS, WhatsApp, QR, APK güncellemesi, büyük yazı, iPhone web sürümü)
 - [ ] Eski/küçük ekranlı Android, iOS, büyük yazı boyutu, yaşlı kullanıcı testleri
 - [ ] Çoklu bayi / çoklu çiftçi senaryoları
 - [x] **Android APK** — GitHub'da derlenir, Release olarak yayınlanır (KARARLAR 44/46)
 - [x] Uygulama içi güncelleme: açılışta "Yeni sürüm hazır — Güncelle" (KARARLAR 46)
 - [x] Push için Firebase (FCM) bağlantısı — Ramazan'ın Google hesabıyla
-- [ ] Google Play yayını — sonraki iş (onay ile)
+- [ ] Google Play yayını — **şimdilik yok**; Ramazan isteyince (KARARLAR 50)
 - [x] iPhone testi için uygulamanın web sürümü: arazi.aisaasavran.com/uygulama (KARARLAR 45)
-- [ ] **iPhone uygulaması (UNUTMA — Ramazan, 2026-12-08):** Apple Developer hesabı (yıllık ücretli, Ramazan alacak) → EAS ile iOS derlemesi → TestFlight testi → App Store yayını (onay ile)
+- [ ] **iPhone uygulaması (UNUTMA — Ramazan, 2026-12-08):** Apple Developer hesabı (yıllık ücretli, Ramazan alacak) → EAS ile iOS derlemesi → TestFlight testi → App Store yayını — **şimdilik yok**; Ramazan isteyince (KARARLAR 50)
 
 ## Son — Tasarım: mobil uygulama + web sitesi (Ramazan, 2026-12-08 — KARARLAR 49)
 Bütün özellikler bittikten sonra yapılır.
