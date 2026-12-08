@@ -413,31 +413,6 @@ export const tr = {
     approved: (name: string) => `${name} onaylandı.`,
     rejected: (name: string) => `${name} reddedildi.`,
   },
-  /** Bayinin özel mesajı (Faz 13). */
-  message: {
-    send: 'Mesaj gönder',
-    sendHint: 'Çiftçinin telefonuna bildirim olarak gider.',
-    title: 'Çiftçiye mesaj',
-    label: 'Mesajınız',
-    placeholder: 'ör. Yarın sabah seraya uğrayacağım.',
-    left: (n: number) => `${n} karakter kaldı`,
-    submit: 'Gönder',
-    sent: 'Mesaj gönderildi.',
-    notLinked: 'Bu çiftçi uygulamaya bağlı değil; mesaj gönderilemez. Önce "Uygulamaya bağla" ile kod verin.',
-    errors: {
-      not_allowed: 'Bu işlem için yetkiniz yok.',
-      empty: 'Mesaj boş olamaz.',
-      too_long: 'Mesaj en fazla 300 karakter olabilir.',
-      not_linked: 'Bu çiftçi uygulamaya bağlı değil; mesaj gönderilemez.',
-      too_many: 'Bu çiftçiye bugün en fazla 5 mesaj gönderebilirsiniz.',
-      network: 'Bağlantı yok. İnternetinizi kontrol edip tekrar deneyin.',
-      unknown: 'Bir sorun oluştu. Lütfen tekrar deneyin.',
-    },
-    // Çiftçi
-    inbox: 'Bayi mesajları',
-    inboxEmpty: 'Henüz mesaj yok.',
-    inboxNew: (n: number) => `${n} yeni mesaj`,
-  },
   /** Harita (Faz 12). */
   map: {
     title: 'Harita',

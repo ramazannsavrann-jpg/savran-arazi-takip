@@ -84,7 +84,7 @@ Güncellenmiş planda başa yalnız `GÜNCELLENDİ` eklenir (sürüm numarası y
   - İlk gönderimden sonraki **24 saat içinde** yapılan düzeltmeler (yeni sürüm gönderilse de) → **yeni bildirim yok.**
   - İlk gönderimden **en az 24 saat sonra** yapılan düzeltme tamamlanıp gönderilince → **yeni bildirim** ("Güncellendi").
   - Plan **iptal edilirse bildirim yok.**
-- Sonraki fazda: bayi kendi yazdığı kısa metni çiftçiye push olarak gönderebilir (yapay zekâ yok).
+- ~~Bayi kendi yazdığı kısa metni çiftçiye push olarak gönderebilir~~ — **iptal** (Ramazan, 2026-12-08; KARARLAR 41).
 - Altyapı: Expo Push. Tekrar gönderim engeli (idempotency), izin yönetimi, çoklu bayi/çoklu cihazda doğru kişiye gönderim, geçersiz token temizliği.
 
 ## 9. Ziyaret takibi
