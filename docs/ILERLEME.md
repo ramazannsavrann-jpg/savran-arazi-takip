@@ -11,7 +11,7 @@ Ramazan kararları: bayide soldan açılan menü (☰ + "Menü" yazısı), çift
 Limit dolarsa 07:02'de hatırlatma kurulu (trig_018gAxtoyPcnSvx8YFjf3pv7). Haftalık limit dolarsa Ramazan başka hesaptan devam eder.
 
 İlerleme (sırayla):
-- [ ] 1. Taslaktaki işleri bağla: durum etiketleri, üstte geri, yeni plan seçimi, çiftçi arazileri hatası (yapıldı, test bekliyor)
+- [x] 1. Taslaktaki işleri bağla: durum etiketleri, üstte geri (çerçeveli düğme), yeni plan seçimi, çiftçi arazileri hatası
 - [x] 2. Bayi açılış = Gübreleme Planlaması (`dealer/plans.tsx` + `components/DealerSummary.tsx`), sayılar → `plans/filtered.tsx` (today/sent_today/drafts/author), Çiftçiler'de Uygulamada süzgeci, "Özet" sekmesi kaldırıldı
 - [x] 3. Soldan açılan menü (bayi): `components/DealerMenu.tsx` (+ `Icon.tsx`, logo `assets/logo-sade.png`), alt sekme çubuğu gizli; "Diğer" → "Hesabım"
 - [x] 4. Ziyaret 7 gün (`STALE_VISIT_DAYS=7`, harita renkleri, web) + Ziyaret'te gün seçimi (3/7/15/30 + Başka)
@@ -20,7 +20,7 @@ Limit dolarsa 07:02'de hatırlatma kurulu (trig_018gAxtoyPcnSvx8YFjf3pv7). Hafta
 - [x] 7. Çiftçi Planlarım: arazi başına en yeni plan (`splitLatestPerField`, birim testli), "Eski planlar (n)" → `plans/old.tsx`
 - [x] 8. Yazı boyutu (`components/Text.tsx`, `lib/text-size.tsx`, `app/text-size.tsx`; bayi Normal=0,88, çiftçi Normal=1) + ince kartlar (1 px `colors.line`) + bantta logo; e2e 41/41 (menü, açılış sayıları, yazı boyutu, plan uyarısı)
 - [x] 9. Web tanıtım sayfası (fotoğrafsız): `apps/web/src/Intro.tsx` giriş formunun üstünde; Android indir (`APK_LATEST_URL`), iPhone'da aç (`/uygulama/`), 4 özellik, Bayi başvurusu; logo `public/logo.png`
-- [ ] 10. Testler (birim, pgTAP, e2e), canlı migration (bayi_ozet), PR → CI → merge, APK
+- [x] 10. Testler: birim 249, pgTAP 503 (17 dosya), entegrasyon 81, Realtime 3, uçtan uca 41/41; gizli bilgi + terim taraması temiz. Canlı migration `20261208235810_bayi_ozet` uygulandı (yerel dosya adı aynı; `dealer_dashboard` parmak izi yerel = canlı; yeni güvenlik uyarısı yok). Kalan: PR → CI → birleştirme → APK
 
 ## 2026-12-08 — Ramazan'ın telefon denemesi: düzeltmeler (KARARLAR 52)
 
