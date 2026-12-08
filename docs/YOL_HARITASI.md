@@ -10,6 +10,8 @@ Ramazan: "Her dediğimi aynı anda yapma, not al, toplu yaparız." Liste birikir
 - [ ] "Yeni gübreleme planı" düğmesi (Planlar + Özet): önce müşteri, birden çok arazisi varsa arazi seçimi — *taslak hazır*
 - [ ] Hata: bayi sahibi çiftçi rolüne geçince bayinin arazileri "Arazilerim"de görünüyor → yalnız kendisine bağlı kayıtlar — *taslak hazır*
 - [ ] Arazi detayında Konum kartındaki "… tarihinde işaretlendi" yazısı kaldırılacak
+- [ ] **Özet'te her sayı tıklanır, ilgili listeye gider** (Ramazan): bugün yazılan → bugün yazılan planlar listesi; bugün gönderilen → bugün gönderilenler (hangi çiftçiye hangi plan); gönderilmeyi bekleyen → taslaklar; çiftçi → çiftçi listesi; uygulamaya bağlı → bağlı çiftçiler; hiç gidilmeyen / 30+ gün → o arazilerin listesi
+- [ ] **Özet'te çalışan bazında bugün yazılan plan sayısı** (ör. "Ayşe: 3 plan"); tıklayınca o çalışanın bugün hangi çiftçiye hangi planı yazdığı/gönderdiği listesi
 
 ## Faz 0 — Kurulum
 - [x] Görsel tasarım yönü seçimi (`TASARIM.md`)
