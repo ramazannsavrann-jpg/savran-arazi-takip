@@ -9,6 +9,7 @@ import {
   createSupabase,
   findMemberByNo,
   listAllDealers,
+  listAllFarmers,
   listAuditLog,
   listProducts,
   setDealerSuspended,
@@ -185,9 +186,52 @@ describe('Yönetici paneli', () => {
     expect(kinds).toEqual(['product_restored', 'product_removed', 'product_updated', 'product_added']);
   });
 
-  it('yönetici bayinin çiftçi verisini göremez; bayi erişim kayıtlarını göremez', async () => {
-    const { data: farmers } = await admin.client.from('farmers').select('id').eq('dealer_id', B.dealerId);
-    expect(farmers).toEqual([]);
+  it('yönetici bütün çiftçileri yalnız okur (KARARLAR 43); planları göremez; bayi başkasınınkini göremez', async () => {
+    // B bayisinde önceki testte "Ali Veli" kaydedildi; A'ya bir çiftçi + arazi ekle.
+    const f = await createFarmer(A.client, A.dealerId, {
+      fullName: `Şükrü Kaya ${run}`,
+      phone: '05329998877',
+      village: 'Beykonak',
+      district: 'Kumluca',
+    });
+    expect(f.ok).toBe(true);
+    if (!f.ok) return;
+    await service.from('fields').insert({ dealer_id: A.dealerId, farmer_id: f.farmer.id, name: 'Sera 1' });
+
+    const all = await listAllFarmers(admin.client, { query: `sukru kaya ${run}` });
+    expect(all).toEqual([
+      expect.objectContaining({
+        farmerId: f.farmer.id,
+        dealerId: A.dealerId,
+        dealerName: A.name,
+        fieldCount: 1,
+        linked: false,
+      }),
+    ]);
+    const ofB = await listAllFarmers(admin.client, { dealerId: B.dealerId });
+    expect(ofB.map((x) => x.fullName)).toEqual(['Ali Veli']);
+    expect((await listAllFarmers(admin.client, { query: '0532 999 88' })).map((x) => x.farmerId)).toContain(
+      f.farmer.id,
+    );
+    const dealers = await listAllDealers(admin.client);
+    expect(dealers.find((d) => d.dealerId === A.dealerId)?.farmerCount).toBe(1);
+
+    // Bayi listAllFarmers ile yalnız kendi çiftçilerini görür.
+    const mine = await listAllFarmers(A.client);
+    expect(mine.every((x) => x.dealerId === A.dealerId)).toBe(true);
+    expect(await listAllFarmers(A.client, { dealerId: B.dealerId })).toEqual([]);
+
+    // Yönetici çiftçiyi değiştiremez; planlar ve ziyaretler yöneticiye kapalı.
+    const { data: upd } = await admin.client
+      .from('farmers')
+      .update({ full_name: 'Değişti' })
+      .eq('id', f.farmer.id)
+      .select('id');
+    expect(upd ?? []).toEqual([]);
+    const { data: plans } = await admin.client.from('fertilization_plans').select('id');
+    expect(plans).toEqual([]);
+    const { data: visits } = await admin.client.from('visits').select('id');
+    expect(visits).toEqual([]);
     expect(await listAuditLog(A.client)).toEqual([]);
   });
 });

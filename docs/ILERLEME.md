@@ -4,6 +4,15 @@ Her oturum sonunda en üste tarihli not ekle: yapılanlar, kalanlar, açık soru
 
 ---
 
+## 2026-12-08 — Yönetici paneli: Çiftçiler + dağıtım kararı (APK)
+
+- **Ramazan isteği:** Yönetici panelinde bayiler ve çiftçiler görünsün → **Çiftçiler** sekmesi (bayi seçimi, ad/telefon araması, bayi, arazi sayısı, uygulamaya bağlı mı); Bayiler kartında çiftçi sayısı + "Çiftçilerini gör". Yalnız okuma; planlar ve ziyaretler yöneticiye kapalı (KARARLAR 43).
+- **Veritabanı:** migration `20261208141128_yonetici_ciftci_okuma` canlıya uygulandı; yerel = canlı (public politikaları 50/50, parmak izi aynı). Güvenlik uyarılarında yeni bulgu yok.
+- **Testler:** pgTAP 453 (yönetici çiftçi/arazi/bağlantı görür, plan/ziyaret göremez, çiftçi ekleyemez/değiştiremez), entegrasyon `yonetici.test.ts` güncellendi; tarayıcıda 3 adım.
+- **Dağıtım kararı (KARARLAR 44):** Mağaza yok; Android APK Ramazan'a verilecek, müşterilere o gönderecek. iPhone için Apple hesabı gerekir.
+- **Ramazan'ı bekleyen:** Expo hesabı + erişim anahtarı (APK derlemesi ve push), Firebase (Android push). Adımlar sohbette verildi; Ramazan müsait olunca yapılacak.
+- **Sıradaki adım:** Expo anahtarı gelince EAS projesi + APK derlemesi; Firebase ile push denemesi. Sonra Faz 15 — Abonelik.
+
 ## 2026-12-08 — Faz 14 — Web bayi görünümü ve yönetici paneli (tasarımdan bağımsız kısım) tamamlandı
 
 - **PR #17 (Faz 13 iptali) zaten birleşmişti.**

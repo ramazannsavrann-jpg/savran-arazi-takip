@@ -9,13 +9,16 @@ import {
 import {
   createCentralProduct,
   findMemberByNo,
+  ADMIN_FARMER_LIMIT,
   listAllDealers,
+  listAllFarmers,
   listAuditLog,
   listProducts,
   PRODUCT_CATEGORIES,
   setDealerSuspended,
   updateCentralProduct,
   type AdminDealer,
+  type AdminFarmer,
   type AuditEntry,
   type DealerStatus,
   type MemberLookup,
@@ -25,6 +28,7 @@ import {
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
 import { AdminApplications } from './Dealer';
 import { useDebounced, useLive } from './live';
+import { go, href } from './route';
 import { getSupabase } from './supabase';
 
 type Msg = { kind: 'error' | 'info'; text: string } | null;
@@ -41,18 +45,20 @@ function Message({ msg }: { msg: Msg }) {
   );
 }
 
-export type AdminTab = 'basvurular' | 'bayiler' | 'uye' | 'katalog' | 'kayitlar';
+export type AdminTab = 'basvurular' | 'bayiler' | 'ciftciler' | 'uye' | 'katalog' | 'kayitlar';
 export const ADMIN_TABS: [AdminTab, string][] = [
   ['basvurular', tr.admin.tabs.applications],
   ['bayiler', tr.admin.tabs.dealers],
+  ['ciftciler', tr.admin.tabs.farmers],
   ['uye', tr.admin.tabs.member],
   ['katalog', tr.admin.tabs.catalog],
   ['kayitlar', tr.admin.tabs.audit],
 ];
 
 /** Yönetici paneli sekme içeriği. Yetki sunucuda (RLS); yönetici bayilerin çiftçi/plan verisini görmez. */
-export function AdminPanel({ tab }: { tab: AdminTab }) {
+export function AdminPanel({ tab, id = '' }: { tab: AdminTab; id?: string }) {
   if (tab === 'bayiler') return <DealersAdmin />;
+  if (tab === 'ciftciler') return <FarmersAdmin dealerId={id} />;
   if (tab === 'uye') return <MemberSearch />;
   if (tab === 'katalog') return <CentralCatalog />;
   if (tab === 'kayitlar') return <AuditLog />;
@@ -156,6 +162,13 @@ function DealersAdmin() {
             {' · '}
             {tr.admin.dealers.appliedOn(formatTrDateOfTimestamp(d.createdAt))}
           </span>
+          {d.farmerCount > 0 ? (
+            <a className="link-inline" href={href('yonetim', 'ciftciler', d.dealerId)}>
+              {tr.admin.dealers.showFarmers} ({tr.admin.dealers.farmers(d.farmerCount)})
+            </a>
+          ) : (
+            <span className="meta">{tr.admin.dealers.farmers(0)}</span>
+          )}
           {d.status === 'active' && confirmId !== d.dealerId ? (
             <button type="button" className="big secondary" onClick={() => setConfirmId(d.dealerId)}>
               {tr.admin.dealers.suspend}
@@ -191,6 +204,102 @@ function DealersAdmin() {
           ) : null}
         </div>
       ))}
+    </section>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Çiftçiler (bütün bayiler; yalnız okuma — KARARLAR 43)
+// ---------------------------------------------------------------------------
+
+function FarmersAdmin({ dealerId }: { dealerId: string }) {
+  const [query, setQuery] = useState('');
+  const q = useDebounced(query.trim());
+  const [farmers, setFarmers] = useState<AdminFarmer[] | null>(null);
+  const [dealers, setDealers] = useState<AdminDealer[]>([]);
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    listAllDealers(getSupabase())
+      .then(setDealers)
+      .catch(() => setDealers([]));
+  }, []);
+  const load = useCallback(() => {
+    listAllFarmers(getSupabase(), { query: q, dealerId: dealerId || undefined })
+      .then((list) => {
+        setFarmers(list);
+        setFailed(false);
+      })
+      .catch(() => setFailed(true));
+  }, [q, dealerId]);
+  useEffect(load, [load]);
+  useLive('yonetim-ciftciler', [{ table: 'farmers' }, { table: 'farmer_links' }, { table: 'fields' }], load);
+
+  return (
+    <section className="plans" aria-label={tr.admin.farmers.title}>
+      <h2>{tr.admin.farmers.title}</h2>
+      <p className="meta">{tr.admin.farmers.hint}</p>
+      <label className="field">
+        {tr.admin.farmers.dealer}
+        <select
+          value={dealerId}
+          onChange={(e) =>
+            e.target.value ? go('yonetim', 'ciftciler', e.target.value) : go('yonetim', 'ciftciler')
+          }
+        >
+          <option value="">{tr.admin.farmers.allDealers}</option>
+          {dealers.map((d) => (
+            <option key={d.dealerId} value={d.dealerId}>
+              {d.name}
+            </option>
+          ))}
+        </select>
+      </label>
+      <label className="field">
+        {tr.admin.farmers.search}
+        <input
+          type="search"
+          value={query}
+          placeholder={tr.admin.farmers.searchPlaceholder}
+          onChange={(e) => setQuery(e.target.value)}
+        />
+      </label>
+      {failed ? (
+        <div className="notice error" role="alert">
+          {tr.admin.errors.network}
+        </div>
+      ) : null}
+      {farmers === null && !failed ? <p>{tr.common.loading}</p> : null}
+      {farmers ? (
+        <p className="count" aria-live="polite">
+          {tr.admin.farmers.count(farmers.length)}
+        </p>
+      ) : null}
+      {farmers?.length === 0 ? <p>{q ? tr.admin.farmers.noResult(q) : tr.admin.farmers.empty}</p> : null}
+      {farmers?.map((f) => (
+        <div key={f.farmerId} className="card stack">
+          <span className="plan-top">
+            <strong>{f.fullName}</strong>
+            <span className={f.linked ? 'status active' : 'status'}>
+              {f.linked ? tr.admin.farmers.linked : tr.admin.farmers.notLinked}
+            </span>
+          </span>
+          <span>{f.phone}</span>
+          {f.village || f.district ? (
+            <span className="meta">{[f.village, f.district].filter(Boolean).join(' · ')}</span>
+          ) : null}
+          <span className="meta">
+            {tr.admin.farmers.dealerLine(f.dealerName)}
+            {' · '}
+            {tr.admin.farmers.fields(f.fieldCount)}
+            {' · '}
+            {tr.admin.farmers.registered(formatTrDateOfTimestamp(f.createdAt))}
+          </span>
+        </div>
+      ))}
+      {farmers && farmers.length >= ADMIN_FARMER_LIMIT ? (
+        <p className="meta">{tr.admin.farmers.tooMany}</p>
+      ) : null}
     </section>
   );
 }

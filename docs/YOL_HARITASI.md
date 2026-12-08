@@ -80,6 +80,7 @@ Fazlar sırayla yapılır. Her faz: plan → onay → branch → kod + test → 
 - [ ] Tanıtım sayfası — tasarım yönü Ramazan'la netleşince (KARARLAR 31)
 - [x] **Bayi web görünümü:** bayi bilgisayardan giriş yapar; Planlar · Çiftçiler (→ çiftçi → arazi) · Ziyaret · Harita · İptal Edilenler, salt okunur, canlı (Realtime) — KARARLAR 42
 - [x] Yönetici paneli: başvuru onayı, bayiler (askıya al / yeniden etkinleştir), merkezi katalog, üye no arama, erişim kayıtları
+- [x] Yönetici paneli: **Çiftçiler** (bütün bayiler, yalnız okuma — KARARLAR 43)
 - [ ] Yönetici paneli: abonelik — Faz 15 ile
 
 ## Faz 15 — Abonelik
@@ -88,8 +89,10 @@ Fazlar sırayla yapılır. Her faz: plan → onay → branch → kod + test → 
 ## Faz 16 — Test ve pilot
 - [ ] Eski/küçük ekranlı Android, iOS, büyük yazı boyutu, yaşlı kullanıcı testleri
 - [ ] Çoklu bayi / çoklu çiftçi senaryoları
-- [ ] Google Play yayını — Ramazan'ın mevcut hesabı (onay ile)
-- [ ] App Store yayını — Apple Developer hesabı alındıktan sonra (onay ile)
+- [ ] **Android APK** (EAS Build, Ramazan'ın Expo hesabı) — müşterilere dosya olarak gönderilir (KARARLAR 44)
+- [ ] Push için Firebase (FCM) bağlantısı — Ramazan'ın Google hesabıyla
+- [ ] Google Play yayını — sonraki iş (onay ile)
+- [ ] iPhone dağıtımı / App Store — Apple Developer hesabı alındıktan sonra (onay ile)
 
 ## Son — Web sitesi tasarımı (Ramazan, 2026-12-08)
 - [ ] arazi.aisaasavran.com görsel tasarımını iyileştir ("AI SaaSavran gibi"; TASARIM.md kuralıyla birlikte netleştir)
