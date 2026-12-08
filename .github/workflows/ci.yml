@@ -61,3 +61,46 @@ jobs:
           git diff --exit-code packages/supabase-client/src/database.types.ts
       - if: always()
         run: npx supabase stop --no-backup
+
+  e2e:
+    name: Müşteri gibi uçtan uca (tarayıcı)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      CI: '1'
+      EXPO_PUBLIC_SUPABASE_URL: http://127.0.0.1:54321
+      VITE_PUBLIC_SUPABASE_URL: http://127.0.0.1:54321
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Yerel Supabase (temiz)
+        run: npx supabase start -x studio,imgproxy,vector,logflare,edge-runtime,storage-api,postgres-meta,supavisor
+      - name: Yerel publishable anahtar (yalnız bu CI veritabanının; sır değil)
+        run: |
+          KEY=$(npx supabase status -o json | jq -r .PUBLISHABLE_KEY)
+          echo "EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY=$KEY" >> "$GITHUB_ENV"
+          echo "VITE_PUBLIC_SUPABASE_PUBLISHABLE_KEY=$KEY" >> "$GITHUB_ENV"
+      - name: Tarayıcı (Chromium)
+        run: npx playwright install --with-deps chromium
+      - name: Uygulamanın web sürümü (8081) ve site (5173)
+        run: |
+          (cd apps/mobile && nohup npx expo start --web --port 8081 > /tmp/expo.log 2>&1 &)
+          (cd apps/web && nohup npx vite --port 5173 --strictPort > /tmp/vite.log 2>&1 &)
+          for i in $(seq 1 90); do curl -sf http://localhost:8081 > /dev/null && curl -sf http://localhost:5173 > /dev/null && break; sleep 2; done
+          # İlk açılışta uygulama paketi derlenir (bir dakikaya kadar); test zaman aşımına düşmesin diye önceden ısıtılır.
+          node -e "import('playwright').then(async ({ chromium }) => { const b = await chromium.launch(); const p = await b.newPage(); await p.goto('http://localhost:8081'); await p.getByText('Bayi girişi').first().waitFor({ timeout: 240000 }); await b.close(); })"
+      - name: Müşteri gibi uçtan uca senaryo
+        run: npm run test:e2e
+      - name: Ekran görüntüleri (hata olursa)
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: uctan-uca-ekranlar
+          path: e2e/sonuc/
+          retention-days: 7
+      - if: always()
+        run: npx supabase stop --no-backup

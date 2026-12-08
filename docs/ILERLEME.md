@@ -4,6 +4,14 @@ Her oturum sonunda en üste tarihli not ekle: yapılanlar, kalanlar, açık soru
 
 ---
 
+## 2026-12-08 — Faz 16 — Müşteri gibi uçtan uca kontrol
+
+- **Yeni test `e2e/musteri.mjs` (KARARLAR 51):** temiz veritabanında 37 adım, 4 cihaz (bayi sahibi telefonu, çalışan telefonu, çiftçi telefonu, yönetici bilgisayarı) + web bayi görünümü. Hepsi geçti. CI'a ayrı iş olarak eklendi ("Müşteri gibi uçtan uca"); hata olursa ekran görüntüleri iş çıktısında.
+- **Bulunan ve düzeltilen kullanım hatası:** Sahip çalışanı ekleyince çalışanın "Bayi kaydınız yok" ekranı kendiliğinden güncellenmiyordu (uygulamayı kapatıp açmak gerekiyordu; ekranda yenileme düğmesi de yok). Artık kişinin kendi üyelik kaydı canlı dinleniyor, bayi menüsü kendiliğinden açılıyor (`dealer-pending.tsx`).
+- **Test aracı notları:** uygulamanın web sürümü önceki ekranı gizli tutar → testte yalnız görünen öğeler; Türkçe "İ" etiketlerinde tam eşleşme.
+- **Kalan (Ramazan'ın telefonunda):** push, GPS, WhatsApp uygulaması, QR, APK güncellemesi, büyük yazı, iPhone web sürümü (liste sohbette verildi).
+- **Sıradaki adım:** Ramazan'ın telefon kontrolleri → Tasarım (KARARLAR 49, logo dahil).
+
 ## 2026-12-08 — Düzeltme: bayi başvurusundan sonra boş ekran (Ramazan'ın telefonunda bulundu)
 
 - **Belirti:** Başvuru gönderilince (ve uygulama kapatılıp açılınca) ekran boş kalıyor, yanıp sönüyordu.
