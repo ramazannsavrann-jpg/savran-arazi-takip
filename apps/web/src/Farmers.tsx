@@ -26,6 +26,7 @@ import {
   type Visit,
 } from '@savran/supabase-client';
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { WebLinkCard } from './LinkCode';
 import { useDebounced, useLive } from './live';
 import { PlanRow } from './Plans';
 import { href } from './route';
@@ -193,6 +194,7 @@ export function FarmerDetail({ dealerId, farmerId }: { dealerId: string; farmerI
         ) : null}
         <div className={link ? 'age ok' : 'meta'}>{link ? tr.web.linked : tr.web.notLinked}</div>
       </div>
+      {!link ? <WebLinkCard farmerId={farmerId} /> : null}
       <NetworkError show={failed} />
       <h3>
         {tr.fields.title} · {tr.web.farmerFields(fields.length)}

@@ -75,7 +75,8 @@ label.field input[aria-invalid='true'] {
   font-weight: 400;
   color: #334e68;
 }
-button.big {
+button.big,
+a.big {
   font: inherit;
   font-size: 22px;
   font-weight: 800;
@@ -84,12 +85,14 @@ button.big {
   cursor: pointer;
   padding: 12px 20px;
 }
-button.primary {
+button.primary,
+a.big.primary {
   background: #1769d2;
   color: #fff;
   border: none;
 }
-button.secondary {
+button.secondary,
+a.big.secondary {
   background: #fff;
   color: #102a43;
   border: 2px solid #102a43;
@@ -447,4 +450,23 @@ fieldset.chips {
 .history-row {
   border-top: 1px solid #d9e2ec;
   padding-top: 10px;
+}
+
+/* Bağlantı kodu (KARARLAR 53) */
+.link-card {
+  align-items: center;
+  text-align: center;
+}
+.link-card .code {
+  font-size: 56px;
+  font-weight: 800;
+  letter-spacing: 6px;
+  color: #102a43;
+}
+a.big {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  align-self: stretch;
 }
