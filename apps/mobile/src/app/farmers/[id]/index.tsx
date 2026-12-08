@@ -3,7 +3,8 @@ import { getFarmer, listFieldsByFarmer, type Farmer, type Field } from '@savran/
 import { colors, fontFamily, sizes } from '@savran/theme';
 import { Redirect, router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useState } from 'react';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
+import { Text } from '@/components/Text';
 import { FieldCard } from '@/components/FieldCard';
 import { LinkCard } from '@/components/LinkCard';
 import { Notice } from '@/components/form';

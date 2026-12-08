@@ -7,7 +7,8 @@ import {
 } from '@savran/supabase-client';
 import { colors, fontFamily, sizes } from '@savran/theme';
 import { useCallback, useEffect, useState, type ReactElement } from 'react';
-import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
+import { FlatList, Pressable, StyleSheet, View } from 'react-native';
+import { Text } from '@/components/Text';
 import { useLatest } from '@/lib/latest';
 import { getSupabase } from '@/lib/supabase';
 import { Notice, TextField } from './form';

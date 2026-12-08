@@ -4,7 +4,8 @@ import { getDealerDashboard, listPlans, type DealerDashboard } from '@savran/sup
 import { colors, fontFamily, sizes } from '@savran/theme';
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useState, type ReactNode } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
+import { Text } from '@/components/Text';
 import { useLiveTables } from '@/lib/live';
 import { getSupabase } from '@/lib/supabase';
 import { BigButton } from './ui';
@@ -73,12 +74,7 @@ export function DealerSummaryTop({ data }: { data: Summary | null }) {
       <View style={s.row}>
         <Stat value={d?.plansToday} label={t.plansToday} onPress={() => open('today')} />
         <Stat value={d?.sentToday} label={t.sentToday} onPress={() => open('sent_today')} />
-        <Stat
-          value={d?.drafts}
-          label={t.drafts}
-          warn={!!d && d.drafts > 0}
-          onPress={() => open('drafts')}
-        />
+        <Stat value={d?.drafts} label={t.drafts} warn={!!d && d.drafts > 0} onPress={() => open('drafts')} />
       </View>
       {data && data.authors.length > 0 ? (
         <Card title={t.authorsTitle}>

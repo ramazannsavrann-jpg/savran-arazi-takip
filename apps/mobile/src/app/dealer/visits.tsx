@@ -4,7 +4,8 @@ import { colors, fontFamily, sizes } from '@savran/theme';
 import { STALE_VISIT_DAYS } from '@savran/shared';
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { FlatList, StyleSheet, Text, View } from 'react-native';
+import { FlatList, StyleSheet, View } from 'react-native';
+import { Text } from '@/components/Text';
 import { Chip, Chips } from '@/components/Chip';
 import { Notice, TextField } from '@/components/form';
 import { Body, TopBand } from '@/components/ui';
@@ -26,9 +27,12 @@ export default function Visits() {
   const dealerId = membership?.dealerId;
   const params = useLocalSearchParams<{ filter?: string }>();
   const [filter, setFilter] = useState<VisitFilter>(params.filter === 'stale' ? 'stale' : 'all');
-  useEffect(() => {
+  // Açılış ekranından süzgeçli gelindiğinde (parametre değişince) süzgeci uygula: render sırasında ayarla.
+  const [seenParam, setSeenParam] = useState(params.filter);
+  if (params.filter !== seenParam) {
+    setSeenParam(params.filter);
     if (params.filter === 'stale') setFilter('stale');
-  }, [params.filter]);
+  }
   const [staleDays, setStaleDays] = useState(STALE_VISIT_DAYS);
   const [otherDays, setOtherDays] = useState('');
   const [query, setQuery] = useState('');

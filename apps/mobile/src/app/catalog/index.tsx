@@ -19,7 +19,7 @@ export default function Catalog() {
   return (
     <View style={{ flex: 1, backgroundColor: colors.page }}>
       <TopBand
-        onBack={() => router.replace('/dealer/more')}
+        onBack={() => (router.canGoBack() ? router.back() : router.replace('/dealer/plans'))}
         label={membership.dealerName}
         title={tr.catalog.title}
       />

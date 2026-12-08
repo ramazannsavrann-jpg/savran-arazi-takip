@@ -61,7 +61,7 @@ export default function DealerInfoScreen() {
 
   return (
     <FormScreen
-      onBack={() => router.replace('/dealer/more')}
+      onBack={() => (router.canGoBack() ? router.back() : router.replace('/dealer/plans'))}
       label={membership.dealerName}
       title={tr.dealer.info}
     >

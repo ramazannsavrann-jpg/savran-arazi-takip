@@ -38,6 +38,22 @@ export const tr = {
       empty: 'Bu listede plan yok.',
     },
   },
+  /** Bayi soldan açılan menü (Ramazan, 2026-12-09). */
+  menu: {
+    open: 'Menü',
+    close: 'Menüyü kapat',
+    plans: 'Gübreleme Planlaması',
+    farmers: 'Çiftçiler',
+    visits: 'Ziyaret',
+    map: 'Harita',
+    cancelled: 'İptal Edilenler',
+    catalog: 'Gübre kataloğu',
+    employees: 'Çalışanlar',
+    dealerInfo: 'Bayi bilgileri',
+    subscription: 'Abonelik',
+    textSize: 'Yazı boyutu',
+    account: 'Hesabım',
+  },
   farmerTabs: {
     plans: 'Planlarım',
     fields: 'Arazilerim',
@@ -178,6 +194,13 @@ export const tr = {
       network: 'İnternet bağlantısı yok gibi görünüyor. Bağlantınızı kontrol edin.',
       unknown: 'Bir sorun oluştu. Lütfen tekrar deneyin.',
     },
+  },
+  textSize: {
+    title: 'Yazı boyutu',
+    intro: 'Yazılar size küçük geliyorsa büyütün. Seçim bu telefonda saklanır.',
+    levels: { normal: 'Normal', large: 'Büyük', xlarge: 'Çok büyük' },
+    sample: 'Örnek: 1. Sulama — Üre 2 kg',
+    selected: 'Seçili',
   },
   common: {
     back: 'Geri',

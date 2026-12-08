@@ -9,7 +9,8 @@ import {
 import { colors, fontFamily, sizes } from '@savran/theme';
 import { Redirect, router } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
+import { Text } from '@/components/Text';
 import { FormScreen, Notice, TextField, TextLink } from '@/components/form';
 import { BigButton } from '@/components/ui';
 import { useMyDealer } from '@/lib/auth';
@@ -68,7 +69,7 @@ export default function DealerEmployees() {
 
   return (
     <FormScreen
-      onBack={() => router.replace('/dealer/more')}
+      onBack={() => (router.canGoBack() ? router.back() : router.replace('/dealer/plans'))}
       label={membership.dealerName}
       title={tr.dealer.employees}
       subtitle={tr.dealer.employeesHint}

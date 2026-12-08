@@ -2,7 +2,8 @@ import { tr } from '@savran/i18n';
 import { amountPerDecareParts, planStatus, type AmountUnit, type VersionFlags } from '@savran/shared';
 import { colors, fontFamily, sizes, typography } from '@savran/theme';
 import type { ReactNode } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
+import { Text } from '@/components/Text';
 
 export type StageLine = {
   key: string;

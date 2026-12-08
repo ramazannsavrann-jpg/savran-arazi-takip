@@ -2,7 +2,8 @@ import { tr } from '@savran/i18n';
 import { formatNumberTr, isVisitStale, visitAge, type VisitAge } from '@savran/shared';
 import type { FieldVisitSummary } from '@savran/supabase-client';
 import { colors, fontFamily, sizes } from '@savran/theme';
-import { Pressable, StyleSheet, Text } from 'react-native';
+import { Pressable, StyleSheet } from 'react-native';
+import { Text } from '@/components/Text';
 
 export function visitAgeText(age: VisitAge): string {
   if (age.kind === 'never') return tr.visits.never;

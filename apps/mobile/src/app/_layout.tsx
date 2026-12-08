@@ -7,6 +7,7 @@ import { useEffect } from 'react';
 import { UpdatePrompt } from '@/components/UpdatePrompt';
 import { AuthProvider } from '@/lib/auth';
 import { DealerStatusProvider } from '@/lib/dealer-status';
+import { TextSizeProvider } from '@/lib/text-size';
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
 
@@ -35,11 +36,13 @@ export default function RootLayout() {
 
   return (
     <AuthProvider>
-      <DealerStatusProvider>
-        <StatusBar style="light" />
-        <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.page } }} />
-        <UpdatePrompt />
-      </DealerStatusProvider>
+      <TextSizeProvider>
+        <DealerStatusProvider>
+          <StatusBar style="light" />
+          <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.page } }} />
+          <UpdatePrompt />
+        </DealerStatusProvider>
+      </TextSizeProvider>
     </AuthProvider>
   );
 }

@@ -23,9 +23,11 @@ export default function Farmers() {
   const { membership } = useMyDealer();
   const params = useLocalSearchParams<{ filter?: string }>();
   const [linkFilter, setLinkFilter] = useState<LinkFilter>(params.filter === 'linked' ? 'linked' : 'all');
-  useEffect(() => {
+  const [seenParam, setSeenParam] = useState(params.filter);
+  if (params.filter !== seenParam) {
+    setSeenParam(params.filter);
     if (params.filter === 'linked') setLinkFilter('linked');
-  }, [params.filter]);
+  }
   const dealerId = membership?.dealerId;
   const [query, setQuery] = useState('');
   const [debounced, setDebounced] = useState('');
@@ -67,7 +69,12 @@ export default function Farmers() {
       />
       <Chips>
         {(['all', 'linked', 'notLinked'] as const).map((f) => (
-          <Chip key={f} label={tr.farmers.filters[f]} on={linkFilter === f} onPress={() => setLinkFilter(f)} />
+          <Chip
+            key={f}
+            label={tr.farmers.filters[f]}
+            on={linkFilter === f}
+            onPress={() => setLinkFilter(f)}
+          />
         ))}
       </Chips>
       {failed ? <Notice kind="error">{tr.farmers.errors.network}</Notice> : null}

@@ -16,7 +16,8 @@ import {
 import { colors, fontFamily, sizes } from '@savran/theme';
 import { Redirect, router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useMemo, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Text } from '@/components/Text';
 import { Notice, TextLink } from '@/components/form';
 import { StageCard, statusText } from '@/components/PlanView';
 import { BigButton, TopBand } from '@/components/ui';

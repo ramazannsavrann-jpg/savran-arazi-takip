@@ -7,11 +7,10 @@ import {
   Pressable,
   ScrollView,
   StyleSheet,
-  Text,
-  TextInput,
   View,
   type TextInputProps,
 } from 'react-native';
+import { Text, TextInput } from '@/components/Text';
 import { TopBand } from './ui';
 
 /** Üst bant + klavye açılınca kayan içerik (giriş ekranları). */

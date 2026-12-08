@@ -2,7 +2,8 @@ import { tr } from '@savran/i18n';
 import { formatTrDateOfTimestamp, formatTrTimeOfTimestamp } from '@savran/shared';
 import type { PlanListItem } from '@savran/supabase-client';
 import { colors, fontFamily, sizes } from '@savran/theme';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
+import { Text } from '@/components/Text';
 import { StatusPill } from './PlanView';
 
 /**

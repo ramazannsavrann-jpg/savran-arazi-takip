@@ -22,7 +22,8 @@ import {
 import { colors, fontFamily, sizes } from '@savran/theme';
 import { Redirect, router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useMemo, useState } from 'react';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
+import { Text } from '@/components/Text';
 import { Notice } from '@/components/form';
 import { PlanRow } from '@/components/PlanRow';
 import { BigButton, TopBand } from '@/components/ui';

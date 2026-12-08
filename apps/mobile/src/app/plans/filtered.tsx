@@ -54,7 +54,13 @@ export default function FilteredPlans() {
 
   const t = tr.dashboard.filtered;
   const title =
-    kind === 'author' ? t.author(name ?? '') : kind === 'sent_today' ? t.sent_today : kind === 'drafts' ? t.drafts : t.today;
+    kind === 'author'
+      ? t.author(name ?? '')
+      : kind === 'sent_today'
+        ? t.sent_today
+        : kind === 'drafts'
+          ? t.drafts
+          : t.today;
 
   return (
     <View style={{ flex: 1, backgroundColor: colors.page }}>

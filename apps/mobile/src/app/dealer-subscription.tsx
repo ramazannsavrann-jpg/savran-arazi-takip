@@ -4,7 +4,8 @@ import { listSubscriptionPeriods, type SubscriptionPeriod } from '@savran/supaba
 import { colors, fontFamily, sizes } from '@savran/theme';
 import { Redirect, router } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
+import { Text } from '@/components/Text';
 import { FormScreen, Notice } from '@/components/form';
 import { useMyDealer } from '@/lib/auth';
 import { useDealerStatus } from '@/lib/dealer-status';
@@ -36,7 +37,11 @@ export default function DealerSubscriptionScreen() {
   const view = subscription ? subscriptionView(subscription) : null;
 
   return (
-    <FormScreen onBack={() => router.replace('/dealer/more')} label={membership.dealerName} title={t.title}>
+    <FormScreen
+      onBack={() => (router.canGoBack() ? router.back() : router.replace('/dealer/plans'))}
+      label={membership.dealerName}
+      title={t.title}
+    >
       {view?.state === 'active' ? (
         <View style={s.card} accessible>
           <Text style={s.big}>{t.active(t.kinds[view.kind], formatDateTr(view.endsOn))}</Text>

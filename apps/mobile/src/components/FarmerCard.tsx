@@ -1,7 +1,8 @@
 import { tr } from '@savran/i18n';
 import type { Farmer } from '@savran/supabase-client';
 import { colors, fontFamily, sizes } from '@savran/theme';
-import { Pressable, StyleSheet, Text } from 'react-native';
+import { Pressable, StyleSheet } from 'react-native';
+import { Text } from '@/components/Text';
 
 /** Çiftçi satırı: büyük ad, altında köy/ilçe ve telefon. Tüm kart dokunulabilir. */
 export function FarmerCard({ farmer, onPress }: { farmer: Farmer; onPress: () => void }) {
