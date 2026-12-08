@@ -4,10 +4,11 @@ import { listPlans, PLAN_LIST_LIMIT, type PlanListItem } from '@savran/supabase-
 import { colors, fontFamily, sizes } from '@savran/theme';
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useEffect, useMemo, useState, type ReactElement } from 'react';
-import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
+import { FlatList, StyleSheet, Text, View } from 'react-native';
 import { useLatest } from '@/lib/latest';
 import { useLiveTables } from '@/lib/live';
 import { getSupabase } from '@/lib/supabase';
+import { Chip, Chips } from './Chip';
 import { Notice, TextField } from './form';
 import { PlanRow } from './PlanRow';
 import { BigButton, Body } from './ui';
@@ -121,7 +122,7 @@ export function PlanList({
             clearButtonMode="while-editing"
           />
           {!debounced ? (
-            <View style={s.chips}>
+            <Chips>
               {cancelled ? (
                 <Chip
                   label={tr.plan.cancelledList.all}
@@ -143,7 +144,7 @@ export function PlanList({
                   setPicking(true);
                 }}
               />
-            </View>
+            </Chips>
           ) : null}
           {picking && !debounced ? (
             <View style={{ gap: 10 }}>
@@ -205,31 +206,6 @@ export function PlanList({
   );
 }
 
-function Chip({ label, on, onPress }: { label: string; on: boolean; onPress: () => void }) {
-  return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityState={{ selected: on }}
-      onPress={onPress}
-      style={[s.chip, on && s.chipOn]}
-    >
-      <Text style={[s.chipText, on && { color: colors.white }]}>{label}</Text>
-    </Pressable>
-  );
-}
-
 const s = StyleSheet.create({
-  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  chip: {
-    minHeight: 52,
-    paddingHorizontal: 18,
-    justifyContent: 'center',
-    borderRadius: 26,
-    borderWidth: sizes.cardBorder,
-    borderColor: colors.navy,
-    backgroundColor: colors.card,
-  },
-  chipOn: { backgroundColor: colors.blue, borderColor: colors.blue },
-  chipText: { fontFamily, fontSize: 18, fontWeight: '700', color: colors.navy },
   count: { fontFamily, fontSize: 20, fontWeight: '800', color: colors.text },
 });

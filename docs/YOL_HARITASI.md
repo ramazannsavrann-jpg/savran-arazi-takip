@@ -44,8 +44,13 @@ Fazlar sırayla yapılır. Her faz: plan → onay → branch → kod + test → 
 ## Faz 8 — WhatsApp paylaşımı
 - [x] "WhatsApp ile Paylaş" → rehberden kişi seçimi, hazır metin
 - [x] Yoksa sistem paylaşım menüsü
-- [ ] WhatsApp Business ile gerçek telefonda test (cihaz derlemesi gerekiyor; Faz 15 mağaza öncesi)
 - [x] Paylaşım kaydı, "GÜNCELLENDİ" başlığı, metin snapshot testleri
+
+## Toplu düzeltme listesi (Ramazan, 2026-12-08 — Faz 9'dan sonra birlikte yapılacak)
+- [ ] Birimler yalnız **kg** ve **L**; g ve ml kaldırılır (veritabanı kısıtı + arayüz). Yeni kalemde birim her zaman **kg** gelir (katalogdaki varsayılan birim kullanılmaz — ürünlerin birimi bilinmiyor); bayi isterse L seçer.
+- [ ] Ekranlarda **"WhatsApp'ta paylaşıldı"** durumu gösterilmez (liste, detay, durum etiketi). Paylaşım kaydı arka planda kalır.
+- [ ] Ekranlarda **"Sürüm 1 / Sürüm 2"** gösterilmez; güncellenmiş planda yalnız **"Güncellendi"** yazar (bayi ve çiftçi ekranları, sürüm listesi). WhatsApp metninin başı da yalnız **"GÜNCELLENDİ"** olur.
+- [x] WhatsApp Business ile ayrı test gerekmez (bayi "WhatsApp ile Paylaş" der, rehberindeki kişiye atar).
 
 ## Faz 9 — Ziyaret takibi
 - [ ] Ziyaret kaydı, son ziyaret, kaç gün, hiç ziyaret edilmeyenler
