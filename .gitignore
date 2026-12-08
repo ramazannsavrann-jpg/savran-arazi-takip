@@ -34,3 +34,8 @@ coverage/
 .eslintcache
 *.log
 .DS_Store
+
+# EAS ortam dosyaları (eas env:pull) ve indirilen APK
+apps/mobile/.eas/
+apps/mobile/.env.local
+apk/

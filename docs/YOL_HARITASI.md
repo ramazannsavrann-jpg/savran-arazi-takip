@@ -90,7 +90,8 @@ Fazlar sırayla yapılır. Her faz: plan → onay → branch → kod + test → 
 ## Faz 16 — Test ve pilot
 - [ ] Eski/küçük ekranlı Android, iOS, büyük yazı boyutu, yaşlı kullanıcı testleri
 - [ ] Çoklu bayi / çoklu çiftçi senaryoları
-- [ ] **Android APK** (EAS Build, Ramazan'ın Expo hesabı) — müşterilere dosya olarak gönderilir (KARARLAR 44)
+- [x] **Android APK** — GitHub'da derlenir, Release olarak yayınlanır (KARARLAR 44/46)
+- [x] Uygulama içi güncelleme: açılışta "Yeni sürüm hazır — Güncelle" (KARARLAR 46)
 - [x] Push için Firebase (FCM) bağlantısı — Ramazan'ın Google hesabıyla
 - [ ] Google Play yayını — sonraki iş (onay ile)
 - [x] iPhone testi için uygulamanın web sürümü: arazi.aisaasavran.com/uygulama (KARARLAR 45)

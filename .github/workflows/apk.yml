@@ -1,0 +1,92 @@
+# Android APK (KARARLAR 44/46): GitHub'da derlenir, Expo'daki AYNI imza anahtarıyla imzalanır (eas build --local)
+# ve GitHub Release olarak yayınlanır. main'e mobil değişiklik gelince "son sürüm" olur → telefondaki uygulama
+# açılışta version.json'a bakıp "Güncelle" önerir (Savran Analiz'deki yöntem). Expo kuyruğu beklenmez.
+# Gerekli gizli değer: EXPO_TOKEN (Ramazan'ın Expo hesabı). Supabase adresi, publishable anahtar ve
+# google-services.json EAS "preview" ortamından gelir (repoya girmez).
+name: Android APK
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - apps/mobile/**
+      - packages/**
+      - package-lock.json
+      - .github/workflows/apk.yml
+  pull_request:
+    paths:
+      - .github/workflows/apk.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: apk-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  apk:
+    name: APK derle ve yayınla
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      # Yalnız telefon işlemcileri (x86 emülatör kütüphaneleri çıkar → APK ~%40 küçülür).
+      ORG_GRADLE_PROJECT_reactNativeArchitectures: armeabi-v7a,arm64-v8a
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - run: npm ci
+      - uses: expo/expo-github-action@v8
+        with:
+          eas-version: latest
+          token: ${{ secrets.EXPO_TOKEN }}
+      - name: APK derle (yerel EAS, uzak imza anahtarı)
+        working-directory: apps/mobile
+        run: |
+          # Yerel derlemede EAS dosya değişkenleri (google-services.json) kendiliğinden gelmez → env:pull.
+          eas env:pull --environment preview --path .env.local --non-interactive
+          set -a; . ./.env.local; set +a
+          test -s "$GOOGLE_SERVICES_JSON" || { echo "google-services.json gelmedi"; exit 1; }
+          eas build --platform android --profile preview --local --non-interactive --output "$GITHUB_WORKSPACE/savran-arazi-takip.apk"
+      - name: APK denetimi ve sürüm bilgisi
+        id: v
+        run: |
+          AAPT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -n1)/aapt
+          BADGE=$("$AAPT" dump badging savran-arazi-takip.apk | head -n1)
+          echo "$BADGE"
+          echo "$BADGE" | grep -q "name='com.aisaasavran.arazitakip'" || { echo "Paket adı yanlış"; exit 1; }
+          CODE=$(echo "$BADGE" | grep -oP "versionCode='\K[0-9]+")
+          NAME=$(echo "$BADGE" | grep -oP "versionName='\K[^']+")
+          python3 - <<'PY'
+          import zipfile
+          arsc = zipfile.ZipFile('savran-arazi-takip.apk').read('resources.arsc')
+          assert b'616825697364' in arsc or '616825697364'.encode('utf-16-le') in arsc, 'Firebase ayarı APK içinde yok'
+          print('Firebase ayarı APK içinde.')
+          PY
+          TAG="android-v$CODE"
+          if [ "${{ github.event_name }}" = "pull_request" ]; then TAG="$TAG-pr${{ github.event.number }}"; fi
+          SIZE=$(stat -c %s savran-arazi-takip.apk)
+          URL="https://github.com/${{ github.repository }}/releases/download/$TAG/savran-arazi-takip.apk"
+          printf '{"versionCode": %s, "versionName": "%s", "apkUrl": "%s", "size": %s}\n' "$CODE" "$NAME" "$URL" "$SIZE" > version.json
+          cat version.json
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "code=$CODE" >> "$GITHUB_OUTPUT"
+          echo "name=$NAME" >> "$GITHUB_OUTPUT"
+      - name: GitHub Release olarak yayınla
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # PR derlemesi "ön sürüm" olur: telefonlara güncelleme olarak gitmez (yalnız main'deki sürüm gider).
+          if [ "${{ github.event_name }}" = "pull_request" ]; then KIND=--prerelease; else KIND=--latest; fi
+          gh release create "${{ steps.v.outputs.tag }}" savran-arazi-takip.apk version.json $KIND \
+            --target "${{ github.event.pull_request.head.sha || github.sha }}" \
+            --title "Savran Arazi Takip — Android ${{ steps.v.outputs.name }} (${{ steps.v.outputs.code }})" \
+            --notes "Android sürümü (APK). İlk kurulum: telefona indirip açın; 'bilinmeyen kaynaklardan yükleme' izni istenirse verin. Sonraki sürümler uygulama açılınca 'Güncelle' ile gelir; bilgiler silinmez."

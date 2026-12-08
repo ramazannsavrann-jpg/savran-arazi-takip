@@ -13,3 +13,4 @@ export * from './link';
 export * from './map';
 export * from './map-html';
 export * from './audit';
+export * from './app-update';
