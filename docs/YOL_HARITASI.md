@@ -22,6 +22,7 @@ Ramazan: "Her dediğimi aynı anda yapma, not al, toplu yaparız." Liste birikir
 - [ ] **Yazı boyutu:** bayi tarafı normal boyut (bir kademe küçülür) + kendisi büyütebilir; çiftçi tarafı büyük yazı
 - [ ] **Menü:** bayide soldan açılan menü (☰) mi, alt menü mü — Ramazan'ın kararı bekleniyor (örnek 2)
 - [ ] **Tanıtım sayfası (web):** fotoğrafsız; tek cümle + "Uygulamayı indir (Android)" / "iPhone'da aç" / "Giriş yap" + 4 kısa özellik + "Bayi başvurusu yap" (örnek 5)
+- [ ] **Çiftçi plan ekranında birden çok sulama belli olsun** (Ramazan: 2. Sulama aşağı kaydırmadan görünmüyor): üst bantta "2 sulama" bilgisi; bandın altında "1. Sulama · 2. Sulama" büyük düğmeleri (dokununca o sulamaya kayar); her sulama kartının altında "Aşağıda 2. Sulama var ↓"; son sulamada "Planın sonu"
 
 ## Faz 0 — Kurulum
 - [x] Görsel tasarım yönü seçimi (`TASARIM.md`)
