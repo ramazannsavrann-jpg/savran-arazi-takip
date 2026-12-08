@@ -2,8 +2,7 @@ import { tr } from '@savran/i18n';
 import { formatNumberTr, isVisitStale, visitAge, type VisitAge } from '@savran/shared';
 import type { FieldVisitSummary } from '@savran/supabase-client';
 import { colors, fontFamily, sizes } from '@savran/theme';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { BigButton } from './ui';
+import { Pressable, StyleSheet, Text } from 'react-native';
 
 export function visitAgeText(age: VisitAge): string {
   if (age.kind === 'never') return tr.visits.never;
@@ -14,18 +13,16 @@ export function visitAgeText(age: VisitAge): string {
 
 /**
  * Ziyaret listesinde bir arazi: çiftçi, arazi · ürün · dekar, "12 gündür gidilmedi" (30 gün ve üstü /
- * hiç gidilmeyen kırmızı), son ziyareti yapan. Altta büyük "Ziyaret kaydet" (2 dokunuş: buton → Kaydet).
+ * hiç gidilmeyen kırmızı), son ziyareti yapan. Dokununca arazi detayı. (Ziyaret = yeni plan yazılması.)
  */
 export function VisitRow({
   item,
   showFarmer = true,
   onOpen,
-  onRecord,
 }: {
   item: FieldVisitSummary;
   showFarmer?: boolean;
   onOpen: () => void;
-  onRecord: () => void;
 }) {
   const age = visitAge(item.lastVisitAt);
   const stale = isVisitStale(age);
@@ -37,19 +34,16 @@ export function VisitRow({
     .filter(Boolean)
     .join(' · ');
   return (
-    <View style={s.card}>
-      <Pressable
-        accessibilityRole="button"
-        onPress={onOpen}
-        style={({ pressed }) => [{ gap: 4 }, pressed && { opacity: 0.7 }]}
-      >
-        {showFarmer ? <Text style={s.title}>{item.farmerName}</Text> : null}
-        <Text style={showFarmer ? s.place : s.title}>{place}</Text>
-        <Text style={[s.age, { color: stale ? '#B42318' : colors.text }]}>{visitAgeText(age)}</Text>
-        {item.lastVisitorName ? <Text style={s.meta}>{tr.visits.lastBy(item.lastVisitorName)}</Text> : null}
-      </Pressable>
-      <BigButton variant="secondary" title={tr.visits.record} onPress={onRecord} />
-    </View>
+    <Pressable
+      accessibilityRole="button"
+      onPress={onOpen}
+      style={({ pressed }) => [s.card, pressed && { opacity: 0.7 }]}
+    >
+      {showFarmer ? <Text style={s.title}>{item.farmerName}</Text> : null}
+      <Text style={showFarmer ? s.place : s.title}>{place}</Text>
+      <Text style={[s.age, { color: stale ? '#B42318' : colors.text }]}>{visitAgeText(age)}</Text>
+      {item.lastVisitorName ? <Text style={s.meta}>{tr.visits.lastBy(item.lastVisitorName)}</Text> : null}
+    </Pressable>
   );
 }
 
@@ -60,7 +54,7 @@ const s = StyleSheet.create({
     borderColor: colors.navy,
     borderRadius: sizes.radius,
     padding: 16,
-    gap: 12,
+    gap: 4,
   },
   title: { fontFamily, fontSize: 21, fontWeight: '800', color: colors.text },
   place: { fontFamily, fontSize: 18, fontWeight: '700', color: colors.text },

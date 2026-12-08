@@ -15,8 +15,9 @@ import { getSupabase } from '@/lib/supabase';
 
 /**
  * Bayi → Ziyaret: tüm araziler; hiç gidilmeyen ve en uzun süredir gidilmeyen önce.
- * Tümü · Hiç gidilmeyen · 30 günden eski; çiftçi/arazi adıyla arama. Her satırda "Ziyaret kaydet".
- * Başka telefonda kaydedilen ziyaret yenilemeden gelir (Realtime).
+ * Tümü · Hiç gidilmeyen · 30 günden eski; çiftçi/arazi adıyla arama.
+ * Şimdilik ziyaret = o araziye yeni gübreleme planı yazılması (KARARLAR 37); başka telefonda yazılan
+ * plan yenilemeden gelir (Realtime).
  */
 export default function Visits() {
   const { membership } = useMyDealer();
@@ -94,7 +95,6 @@ export default function Visits() {
           <VisitRow
             item={item}
             onOpen={() => router.push({ pathname: '/fields/[id]', params: { id: item.fieldId } })}
-            onRecord={() => router.push({ pathname: '/visits/new', params: { fieldId: item.fieldId } })}
           />
         )}
         contentContainerStyle={{ padding: sizes.screenPadding, gap: 12, paddingBottom: 40 }}

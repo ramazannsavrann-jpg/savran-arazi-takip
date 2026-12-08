@@ -1,14 +1,13 @@
 /**
  * Ziyaret takibi (Faz 9) — mobil ve web aynı fonksiyonları kullanır.
- * RLS: yalnız bayi üyeleri ziyaret okur/yazar; çiftçi görmez. Ziyareti yapan sunucuda oturumdan yazılır.
- * Ziyaret silinmez.
+ * RLS: yalnız bayi üyeleri ziyaret görür; çiftçi görmez. Şimdilik ayrı ziyaret kaydı yok:
+ * yeni gübreleme planı yazılınca o araziye ziyaret sunucuda otomatik yazılır (KARARLAR 37).
  */
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Database } from './database.types';
 
 type Client = SupabaseClient<Database>;
 export type VisitFilter = 'all' | 'never' | 'stale';
-export type VisitError = 'network' | 'not_allowed' | 'unknown';
 
 export type FieldVisitSummary = {
   fieldId: string;
@@ -24,13 +23,6 @@ export type FieldVisitSummary = {
 };
 
 export type Visit = { id: string; visitedAt: string; visitorName: string | null; note: string | null };
-
-function errorKey(error: { message?: string; code?: string } | null): VisitError {
-  if (!error) return 'unknown';
-  if (error.code === '42501' || error.code === '23503') return 'not_allowed';
-  if (/network|failed to fetch|fetch failed/i.test(error.message ?? '')) return 'network';
-  return 'unknown';
-}
 
 /** Ziyaret ekranı / çiftçi detayı: arazilerin son ziyaret özeti (hiç gidilmeyen önce). */
 export async function listFieldVisits(
@@ -75,20 +67,4 @@ export async function listVisitsForField(client: Client, fieldId: string, limit 
     note: r.note,
     visitorName: (r.profiles as { full_name: string | null } | null)?.full_name ?? null,
   }));
-}
-
-/** Ziyaret kaydet: tarih-saat = şimdi (sunucu), ziyaret eden = oturumdaki kişi (sunucu). */
-export async function recordVisit(
-  client: Client,
-  input: { dealerId: string; fieldId: string; note?: string },
-): Promise<{ ok: true } | { ok: false; error: VisitError }> {
-  try {
-    const note = (input.note ?? '').trim().slice(0, 2000) || null;
-    const { error } = await client
-      .from('visits')
-      .insert({ dealer_id: input.dealerId, field_id: input.fieldId, note });
-    return error ? { ok: false, error: errorKey(error) } : { ok: true };
-  } catch (e) {
-    return { ok: false, error: errorKey(e as { message?: string }) };
-  }
 }

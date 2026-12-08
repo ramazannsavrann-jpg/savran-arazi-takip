@@ -14,8 +14,10 @@ import {
   createField,
   createSupabase,
   getPlanDetail,
+  listFieldVisits,
   listPlans,
   listProducts,
+  listVisitsForField,
   savePlanDraft,
   recordWhatsAppShare,
   sendPlanToFarmer,
@@ -176,6 +178,19 @@ describe('Gübreleme planlaması', () => {
     });
     expect(planStatus(row!)).toBe('draft');
     expect(await listPlans(A.client, { dealerId: A.dealerId, day: addDays(today, -1) })).toEqual([]);
+  });
+
+  it('yeni plan yazılınca araziye ziyaret sayılır (ziyaret eden = yazan); başka bayi ve çiftçi görmez', async () => {
+    const [v] = await listFieldVisits(A.client, { dealerId: A.dealerId, query: 'sukru' });
+    expect(v).toMatchObject({ fieldId, visitCount: 1, lastVisitorName: 'Ayşe Çalışan' });
+    expect(v!.lastVisitAt).not.toBeNull();
+    expect(await listFieldVisits(A.client, { dealerId: A.dealerId, filter: 'never' })).toEqual([]);
+    const history = await listVisitsForField(A.client, fieldId);
+    expect(history).toHaveLength(1);
+    expect(history[0]!.visitorName).toBe('Ayşe Çalışan');
+    expect(await listFieldVisits(B.client, { dealerId: A.dealerId })).toEqual([]);
+    expect(await listVisitsForField(B.client, fieldId)).toEqual([]);
+    expect(await listVisitsForField(farmerUser.client, fieldId)).toEqual([]);
   });
 
   it('çiftçi taslağı göremez', async () => {

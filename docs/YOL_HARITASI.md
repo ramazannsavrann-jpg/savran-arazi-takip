@@ -53,7 +53,7 @@ Fazlar sırayla yapılır. Her faz: plan → onay → branch → kod + test → 
 - [x] WhatsApp Business ile ayrı test gerekmez (bayi "WhatsApp ile Paylaş" der, rehberindeki kişiye atar).
 
 ## Faz 9 — Ziyaret takibi
-- [ ] Ziyaret kaydı, son ziyaret, kaç gün, hiç ziyaret edilmeyenler
+- [x] Ziyaret = yeni plan yazılması (KARARLAR 37), son ziyaret, kaç gün, hiç ziyaret edilmeyenler, arazi ziyaret geçmişi
 
 ## Faz 10 — Çiftçi menüleri (aynı uygulama, çiftçi rolü)
 - [ ] Bağlantı kodu / QR / link (süreli, tek kullanımlık)

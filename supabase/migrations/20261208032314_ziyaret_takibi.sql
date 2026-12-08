@@ -75,3 +75,25 @@ comment on function public.list_field_visits(uuid, text, text, uuid, integer, in
 
 revoke execute on function public.list_field_visits(uuid, text, text, uuid, integer, integer) from public, anon;
 grant execute on function public.list_field_visits(uuid, text, text, uuid, integer, integer) to authenticated;
+
+-- ---------------------------------------------------------------------------
+-- Yeni plan yazılınca o araziye ziyaret yapılmış sayılır (Ramazan, 2026-12-08; şimdilik ayrı
+-- ziyaret kaydı yok). Yalnız YENİ PLAN sayılır; planı düzenlemek / yeni sürüm açmak ziyaret yazmaz.
+-- SECURITY INVOKER: plan yazabilen (aktif bayi üyesi) ziyareti de yazabilir; ziyaret eden
+-- visits_set_visitor ile oturumdaki kişidir.
+-- ---------------------------------------------------------------------------
+
+create or replace function private.new_plan_counts_as_visit()
+returns trigger
+language plpgsql
+set search_path = ''
+as $$
+begin
+  insert into public.visits (dealer_id, field_id, visited_at)
+  values (new.dealer_id, new.field_id, new.created_at);
+  return new;
+end;
+$$;
+
+create trigger new_plan_counts_as_visit after insert on public.fertilization_plans
+  for each row execute function private.new_plan_counts_as_visit();

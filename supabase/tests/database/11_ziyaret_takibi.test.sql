@@ -8,6 +8,8 @@ select * from no_plan();
 insert into public.fields (id, dealer_id, farmer_id, name, area_decare, crop) values
   ('1a000000-0000-0000-0000-0000000000a2', 'da000000-0000-0000-0000-00000000000a', 'fa000000-0000-0000-0000-00000000000a', 'Biber Tarlası', 3, 'Biber'),
   ('1a000000-0000-0000-0000-0000000000a3', 'da000000-0000-0000-0000-00000000000a', 'fa000000-0000-0000-0000-00000000000a', 'Hıyar Serası', 2, 'Hıyar');
+-- Ortak verideki örnek planların otomatik yazdığı ziyaretler bu dosyada ölçümü bozmasın.
+delete from public.visits where note is null;
 update public.visits set visited_at = now() - interval '1 day' where note = 'A ziyaret';
 insert into public.visits (dealer_id, field_id, visited_at, note) values
   ('da000000-0000-0000-0000-00000000000a', '1a000000-0000-0000-0000-0000000000a3', now() - interval '45 days', 'Eski ziyaret');
@@ -74,6 +76,35 @@ select is(
 select is(
   (select count(*)::int from public.list_field_visits('db000000-0000-0000-0000-00000000000b')),
   0, 'A çalışanı B bayisinin arazilerini göremez');
+-- ---------------------------------------------------------------------------
+-- Yeni plan yazılınca ziyaret yapılmış sayılır (yeni sürüm sayılmaz)
+-- ---------------------------------------------------------------------------
+create temp table pr on commit drop as
+select public.save_plan_draft(
+  'da000000-0000-0000-0000-00000000000a', '1a000000-0000-0000-0000-0000000000a2', null, null, null,
+  '[{"items":[{"product_id":"9c000000-0000-0000-0000-000000000001","dose":2,"unit":"kg"}]}]'::jsonb
+) as j;
+grant select on pr to authenticated;
+select results_eq(
+  $$select visit_count, last_visitor_name from public.list_field_visits('da000000-0000-0000-0000-00000000000a')
+    where field_name = 'Biber Tarlası'$$,
+  $$values (1, 'Ayşe Çalışan'::text)$$,
+  'Plan yazılınca araziye ziyaret yazıldı (ziyaret eden = planı yazan)');
+select is(
+  (select count(*)::int from public.list_field_visits('da000000-0000-0000-0000-00000000000a', 'never')),
+  0, 'Arazi artık "hiç gidilmeyen" listesinde değil');
+select public.save_plan_draft('da000000-0000-0000-0000-00000000000a', null, (select (j ->> 'plan_id')::uuid from pr), 1, null,
+  '[{"items":[{"product_id":"9c000000-0000-0000-0000-000000000001","dose":3,"unit":"kg"}]}]'::jsonb);
+select is(
+  (select visit_count from public.list_field_visits('da000000-0000-0000-0000-00000000000a') where field_name = 'Biber Tarlası'),
+  1, 'Taslağı yerinde düzeltmek yeni ziyaret saymaz');
+insert into public.plan_shares (dealer_id, plan_id, version_id, channel)
+select 'da000000-0000-0000-0000-00000000000a', (j ->> 'plan_id')::uuid, (j ->> 'version_id')::uuid, 'app' from pr;
+select public.save_plan_draft('da000000-0000-0000-0000-00000000000a', null, (select (j ->> 'plan_id')::uuid from pr), 1, null,
+  '[{"items":[{"product_id":"9c000000-0000-0000-0000-000000000001","dose":4,"unit":"kg"}]}]'::jsonb);
+select is(
+  (select visit_count from public.list_field_visits('da000000-0000-0000-0000-00000000000a') where field_name = 'Biber Tarlası'),
+  1, 'Gönderilen planın yeni sürümü yeni ziyaret saymaz (yalnız yeni plan sayılır)');
 reset role;
 
 -- B bayisi A'nın ziyaretlerini göremez

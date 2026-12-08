@@ -1,57 +1,85 @@
 import { tr } from '@savran/i18n';
-import { formatAccuracy, formatNumberTr, formatTrDate, formatTrDateOfTimestamp } from '@savran/shared';
+import {
+  formatAccuracy,
+  formatNumberTr,
+  formatTrDate,
+  formatTrDateOfTimestamp,
+  formatTrTimeOfTimestamp,
+  isVisitStale,
+  visitAge,
+} from '@savran/shared';
 import {
   getField,
   listPlans,
   listSeasons,
+  listVisitsForField,
   setFieldLocation,
   type Field,
   type PlanListItem,
   type Season,
+  type Visit,
 } from '@savran/supabase-client';
 import { colors, fontFamily, sizes } from '@savran/theme';
 import { Redirect, router, useFocusEffect, useLocalSearchParams } from 'expo-router';
-import { useCallback, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { Notice, TextLink } from '@/components/form';
 import { PlanRow } from '@/components/PlanRow';
 import { BigButton, TopBand } from '@/components/ui';
+import { visitAgeText } from '@/components/VisitRow';
 import { useMyDealer } from '@/lib/auth';
 import { openDirections } from '@/lib/directions';
+import { useLiveTables } from '@/lib/live';
 import { captureLocation, POOR_ACCURACY_M } from '@/lib/location';
 import { getSupabase } from '@/lib/supabase';
 
-/** Arazi detayı: Gübreleme planı yaz, bilgiler, Konumu işaretle, Yol tarifi, Düzenle, planlar, Sezonlar. */
+/**
+ * Arazi detayı: Gübreleme planı yaz, son ziyaret, bilgiler, Konumu işaretle, Yol tarifi, Düzenle, planlar,
+ * ziyaret geçmişi, Sezonlar. Şimdilik ziyaret = yeni plan yazılması (KARARLAR 37); canlı güncellenir.
+ */
 export default function FieldDetail() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const { session, membership } = useMyDealer();
   const [field, setField] = useState<Field | null | undefined>(undefined);
   const [seasons, setSeasons] = useState<Season[]>([]);
   const [plans, setPlans] = useState<PlanListItem[]>([]);
+  const [visits, setVisits] = useState<Visit[]>([]);
   const [locating, setLocating] = useState(false);
   const [message, setMessage] = useState<{ kind: 'error' | 'info'; text: string } | null>(null);
 
-  useFocusEffect(
-    useCallback(() => {
-      let alive = true;
-      const supabase = getSupabase();
-      Promise.all([
-        getField(supabase, id),
-        listSeasons(supabase, id).catch(() => []),
-        listPlans(supabase, { dealerId: membership?.dealerId, fieldId: id }).catch(() => []),
-      ])
-        .then(([f, s, p]) => {
-          if (!alive) return;
-          setField(f);
-          setSeasons(s);
-          setPlans(p);
-        })
-        .catch(() => alive && setField(null));
-      return () => {
-        alive = false;
-      };
-    }, [id, membership?.dealerId]),
+  const load = useCallback(() => {
+    let alive = true;
+    const supabase = getSupabase();
+    Promise.all([
+      getField(supabase, id),
+      listSeasons(supabase, id).catch(() => []),
+      listPlans(supabase, { dealerId: membership?.dealerId, fieldId: id }).catch(() => []),
+      listVisitsForField(supabase, id).catch(() => []),
+    ])
+      .then(([f, s, p, v]) => {
+        if (!alive) return;
+        setField(f);
+        setSeasons(s);
+        setPlans(p);
+        setVisits(v);
+      })
+      .catch(() => alive && setField(null));
+    return () => {
+      alive = false;
+    };
+  }, [id, membership?.dealerId]);
+  useFocusEffect(load);
+  const reload = useCallback(() => {
+    load();
+  }, [load]);
+  const tables = useMemo(
+    () => [
+      { table: 'visits', filter: `field_id=eq.${id}` },
+      { table: 'fertilization_plans', filter: `field_id=eq.${id}` },
+    ],
+    [id],
   );
+  useLiveTables(id ? `arazi-${id}` : undefined, tables, reload);
 
   if (session === undefined || membership === undefined || field === undefined) return null;
   if (!session || !membership) return <Redirect href="/" />;
@@ -64,6 +92,7 @@ export default function FieldDetail() {
   }
 
   const hasLocation = field.latitude !== null && field.longitude !== null;
+  const age = visitAge(visits[0]?.visitedAt);
 
   const mark = async () => {
     setMessage(null);
@@ -104,6 +133,12 @@ export default function FieldDetail() {
           hint={tr.plan.writeHint}
           onPress={() => router.push({ pathname: '/plans/new', params: { fieldId: field.id } })}
         />
+
+        <View style={s.card}>
+          <Text style={s.heading}>{tr.visits.lastVisit}</Text>
+          <Text style={[s.age, isVisitStale(age) && { color: '#B42318' }]}>{visitAgeText(age)}</Text>
+          {visits[0]?.visitorName ? <Text style={s.meta}>{tr.visits.by(visits[0].visitorName)}</Text> : null}
+        </View>
 
         <View style={s.card}>
           <Text style={s.heading}>{tr.fields.location}</Text>
@@ -162,6 +197,25 @@ export default function FieldDetail() {
           />
         ))}
 
+        <Text style={s.section}>{tr.visits.history}</Text>
+        {visits.length === 0 ? <Text style={s.meta}>{tr.visits.historyEmpty}</Text> : null}
+        {visits.length > 0 ? (
+          <View style={s.card}>
+            {visits.map((v) => (
+              <View key={v.id} style={{ gap: 2, paddingVertical: 4 }}>
+                <Text style={s.heading}>
+                  {tr.visits.historyLine(
+                    formatTrDateOfTimestamp(v.visitedAt),
+                    formatTrTimeOfTimestamp(v.visitedAt),
+                  )}
+                </Text>
+                {v.visitorName ? <Text style={s.meta}>{tr.visits.by(v.visitorName)}</Text> : null}
+                {v.note ? <Text style={s.meta}>{v.note}</Text> : null}
+              </View>
+            ))}
+          </View>
+        ) : null}
+
         <Text style={s.section}>{tr.fields.seasons}</Text>
         {seasons.length === 0 ? <Text style={s.meta}>{tr.fields.seasonsEmpty}</Text> : null}
         {seasons.map((se) => (
@@ -200,4 +254,5 @@ const s = StyleSheet.create({
   heading: { fontFamily, fontSize: 19, fontWeight: '700', color: colors.text },
   section: { fontFamily, fontSize: 22, fontWeight: '800', color: colors.text, marginTop: 8 },
   meta: { fontFamily, fontSize: 17, color: colors.textSecondary, lineHeight: 24 },
+  age: { fontFamily, fontSize: 20, fontWeight: '800', color: colors.text },
 });

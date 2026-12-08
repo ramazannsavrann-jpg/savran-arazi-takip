@@ -417,13 +417,6 @@ export const tr = {
   /** Ziyaret takibi (Faz 9). */
   visits: {
     title: 'Ziyaret',
-    record: 'Ziyaret kaydet',
-    recordHint: 'Şu an bu araziye gittiğinizi kaydeder',
-    recordTitle: 'Ziyaret kaydet',
-    note: 'Not (İsteğe bağlı)',
-    notePlaceholder: 'ör. Yapraklarda sararma var',
-    save: 'Kaydet',
-    saved: 'Ziyaret kaydedildi.',
     search: 'Çiftçi veya arazi adıyla ara',
     searchPlaceholder: 'ör. Ahmet',
     filters: { all: 'Tümü', never: 'Hiç gidilmeyen', stale: '30 günden eski' },
@@ -438,14 +431,11 @@ export const tr = {
     lastBy: (name: string) => `Son ziyaret: ${name}`,
     lastVisit: 'Son ziyaret',
     history: 'Ziyaret geçmişi',
-    historyEmpty: 'Bu araziye henüz ziyaret kaydı yok.',
+    historyEmpty: 'Bu araziye henüz ziyaret yok. Gübreleme planı yazılınca ziyaret sayılır.',
     historyLine: (date: string, time: string) => `${date} · ${time}`,
     by: (name: string) => `Ziyaret eden: ${name}`,
-    times: (n: number) => `${n} ziyaret`,
     errors: {
       network: 'Bağlantı yok. İnternetinizi kontrol edip tekrar deneyin.',
-      not_allowed: 'Bu işlem için yetkiniz yok.',
-      unknown: 'Bir sorun oluştu. Lütfen tekrar deneyin.',
     },
   },
   /** WhatsApp ile paylaşılan hazır metin (KAPSAM §7). Toplam miktar yok; yalnız dekar başına. */
