@@ -74,7 +74,7 @@ Fazlar sırayla yapılır. Her faz: plan → onay → branch → kod + test → 
 - [x] Seçilen arazilerle çok duraklı yol tarifi (en fazla 10, en yakından sıralı)
 
 ## Faz 13 — Bayinin özel push mesajı
-- [ ] Bayi kısa metin yazar, seçili çiftçiye gönderir
+- [x] Bayi kısa metin yazar, seçili çiftçiye gönderir (KARARLAR 41)
 
 ## Faz 14 — Web ve yönetici paneli (arazi.aisaasavran.com)
 - [ ] Tanıtım sayfası

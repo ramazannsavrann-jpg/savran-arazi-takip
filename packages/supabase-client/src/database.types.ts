@@ -586,6 +586,9 @@ isOneToOne: false
 "save_plan_draft":
 { Args: { "p_base_version_no": number,"p_dealer_id": string,"p_field_id": string,"p_note": string,"p_plan_id": string,"p_stages": Json }; Returns: Json
                            },
+"send_dealer_message":
+{ Args: { "p_farmer_id": string,"p_text": string }; Returns: number
+                           },
 "tr_fold":
 { Args: { "input": string }; Returns: string
                            },

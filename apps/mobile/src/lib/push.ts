@@ -70,8 +70,12 @@ export async function unregisterPush(): Promise<void> {
 }
 
 function openFromNotification(response: Notifications.NotificationResponse | null) {
-  const planId = (response?.notification.request.content.data as { planId?: string } | undefined)?.planId;
+  if (!response) return;
+  const planId = (response.notification.request.content.data as { planId?: string | null } | undefined)
+    ?.planId;
+  // Plan bildirimi → plan; bayi mesajı (plana bağlı değil) → Bayi mesajları.
   if (planId) router.push({ pathname: '/plans/[id]', params: { id: planId } });
+  else router.push('/messages');
 }
 
 /** Çiftçi menüsünde: kayıt + bildirime dokununca plan (uygulama kapalıyken açıldıysa da). */
