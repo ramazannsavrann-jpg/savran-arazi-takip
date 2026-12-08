@@ -1,7 +1,7 @@
 import { tr } from '@savran/i18n';
 import { colors, fontFamily, sizes, typography } from '@savran/theme';
 import type { ReactNode } from 'react';
-import { Pressable, StyleSheet, View, type PressableProps } from 'react-native';
+import { Image, Pressable, StyleSheet, View, type PressableProps } from 'react-native';
 import { Text } from '@/components/Text';
 import { subscriptionView } from '@savran/shared';
 import { router } from 'expo-router';
@@ -9,6 +9,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useDealerStatus } from '@/lib/dealer-status';
 import { useDealerMenu } from './DealerMenu';
 import { Icon } from './Icon';
+import logo from '../../assets/logo-sade.png';
 
 /**
  * Bayi rolünde üst bandın altındaki durum şeridi (Faz 15): askı / abonelik bitti (kırmızı) veya son 7 gün (sarı).
@@ -68,16 +69,25 @@ export function TopBand({
   return (
     <View style={[styles.band, { paddingTop: insets.top + (onBack || menu ? 4 : 20) }]}>
       {menu ? (
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel={tr.menu.open}
-          onPress={menu}
-          hitSlop={8}
-          style={({ pressed }) => [styles.back, styles.menuBtn, pressed && { opacity: 0.6 }]}
-        >
-          <Icon name="menu" size={30} color={colors.white} />
-          <Text style={styles.backText}>{tr.menu.open}</Text>
-        </Pressable>
+        <View style={styles.menuRow}>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={tr.menu.open}
+            onPress={menu}
+            hitSlop={8}
+            style={({ pressed }) => [styles.back, styles.menuBtn, pressed && { opacity: 0.6 }]}
+          >
+            <Icon name="menu" size={30} color={colors.white} />
+            <Text style={styles.backText}>{tr.menu.open}</Text>
+          </Pressable>
+          <View
+            style={styles.logoWrap}
+            accessibilityElementsHidden
+            importantForAccessibility="no-hide-descendants"
+          >
+            <Image source={logo} style={styles.logo} />
+          </View>
+        </View>
       ) : null}
       {onBack ? (
         <Pressable
@@ -195,6 +205,16 @@ export const styles = StyleSheet.create({
   factLabel: { ...typography.bandLabel, fontSize: 13, fontFamily, color: colors.bandMuted },
   factValue: { fontFamily, fontSize: 19, fontWeight: '800', color: colors.white, marginTop: 4 },
   menuBtn: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  menuRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  logoWrap: {
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    backgroundColor: colors.white,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  logo: { width: 34, height: 34 },
   back: { minHeight: 52, minWidth: 96, justifyContent: 'center', alignSelf: 'flex-start', marginBottom: 4 },
   backText: { fontFamily, fontSize: 20, fontWeight: '800', color: colors.white },
   strip: {

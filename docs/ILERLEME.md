@@ -18,7 +18,7 @@ Limit dolarsa 07:02'de hatırlatma kurulu (trig_018gAxtoyPcnSvx8YFjf3pv7). Hafta
 - [x] 5. Arazi ekranı: tek bilgi kartı + "Araziyi düzenle", tek "Konumu belirle" (GPS'te açılır, kayıtlı konum gri işaret; `map-html` `saved`), "işaretlendi" yazısı yok
 - [x] 6. Plan ekranı: sulama renkleri (`stageColor`), tarih bantta, "dekar başına" şeritte, çok sulama uyarısı (koyu turuncu) + "Planın sonu"; web bayi plan görünümü de aynı
 - [x] 7. Çiftçi Planlarım: arazi başına en yeni plan (`splitLatestPerField`, birim testli), "Eski planlar (n)" → `plans/old.tsx`
-- [ ] 8. Yazı boyutu (bayi normal + ayar, çiftçi büyük) + tasarım sistemi (ince kartlar, logo) — yazı boyutu YAPILDI (`components/Text.tsx`, `lib/text-size.tsx`, `app/text-size.tsx`, çiftçi Profil'de düğme); kalan: ince kartlar
+- [x] 8. Yazı boyutu (`components/Text.tsx`, `lib/text-size.tsx`, `app/text-size.tsx`; bayi Normal=0,88, çiftçi Normal=1) + ince kartlar (1 px `colors.line`) + bantta logo; e2e 41/41 (menü, açılış sayıları, yazı boyutu, plan uyarısı)
 - [ ] 9. Web tanıtım sayfası (fotoğrafsız)
 - [ ] 10. Testler (birim, pgTAP, e2e), canlı migration (bayi_ozet), PR → CI → merge, APK
 

@@ -172,8 +172,8 @@ const s = StyleSheet.create({
   heading: { fontFamily, fontSize: 20, fontWeight: '800', color: colors.text, marginTop: 10 },
   row: {
     backgroundColor: colors.card,
-    borderWidth: sizes.cardBorder,
-    borderColor: colors.navy,
+    borderWidth: 1,
+    borderColor: colors.line,
     borderRadius: sizes.radius,
     padding: 14,
     gap: 2,
