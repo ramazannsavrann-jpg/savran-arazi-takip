@@ -4,6 +4,13 @@ Her oturum sonunda en üste tarihli not ekle: yapılanlar, kalanlar, açık soru
 
 ---
 
+## 2026-12-08 — Düzeltme: bayi başvurusundan sonra boş ekran (Ramazan'ın telefonunda bulundu)
+
+- **Belirti:** Başvuru gönderilince (ve uygulama kapatılıp açılınca) ekran boş kalıyor, yanıp sönüyordu.
+- **Neden:** Bayi üyeliği yeniden yüklenirken "yükleniyor"a düşüyordu → bayi kimliği kaybolup canlı dinleme kapanıyor/açılıyor → her açılış yeni yeniden yükleme başlatıyordu (sonsuz döngü; yerelde 8 saniyede 372 sorgu).
+- **Düzeltme:** `useDealerMemberships` yeniden yüklenirken aynı kullanıcının son bilgisini korur (`apps/mobile/src/lib/auth.tsx`).
+- **Doğrulama (tarayıcı, yerel):** başvuru sonrası 8 sn'de 3 sorgu, "Başvurunuz inceleniyor" görünür; kapat-aç sonrası 4 sorgu, ekran dolu; yönetici onaylayınca bayi menüsü kendiliğinden açılır. Diğer canlı ekranlar aynı kalıbı kullanmıyor (kontrol edildi); web etkilenmiyor.
+
 ## 2026-12-08 — Faz 15 — Abonelik + push tekrar gönderim engeli tamamlandı
 
 - **Abonelik (KARARLAR 47):** Ödeme uygulamada alınmaz; yönetici panelinde **Abonelik** sekmesi: kontrol anahtarı (varsayılan **kapalı**, açarken onay + kaç bayinin etkileneceği), bayi durumları (Tümü / Aboneliği yok / 7 gün içinde bitecek / Süren, arama), bayi başına "Abonelik ekle / geçmiş": Aylık / Yıllık / Ücretsiz (gün), başlangıç (süren dönemin ertesi günü), bitiş otomatik, tutar + not isteğe bağlı, geçmiş ve onaylı silme. Erişim kayıtlarında Türkçe satırlar.
