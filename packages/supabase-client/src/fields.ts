@@ -144,11 +144,23 @@ export function setFieldLocation(
 
 export type MyField = Field & { dealerName: string | null; farmerName: string | null };
 
-/** Çiftçi rolü: bağlı olduğu bayilerdeki kendi arazileri (RLS). */
+/**
+ * Çiftçi rolü: bu hesabın bağlantı koduyla bağlandığı çiftçi kayıtlarının arazileri.
+ * Yalnız RLS'e bırakılmaz: aynı kişi bayi üyesiyse RLS bayinin bütün arazilerini gösterir; çiftçi ekranında
+ * yalnız kendisine bağlı kayıtlar görünmeli (Ramazan'ın denemesinde bulundu, 2026-12-08).
+ */
 export async function listMyFieldsAsFarmer(client: Client): Promise<MyField[]> {
+  const { data: auth } = await client.auth.getSession();
+  const userId = auth.session?.user.id;
+  if (!userId) return [];
+  const links = await client.from('farmer_links').select('farmer_id').eq('user_id', userId);
+  if (links.error) throw links.error;
+  const farmerIds = (links.data ?? []).map((l) => l.farmer_id);
+  if (farmerIds.length === 0) return [];
   const { data, error } = await client
     .from('fields')
     .select(`${COLUMNS}, farmers(full_name, dealers(name))`)
+    .in('farmer_id', farmerIds)
     .order('name');
   if (error) throw error;
   return (data ?? []).map((r) => ({

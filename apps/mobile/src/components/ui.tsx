@@ -46,16 +46,33 @@ export function TopBand({
   title,
   subtitle,
   facts,
+  onBack,
 }: {
   label?: string;
   title: string;
   subtitle?: string;
   /** Bant altında 3 sütun bilgi (ör. Alan / Durum), solda açık mavi çizgi. */
   facts?: { label: string; value: string }[];
+  /**
+   * Verilirse bandın en üstünde büyük "‹ Geri" tuşu (Ramazan, 2026-12-08: alışkanlık olarak geri tuşu üstte
+   * aranıyor). Bant kaydırılan içeriğin dışında olduğu için sabit kalır.
+   */
+  onBack?: () => void;
 }) {
   const insets = useSafeAreaInsets();
   return (
-    <View style={[styles.band, { paddingTop: insets.top + 20 }]}>
+    <View style={[styles.band, { paddingTop: insets.top + (onBack ? 4 : 20) }]}>
+      {onBack ? (
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={tr.common.back}
+          onPress={onBack}
+          hitSlop={8}
+          style={({ pressed }) => [styles.back, pressed && { opacity: 0.6 }]}
+        >
+          <Text style={styles.backText}>‹ {tr.common.back}</Text>
+        </Pressable>
+      ) : null}
       {label ? (
         <Text style={styles.bandLabel} accessibilityRole="text">
           {label.toLocaleUpperCase('tr-TR')}
@@ -160,6 +177,8 @@ export const styles = StyleSheet.create({
   fact: { flex: 1, borderLeftWidth: sizes.bandDivider, borderLeftColor: colors.lightBlue, paddingLeft: 10 },
   factLabel: { ...typography.bandLabel, fontSize: 13, fontFamily, color: colors.bandMuted },
   factValue: { fontFamily, fontSize: 19, fontWeight: '800', color: colors.white, marginTop: 4 },
+  back: { minHeight: 52, minWidth: 96, justifyContent: 'center', alignSelf: 'flex-start', marginBottom: 4 },
+  backText: { fontFamily, fontSize: 20, fontWeight: '800', color: colors.white },
   strip: {
     marginTop: 18,
     borderWidth: 2,

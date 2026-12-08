@@ -23,7 +23,7 @@ import { colors, fontFamily, sizes } from '@savran/theme';
 import { Redirect, router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useMemo, useState } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
-import { Notice, TextLink } from '@/components/form';
+import { Notice } from '@/components/form';
 import { PlanRow } from '@/components/PlanRow';
 import { BigButton, TopBand } from '@/components/ui';
 import { visitAgeText } from '@/components/VisitRow';
@@ -126,7 +126,12 @@ export default function FieldDetail() {
 
   return (
     <View style={{ flex: 1, backgroundColor: colors.page }}>
-      <TopBand label={membership.dealerName} title={field.name} subtitle={meta || undefined} />
+      <TopBand
+        onBack={() => router.replace({ pathname: '/farmers/[id]', params: { id: field.farmerId } })}
+        label={membership.dealerName}
+        title={field.name}
+        subtitle={meta || undefined}
+      />
       <ScrollView contentContainerStyle={{ padding: sizes.screenPadding, gap: 16, paddingBottom: 48 }}>
         {message ? <Notice kind={message.kind}>{message.text}</Notice> : null}
 
@@ -239,10 +244,6 @@ export default function FieldDetail() {
           variant="secondary"
           title={tr.fields.seasonAdd}
           onPress={() => router.push({ pathname: '/fields/[id]/season', params: { id: field.id } })}
-        />
-        <TextLink
-          title={tr.common.back}
-          onPress={() => router.replace({ pathname: '/farmers/[id]', params: { id: field.farmerId } })}
         />
       </ScrollView>
     </View>

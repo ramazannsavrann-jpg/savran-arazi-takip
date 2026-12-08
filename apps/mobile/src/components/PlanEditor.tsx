@@ -191,7 +191,12 @@ export function PlanEditor(props: PlanEditorProps) {
   };
 
   return (
-    <FormScreen label={props.label} title={props.title} subtitle={props.subtitle}>
+    <FormScreen
+      label={props.label}
+      title={props.title}
+      subtitle={props.subtitle}
+      onBack={() => router.back()}
+    >
       {props.notice ? <Notice kind="info">{props.notice}</Notice> : null}
       {stages.map((st, si) => (
         <StageCard

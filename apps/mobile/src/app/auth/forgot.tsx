@@ -3,7 +3,7 @@ import { isValidEmail } from '@savran/shared';
 import { sendPasswordResetCode } from '@savran/supabase-client';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
-import { EmailField, FormScreen, Notice, TextLink } from '@/components/form';
+import { EmailField, FormScreen, Notice } from '@/components/form';
 import { BigButton } from '@/components/ui';
 import { errorText } from '@/lib/messages';
 import { getSupabase } from '@/lib/supabase';
@@ -28,11 +28,10 @@ export default function Forgot() {
   };
 
   return (
-    <FormScreen title={tr.auth.forgotTitle} subtitle={tr.auth.forgotSubtitle}>
+    <FormScreen onBack={() => router.back()} title={tr.auth.forgotTitle} subtitle={tr.auth.forgotSubtitle}>
       {error ? <Notice kind="error">{error}</Notice> : null}
       <EmailField value={email} onChangeText={setEmail} error={emailError} onSubmitEditing={submit} />
       <BigButton title={tr.auth.sendCode} onPress={submit} busy={busy} />
-      <TextLink title={tr.common.back} onPress={() => router.back()} />
     </FormScreen>
   );
 }

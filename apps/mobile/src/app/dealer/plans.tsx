@@ -1,8 +1,9 @@
 import { tr } from '@savran/i18n';
 import { colors } from '@savran/theme';
+import { router } from 'expo-router';
 import { View } from 'react-native';
 import { PlanList } from '@/components/PlanList';
-import { TopBand } from '@/components/ui';
+import { BigButton, TopBand } from '@/components/ui';
 import { useMyDealer } from '@/lib/auth';
 
 /**
@@ -14,7 +15,19 @@ export default function Plans() {
   return (
     <View style={{ flex: 1, backgroundColor: colors.page }}>
       <TopBand label={membership?.dealerName ?? tr.appName} title={tr.plan.title} />
-      {membership ? <PlanList mode="dealer" dealerId={membership.dealerId} /> : null}
+      {membership ? (
+        <PlanList
+          mode="dealer"
+          dealerId={membership.dealerId}
+          header={
+            <BigButton
+              title={tr.plan.newPlan}
+              hint={tr.plan.newPlanHint}
+              onPress={() => router.push('/plans/pick-field')}
+            />
+          }
+        />
+      ) : null}
     </View>
   );
 }

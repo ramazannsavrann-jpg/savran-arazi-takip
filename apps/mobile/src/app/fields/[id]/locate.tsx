@@ -5,7 +5,7 @@ import { colors, sizes } from '@savran/theme';
 import { Redirect, router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { View } from 'react-native';
-import { Notice, TextLink } from '@/components/form';
+import { Notice } from '@/components/form';
 import { MapView } from '@/components/map/MapView';
 import type { MapCommand } from '@/components/map/types';
 import { BigButton, TopBand } from '@/components/ui';
@@ -77,7 +77,12 @@ export default function LocateField() {
 
   return (
     <View style={{ flex: 1, backgroundColor: colors.page }}>
-      <TopBand label={field.name} title={tr.map.fixTitle} subtitle={tr.map.fixHint} />
+      <TopBand
+        onBack={() => (router.canGoBack() ? router.back() : router.replace('/'))}
+        label={field.name}
+        title={tr.map.fixTitle}
+        subtitle={tr.map.fixHint}
+      />
       <View style={{ flex: 1 }}>
         {locating ? (
           <View style={{ padding: sizes.screenPadding }}>
@@ -98,10 +103,6 @@ export default function LocateField() {
       <View style={{ padding: sizes.screenPadding, gap: 10, backgroundColor: colors.card }}>
         {message ? <Notice kind={message.kind}>{message.text}</Notice> : null}
         <BigButton title={tr.map.fixSave} onPress={save} busy={busy} disabled={!pos} />
-        <TextLink
-          title={tr.common.back}
-          onPress={() => (router.canGoBack() ? router.back() : router.replace('/'))}
-        />
       </View>
     </View>
   );

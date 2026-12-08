@@ -67,7 +67,12 @@ export default function DealerEmployees() {
   };
 
   return (
-    <FormScreen label={membership.dealerName} title={tr.dealer.employees} subtitle={tr.dealer.employeesHint}>
+    <FormScreen
+      onBack={() => router.replace('/dealer/more')}
+      label={membership.dealerName}
+      title={tr.dealer.employees}
+      subtitle={tr.dealer.employeesHint}
+    >
       {message ? <Notice kind={message.kind}>{message.text}</Notice> : null}
       <TextField
         label={tr.dealer.memberNo}
@@ -107,7 +112,6 @@ export default function DealerEmployees() {
           </View>
         );
       })}
-      <TextLink title={tr.common.back} onPress={() => router.replace('/dealer/more')} />
     </FormScreen>
   );
 }

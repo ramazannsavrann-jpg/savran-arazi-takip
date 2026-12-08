@@ -2,6 +2,15 @@
 
 Fazlar sırayla yapılır. Her faz: plan → onay → branch → kod + test → PR → testler geçince merge → `ILERLEME.md` notu. `[ ]` bekliyor, `[x]` bitti.
 
+## Toplu düzeltme listesi 2 (Ramazan'ın telefon denemesi, 2026-12-08 — toplu yapılacak)
+Ramazan: "Her dediğimi aynı anda yapma, not al, toplu yaparız." Liste birikir; Ramazan "başla" deyince hepsi tek seferde yapılır, test edilir, yeni APK çıkar.
+- [ ] Planın durumunda nasıl gönderildiği: "Uygulamaya gönderildi" / "WhatsApp'ta paylaşıldı" / "Uygulama + WhatsApp" (KARARLAR 36 değişir) — *taslak hazır*
+- [ ] Geri tuşu en üstte, sabit ("‹ Geri"); alttaki "Geri" yazıları kalkar — *taslak hazır*
+- [ ] Bayi açılış ekranı **Özet**: bugün yazılan/gönderilen plan, bu ay, gönderilmeyi bekleyen, çiftçi/bağlı/arazi, ziyaret uyarıları — *taslak hazır, test sürüyor*
+- [ ] "Yeni gübreleme planı" düğmesi (Planlar + Özet): önce müşteri, birden çok arazisi varsa arazi seçimi — *taslak hazır*
+- [ ] Hata: bayi sahibi çiftçi rolüne geçince bayinin arazileri "Arazilerim"de görünüyor → yalnız kendisine bağlı kayıtlar — *taslak hazır*
+- [ ] Arazi detayında Konum kartındaki "… tarihinde işaretlendi" yazısı kaldırılacak
+
 ## Faz 0 — Kurulum
 - [x] Görsel tasarım yönü seçimi (`TASARIM.md`)
 - [x] Repo iskeleti: `apps/mobile` (Expo, TypeScript, Expo Router; Android + iPhone), `apps/web`, `packages/`, `supabase/`; ESLint/Prettier, `.gitignore`, `.env.example`

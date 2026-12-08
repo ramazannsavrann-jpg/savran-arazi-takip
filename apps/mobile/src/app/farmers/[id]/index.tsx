@@ -6,7 +6,7 @@ import { useCallback, useState } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { FieldCard } from '@/components/FieldCard';
 import { LinkCard } from '@/components/LinkCard';
-import { Notice, TextLink } from '@/components/form';
+import { Notice } from '@/components/form';
 import { BigButton, TopBand } from '@/components/ui';
 import { useMyDealer } from '@/lib/auth';
 import { getSupabase } from '@/lib/supabase';
@@ -41,7 +41,11 @@ export default function FarmerDetail() {
 
   return (
     <View style={{ flex: 1, backgroundColor: colors.page }}>
-      <TopBand label={membership.dealerName} title={farmer?.fullName ?? tr.farmers.notFound} />
+      <TopBand
+        onBack={() => router.replace('/dealer/farmers')}
+        label={membership.dealerName}
+        title={farmer?.fullName ?? tr.farmers.notFound}
+      />
       <ScrollView contentContainerStyle={{ padding: sizes.screenPadding, gap: 18 }}>
         {farmer ? (
           <>
@@ -73,7 +77,6 @@ export default function FarmerDetail() {
         ) : (
           <Notice kind="error">{tr.farmers.notFound}</Notice>
         )}
-        <TextLink title={tr.common.back} onPress={() => router.replace('/dealer/farmers')} />
       </ScrollView>
     </View>
   );

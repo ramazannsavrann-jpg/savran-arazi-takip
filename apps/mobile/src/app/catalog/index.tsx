@@ -4,7 +4,6 @@ import { Redirect, router, useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { View } from 'react-native';
 import { CatalogList } from '@/components/CatalogList';
-import { TextLink } from '@/components/form';
 import { BigButton, TopBand } from '@/components/ui';
 import { useMyDealer } from '@/lib/auth';
 
@@ -19,7 +18,11 @@ export default function Catalog() {
 
   return (
     <View style={{ flex: 1, backgroundColor: colors.page }}>
-      <TopBand label={membership.dealerName} title={tr.catalog.title} />
+      <TopBand
+        onBack={() => router.replace('/dealer/more')}
+        label={membership.dealerName}
+        title={tr.catalog.title}
+      />
       <CatalogList
         includeInactive
         reloadKey={reloadKey}
@@ -33,7 +36,6 @@ export default function Catalog() {
               hint={tr.catalog.ownHint}
               onPress={() => router.push('/catalog/new')}
             />
-            <TextLink title={tr.common.back} onPress={() => router.replace('/dealer/more')} />
           </View>
         }
       />

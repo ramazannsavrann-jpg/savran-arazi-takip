@@ -5,7 +5,7 @@ import { colors, fontFamily, sizes } from '@savran/theme';
 import { Redirect, router } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
-import { FormScreen, Notice, TextLink } from '@/components/form';
+import { FormScreen, Notice } from '@/components/form';
 import { useMyDealer } from '@/lib/auth';
 import { useDealerStatus } from '@/lib/dealer-status';
 import { getSupabase } from '@/lib/supabase';
@@ -36,7 +36,7 @@ export default function DealerSubscriptionScreen() {
   const view = subscription ? subscriptionView(subscription) : null;
 
   return (
-    <FormScreen label={membership.dealerName} title={t.title}>
+    <FormScreen onBack={() => router.replace('/dealer/more')} label={membership.dealerName} title={t.title}>
       {view?.state === 'active' ? (
         <View style={s.card} accessible>
           <Text style={s.big}>{t.active(t.kinds[view.kind], formatDateTr(view.endsOn))}</Text>
@@ -69,7 +69,6 @@ export default function DealerSubscriptionScreen() {
           ))}
         </>
       ) : null}
-      <TextLink title={tr.common.back} onPress={() => router.replace('/dealer/more')} />
     </FormScreen>
   );
 }

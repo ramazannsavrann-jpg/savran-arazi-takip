@@ -3,7 +3,7 @@ import { isValidPhone } from '@savran/shared';
 import { getDealerInfo, updateDealerInfo } from '@savran/supabase-client';
 import { Redirect, router } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { FormScreen, Notice, TextField, TextLink } from '@/components/form';
+import { FormScreen, Notice, TextField } from '@/components/form';
 import { BigButton } from '@/components/ui';
 import { useMyDealer } from '@/lib/auth';
 import { dealerErrorText } from '@/lib/messages';
@@ -60,7 +60,11 @@ export default function DealerInfoScreen() {
   };
 
   return (
-    <FormScreen label={membership.dealerName} title={tr.dealer.info}>
+    <FormScreen
+      onBack={() => router.replace('/dealer/more')}
+      label={membership.dealerName}
+      title={tr.dealer.info}
+    >
       {message ? <Notice kind={message.kind}>{message.text}</Notice> : null}
       <TextField label={tr.dealer.name} value={form.name} onChangeText={set('name')} error={errs.name} />
       <TextField
@@ -74,7 +78,6 @@ export default function DealerInfoScreen() {
       <TextField label={tr.dealer.city} value={form.city} onChangeText={set('city')} />
       <TextField label={tr.dealer.district} value={form.district} onChangeText={set('district')} />
       <BigButton title={tr.dealer.save} onPress={save} busy={busy} />
-      <TextLink title={tr.common.back} onPress={() => router.replace('/dealer/more')} />
     </FormScreen>
   );
 }

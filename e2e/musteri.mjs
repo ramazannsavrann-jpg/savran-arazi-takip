@@ -175,7 +175,7 @@ try {
   });
   await step('Çalışan çiftçi ekler → sahibin listesinde yenilemeden çıkar', owner, async () => {
     await tapText(emp, 'Çiftçiler');
-    await emp.getByText('Çiftçi ekle').filter({ visible: true }).first().click();
+    await emp.getByText('Çiftçi ekle', { exact: true }).filter({ visible: true }).first().click();
     await emp
       .getByLabel(/Ad soyad/)
       .filter({ visible: true })
@@ -320,6 +320,34 @@ try {
     await owner.getByText('Mehmet Yılmaz').filter({ visible: true }).first().waitFor({ timeout: 15000 });
     await owner.getByText('Taslak').filter({ visible: true }).first().waitFor();
   });
+
+  await step(
+    'Özet: 1 bekleyen, 2 çiftçi; "Yeni gübreleme planı" → müşteri → (tek arazi) plan ekranı',
+    owner,
+    async () => {
+      await owner.goto(`${APP}/dealer/home`);
+      await owner
+        .getByText('Gönderilmeyi bekleyen')
+        .filter({ visible: true })
+        .first()
+        .waitFor({ timeout: 15000 });
+      await owner.getByRole('button', { name: 'Gönderilmeyi bekleyen: 1' }).waitFor({ timeout: 10000 });
+      await owner.getByRole('button', { name: 'Çiftçi: 2' }).waitFor();
+      await owner
+        .getByRole('button', { name: /Yeni gübreleme planı/ })
+        .filter({ visible: true })
+        .first()
+        .click();
+      await owner.getByText('Hangi araziye?').filter({ visible: true }).first().waitFor({ timeout: 10000 });
+      await owner.getByText('Domates Serası').filter({ visible: true }).first().click();
+      await owner
+        .getByText('Yeni gübreleme planı')
+        .filter({ visible: true })
+        .first()
+        .waitFor({ timeout: 10000 });
+      await owner.getByRole('button', { name: '‹ Geri' }).filter({ visible: true }).first().click();
+    },
+  );
 
   // ------------------------------------------------------------------ 6. Çiftçi hesabı + bağlantı kodu
   const farmer = await phone();
@@ -622,6 +650,23 @@ try {
     await emp.goto(`${APP}/dealer/plans`);
     await emp.getByText('Bayi kaydınız yok').filter({ visible: true }).first().waitFor({ timeout: 15000 });
   });
+
+  await step(
+    'Bayi sahibi çiftçi rolüne geçince bayinin arazilerini GÖRMEZ (Arazilerim boş)',
+    owner,
+    async () => {
+      await owner.goto(`${APP}/dealer/more`);
+      await owner.getByText('Rol değiştir').filter({ visible: true }).first().click();
+      await owner.getByText('Çiftçi girişi').filter({ visible: true }).first().click();
+      await owner.goto(`${APP}/farmer/fields`);
+      await owner
+        .getByText('Bayinizin sizin için kaydettiği arazi henüz yok.')
+        .filter({ visible: true })
+        .first()
+        .waitFor({ timeout: 15000 });
+      if ((await text(owner)).includes('Domates Serası')) throw new Error('bayinin arazisi çiftçi ekranında');
+    },
+  );
 
   // ------------------------------------------------------------------ 17. Çıkış / rol değiştir
   await step('Çiftçi "Rol değiştir" → açılış ekranı; "Çıkış yap" → giriş ekranı', farmer, async () => {

@@ -605,6 +605,9 @@ isOneToOne: false
 "create_link_code":
 { Args: { "p_farmer_id": string }; Returns: Json
                            },
+"dealer_dashboard":
+{ Args: { "p_dealer_id": string }; Returns: Json
+                           },
 "istanbul_day_range":
 { Args: { "day": string }; Returns: unknown
                            },

@@ -154,6 +154,9 @@ export default function PlanDetailScreen() {
   return (
     <View style={{ flex: 1, backgroundColor: colors.page }}>
       <TopBand
+        onBack={() =>
+          router.canGoBack() ? router.back() : router.replace(asDealer ? '/dealer/plans' : '/farmer/plans')
+        }
         label={asDealer ? (plan.farmerName ?? tr.plan.title) : (plan.dealerName ?? tr.plan.title)}
         title={tr.plan.title}
         subtitle={[plan.fieldName, plan.crop].filter(Boolean).join(' · ')}
@@ -271,13 +274,6 @@ export default function PlanDetailScreen() {
             ))}
           </View>
         ) : null}
-
-        <TextLink
-          title={tr.common.back}
-          onPress={() =>
-            router.canGoBack() ? router.back() : router.replace(asDealer ? '/dealer/plans' : '/farmer/plans')
-          }
-        />
       </ScrollView>
     </View>
   );

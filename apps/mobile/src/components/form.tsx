@@ -19,16 +19,19 @@ export function FormScreen({
   label,
   title,
   subtitle,
+  onBack,
   children,
 }: {
   label?: string;
   title: string;
   subtitle?: string;
+  /** Üstte sabit "‹ Geri" tuşu. */
+  onBack?: () => void;
   children: ReactNode;
 }) {
   return (
     <View style={{ flex: 1, backgroundColor: colors.page }}>
-      <TopBand label={label ?? tr.appName} title={title} subtitle={subtitle} />
+      <TopBand label={label ?? tr.appName} title={title} subtitle={subtitle} onBack={onBack} />
       <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
         <ScrollView
           contentContainerStyle={{ padding: sizes.screenPadding, gap: 18, paddingBottom: 48 }}

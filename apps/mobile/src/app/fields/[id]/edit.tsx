@@ -3,7 +3,7 @@ import { getField, updateField, type Field } from '@savran/supabase-client';
 import { Redirect, router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { FieldForm } from '@/components/FieldForm';
-import { FormScreen, Notice, TextLink } from '@/components/form';
+import { FormScreen, Notice } from '@/components/form';
 import { useMyDealer } from '@/lib/auth';
 import { getSupabase } from '@/lib/supabase';
 
@@ -22,7 +22,7 @@ export default function EditField() {
   if (!session || !membership) return <Redirect href="/" />;
 
   return (
-    <FormScreen label={membership.dealerName} title={tr.fields.editTitle}>
+    <FormScreen onBack={() => router.back()} label={membership.dealerName} title={tr.fields.editTitle}>
       {field ? (
         <FieldForm
           initial={field}
@@ -36,7 +36,6 @@ export default function EditField() {
       ) : (
         <Notice kind="error">{tr.fields.notFound}</Notice>
       )}
-      <TextLink title={tr.common.back} onPress={() => router.back()} />
     </FormScreen>
   );
 }

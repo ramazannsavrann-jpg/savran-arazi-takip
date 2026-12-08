@@ -50,7 +50,11 @@ export default function Reset() {
   };
 
   return (
-    <FormScreen title={tr.auth.resetTitle} subtitle={tr.auth.resetSubtitle(email)}>
+    <FormScreen
+      onBack={() => router.back()}
+      title={tr.auth.resetTitle}
+      subtitle={tr.auth.resetSubtitle(email)}
+    >
       {error ? <Notice kind="error">{error}</Notice> : null}
       {info ? <Notice kind="info">{info}</Notice> : null}
       <CodeField value={code} onChangeText={setCode} error={errs.code} autoFocus />
@@ -64,7 +68,6 @@ export default function Reset() {
       <BigButton title={tr.auth.savePassword} onPress={submit} busy={busy} />
       <Notice kind="info">{tr.auth.checkSpam}</Notice>
       <TextLink title={tr.auth.resendCode} onPress={resend} />
-      <TextLink title={tr.common.back} onPress={() => router.back()} />
     </FormScreen>
   );
 }

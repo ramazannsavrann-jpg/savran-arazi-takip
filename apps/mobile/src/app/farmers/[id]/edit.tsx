@@ -3,7 +3,7 @@ import { getFarmer, updateFarmer, type Farmer } from '@savran/supabase-client';
 import { Redirect, router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { FarmerForm } from '@/components/FarmerForm';
-import { FormScreen, Notice, TextLink } from '@/components/form';
+import { FormScreen, Notice } from '@/components/form';
 import { useMyDealer } from '@/lib/auth';
 import { getSupabase } from '@/lib/supabase';
 
@@ -26,7 +26,7 @@ export default function EditFarmer() {
   if (!session || !membership) return <Redirect href="/" />;
 
   return (
-    <FormScreen label={membership.dealerName} title={tr.farmers.editTitle}>
+    <FormScreen onBack={() => router.back()} label={membership.dealerName} title={tr.farmers.editTitle}>
       {farmer ? (
         <FarmerForm
           dealerId={membership.dealerId}
@@ -47,7 +47,6 @@ export default function EditFarmer() {
       ) : (
         <Notice kind="error">{tr.farmers.notFound}</Notice>
       )}
-      <TextLink title={tr.common.back} onPress={() => router.back()} />
     </FormScreen>
   );
 }
