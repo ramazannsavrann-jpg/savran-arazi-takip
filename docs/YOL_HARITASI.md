@@ -16,6 +16,7 @@ Ramazan: "Her dediğimi aynı anda yapma, not al, toplu yaparız." Liste birikir
 - [ ] **Ziyaret süresi bayinin seçtiği gün sayısına göre:** Ziyaret sekmesinde "… günden uzun gidilmeyen" filtresinde gün sayısını bayi kendisi yazar/seçer (varsayılan 7); liste en uzun süredir gidilmeyenden başlar
 - [ ] **Uygulama içinde "Yazı boyutu" ayarı** (Ramazan: yazılar ona büyük geliyor): Diğer / Profil'de Küçük · Normal · Büyük; seçim telefonda hatırlanır. Şu an uygulama telefonun yazı boyutu ayarına uyuyor; varsayılan boyutlar ileri yaştaki kullanıcı için bilerek büyük (TASARIM.md)
 - [ ] **Arazi detayındaki "Düzenle" belirsiz** (Ramazan: sadece ekim tarihini düzeltecekmiş gibi duruyor): adı **"Araziyi düzenle"** olacak; arazi bilgileri (ad, alan, ekili ürün, çeşit, ekim tarihi, not) tek kartta toplanıp düğme o kartın içine/hemen altına gelecek
+- [ ] **"Konumu işaretle" + "Haritada düzelt" tek düğme: "Konumu belirle"** (Ramazan: biri fazla gibi): harita telefonun o anki konumuyla açılır, iğne orada; araziysen "Bu konumu kaydet", değilsen iğneyi sürükle. Kayıtlı konum varsa o da görünür. Arazi ekranında Yol tarifi + Konumu belirle kalır (Claude önerisi; Ramazan itiraz etmezse)
 
 ## Faz 0 — Kurulum
 - [x] Görsel tasarım yönü seçimi (`TASARIM.md`)
