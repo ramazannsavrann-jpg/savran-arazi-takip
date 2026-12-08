@@ -39,3 +39,6 @@ coverage/
 apps/mobile/.eas/
 apps/mobile/.env.local
 apk/
+
+# Uçtan uca test çıktısı (ekran görüntüleri)
+e2e/sonuc/

@@ -31,7 +31,7 @@ export default tseslint.config(
     },
   },
   {
-    files: ['scripts/**/*.mjs', 'supabase/tests/**/*.mjs', '*.config.{js,mjs,ts}'],
+    files: ['scripts/**/*.mjs', 'e2e/**/*.mjs', 'supabase/tests/**/*.mjs', '*.config.{js,mjs,ts}'],
     languageOptions: { globals: globals.node },
   },
   prettier,

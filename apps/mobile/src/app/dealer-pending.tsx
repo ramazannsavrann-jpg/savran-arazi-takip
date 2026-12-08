@@ -25,6 +25,15 @@ export default function DealerPending() {
   // Yönetici onaylayınca (Realtime) ekran kendiliğinden bayi menüsüne geçer.
   const dealerId = membership?.dealerId;
   useLiveTable(dealerId && `bayi-durum-${dealerId}`, 'dealers', `id=eq.${dealerId}`, reload);
+  // Bayi sahibi bu kişiyi çalışan olarak ekleyince ekran kendiliğinden bayi menüsüne geçer
+  // (önceden uygulamayı kapatıp açmak gerekiyordu — müşteri gibi uçtan uca kontrolde bulundu).
+  const userId = session?.user.id;
+  useLiveTable(
+    userId && !dealerId ? `uyelik-${userId}` : undefined,
+    'dealer_members',
+    `user_id=eq.${userId}`,
+    reload,
+  );
 
   if (session === undefined || membership === undefined) return null;
   if (!session) return <Redirect href="/auth/sign-in" />;

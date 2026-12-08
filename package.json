@@ -16,7 +16,8 @@
     "test:realtime": "node --test supabase/tests/realtime/anlik-senkron.test.mjs",
     "check:secrets": "node scripts/check-secrets.mjs",
     "check:terms": "node scripts/check-terms.mjs",
-    "check": "npm run check:secrets && npm run check:terms && npm run lint && npm run format:check && npm run typecheck && npm test"
+    "check": "npm run check:secrets && npm run check:terms && npm run lint && npm run format:check && npm run typecheck && npm test",
+    "test:e2e": "node e2e/musteri.mjs"
   },
   "engines": {
     "node": ">=22"
@@ -28,6 +29,7 @@
     "eslint-config-prettier": "^10.1.9",
     "eslint-plugin-react-hooks": "^7.1.1",
     "globals": "^17.15.0",
+    "playwright": "1.63.0",
     "prettier": "^3.10.2",
     "supabase": "^3.5.0",
     "typescript": "~6.0.3",

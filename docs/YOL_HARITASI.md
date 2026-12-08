@@ -91,7 +91,7 @@ Fazlar sırayla yapılır. Her faz: plan → onay → branch → kod + test → 
 - [ ] Abonelik kontrolünü açmak — **yalnız Ramazan söyleyince** (en az 2–3 ay kapalı — KARARLAR 50)
 
 ## Faz 16 — Test ve pilot
-- [ ] **Müşteri gibi uçtan uca kontrol (Claude):** bütün akışlar sıfırdan (yeni bayi kaydı → başvuru → onay → çalışan → çiftçi/arazi → plan → paylaşım; çiftçi kaydı → bağlantı kodu → Planlarım; yönetici paneli; iki cihaz canlı), ekran görüntülü; kalıcı otomatik test olarak CI'a
+- [x] **Müşteri gibi uçtan uca kontrol (Claude — KARARLAR 51):** bütün akışlar sıfırdan (yeni bayi kaydı → başvuru → onay → çalışan → çiftçi/arazi → plan → paylaşım; çiftçi kaydı → bağlantı kodu → Planlarım; yönetici paneli; iki cihaz canlı), ekran görüntülü; kalıcı otomatik test olarak CI'a (`npm run test:e2e`, 37 adım)
 - [ ] Ramazan'ın telefon kontrolleri (push, GPS, WhatsApp, QR, APK güncellemesi, büyük yazı, iPhone web sürümü)
 - [ ] Eski/küçük ekranlı Android, iOS, büyük yazı boyutu, yaşlı kullanıcı testleri
 - [ ] Çoklu bayi / çoklu çiftçi senaryoları
