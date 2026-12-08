@@ -19,7 +19,7 @@ Küçük ve yerel zirai gübre bayilerinin çiftçilerini, arazilerini/seraları
 ## 3. Bayi–çiftçi bağlantısı
 
 - Bayi çiftçiyi kaydeder: ad soyad (zorunlu), telefon (zorunlu), köy/ilçe (isteğe bağlı).
-- Bayi kod / QR / bağlantı üretir; çiftçi bununla hesabını bayiye bağlar. Kodlar **süreli ve tek kullanımlık.**
+- Bayi kod / QR / bağlantı üretir; çiftçi bununla hesabını bayiye bağlar. Kodlar **4 rakam, 30 dakika geçerli ve tek kullanımlık** (KARARLAR 38).
 - Bayiler birbirinin kayıtlarını ve çiftçinin başka hangi bayiyle çalıştığını göremez. Aynı telefon farklı bayi kayıtlarında olabilir; telefon eşleştirme yöntemi değildir.
 
 ## 4. Arazi / sera

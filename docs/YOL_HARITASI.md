@@ -56,8 +56,8 @@ Fazlar sırayla yapılır. Her faz: plan → onay → branch → kod + test → 
 - [x] Ziyaret = yeni plan yazılması (KARARLAR 37), son ziyaret, kaç gün, hiç ziyaret edilmeyenler, arazi ziyaret geçmişi
 
 ## Faz 10 — Çiftçi menüleri (aynı uygulama, çiftçi rolü)
-- [ ] Bağlantı kodu / QR / link (süreli, tek kullanımlık)
-- [ ] Planlarım, Arazilerim, Profil; çoklu bayi (görüldü kaydı yok — KARARLAR 20)
+- [x] Bağlantı kodu / QR / link (4 rakam, 30 dakika, tek kullanımlık — KARARLAR 38)
+- [x] Planlarım, Arazilerim, Profil (bağlı bayiler + "Başka bayi ekle"); çoklu bayi (görüldü kaydı yok — KARARLAR 20)
 
 ## Faz 11 — Push bildirimleri
 - [ ] Expo Push, izin akışı, token yönetimi

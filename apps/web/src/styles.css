@@ -263,3 +263,25 @@ button.link.left {
   font-weight: 400;
   color: #334e68;
 }
+
+/* Bağlantı kodu sayfası (/baglan) */
+.link-code {
+  font-size: 56px;
+  font-weight: 800;
+  letter-spacing: 10px;
+  text-align: center;
+  color: var(--navy, #102a43);
+  margin: 16px 0;
+}
+a.link-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 62px;
+  border-radius: 14px;
+  font-size: 22px;
+  font-weight: 800;
+  text-decoration: none;
+  background: #1769d2;
+  color: #fff;
+}

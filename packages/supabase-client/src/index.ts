@@ -10,3 +10,4 @@ export * from './fields';
 export * from './products';
 export * from './plans';
 export * from './visits';
+export * from './linking';
