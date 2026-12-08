@@ -17,6 +17,11 @@ Ramazan: "Her dediğimi aynı anda yapma, not al, toplu yaparız." Liste birikir
 - [ ] **Uygulama içinde "Yazı boyutu" ayarı** (Ramazan: yazılar ona büyük geliyor): Diğer / Profil'de Küçük · Normal · Büyük; seçim telefonda hatırlanır. Şu an uygulama telefonun yazı boyutu ayarına uyuyor; varsayılan boyutlar ileri yaştaki kullanıcı için bilerek büyük (TASARIM.md)
 - [ ] **Arazi detayındaki "Düzenle" belirsiz** (Ramazan: sadece ekim tarihini düzeltecekmiş gibi duruyor): adı **"Araziyi düzenle"** olacak; arazi bilgileri (ad, alan, ekili ürün, çeşit, ekim tarihi, not) tek kartta toplanıp düğme o kartın içine/hemen altına gelecek
 - [ ] **"Konumu işaretle" + "Haritada düzelt" tek düğme: "Konumu belirle"** (Ramazan: biri fazla gibi): harita telefonun o anki konumuyla açılır, iğne orada; araziysen "Bu konumu kaydet", değilsen iğneyi sürükle. Kayıtlı konum varsa o da görünür. Arazi ekranında Yol tarifi + Konumu belirle kalır (Claude önerisi; Ramazan itiraz etmezse)
+- [ ] **Tasarım (toplu işle birlikte — Ramazan, 2026-12-08):** örnek görseller `docs/tasarim/ornek-2026-12-08/`. Lacivert + mavi kalır (logoyla uyumlu); **fotoğraf yok**; kartlar ince çerçeveli, tek düğme/kart sistemi; logo üst bantta
+- [ ] **Bayi açılış ekranı = Gübreleme Planlaması** (Özet ayrı sekme değil): en üstte "Yeni gübreleme planı", altında tıklanır sayılar (bugün yazılan / gönderilen / bekleyen), bugünkü planlar listesi (durum etiketiyle), çalışanlar · bugün, çiftçi / uygulamada / 7+ gün gidilmedi
+- [ ] **Yazı boyutu:** bayi tarafı normal boyut (bir kademe küçülür) + kendisi büyütebilir; çiftçi tarafı büyük yazı
+- [ ] **Menü:** bayide soldan açılan menü (☰) mi, alt menü mü — Ramazan'ın kararı bekleniyor (örnek 2)
+- [ ] **Tanıtım sayfası (web):** fotoğrafsız; tek cümle + "Uygulamayı indir (Android)" / "iPhone'da aç" / "Giriş yap" + 4 kısa özellik + "Bayi başvurusu yap" (örnek 5)
 
 ## Faz 0 — Kurulum
 - [x] Görsel tasarım yönü seçimi (`TASARIM.md`)
