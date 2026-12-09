@@ -668,7 +668,7 @@ export const tr = {
         },
         {
           title: 'Çiftçiye iletim',
-          text: 'Planı tek dokunuşla çiftçinin uygulamasına gönderin veya WhatsApp ile paylaşın. Çiftçi planı büyük ve okunaklı yazıyla görür.',
+          text: 'Planı tek dokunuşla çiftçinin uygulamasına gönderin veya WhatsApp ile paylaşın.',
         },
         {
           title: 'Çiftçi ve arazi kaydı',
