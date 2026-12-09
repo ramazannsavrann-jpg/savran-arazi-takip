@@ -2,43 +2,44 @@ import { tr } from '@savran/i18n';
 import { APK_LATEST_URL } from '@savran/shared';
 
 /**
- * Tanıtım (fotoğrafsız — Ramazan, 2026-12-09). Giriş formu kaydırmadan görünsün diye (Ramazan: Google ile giriş
- * altta kalıyordu) üstte yalnız tek cümle + Android / iPhone düğmeleri; özellikler ve Bayi başvurusu formun altında.
+ * Tanıtım (fotoğrafsız — Ramazan, 2026-12-09). Giriş seçenekleri (Google, Hesap oluştur dahil) ilk açılışta
+ * kaydırmadan görünsün diye tanıtımın tamamı formun altında: uygulamayı indirin, 4 özellik, bayi başvurusu.
  */
-export function IntroTop() {
-  const t = tr.web.intro;
-  return (
-    <section className="intro" aria-label={tr.appName}>
-      <p className="intro-lead">{t.lead}</p>
-      <div className="intro-actions">
-        <a className="big primary" href={APK_LATEST_URL}>
-          {t.android}
-        </a>
-        <a className="big secondary" href="/uygulama/">
-          {t.iphone}
-        </a>
-      </div>
-    </section>
-  );
-}
-
 export function IntroBottom({ onApply }: { onApply: () => void }) {
   const t = tr.web.intro;
   return (
-    <section className="intro">
-      <h2>{t.featuresTitle}</h2>
-      <ul className="intro-features">
-        {t.features.map((f) => (
-          <li key={f}>{f}</li>
-        ))}
-      </ul>
-      <p className="field-hint">
-        {t.androidHint} {t.iphoneHint}
-      </p>
-      <button type="button" className="link left" onClick={onApply}>
-        {t.apply}
-      </button>
-      <p className="field-hint">{t.applyHint}</p>
-    </section>
+    <>
+      <section className="intro-block" aria-labelledby="intro-indir">
+        <h2 id="intro-indir">{t.downloadTitle}</h2>
+        <div className="intro-actions">
+          <a className="big primary" href={APK_LATEST_URL}>
+            {t.android}
+          </a>
+          <a className="big secondary" href="/uygulama/">
+            {t.iphone}
+          </a>
+        </div>
+        <p className="field-hint">{t.androidHint}</p>
+        <p className="field-hint">{t.iphoneHint}</p>
+      </section>
+      <section className="intro-block" aria-labelledby="intro-ozellik">
+        <h2 id="intro-ozellik">{t.featuresTitle}</h2>
+        <div className="intro-features">
+          {t.features.map((f) => (
+            <div className="intro-feature" key={f.title}>
+              <h3>{f.title}</h3>
+              <p>{f.text}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+      <section className="intro-block intro-apply" aria-labelledby="intro-basvuru">
+        <h2 id="intro-basvuru">{t.applyTitle}</h2>
+        <p>{t.applyText}</p>
+        <button type="button" className="big secondary" onClick={onApply}>
+          {t.apply}
+        </button>
+      </section>
+    </>
   );
 }
