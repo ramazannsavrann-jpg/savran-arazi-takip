@@ -4,6 +4,11 @@ Fazlar sırayla yapılır. Her faz: plan → onay → branch → kod + test → 
 
 ## Toplu düzeltme listesi 3 (Ramazan, 2026-12-09 — öneriler, seçim bekliyor)
 Ayrıntı ve kaynaklar: `docs/tasarim/modern-kullanim-onerileri.md`. Ramazan seçer, "başla" deyince toplu yapılır.
+- [ ] **Formül satırı hiçbir yerde gösterilmez (Ramazan kararı, 2026-12-09):** gübrenin altında formül yazmaz — yalnız ad (ör. "Potasyum nitrat", "Kalsiyum nitrat"; adı zaten formül olan "20-20-20" olduğu gibi kalır). Plan ekranı, plan yazma, katalog, web, çiftçi ekranları; WhatsApp metni de kontrol edilecek.
+- [ ] **Hata (Ramazan, 2026-12-09):** plan üst bandındaki Tarih / Alan / Durum sütunları dar ekranda kelime ortasından kırılıyor ("8.12.202 / 6", "Uygulam a + Whats App"). Tarih tek satır sığmalı; durum bantta değil altta etiket olarak gösterilmeli.
+- [ ] **Uygulama simgesi** eskiydi (logo yalnız uygulama içindeydi) — PR #35'te düzeltildi.
+- [ ] Çiftçi tarafı yazı boyutu varsayılanı bayi gibi Normal olacak; isteyen "Yazı boyutu"ndan büyütür (Ramazan, 2026-12-09).
+- [ ] **Görünüm yenileme (araştırma yapıldı, yön seçimi bekliyor):** A sade/aydınlık · B lacivert kimlik · C doğa yeşili. Yeni özellik eklenmeyecek (Ara/WhatsApp kısayolu yok); yalnız görünüm ve kullanım kolaylığı. Görseller sohbette gönderildi.
 - [x] Tarih takvimden seçilir, dokununca liste gelir (Planlar, ekim tarihi, sezon başlangıcı) — PR #33
 - [ ] Bayi gezinme: alt çubuk (Planlar · Çiftçiler · Ziyaret · Harita) + Menü (ikincil işler) — NN/g: gizli menü bulunabilirliği düşürür
 - [ ] Müşteri / arazi / gübre seçimi alttan açılan panelde (arama + liste)

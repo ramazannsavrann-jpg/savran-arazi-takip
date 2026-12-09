@@ -4,6 +4,15 @@ Her oturum sonunda en üste tarihli not ekle: yapılanlar, kalanlar, açık soru
 
 ---
 
+## 2026-12-09 — Mobil yeniden tasarım: araştırma aşaması (İŞLEM YAPILMAZ)
+
+- **Ramazan:** "İşlem yapma, sadece not al. Mobil tasarımı değiştireceğiz; araştırma sonucuna göre yeniden tasarlayacağız." Yeni özellik eklenmez.
+- **Araştırma + görseller:** `docs/tasarim/yeniden-tasarim-2026-12-09/README.md` (sorunlar, kaynaklar, A/B/C yönleri, ekran örnekleri). Liste: YOL_HARITASI "Toplu düzeltme listesi 3".
+- **Bu gece yapılanlar (birleşti):** PR #29 toplu düzeltme 2, #31 web giriş sayfası, #32 Google ile kayıt ol, #33 takvimle tarih seçme (yeni bağımlılık `@react-native-community/datetimepicker`), #34 öneri görselleri. APK sürüm 16 Ramazan'a gönderildi.
+- **Açık:** PR #35 (uygulama simgesi + bu notlar) CI yeşil, Ramazan "işlem yapma" dediği için birleştirilmedi — onay bekliyor.
+- **Sıradaki adım:** Ramazan A/B/C yönünü seçer → seçilen yönde örnek ekranlar → "başla".
+
+
 ## Toplu düzeltme listesi 2 — TAMAMLANDI (başlangıç: 2026-12-09 02:35, Ramazan "başla" dedi)
 
 Devralan oturum/hesap buradan devam eder. Dal: `claude/toplu-duzeltme-2-1796760328`, taslak PR #29. Liste: YOL_HARITASI "Toplu düzeltme listesi 2" (madde bitince [x]).
