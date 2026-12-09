@@ -220,6 +220,7 @@ export const tr = {
     loading: 'Yükleniyor…',
     choose: 'Seç',
     clear: 'Temizle',
+    tryAgain: 'Tekrar dene',
     cancel: 'Vazgeç',
     pickDate: 'Tarih seçin',
     clearDate: 'Tarihi sil',
