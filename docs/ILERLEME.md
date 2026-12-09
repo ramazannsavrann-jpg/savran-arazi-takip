@@ -13,7 +13,7 @@ Dal: `claude/yeni-tasarim-1796802391`. Limit dolarsa başka hesap buradan devam 
 - [x] 4. Plan ekranı + plan yazma: numaralı sulama adımları, formül yok (her yerde), bant kırılmaz, durum hapı
 - [x] 5. Çiftçi Planlarım: en yeni plan büyük kart; çiftçi yazı varsayılanı Normal
 - [x] 6. Seçimler: bölmeli süzgeç, simgeli arama + ✕, iptal onay penceresi, alttan kısa bildirim, aşağı çekip yenile
-- [ ] 7. Kalan ekranlar (detay/form/katalog/hesap) yeni görünümde kontrol
+- [x] 7. Kalan ekranlar (detay/form/katalog/hesap) yeni görünümde kontrol
 - [ ] 8. Web sitesi aynı görünüm (giriş, bayi görünümü, yönetici paneli; formül yok)
 - [ ] 9. Testler (birim, pgTAP, e2e güncelle), PR → CI → birleştir → APK → Ramazan
 

@@ -195,7 +195,7 @@ export function PlanList({
         )
       }
       ListFooterComponent={foot}
-      ListEmptyComponent={plans ? <EmptyState icon="plan" text={empty} /> : undefined}
+      ListEmptyComponent={plans && !hero ? <EmptyState icon="plan" text={empty} /> : undefined}
       renderItem={({ item }) => (
         <PlanRow
           plan={item}
