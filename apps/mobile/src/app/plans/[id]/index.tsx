@@ -16,7 +16,7 @@ import {
 import { colors, fontFamily, shadow, sizes } from '@savran/theme';
 import { Redirect, router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useMemo, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { Text } from '@/components/Text';
 import { Notice, TextLink } from '@/components/form';
 import { MultiStageAlert, PlanEnd, StageCard, statusText } from '@/components/PlanView';
@@ -62,13 +62,38 @@ export default function PlanDetailScreen() {
   );
   useLiveTables(id ? `plan-${id}` : undefined, tables, load);
 
-  if (session === undefined || plan === undefined) return null;
-  if (!session) return <Redirect href="/" />;
-  if (!plan) {
+  if (session === null) return <Redirect href="/" />;
+  const goBack = () =>
+    router.canGoBack()
+      ? router.back()
+      : router.replace(role === 'dealer' ? '/dealer/plans' : '/farmer/plans');
+  // Yüklenirken / hata olunca boş beyaz ekran kalmasın (Ramazan, 2026-12-09: bildirimden açılan plan boş kaldı).
+  if (session === undefined || !plan) {
+    const failed = message?.kind === 'error';
     return (
-      <View style={{ flex: 1, backgroundColor: colors.page, padding: sizes.screenPadding, gap: 16 }}>
-        <Notice kind="error">{tr.plan.notFound}</Notice>
-        <TextLink title={tr.common.back} onPress={() => router.back()} />
+      <View style={{ flex: 1, backgroundColor: colors.page }}>
+        <TopBand onBack={goBack} title={tr.plan.title} />
+        <View style={{ padding: sizes.screenPadding, gap: 16 }}>
+          {plan === null ? (
+            <Notice kind="error">{tr.plan.notFound}</Notice>
+          ) : failed ? (
+            <>
+              <Notice kind="error">{message.text}</Notice>
+              <BigButton
+                title={tr.common.tryAgain}
+                onPress={() => {
+                  setMessage(null);
+                  load();
+                }}
+              />
+            </>
+          ) : (
+            <View style={{ alignItems: 'center', gap: 12, paddingTop: 40 }}>
+              <ActivityIndicator size="large" color={colors.blue} />
+              <Text style={s.meta}>{tr.common.loading}</Text>
+            </View>
+          )}
+        </View>
       </View>
     );
   }
