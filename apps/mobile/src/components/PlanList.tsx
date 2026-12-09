@@ -1,5 +1,5 @@
 import { tr } from '@savran/i18n';
-import { addDays, formatTrDate, istanbulToday, parseTrDate, splitLatestPerField } from '@savran/shared';
+import { addDays, formatTrDate, istanbulToday, splitLatestPerField } from '@savran/shared';
 import { listPlans, PLAN_LIST_LIMIT, type PlanListItem } from '@savran/supabase-client';
 import { colors, fontFamily, sizes } from '@savran/theme';
 import { router, useFocusEffect } from 'expo-router';
@@ -10,9 +10,10 @@ import { useLatest } from '@/lib/latest';
 import { useLiveTables } from '@/lib/live';
 import { getSupabase } from '@/lib/supabase';
 import { Chip, Chips } from './Chip';
+import { DatePick } from './DatePick';
 import { Notice, TextField } from './form';
 import { PlanRow } from './PlanRow';
-import { BigButton, Body } from './ui';
+import { Body } from './ui';
 
 type Mode = 'dealer' | 'cancelled' | 'farmer' | 'farmer_old' | 'farmer_cancelled';
 /** null = tüm tarihler (yalnız İptal Edilenler'de). */
@@ -42,9 +43,6 @@ export function PlanList({
   const cancelled = mode === 'cancelled' || mode === 'farmer_cancelled';
   const filters = !farmer;
   const [day, setDay] = useState<Day>(mode === 'dealer' ? istanbulToday() : null);
-  const [picking, setPicking] = useState(false);
-  const [dateText, setDateText] = useState('');
-  const [dateError, setDateError] = useState<string | null>(null);
   const [query, setQuery] = useState('');
   const [debounced, setDebounced] = useState('');
   const [plans, setPlans] = useState<PlanListItem[] | null>(null);
@@ -99,14 +97,7 @@ export function PlanList({
           : formatTrDate(day);
   const choose = (d: Day) => {
     setDay(d);
-    setPicking(false);
-    setDateError(null);
     setQuery('');
-  };
-  const showPicked = () => {
-    const iso = parseTrDate(dateText);
-    if (!iso) return setDateError(tr.plan.list.dateInvalid);
-    choose(iso);
   };
   const otherDay = day !== null && day !== today && day !== yesterday;
 
@@ -127,41 +118,21 @@ export function PlanList({
           {!debounced ? (
             <Chips>
               {cancelled ? (
-                <Chip
-                  label={tr.plan.cancelledList.all}
-                  on={day === null && !picking}
-                  onPress={() => choose(null)}
-                />
+                <Chip label={tr.plan.cancelledList.all} on={day === null} onPress={() => choose(null)} />
               ) : null}
-              <Chip label={tr.plan.list.today} on={day === today && !picking} onPress={() => choose(today)} />
-              <Chip
-                label={tr.plan.list.yesterday}
-                on={day === yesterday && !picking}
-                onPress={() => choose(yesterday)}
-              />
-              <Chip
-                label={otherDay && !picking ? formatTrDate(day) : tr.plan.list.pickDate}
-                on={picking || otherDay}
-                onPress={() => {
-                  setDateText(day ? formatTrDate(day) : '');
-                  setPicking(true);
-                }}
-              />
+              <Chip label={tr.plan.list.today} on={day === today} onPress={() => choose(today)} />
+              <Chip label={tr.plan.list.yesterday} on={day === yesterday} onPress={() => choose(yesterday)} />
+              {/* Takvimden seçilen gün hemen listelenir (Ramazan, 2026-12-09). */}
+              <DatePick value={day} max={today} onPick={choose}>
+                {(open) => (
+                  <Chip
+                    label={otherDay ? formatTrDate(day) : tr.plan.list.pickDate}
+                    on={otherDay}
+                    onPress={open}
+                  />
+                )}
+              </DatePick>
             </Chips>
-          ) : null}
-          {picking && !debounced ? (
-            <View style={{ gap: 10 }}>
-              <TextField
-                label={tr.plan.list.dateLabel}
-                placeholder={tr.plan.list.datePlaceholder}
-                value={dateText}
-                onChangeText={setDateText}
-                error={dateError}
-                keyboardType="numbers-and-punctuation"
-                onSubmitEditing={showPicked}
-              />
-              <BigButton title={tr.plan.list.show} onPress={showPicked} />
-            </View>
           ) : null}
           {plans ? (
             <Text style={s.count} accessibilityLiveRegion="polite">

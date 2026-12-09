@@ -2,6 +2,19 @@
 
 Fazlar sırayla yapılır. Her faz: plan → onay → branch → kod + test → PR → testler geçince merge → `ILERLEME.md` notu. `[ ]` bekliyor, `[x]` bitti.
 
+## Toplu düzeltme listesi 3 (Ramazan, 2026-12-09 — öneriler, seçim bekliyor)
+Ayrıntı ve kaynaklar: `docs/tasarim/modern-kullanim-onerileri.md`. Ramazan seçer, "başla" deyince toplu yapılır.
+- [x] Tarih takvimden seçilir, dokununca liste gelir (Planlar, ekim tarihi, sezon başlangıcı) — PR #33
+- [ ] Bayi gezinme: alt çubuk (Planlar · Çiftçiler · Ziyaret · Harita) + Menü (ikincil işler) — NN/g: gizli menü bulunabilirliği düşürür
+- [ ] Müşteri / arazi / gübre seçimi alttan açılan panelde (arama + liste)
+- [ ] Tek seçimlik filtreler bölmeli düğme (Tümü | Uygulamada | Bağlı değil; kg | L)
+- [ ] Sağ altta sabit "+ Yeni plan" düğmesi
+- [ ] Arama çubuğu: büyüteç + ✕ temizle
+- [ ] İşlem sonucu altta kısa bildirim şeridi (gerekirse "Geri al")
+- [ ] İptal onayı ortada onay penceresi
+- [ ] Aşağı çekip yenile + yüklenirken iskelet kartlar
+- [ ] Ana düğmelerde simge + yazı
+
 ## Toplu düzeltme listesi 2 (Ramazan'ın telefon denemesi, 2026-12-08 — toplu yapılacak)
 Ramazan: "Her dediğimi aynı anda yapma, not al, toplu yaparız." Liste birikir; Ramazan "başla" deyince hepsi tek seferde yapılır, test edilir, yeni APK çıkar. **2026-12-09: hepsi yapıldı (KARARLAR 54–55).**
 - [x] Planın durumunda nasıl gönderildiği: "Uygulamaya gönderildi" / "WhatsApp'ta paylaşıldı" / "Uygulama + WhatsApp" (KARARLAR 36 değişir) — *taslak hazır*

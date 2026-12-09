@@ -1,10 +1,11 @@
 import { tr } from '@savran/i18n';
-import { CROP_SUGGESTIONS, formatNumberTr, formatTrDate, parseDecare, parseTrDate } from '@savran/shared';
+import { CROP_SUGGESTIONS, formatNumberTr, parseDecare } from '@savran/shared';
 import type { FieldInput } from '@savran/supabase-client';
 import { colors, fontFamily, sizes } from '@savran/theme';
 import { useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { Text } from '@/components/Text';
+import { DateField } from './DateField';
 import { Notice, TextField } from './form';
 import { BigButton } from './ui';
 
@@ -29,30 +30,28 @@ export function FieldForm({
   const [area, setArea] = useState(initial?.areaDecare ? formatNumberTr(initial.areaDecare) : '');
   const [crop, setCrop] = useState(initial?.crop ?? '');
   const [variety, setVariety] = useState(initial?.variety ?? '');
-  const [planted, setPlanted] = useState(formatTrDate(initial?.plantedOn));
+  const [planted, setPlanted] = useState<string | null>(initial?.plantedOn ?? null);
   const [notes, setNotes] = useState(initial?.notes ?? '');
-  const [errs, setErrs] = useState<{ name?: string; area?: string; planted?: string }>({});
+  const [errs, setErrs] = useState<{ name?: string; area?: string }>({});
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
   const save = async () => {
     const areaValue = area.trim() ? parseDecare(area) : null;
-    const plantedValue = planted.trim() ? parseTrDate(planted) : null;
     const next = {
       name: name.trim() ? undefined : tr.fields.validation.nameRequired,
       area: area.trim() && areaValue === null ? tr.fields.validation.areaInvalid : undefined,
-      planted: planted.trim() && plantedValue === null ? tr.fields.validation.dateInvalid : undefined,
     };
     setErrs(next);
     setError(null);
-    if (next.name || next.area || next.planted) return;
+    if (next.name || next.area) return;
     setBusy(true);
     const failure = await onSave({
       name,
       areaDecare: areaValue,
       crop,
       variety,
-      plantedOn: plantedValue,
+      plantedOn: planted,
       notes,
     });
     setBusy(false);
@@ -118,14 +117,11 @@ export function FieldForm({
         value={variety}
         onChangeText={setVariety}
       />
-      <TextField
+      <DateField
         label={tr.fields.plantedOn}
-        placeholder={tr.fields.datePlaceholder}
         hint={tr.fields.optional}
         value={planted}
-        onChangeText={setPlanted}
-        error={errs.planted}
-        keyboardType="numbers-and-punctuation"
+        onChange={setPlanted}
       />
       <TextField
         label={tr.fields.notes}

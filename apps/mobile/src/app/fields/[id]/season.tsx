@@ -1,8 +1,8 @@
 import { tr } from '@savran/i18n';
-import { parseTrDate } from '@savran/shared';
 import { createSeason, getField, type Field } from '@savran/supabase-client';
 import { Redirect, router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
+import { DateField } from '@/components/DateField';
 import { FormScreen, Notice, TextField } from '@/components/form';
 import { BigButton } from '@/components/ui';
 import { useMyDealer } from '@/lib/auth';
@@ -16,8 +16,8 @@ export default function NewSeason() {
   const [name, setName] = useState('');
   const [crop, setCrop] = useState('');
   const [variety, setVariety] = useState('');
-  const [start, setStart] = useState('');
-  const [errs, setErrs] = useState<{ name?: string; start?: string }>({});
+  const [start, setStart] = useState<string | null>(null);
+  const [errs, setErrs] = useState<{ name?: string }>({});
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
@@ -34,20 +34,18 @@ export default function NewSeason() {
   if (!session || !membership || !field) return <Redirect href="/" />;
 
   const save = async () => {
-    const startValue = start.trim() ? parseTrDate(start) : null;
     const next = {
       name: name.trim() ? undefined : tr.fields.validation.seasonNameRequired,
-      start: start.trim() && !startValue ? tr.fields.validation.dateInvalid : undefined,
     };
     setErrs(next);
     setError(null);
-    if (next.name || next.start) return;
+    if (next.name) return;
     setBusy(true);
     const r = await createSeason(getSupabase(), membership.dealerId, field.id, {
       name,
       crop,
       variety,
-      startedOn: startValue,
+      startedOn: start,
     });
     setBusy(false);
     if (!r.ok) return setError(tr.fields.errors[r.error]);
@@ -71,15 +69,7 @@ export default function NewSeason() {
         value={variety}
         onChangeText={setVariety}
       />
-      <TextField
-        label={tr.fields.seasonStart}
-        placeholder={tr.fields.datePlaceholder}
-        hint={tr.fields.optional}
-        value={start}
-        onChangeText={setStart}
-        error={errs.start}
-        keyboardType="numbers-and-punctuation"
-      />
+      <DateField label={tr.fields.seasonStart} hint={tr.fields.optional} value={start} onChange={setStart} />
       <BigButton title={tr.fields.save} onPress={save} busy={busy} />
     </FormScreen>
   );
