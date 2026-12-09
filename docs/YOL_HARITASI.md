@@ -2,6 +2,12 @@
 
 Fazlar sırayla yapılır. Her faz: plan → onay → branch → kod + test → PR → testler geçince merge → `ILERLEME.md` notu. `[ ]` bekliyor, `[x]` bitti.
 
+## Toplu düzeltme listesi 4 (Ramazan, 2026-12-09 — not; Ramazan "başla" demeden yapılmaz)
+- [ ] **Ziyaret süzgeci gizli menü gibi** (Ramazan): "Tümü · Hiç gidilmeyen · 7+ gün gidilmedi" tek satıra sığmıyor, "7+ gün gidilmedi" alt satıra düşüyor; gün seçenekleri (3 · 7 · 15 · 30 · Başka) yalnız "7+ gün"e basınca çıkıyor, seçimden sonra gizleniyor → ne olduğu anlaşılmıyor. Süzgeç tek satıra sığmalı (kısa adlar ya da yatay kaydırma) ve gün seçimi görünür, anlaşılır olmalı (ör. "Gidilmeyen: 7 gün ▾" gibi tek düğme ya da her zaman görünen gün seçimi)
+- [ ] **Bölmeli seçim satıra sığmayınca** ikinci satıra kayıyor (Ziyaret, Çiftçiler, katalog): tüm ekranlarda kontrol
+- [ ] **Gübre kataloğu / gübre seçimi kategori düğmeleri** eski görünümde kaldı (kalın çerçeveli yuvarlak düğmeler) → yeni bölmeli görünüm
+- [ ] Sitede plan sayfasına "Çiftçiye gönder" / "WhatsApp ile paylaş" (Ramazan'ın kararı bekleniyor; şu an site yalnız görüntüleme)
+
 ## Toplu düzeltme listesi 3 (Ramazan, 2026-12-09 — öneriler, seçim bekliyor)
 Ayrıntı ve kaynaklar: `docs/tasarim/modern-kullanim-onerileri.md`. Ramazan seçer, "başla" deyince toplu yapılır.
 - [ ] **Formül satırı hiçbir yerde gösterilmez (Ramazan kararı, 2026-12-09):** gübrenin altında formül yazmaz — yalnız ad (ör. "Potasyum nitrat", "Kalsiyum nitrat"; adı zaten formül olan "20-20-20" olduğu gibi kalır). Plan ekranı, plan yazma, katalog, web, çiftçi ekranları; WhatsApp metni de kontrol edilecek.
