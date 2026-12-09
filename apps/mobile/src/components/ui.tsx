@@ -140,6 +140,7 @@ export function BigButton({
       disabled={busy || disabled}
       style={(state) => [
         styles.button,
+        !hint && !icon && { justifyContent: 'center' },
         primary ? styles.buttonPrimary : styles.buttonSecondary,
         (state.pressed || busy) && { opacity: 0.75 },
         typeof style === 'function' ? style(state) : style,
@@ -148,7 +149,15 @@ export function BigButton({
     >
       {icon}
       <View style={styles.buttonTextWrap}>
-        <Text style={[styles.buttonText, { color: primary ? colors.white : colors.navy }]}>{shown}</Text>
+        <Text
+          style={[
+            styles.buttonText,
+            { color: primary ? colors.white : colors.navy },
+            !hint && !icon && { textAlign: 'center' },
+          ]}
+        >
+          {shown}
+        </Text>
         {hint ? (
           <Text style={[styles.buttonHint, { color: primary ? '#DCEBFA' : colors.textSecondary }]}>
             {hint}

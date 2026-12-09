@@ -6,7 +6,7 @@ import {
   removeDealerEmployee,
   type DealerMember,
 } from '@savran/supabase-client';
-import { colors, fontFamily, sizes } from '@savran/theme';
+import { colors, fontFamily, shadow, sizes } from '@savran/theme';
 import { Redirect, router } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
@@ -120,8 +120,7 @@ export default function DealerEmployees() {
 const s = StyleSheet.create({
   card: {
     backgroundColor: colors.card,
-    borderWidth: 1,
-    borderColor: colors.line,
+    ...shadow,
     borderRadius: sizes.radius,
     padding: 16,
     gap: 4,

@@ -1,0 +1,123 @@
+import { tr } from '@savran/i18n';
+import { colors, fontFamily, sizes } from '@savran/theme';
+import { router, type Href } from 'expo-router';
+import { Modal, Pressable, StyleSheet, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useMyDealer } from '@/lib/auth';
+import { Icon, type IconName } from './Icon';
+import { Text } from './Text';
+
+type Tile = { icon: IconName; label: string; href: Href; tab?: boolean; ownerOnly?: boolean };
+
+/**
+ * Bayi "Diğer" paneli (KARARLAR 56): alt çubuktaki "Diğer"e dokununca alttan açılır; büyük simgeli kutular.
+ * Boşluğa veya "Kapat"a dokununca kapanır.
+ */
+export function MoreSheet({ visible, onClose }: { visible: boolean; onClose: () => void }) {
+  const { membership } = useMyDealer();
+  const insets = useSafeAreaInsets();
+  const owner = membership?.role === 'owner';
+  const m = tr.menu;
+  const tiles: Tile[] = [
+    { icon: 'map', label: m.map, href: '/dealer/map', tab: true },
+    { icon: 'ban', label: m.cancelled, href: '/plans/cancelled' },
+    { icon: 'book', label: m.catalog, href: '/catalog' },
+    { icon: 'team', label: m.employees, href: '/dealer-employees', ownerOnly: true },
+    { icon: 'shop', label: m.dealerInfo, href: '/dealer-info', ownerOnly: true },
+    { icon: 'card', label: m.subscription, href: '/dealer-subscription' },
+    { icon: 'text', label: m.textSize, href: '/text-size' },
+    { icon: 'account', label: m.account, href: '/dealer/more', tab: true },
+  ];
+  const go = (t: Tile) => {
+    onClose();
+    if (t.tab) router.navigate(t.href);
+    else router.push(t.href);
+  };
+  return (
+    <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose} statusBarTranslucent>
+      <View style={s.root}>
+        <Pressable style={StyleSheet.absoluteFill} accessibilityLabel={m.close} onPress={onClose} />
+        <View style={[s.sheet, { paddingBottom: insets.bottom + 16 }]}>
+          <View style={s.grab} />
+          <View style={s.head}>
+            <Text style={s.title} accessibilityRole="header">
+              {m.more}
+            </Text>
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel={m.close}
+              onPress={onClose}
+              hitSlop={8}
+              style={s.close}
+            >
+              <Icon name="close" size={22} color={colors.text} />
+            </Pressable>
+          </View>
+          <View style={s.grid}>
+            {tiles
+              .filter((t) => !t.ownerOnly || owner)
+              .map((t) => (
+                <Pressable
+                  key={t.label}
+                  accessibilityRole="button"
+                  accessibilityLabel={t.label}
+                  onPress={() => go(t)}
+                  style={({ pressed }) => [s.tile, pressed && { opacity: 0.7 }]}
+                >
+                  <View style={s.iconBox}>
+                    <Icon name={t.icon} size={26} color={colors.blue} />
+                  </View>
+                  <Text style={s.tileText} numberOfLines={2}>
+                    {t.label}
+                  </Text>
+                </Pressable>
+              ))}
+          </View>
+        </View>
+      </View>
+    </Modal>
+  );
+}
+
+const s = StyleSheet.create({
+  root: { flex: 1, justifyContent: 'flex-end', backgroundColor: 'rgba(15,23,42,0.45)' },
+  sheet: {
+    backgroundColor: colors.card,
+    borderTopLeftRadius: 26,
+    borderTopRightRadius: 26,
+    paddingHorizontal: sizes.screenPadding,
+    paddingTop: 10,
+  },
+  grab: { width: 44, height: 5, borderRadius: 3, backgroundColor: colors.border, alignSelf: 'center' },
+  head: { flexDirection: 'row', alignItems: 'center', marginTop: 10, marginBottom: 14 },
+  title: { flex: 1, fontFamily, fontSize: 21, fontWeight: '800', color: colors.text },
+  close: {
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    backgroundColor: colors.muted,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
+  tile: {
+    width: '31.5%',
+    minHeight: 104,
+    borderRadius: 18,
+    backgroundColor: colors.page,
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 8,
+    paddingHorizontal: 6,
+    paddingVertical: 12,
+  },
+  iconBox: {
+    width: 48,
+    height: 48,
+    borderRadius: 14,
+    backgroundColor: colors.card,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  tileText: { fontFamily, fontSize: 14, fontWeight: '700', color: colors.text, textAlign: 'center' },
+});

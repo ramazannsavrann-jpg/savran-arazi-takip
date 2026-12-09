@@ -16,7 +16,15 @@ export type IconName =
   | 'text'
   | 'account'
   | 'plus'
-  | 'close';
+  | 'close'
+  | 'grid'
+  | 'home'
+  | 'leaf'
+  | 'chevron'
+  | 'search'
+  | 'send'
+  | 'clock'
+  | 'edit';
 
 const P: Record<IconName, React.ReactNode> = {
   menu: <Path d="M4 7h16M4 12h16M4 17h16" />,
@@ -70,16 +78,45 @@ const P: Record<IconName, React.ReactNode> = {
   ),
   plus: <Path d="M12 5v14M5 12h14" />,
   close: <Path d="M6 6l12 12M18 6L6 18" />,
+  grid: (
+    <>
+      <Rect x={3.5} y={3.5} width={7} height={7} rx={1.5} />
+      <Rect x={13.5} y={3.5} width={7} height={7} rx={1.5} />
+      <Rect x={3.5} y={13.5} width={7} height={7} rx={1.5} />
+      <Rect x={13.5} y={13.5} width={7} height={7} rx={1.5} />
+    </>
+  ),
+  home: <Path d="M3 10l9-7 9 7v10a1 1 0 01-1 1h-5v-7h-6v7H4a1 1 0 01-1-1z" />,
+  leaf: (
+    <Path d="M11 20a7 7 0 01-1.2-13.9C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10zM2 21c0-3 1.9-5.4 5.1-6" />
+  ),
+  chevron: <Path d="M9 6l6 6-6 6" />,
+  search: (
+    <>
+      <Circle cx={11} cy={11} r={7} />
+      <Path d="M20 20l-3.5-3.5" />
+    </>
+  ),
+  send: <Path d="M22 2L11 13M22 2l-7 20-4-9-9-4z" />,
+  clock: (
+    <>
+      <Circle cx={12} cy={12} r={9} />
+      <Path d="M12 7v5l3 2" />
+    </>
+  ),
+  edit: <Path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z" />,
 };
 
 export function Icon({
   name,
   size = 26,
   color = 'currentColor',
+  strokeWidth = 2,
 }: {
   name: IconName;
   size?: number;
   color?: string;
+  strokeWidth?: number;
 }) {
   return (
     <Svg
@@ -88,7 +125,7 @@ export function Icon({
       viewBox="0 0 24 24"
       fill="none"
       stroke={color}
-      strokeWidth={2}
+      strokeWidth={strokeWidth}
       strokeLinecap="round"
       strokeLinejoin="round"
     >

@@ -1,14 +1,18 @@
 import { tr } from '@savran/i18n';
-import { Redirect, Tabs } from 'expo-router';
-import { DealerMenuProvider } from '@/components/DealerMenu';
+import { Redirect, router, Tabs } from 'expo-router';
+import { useState } from 'react';
+import { BottomBar } from '@/components/BottomBar';
+import { MoreSheet } from '@/components/MoreSheet';
 import { useMyDealer } from '@/lib/auth';
 
 /**
- * Bayi menüsü: Planlar (açılış) · Çiftçiler · Ziyaret · Harita · Diğer.
- * Giriş + bayi üyeliği gerekir; başvuru yoksa / onay bekliyorsa bilgi ekranına gider.
+ * Bayi alt menüsü (KARARLAR 56): Planlar · Çiftçiler · + Yeni plan (ortada) · Ziyaret · Diğer.
+ * "Diğer" alttan panel açar (Harita, İptal Edilenler, Katalog, Çalışanlar, Bayi bilgileri, Abonelik, Yazı boyutu,
+ * Hesabım). Giriş + bayi üyeliği gerekir; başvuru yoksa / onay bekliyorsa bilgi ekranına gider.
  */
 export default function DealerLayout() {
   const { session, membership } = useMyDealer();
+  const [more, setMore] = useState(false);
   const t = tr.dealerTabs;
 
   if (session === undefined) return null;
@@ -19,15 +23,65 @@ export default function DealerLayout() {
   }
 
   return (
-    <DealerMenuProvider>
-      {/* Alt menü yok: sekmeler soldan açılan menüden (Ramazan, 2026-12-09). */}
-      <Tabs screenOptions={{ headerShown: false }} tabBar={() => null}>
+    <>
+      <Tabs
+        screenOptions={{ headerShown: false }}
+        tabBar={({ state, navigateToTab }) => {
+          const current = state.routes[state.index]?.name;
+          const tab = (name: string) => () => {
+            const r = state.routes.find((x) => x.name === name);
+            if (r && current !== name) navigateToTab(r.key);
+          };
+          return (
+            <BottomBar
+              items={[
+                {
+                  key: 'plans',
+                  label: t.plans,
+                  icon: 'plan',
+                  onPress: tab('plans'),
+                  selected: current === 'plans',
+                },
+                {
+                  key: 'farmers',
+                  label: t.farmers,
+                  icon: 'users',
+                  onPress: tab('farmers'),
+                  selected: current === 'farmers',
+                },
+                {
+                  key: 'new',
+                  label: tr.menu.newPlan,
+                  icon: 'plus',
+                  primary: true,
+                  onPress: () => router.push('/plans/pick-field'),
+                },
+                {
+                  key: 'visits',
+                  label: t.visits,
+                  icon: 'pin',
+                  onPress: tab('visits'),
+                  selected: current === 'visits',
+                },
+                {
+                  key: 'more',
+                  label: t.more,
+                  icon: 'grid',
+                  onPress: () => setMore(true),
+                  selected: current === 'map' || current === 'more',
+                },
+              ]}
+            />
+          );
+        }}
+      >
         <Tabs.Screen name="plans" options={{ title: t.plans }} />
         <Tabs.Screen name="farmers" options={{ title: t.farmers }} />
         <Tabs.Screen name="visits" options={{ title: t.visits }} />
         <Tabs.Screen name="map" options={{ title: t.map }} />
-        <Tabs.Screen name="more" options={{ title: t.more }} />
+        <Tabs.Screen name="more" options={{ title: tr.menu.account }} />
       </Tabs>
-    </DealerMenuProvider>
+      <MoreSheet visible={more} onClose={() => setMore(false)} />
+    </>
   );
 }

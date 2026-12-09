@@ -1,5 +1,5 @@
 import { tr } from '@savran/i18n';
-import { colors, fontFamily, sizes } from '@savran/theme';
+import { colors, fontFamily, shadow, sizes } from '@savran/theme';
 import { router } from 'expo-router';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { Text } from '@/components/Text';
@@ -66,8 +66,7 @@ const s = StyleSheet.create({
     padding: 18,
     borderRadius: sizes.radius,
     backgroundColor: colors.card,
-    borderWidth: 1,
-    borderColor: colors.line,
+    ...shadow,
   },
   sampleText: { fontFamily, fontSize: 18, color: colors.text },
 });

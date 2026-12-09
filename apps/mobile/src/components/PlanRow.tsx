@@ -1,7 +1,7 @@
 import { tr } from '@savran/i18n';
 import { formatTrDateOfTimestamp, formatTrTimeOfTimestamp } from '@savran/shared';
 import type { PlanListItem } from '@savran/supabase-client';
-import { colors, fontFamily, sizes } from '@savran/theme';
+import { colors, fontFamily, shadow, sizes } from '@savran/theme';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { Text } from '@/components/Text';
 import { StatusPill } from './PlanView';
@@ -69,8 +69,7 @@ export function PlanRow({
 const s = StyleSheet.create({
   card: {
     backgroundColor: colors.card,
-    borderWidth: 1,
-    borderColor: colors.line,
+    ...shadow,
     borderRadius: sizes.radius,
     padding: 16,
     gap: 6,

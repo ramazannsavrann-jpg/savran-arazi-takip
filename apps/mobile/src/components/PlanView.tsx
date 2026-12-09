@@ -1,6 +1,6 @@
 import { tr } from '@savran/i18n';
 import { amountPerDecareParts, planStatus, type AmountUnit, type VersionFlags } from '@savran/shared';
-import { colors, fontFamily, sizes, stageColor, typography } from '@savran/theme';
+import { colors, fontFamily, shadow, sizes, stageColor, typography } from '@savran/theme';
 import type { ReactNode } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { Text } from '@/components/Text';
@@ -102,8 +102,7 @@ export function StatusPill({ flags, cancelled = false }: { flags: VersionFlags; 
 const s = StyleSheet.create({
   card: {
     backgroundColor: colors.card,
-    borderWidth: 1,
-    borderColor: colors.line,
+    ...shadow,
     borderRadius: sizes.radius,
     overflow: 'hidden',
   },

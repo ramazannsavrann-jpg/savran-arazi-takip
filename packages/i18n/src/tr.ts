@@ -40,8 +40,9 @@ export const tr = {
   },
   /** Bayi soldan açılan menü (Ramazan, 2026-12-09). */
   menu: {
-    open: 'Menü',
-    close: 'Menüyü kapat',
+    more: 'Diğer',
+    close: 'Kapat',
+    newPlan: 'Yeni plan',
     plans: 'Gübreleme Planlaması',
     farmers: 'Çiftçiler',
     visits: 'Ziyaret',

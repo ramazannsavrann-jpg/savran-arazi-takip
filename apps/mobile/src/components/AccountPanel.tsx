@@ -1,7 +1,7 @@
 import { tr } from '@savran/i18n';
 import { signOut } from '@savran/supabase-client';
 import { unregisterPush } from '@/lib/push';
-import { colors, fontFamily, sizes } from '@savran/theme';
+import { colors, fontFamily, shadow, sizes } from '@savran/theme';
 import { router } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 import { Text } from '@/components/Text';
@@ -44,8 +44,7 @@ export function AccountPanel() {
 const s = StyleSheet.create({
   card: {
     backgroundColor: colors.card,
-    borderWidth: 1,
-    borderColor: colors.line,
+    ...shadow,
     borderRadius: sizes.radius,
     padding: 16,
     gap: 4,
