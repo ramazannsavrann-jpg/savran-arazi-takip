@@ -10,7 +10,7 @@ import {
   verifySignUpCode,
 } from '@savran/supabase-client';
 import { useId, useState, type FormEvent, type InputHTMLAttributes, type ReactNode } from 'react';
-import { IntroBottom, IntroTop } from './Intro';
+import { IntroBottom } from './Intro';
 import { getSupabase } from './supabase';
 
 type Step =
@@ -59,7 +59,7 @@ function Shell({
   title: string;
   subtitle?: string;
   /** Yalnız giriş sayfasında: formun üstünde ve altında kısa tanıtım. */
-  intro?: { top: ReactNode; bottom: ReactNode };
+  intro?: ReactNode;
   children: ReactNode;
 }) {
   return (
@@ -70,12 +70,15 @@ function Shell({
           {tr.appName}
         </p>
         <h1>{title}</h1>
-        {subtitle && !intro ? <p className="sub">{subtitle}</p> : null}
+        {intro ? (
+          <p className="sub">{tr.web.intro.lead}</p>
+        ) : subtitle ? (
+          <p className="sub">{subtitle}</p>
+        ) : null}
       </header>
       <div className="wrap">
-        {intro?.top}
         {children}
-        {intro?.bottom}
+        {intro}
       </div>
     </main>
   );
@@ -185,7 +188,7 @@ function SignIn({ go }: { go: Go }) {
     <Shell
       title={tr.auth.dealerTitle}
       subtitle={tr.auth.signInSubtitle}
-      intro={{ top: <IntroTop />, bottom: <IntroBottom onApply={() => go({ name: 'signUp' })} /> }}
+      intro={<IntroBottom onApply={() => go({ name: 'signUp' })} />}
     >
       <form onSubmit={submit} noValidate style={{ display: 'contents' }}>
         {error ? <Notice kind="error">{error}</Notice> : null}

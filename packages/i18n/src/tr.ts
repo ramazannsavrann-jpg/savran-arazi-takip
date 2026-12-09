@@ -653,21 +653,36 @@ export const tr = {
   web: {
     /** Tanıtım (giriş sayfasının üstü; fotoğrafsız — Ramazan, 2026-12-09). */
     intro: {
-      lead: 'Bayiler için gübreleme planı, çiftçi ve arazi takibi. Çiftçi planını telefonunda büyük yazıyla görür.',
+      lead: 'Bayiler için gübreleme planlaması ve çiftçi takibi',
+      downloadTitle: 'Uygulamayı indirin',
       android: 'Android için indir',
-      androidHint: 'İndirilen dosyayı açıp "Yükle"ye dokunun.',
+      androidHint: 'Android: Dosyayı indirip açın, ardından "Yükle"ye dokunun.',
       iphone: "iPhone'da aç",
-      iphoneHint: 'Uygulama tarayıcıda açılır; Paylaş → "Ana Ekrana Ekle" ile simge olarak ekleyebilirsiniz.',
-      signIn: 'Giriş yap',
-      featuresTitle: 'Neler yapılır?',
+      iphoneHint:
+        'iPhone: Uygulama Safari\'de açılır. Paylaş → "Ana Ekrana Ekle" ile telefonunuza ekleyebilirsiniz.',
+      featuresTitle: 'Neler yapabilirsiniz?',
       features: [
-        'Gübreleme planı yazın: sulama sulama, dekar başına miktarla.',
-        'Planı çiftçinin uygulamasına gönderin ya da WhatsApp ile paylaşın.',
-        'Çiftçileriniz ve arazileri tek yerde; arazinin konumu ve yol tarifi.',
-        'Hangi araziye kaç gündür gidilmediğini görün.',
+        {
+          title: 'Gübreleme planı',
+          text: 'Her sulama için gübreleri ve dekar başına miktarlarını tek ekranda yazın.',
+        },
+        {
+          title: 'Çiftçiye iletim',
+          text: 'Planı tek dokunuşla çiftçinin uygulamasına gönderin veya WhatsApp ile paylaşın. Çiftçi planı büyük ve okunaklı yazıyla görür.',
+        },
+        {
+          title: 'Çiftçi ve arazi kaydı',
+          text: 'Çiftçilerinizi, arazilerini ve ekili ürünü bir arada tutun; arazinin konumunu kaydedip yol tarifi alın.',
+        },
+        {
+          title: 'Ziyaret takibi',
+          text: 'Hangi araziye ne zaman gidildiğini görün; uzun süredir ziyaret edilmeyen arazileri kaçırmayın.',
+        },
       ],
-      apply: 'Bayi başvurusu',
-      applyHint: 'Hesap oluşturun, bayi bilgilerinizi yazın; onaylanınca kullanmaya başlarsınız.',
+      applyTitle: 'Bayi misiniz?',
+      applyText:
+        'Hesap oluşturup bayi bilgilerinizi girin. Başvurunuz onaylandığında kullanmaya başlayabilirsiniz.',
+      apply: 'Bayi başvurusu yap',
     },
     readOnly: 'Bu sayfada yalnız görüntüleme yapılır. Kayıt ve gübreleme planı yazma mobil uygulamada.',
     suspended: 'Bayiniz askıya alındı: kayıtları görebilirsiniz, yeni kayıt yapılamaz.',
