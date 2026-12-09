@@ -4,11 +4,13 @@ Her oturum sonunda en üste tarihli not ekle: yapılanlar, kalanlar, açık soru
 
 ---
 
-## Toplu düzeltme listesi 2 — çalışma notu (başlangıç: 2026-12-09 02:35, Ramazan "başla" dedi)
+## Toplu düzeltme listesi 2 — TAMAMLANDI (başlangıç: 2026-12-09 02:35, Ramazan "başla" dedi)
 
 Devralan oturum/hesap buradan devam eder. Dal: `claude/toplu-duzeltme-2-1796760328`, taslak PR #29. Liste: YOL_HARITASI "Toplu düzeltme listesi 2" (madde bitince [x]).
 Ramazan kararları: bayide soldan açılan menü (☰ + "Menü" yazısı), çiftçide alttaki 3 sekme kalır; bayi açılış ekranı = Gübreleme Planlaması (ayrı "Özet" sekmesi yok); bayi yazıları bir kademe küçük + "Yazı boyutu" ile büyütülebilir, çiftçi tarafı büyük; fotoğraf yok; uyarı koyu turuncu.
 Limit dolarsa 07:02'de hatırlatma kurulu (trig_018gAxtoyPcnSvx8YFjf3pv7). Haftalık limit dolarsa Ramazan başka hesaptan devam eder.
+
+**Sıradaki adım:** Ramazan yeni APK'yı telefonda dener; geri bildirimler yeni toplu listeye not edilir (Ramazan "başla" demeden yapılmaz).
 
 İlerleme (sırayla):
 - [x] 1. Taslaktaki işleri bağla: durum etiketleri, üstte geri (çerçeveli düğme), yeni plan seçimi, çiftçi arazileri hatası
@@ -19,8 +21,8 @@ Limit dolarsa 07:02'de hatırlatma kurulu (trig_018gAxtoyPcnSvx8YFjf3pv7). Hafta
 - [x] 6. Plan ekranı: sulama renkleri (`stageColor`), tarih bantta, "dekar başına" şeritte, çok sulama uyarısı (koyu turuncu) + "Planın sonu"; web bayi plan görünümü de aynı
 - [x] 7. Çiftçi Planlarım: arazi başına en yeni plan (`splitLatestPerField`, birim testli), "Eski planlar (n)" → `plans/old.tsx`
 - [x] 8. Yazı boyutu (`components/Text.tsx`, `lib/text-size.tsx`, `app/text-size.tsx`; bayi Normal=0,88, çiftçi Normal=1) + ince kartlar (1 px `colors.line`) + bantta logo; e2e 41/41 (menü, açılış sayıları, yazı boyutu, plan uyarısı)
-- [x] 9. Web tanıtım sayfası (fotoğrafsız): `apps/web/src/Intro.tsx` giriş formunun üstünde; Android indir (`APK_LATEST_URL`), iPhone'da aç (`/uygulama/`), 4 özellik, Bayi başvurusu; logo `public/logo.png`
-- [x] 10. Testler: birim 249, pgTAP 503 (17 dosya), entegrasyon 81, Realtime 3, uçtan uca 41/41; gizli bilgi + terim taraması temiz. Canlı migration `20261208235810_bayi_ozet` uygulandı (yerel dosya adı aynı; `dealer_dashboard` parmak izi yerel = canlı; yeni güvenlik uyarısı yok). Kalan: PR → CI → birleştirme → APK
+- [x] 9. Web tanıtım sayfası (fotoğrafsız; Ramazan: giriş sayfası küçültüldü, Google ile giriş kaydırmadan görünür → üstte tek cümle + Android/iPhone, özellikler formun altında): `apps/web/src/Intro.tsx` giriş formunun üstünde; Android indir (`APK_LATEST_URL`), iPhone'da aç (`/uygulama/`), 4 özellik, Bayi başvurusu; logo `public/logo.png`
+- [x] 10. Testler: birim 249, pgTAP 503 (17 dosya), entegrasyon 81, Realtime 3, uçtan uca 41/41; gizli bilgi + terim taraması temiz. Canlı migration `20261208235810_bayi_ozet` uygulandı (yerel dosya adı aynı; `dealer_dashboard` parmak izi yerel = canlı; yeni güvenlik uyarısı yok). PR #29 CI yeşil, 2026-12-09 00:14'te `main`'e birleşti (36e5459); APK derlemesi main'de
 
 ## 2026-12-08 — Ramazan'ın telefon denemesi: düzeltmeler (KARARLAR 52)
 
