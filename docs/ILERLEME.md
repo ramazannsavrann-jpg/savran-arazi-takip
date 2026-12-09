@@ -14,7 +14,7 @@ Dal: `claude/yeni-tasarim-1796802391`. Limit dolarsa başka hesap buradan devam 
 - [x] 5. Çiftçi Planlarım: en yeni plan büyük kart; çiftçi yazı varsayılanı Normal
 - [x] 6. Seçimler: bölmeli süzgeç, simgeli arama + ✕, iptal onay penceresi, alttan kısa bildirim, aşağı çekip yenile
 - [x] 7. Kalan ekranlar (detay/form/katalog/hesap) yeni görünümde kontrol
-- [ ] 8. Web sitesi aynı görünüm (giriş, bayi görünümü, yönetici paneli; formül yok)
+- [x] 8. Web sitesi aynı görünüm (giriş, bayi görünümü, yönetici paneli; formül yok)
 - [ ] 9. Testler (birim, pgTAP, e2e güncelle), PR → CI → birleştir → APK → Ramazan
 
 ## 2026-12-09 — Mobil yeniden tasarım: araştırma aşaması (İŞLEM YAPILMAZ)
