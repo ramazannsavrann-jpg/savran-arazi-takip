@@ -1,14 +1,13 @@
 import { tr } from '@savran/i18n';
 import { istanbulToday } from '@savran/shared';
 import { getDealerDashboard, listPlans, type DealerDashboard } from '@savran/supabase-client';
-import { colors, fontFamily, sizes } from '@savran/theme';
+import { colors, fontFamily, shadow, sizes } from '@savran/theme';
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useState, type ReactNode } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { Text } from '@/components/Text';
 import { useLiveTables } from '@/lib/live';
 import { getSupabase } from '@/lib/supabase';
-import { BigButton } from './ui';
 
 /** Ziyaret uyarısının varsayılan gün sayısı (seracılık — Ramazan, 2026-12-09). */
 export const DEFAULT_STALE_DAYS = 7;
@@ -60,17 +59,12 @@ export function useDealerSummary(dealerId: string | undefined) {
 const open = (kind: string, name?: string) =>
   router.push({ pathname: '/plans/filtered', params: name ? { kind, name } : { kind } });
 
-/** Üst kısım: Yeni gübreleme planı + bugünün sayıları (dokununca liste) + çalışanlar · bugün. */
+/** Üst kısım (yeni plan alt çubuğun ortasında): bugünün sayıları (dokununca liste) + çalışanlar · bugün. */
 export function DealerSummaryTop({ data }: { data: Summary | null }) {
   const t = tr.dashboard;
   const d = data?.dashboard;
   return (
     <View style={{ gap: 12 }}>
-      <BigButton
-        title={tr.plan.newPlan}
-        hint={tr.plan.newPlanHint}
-        onPress={() => router.push('/plans/pick-field')}
-      />
       <View style={s.row}>
         <Stat value={d?.plansToday} label={t.plansToday} onPress={() => open('today')} />
         <Stat value={d?.sentToday} label={t.sentToday} onPress={() => open('sent_today')} />
@@ -160,8 +154,7 @@ const s = StyleSheet.create({
     flex: 1,
     minHeight: 84,
     backgroundColor: colors.card,
-    borderWidth: 1,
-    borderColor: colors.line,
+    ...shadow,
     borderRadius: sizes.radius,
     paddingHorizontal: 10,
     paddingVertical: 10,
@@ -172,8 +165,7 @@ const s = StyleSheet.create({
   label: { fontFamily, fontSize: 14, fontWeight: '700', color: colors.textSecondary },
   card: {
     backgroundColor: colors.card,
-    borderWidth: 1,
-    borderColor: colors.line,
+    ...shadow,
     borderRadius: sizes.radius,
     paddingHorizontal: 14,
     paddingTop: 12,

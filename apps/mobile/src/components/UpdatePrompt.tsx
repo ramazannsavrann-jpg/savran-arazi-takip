@@ -93,7 +93,7 @@ const s = StyleSheet.create({
     padding: 22,
     gap: 14,
     borderWidth: sizes.cardBorder,
-    borderColor: colors.navy,
+    borderColor: colors.border,
   },
   title: { fontFamily, fontSize: 26, fontWeight: '800', color: colors.text },
   body: { fontFamily, fontSize: 19, color: colors.text, lineHeight: 26 },

@@ -13,7 +13,7 @@ import {
   sendPlanToFarmer,
   type PlanDetail,
 } from '@savran/supabase-client';
-import { colors, fontFamily, sizes } from '@savran/theme';
+import { colors, fontFamily, shadow, sizes } from '@savran/theme';
 import { Redirect, router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
@@ -26,6 +26,7 @@ import { useLatest } from '@/lib/latest';
 import { useLiveTables } from '@/lib/live';
 import { getSupabase } from '@/lib/supabase';
 import { openWhatsApp } from '@/lib/whatsapp';
+import { ConfirmDialog, Toast } from '@/components/Overlay';
 
 /**
  * Plan detayı (bayi ve çiftçi). Bayi: Çiftçiye gönder, Düzenle (gönderilmişse yeni sürüm), Planı iptal et,
@@ -43,6 +44,7 @@ export default function PlanDetailScreen() {
   );
   const [busy, setBusy] = useState<'send' | 'share' | 'cancel' | null>(null);
   const [confirmCancel, setConfirmCancel] = useState(false);
+  const hideToast = useCallback(() => setMessage((m) => (m?.kind === 'info' ? null : m)), []);
 
   const latest = useLatest();
   const load = useCallback(() => {
@@ -165,7 +167,7 @@ export default function PlanDetailScreen() {
         facts={facts}
       />
       <ScrollView contentContainerStyle={{ padding: sizes.screenPadding, gap: 16, paddingBottom: 48 }}>
-        {message ? <Notice kind={message.kind}>{message.text}</Notice> : null}
+        {message?.kind === 'error' ? <Notice kind="error">{message.text}</Notice> : null}
         {!active ? (
           <Notice kind="error">
             {tr.plan.cancelledNotice(formatTrDateOfTimestamp(plan.cancelledAt), null)}
@@ -196,9 +198,8 @@ export default function PlanDetailScreen() {
             lines={st.items.map((it) => ({
               key: it.id,
               name: it.productName,
-              meta: [it.productFormula !== it.productName ? it.productFormula : null, it.brand]
-                .filter(Boolean)
-                .join(' · '),
+              // Formül gösterilmez (Ramazan, 2026-12-09); yalnız marka.
+              meta: it.brand,
               dose: it.dose,
               unit: it.unit,
             }))}
@@ -237,19 +238,17 @@ export default function PlanDetailScreen() {
               title={tr.plan.edit}
               onPress={() => router.push({ pathname: '/plans/[id]/edit', params: { id: plan.id } })}
             />
-            {confirmCancel ? (
-              <View style={{ gap: 10 }}>
-                <Notice kind="error">{tr.plan.cancelConfirm}</Notice>
-                <BigButton title={tr.plan.cancelYes} onPress={cancel} busy={busy === 'cancel'} />
-                <BigButton
-                  variant="secondary"
-                  title={tr.plan.cancelNo}
-                  onPress={() => setConfirmCancel(false)}
-                />
-              </View>
-            ) : (
-              <TextLink title={tr.plan.cancelPlan} onPress={() => setConfirmCancel(true)} align="left" />
-            )}
+            <TextLink title={tr.plan.cancelPlan} onPress={() => setConfirmCancel(true)} align="left" />
+            <ConfirmDialog
+              visible={confirmCancel}
+              title={tr.plan.cancelPlan}
+              text={tr.plan.cancelConfirm}
+              confirm={tr.plan.cancelYes}
+              cancel={tr.plan.cancelNo}
+              busy={busy === 'cancel'}
+              onConfirm={cancel}
+              onCancel={() => setConfirmCancel(false)}
+            />
           </>
         ) : null}
 
@@ -279,6 +278,7 @@ export default function PlanDetailScreen() {
           </View>
         ) : null}
       </ScrollView>
+      <Toast text={message?.kind === 'info' ? message.text : null} onHide={hideToast} />
     </View>
   );
 }
@@ -286,8 +286,7 @@ export default function PlanDetailScreen() {
 const s = StyleSheet.create({
   card: {
     backgroundColor: colors.card,
-    borderWidth: 1,
-    borderColor: colors.line,
+    ...shadow,
     borderRadius: sizes.radius,
     padding: 16,
     gap: 8,

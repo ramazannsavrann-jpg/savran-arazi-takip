@@ -1,10 +1,13 @@
 import { tr } from '@savran/i18n';
 import { Redirect, Tabs } from 'expo-router';
-import { NavyTabBar } from '@/components/TabBar';
+import { BottomBar } from '@/components/BottomBar';
+import type { IconName } from '@/components/Icon';
 import { useAuth } from '@/lib/auth';
 import { usePushForFarmer } from '@/lib/push';
 
-/** Çiftçi menüsü: Planlarım · Arazilerim · Profil. Giriş gerekir. Push: izin + cihaz kaydı + dokununca plan. */
+const ICONS: Record<string, IconName> = { plans: 'home', fields: 'leaf', profile: 'account' };
+
+/** Çiftçi alt menüsü: Planlarım · Arazilerim · Profil (simge + yazı). Giriş gerekir. Push: izin + cihaz kaydı. */
 export default function FarmerLayout() {
   const { session } = useAuth();
   const t = tr.farmerTabs;
@@ -14,7 +17,20 @@ export default function FarmerLayout() {
   if (!session) return <Redirect href="/auth/sign-in" />;
 
   return (
-    <Tabs screenOptions={{ headerShown: false }} tabBar={(props) => <NavyTabBar {...props} />}>
+    <Tabs
+      screenOptions={{ headerShown: false }}
+      tabBar={({ state, descriptors, navigateToTab }) => (
+        <BottomBar
+          items={state.routes.map((r, i) => ({
+            key: r.key,
+            label: descriptors[r.key]?.options.title ?? r.name,
+            icon: ICONS[r.name] ?? 'home',
+            selected: state.index === i,
+            onPress: () => state.index !== i && navigateToTab(r.key),
+          }))}
+        />
+      )}
+    >
       <Tabs.Screen name="plans" options={{ title: t.plans }} />
       <Tabs.Screen name="fields" options={{ title: t.fields }} />
       <Tabs.Screen name="profile" options={{ title: t.profile }} />

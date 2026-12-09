@@ -5,7 +5,7 @@ import {
   type Product,
   type ProductCategory,
 } from '@savran/supabase-client';
-import { colors, fontFamily, sizes } from '@savran/theme';
+import { colors, fontFamily, shadow, sizes } from '@savran/theme';
 import { useCallback, useEffect, useState, type ReactElement } from 'react';
 import { FlatList, Pressable, StyleSheet, View } from 'react-native';
 import { Text } from '@/components/Text';
@@ -164,7 +164,7 @@ const s = StyleSheet.create({
     justifyContent: 'center',
     borderRadius: 24,
     borderWidth: sizes.cardBorder,
-    borderColor: colors.navy,
+    borderColor: colors.border,
     backgroundColor: colors.card,
   },
   chipOn: { backgroundColor: colors.blue, borderColor: colors.blue },
@@ -172,8 +172,7 @@ const s = StyleSheet.create({
   heading: { fontFamily, fontSize: 20, fontWeight: '800', color: colors.text, marginTop: 10 },
   row: {
     backgroundColor: colors.card,
-    borderWidth: 1,
-    borderColor: colors.line,
+    ...shadow,
     borderRadius: sizes.radius,
     padding: 14,
     gap: 2,
@@ -186,7 +185,7 @@ const s = StyleSheet.create({
     height: 34,
     borderRadius: 8,
     borderWidth: sizes.cardBorder,
-    borderColor: colors.navy,
+    borderColor: colors.border,
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: colors.card,

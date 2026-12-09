@@ -1,7 +1,7 @@
 import { tr } from '@savran/i18n';
 import { formatDateTr, formatTry, subscriptionView } from '@savran/shared';
 import { listSubscriptionPeriods, type SubscriptionPeriod } from '@savran/supabase-client';
-import { colors, fontFamily, sizes } from '@savran/theme';
+import { colors, fontFamily, shadow, sizes } from '@savran/theme';
 import { Redirect, router } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
@@ -81,8 +81,7 @@ export default function DealerSubscriptionScreen() {
 const s = StyleSheet.create({
   card: {
     backgroundColor: colors.card,
-    borderWidth: 1,
-    borderColor: colors.line,
+    ...shadow,
     borderRadius: sizes.radius,
     padding: 16,
     gap: 4,

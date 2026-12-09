@@ -1,5 +1,5 @@
 import { tr } from '@savran/i18n';
-import { colors, fontFamily, sizes, typography } from '@savran/theme';
+import { colors, fontFamily, shadow, sizes, typography } from '@savran/theme';
 import type { ReactNode } from 'react';
 import { Image, Pressable, StyleSheet, View, type PressableProps } from 'react-native';
 import { Text } from '@/components/Text';
@@ -7,7 +7,6 @@ import { subscriptionView } from '@savran/shared';
 import { router } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useDealerStatus } from '@/lib/dealer-status';
-import { useDealerMenu } from './DealerMenu';
 import { Icon } from './Icon';
 import logo from '../../assets/logo-sade.png';
 
@@ -44,51 +43,31 @@ function DealerStatusStrip() {
   );
 }
 
-/** Lacivert üst bant (TASARIM.md "Üst bant (B)"). */
+/**
+ * Üst alan (KARARLAR 56): açık zemin, küçük üst satır (logo + bayi adı), büyük başlık, gri alt satır, bilgi hapları.
+ * onBack verilirse en üstte çerçeveli "‹ Geri" düğmesi (Ramazan: geri tuşu üstte, düğme gibi görünsün).
+ * Kaydırılan içeriğin dışında olduğu için sabit kalır.
+ */
 export function TopBand({
   label,
   title,
   subtitle,
   facts,
   onBack,
+  right,
 }: {
   label?: string;
   title: string;
   subtitle?: string;
-  /** Bant altında 3 sütun bilgi (ör. Alan / Durum), solda açık mavi çizgi. */
+  /** Başlığın altında bilgi hapları (ör. Tarih 9.12.2026 · Alan 5,5 dekar); dar ekranda alt satıra geçer, kelime bölünmez. */
   facts?: { label: string; value: string }[];
-  /**
-   * Verilirse bandın en üstünde büyük "‹ Geri" tuşu (Ramazan, 2026-12-08: alışkanlık olarak geri tuşu üstte
-   * aranıyor). Bant kaydırılan içeriğin dışında olduğu için sabit kalır.
-   */
   onBack?: () => void;
+  /** Başlık satırının sağında küçük öğe (ör. durum hapı). */
+  right?: ReactNode;
 }) {
   const insets = useSafeAreaInsets();
-  const openMenu = useDealerMenu();
-  const menu = !onBack && openMenu;
   return (
-    <View style={[styles.band, { paddingTop: insets.top + (onBack || menu ? 12 : 20) }]}>
-      {menu ? (
-        <View style={styles.menuRow}>
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel={tr.menu.open}
-            onPress={menu}
-            hitSlop={8}
-            style={({ pressed }) => [styles.back, styles.menuBtn, pressed && { opacity: 0.6 }]}
-          >
-            <Icon name="menu" size={30} color={colors.white} />
-            <Text style={styles.backText}>{tr.menu.open}</Text>
-          </Pressable>
-          <View
-            style={styles.logoWrap}
-            accessibilityElementsHidden
-            importantForAccessibility="no-hide-descendants"
-          >
-            <Image source={logo} style={styles.logo} />
-          </View>
-        </View>
-      ) : null}
+    <View style={[styles.band, { paddingTop: insets.top + 12 }]}>
       {onBack ? (
         <Pressable
           accessibilityRole="button"
@@ -97,23 +76,30 @@ export function TopBand({
           hitSlop={8}
           style={({ pressed }) => [styles.back, pressed && { opacity: 0.6 }]}
         >
-          <Text style={styles.backText}>‹ {tr.common.back}</Text>
+          <Icon name="back" size={22} color={colors.navy} />
+          <Text style={styles.backText}>{tr.common.back}</Text>
         </Pressable>
       ) : null}
       {label ? (
-        <Text style={styles.bandLabel} accessibilityRole="text">
-          {label.toLocaleUpperCase('tr-TR')}
-        </Text>
+        <View style={styles.labelRow}>
+          {!onBack ? <Image source={logo} style={styles.logo} accessibilityIgnoresInvertColors /> : null}
+          <Text style={styles.bandLabel} numberOfLines={1}>
+            {label}
+          </Text>
+        </View>
       ) : null}
-      <Text style={styles.bandTitle} accessibilityRole="header">
-        {title}
-      </Text>
+      <View style={styles.titleRow}>
+        <Text style={[styles.bandTitle, { flex: 1 }]} accessibilityRole="header">
+          {title}
+        </Text>
+        {right}
+      </View>
       {subtitle ? <Text style={styles.bandSubtitle}>{subtitle}</Text> : null}
       {facts?.length ? (
         <View style={styles.facts}>
           {facts.map((f) => (
             <View key={f.label} style={styles.fact} accessible accessibilityLabel={`${f.label}: ${f.value}`}>
-              <Text style={styles.factLabel}>{f.label.toLocaleUpperCase('tr-TR')}</Text>
+              <Text style={styles.factLabel}>{f.label}</Text>
               <Text style={styles.factValue}>{f.value}</Text>
             </View>
           ))}
@@ -133,7 +119,7 @@ type ButtonProps = Omit<PressableProps, 'children'> & {
   busy?: boolean;
 };
 
-/** Büyük buton: yükseklik ≥ 62, köşe 14. Ana: mavi dolgu; ikincil: lacivert çerçeve. */
+/** Büyük buton: yükseklik ≥ 56, köşe 16. Ana: mavi dolgu + gölge; ikincil: beyaz, ince çerçeve. */
 export function BigButton({
   title,
   hint,
@@ -154,6 +140,7 @@ export function BigButton({
       disabled={busy || disabled}
       style={(state) => [
         styles.button,
+        !hint && !icon && { justifyContent: 'center' },
         primary ? styles.buttonPrimary : styles.buttonSecondary,
         (state.pressed || busy) && { opacity: 0.75 },
         typeof style === 'function' ? style(state) : style,
@@ -162,7 +149,15 @@ export function BigButton({
     >
       {icon}
       <View style={styles.buttonTextWrap}>
-        <Text style={[styles.buttonText, { color: primary ? colors.white : colors.navy }]}>{shown}</Text>
+        <Text
+          style={[
+            styles.buttonText,
+            { color: primary ? colors.white : colors.navy },
+            !hint && !icon && { textAlign: 'center' },
+          ]}
+        >
+          {shown}
+        </Text>
         {hint ? (
           <Text style={[styles.buttonHint, { color: primary ? '#DCEBFA' : colors.textSecondary }]}>
             {hint}
@@ -179,60 +174,59 @@ export function Body({ children }: { children: ReactNode }) {
 
 export const styles = StyleSheet.create({
   band: {
-    backgroundColor: colors.navy,
-    paddingHorizontal: sizes.screenPadding + 4,
-    paddingBottom: 28,
+    backgroundColor: colors.page,
+    paddingHorizontal: sizes.screenPadding,
+    paddingBottom: 14,
   },
-  bandLabel: {
-    ...typography.bandLabel,
-    fontFamily,
-    color: colors.bandMuted,
-    marginBottom: 14,
-  },
+  labelRow: { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 2 },
+  logo: { width: 26, height: 26 },
+  bandLabel: { ...typography.bandLabel, fontFamily, color: colors.textSecondary, flexShrink: 1 },
+  titleRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   bandTitle: {
     ...typography.pageTitle,
     fontFamily,
-    color: colors.white,
+    color: colors.text,
+    letterSpacing: -0.4,
   },
   bandSubtitle: {
-    fontSize: 18,
+    fontSize: 16,
     fontFamily,
-    color: '#DCE6F0',
-    marginTop: 6,
+    color: colors.textSecondary,
+    marginTop: 4,
   },
-  facts: { flexDirection: 'row', gap: 12, marginTop: 18 },
-  fact: { flex: 1, borderLeftWidth: sizes.bandDivider, borderLeftColor: colors.lightBlue, paddingLeft: 10 },
-  factLabel: { ...typography.bandLabel, fontSize: 13, fontFamily, color: colors.bandMuted },
-  factValue: { fontFamily, fontSize: 19, fontWeight: '800', color: colors.white, marginTop: 4 },
-  menuBtn: { flexDirection: 'row', alignItems: 'center', gap: 10 },
-  menuRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  logoWrap: {
-    width: 44,
-    height: 44,
-    borderRadius: 22,
-    backgroundColor: colors.white,
-    alignItems: 'center',
-    justifyContent: 'center',
+  facts: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 12 },
+  fact: {
+    flexDirection: 'row',
+    alignItems: 'baseline',
+    gap: 6,
+    backgroundColor: colors.card,
+    borderRadius: 999,
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    ...shadow,
   },
-  logo: { width: 34, height: 34 },
-  // Geri / Menü: yazı gibi değil düğme gibi görünsün (Ramazan, 2026-12-09): açık zemin + beyaz çerçeve.
+  factLabel: { fontFamily, fontSize: 13, fontWeight: '600', color: colors.textSecondary },
+  factValue: { fontFamily, fontSize: 15, fontWeight: '800', color: colors.text },
+  // Geri: çerçeveli düğme (Ramazan, 2026-12-09: yazı gibi değil düğme gibi görünsün).
   back: {
-    minHeight: 52,
-    minWidth: 104,
-    justifyContent: 'center',
+    minHeight: 44,
+    flexDirection: 'row',
     alignItems: 'center',
+    gap: 4,
     alignSelf: 'flex-start',
-    marginBottom: 8,
-    paddingHorizontal: 16,
+    marginBottom: 10,
+    paddingLeft: 8,
+    paddingRight: 14,
     borderRadius: 12,
-    borderWidth: 2,
-    borderColor: 'rgba(255,255,255,0.85)',
-    backgroundColor: 'rgba(255,255,255,0.14)',
+    borderWidth: 1.5,
+    borderColor: colors.border,
+    backgroundColor: colors.card,
+    ...shadow,
   },
-  backText: { fontFamily, fontSize: 20, fontWeight: '800', color: colors.white },
+  backText: { fontFamily, fontSize: 17, fontWeight: '700', color: colors.navy },
   strip: {
-    marginTop: 18,
-    borderWidth: 2,
+    marginTop: 12,
+    borderWidth: 1.5,
     borderRadius: 14,
     paddingVertical: 14,
     paddingHorizontal: 16,
@@ -240,31 +234,37 @@ export const styles = StyleSheet.create({
   },
   stripText: { fontFamily, fontSize: 17, fontWeight: '700', lineHeight: 24 },
   button: {
-    minHeight: sizes.buttonHeight + 22,
+    minHeight: sizes.buttonHeight,
     borderRadius: sizes.radius,
-    paddingHorizontal: 22,
-    paddingVertical: 14,
+    paddingHorizontal: 20,
+    paddingVertical: 12,
     flexDirection: 'row',
     alignItems: 'center',
     gap: 14,
   },
   buttonPrimary: {
     backgroundColor: colors.blue,
+    shadowColor: colors.blue,
+    shadowOpacity: 0.25,
+    shadowRadius: 10,
+    shadowOffset: { width: 0, height: 4 },
+    elevation: 3,
   },
   buttonSecondary: {
     backgroundColor: colors.card,
     borderWidth: sizes.cardBorder,
-    borderColor: colors.navy,
+    borderColor: colors.border,
+    ...shadow,
   },
   buttonTextWrap: { flexShrink: 1 },
   buttonText: {
     ...typography.button,
     fontFamily,
-    fontSize: 24,
+    fontSize: 19,
   },
   buttonHint: {
     fontFamily,
-    fontSize: 16,
+    fontSize: 14,
     marginTop: 2,
   },
   body: {

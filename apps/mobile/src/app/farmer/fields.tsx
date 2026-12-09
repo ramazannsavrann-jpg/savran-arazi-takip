@@ -6,8 +6,9 @@ import { useCallback, useState } from 'react';
 import { FlatList, View } from 'react-native';
 import { FieldCard } from '@/components/FieldCard';
 import { Notice } from '@/components/form';
-import { Body, TopBand } from '@/components/ui';
+import { TopBand } from '@/components/ui';
 import { getSupabase } from '@/lib/supabase';
+import { EmptyState } from '@/components/EmptyState';
 
 /** Çiftçi → Arazilerim: bayilerinin kendisi için kaydettiği araziler (yalnız görüntüleme). */
 export default function MyFields() {
@@ -33,7 +34,7 @@ export default function MyFields() {
         data={fields ?? []}
         keyExtractor={(f) => f.id}
         ListHeaderComponent={failed ? <Notice kind="error">{tr.fields.errors.network}</Notice> : undefined}
-        ListEmptyComponent={fields ? <Body>{tr.fields.myFieldsEmpty}</Body> : undefined}
+        ListEmptyComponent={fields ? <EmptyState icon="leaf" text={tr.fields.myFieldsEmpty} /> : undefined}
         renderItem={({ item }) => (
           <FieldCard
             field={item}

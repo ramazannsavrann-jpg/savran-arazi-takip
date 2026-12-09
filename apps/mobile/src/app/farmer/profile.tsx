@@ -1,6 +1,6 @@
 import { tr } from '@savran/i18n';
 import { formatTrDateOfTimestamp } from '@savran/shared';
-import { colors, fontFamily, sizes } from '@savran/theme';
+import { colors, fontFamily, shadow, sizes } from '@savran/theme';
 import { router } from 'expo-router';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { Text } from '@/components/Text';
@@ -39,8 +39,7 @@ const s = StyleSheet.create({
   section: { fontFamily, fontSize: 22, fontWeight: '800', color: colors.text },
   card: {
     backgroundColor: colors.card,
-    borderWidth: 1,
-    borderColor: colors.line,
+    ...shadow,
     borderRadius: sizes.radius,
     padding: 16,
     gap: 4,

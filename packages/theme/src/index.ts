@@ -1,19 +1,25 @@
 /**
- * Seçilen tasarım (docs/TASARIM.md): B'nin lacivert üst bandı + C'nin mavi sulama şeritleri.
- * Renk ve ölçüler yalnız buradan alınır.
+ * Yeni tasarım (KARARLAR 56, 2026-12-09): sade ve aydınlık — açık zemin, beyaz yüzey + ince gölge, lacivert yazı,
+ * tek vurgu mavi. Renk ve ölçüler yalnız buradan alınır.
  */
 export const colors = {
   navy: '#102A43',
   blue: '#1769D2',
+  /** Seçili sekme / hafif mavi zemin. */
+  blueSoft: '#E8F1FD',
   lightBlue: '#45B6E8',
-  page: '#EAF2F8',
+  page: '#F4F6F9',
   card: '#FFFFFF',
-  text: '#0B1B2B',
-  textSecondary: '#334E68',
+  text: '#0F172A',
+  textSecondary: '#5B6B7D',
   bandMuted: '#9FB3C8',
   white: '#FFFFFF',
-  /** İnce kart çizgisi (toplu düzeltme 2 tasarımı). */
-  line: '#D9E2EC',
+  /** İnce kart çizgisi. */
+  line: '#E5E9EF',
+  /** Kutu / düğme kenarı (eski kalın lacivert çerçevenin yerine). */
+  border: '#CBD5E1',
+  /** Hafif gri yüzey (ikon kutusu, seçilmemiş bölmeli düğme). */
+  muted: '#EEF2F6',
   warnBg: '#FFF4E5',
   warnLine: '#F3C38B',
   warnText: '#B54708',
@@ -42,22 +48,32 @@ export const fontFamily = 'Inter';
 
 /** Yazı ölçüleri: [boyut, kalınlık]. En küçük gövde yazısı 16. */
 export const typography = {
-  pageTitle: { fontSize: 30, fontWeight: '800' },
+  pageTitle: { fontSize: 28, fontWeight: '800' },
   stageTitle: { fontSize: 20, fontWeight: '800' },
   productName: { fontSize: 19, fontWeight: '700' },
   amount: { fontSize: 30, fontWeight: '800' },
   body: { fontSize: 16, fontWeight: '400' },
   secondary: { fontSize: 16, fontWeight: '400' },
-  bandLabel: { fontSize: 14, fontWeight: '700', letterSpacing: 1.2 },
+  bandLabel: { fontSize: 14, fontWeight: '600', letterSpacing: 0 },
   tabLabel: { fontSize: 13, fontWeight: '700' },
   button: { fontSize: 20, fontWeight: '800' },
 } as const;
 
 export const sizes = {
-  buttonHeight: 62,
-  radius: 14,
-  cardBorder: 2,
+  buttonHeight: 56,
+  radius: 16,
+  radiusLg: 20,
+  cardBorder: 1.5,
   bandDivider: 3,
   minTouch: 48,
   screenPadding: 20,
+} as const;
+
+/** Kart gölgesi (Android elevation + iOS/web gölge). */
+export const shadow = {
+  shadowColor: '#0F172A',
+  shadowOpacity: 0.06,
+  shadowRadius: 8,
+  shadowOffset: { width: 0, height: 2 },
+  elevation: 2,
 } as const;

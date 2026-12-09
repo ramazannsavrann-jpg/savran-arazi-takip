@@ -1,5 +1,5 @@
 import { tr } from '@savran/i18n';
-import { colors, fontFamily, sizes } from '@savran/theme';
+import { colors, fontFamily, shadow, sizes } from '@savran/theme';
 import { router } from 'expo-router';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { Text } from '@/components/Text';
@@ -58,16 +58,15 @@ const s = StyleSheet.create({
     borderColor: colors.line,
     backgroundColor: colors.card,
   },
-  optionOn: { borderColor: colors.navy },
+  optionOn: { borderColor: colors.blue, backgroundColor: colors.blueSoft },
   dot: { width: 22, height: 22, borderRadius: 11, borderWidth: 2, borderColor: colors.textSecondary },
-  dotOn: { borderColor: colors.navy, backgroundColor: colors.navy },
+  dotOn: { borderColor: colors.blue, backgroundColor: colors.blue },
   optionText: { fontFamily, fontSize: 20, fontWeight: '700', color: colors.text },
   sample: {
     padding: 18,
     borderRadius: sizes.radius,
     backgroundColor: colors.card,
-    borderWidth: 1,
-    borderColor: colors.line,
+    ...shadow,
   },
   sampleText: { fontFamily, fontSize: 18, color: colors.text },
 });

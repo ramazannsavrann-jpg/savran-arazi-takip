@@ -6,7 +6,7 @@ import {
   linkCodeUrl,
 } from '@savran/shared';
 import { createLinkCode, getFarmerLink } from '@savran/supabase-client';
-import { colors, fontFamily, sizes } from '@savran/theme';
+import { colors, fontFamily, shadow, sizes } from '@savran/theme';
 import { useFocusEffect } from 'expo-router';
 import { useCallback, useMemo, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
@@ -105,8 +105,7 @@ export function LinkCard({ farmerId }: { farmerId: string }) {
 const s = StyleSheet.create({
   card: {
     backgroundColor: colors.card,
-    borderWidth: 1,
-    borderColor: colors.line,
+    ...shadow,
     borderRadius: sizes.radius,
     padding: 16,
     gap: 10,

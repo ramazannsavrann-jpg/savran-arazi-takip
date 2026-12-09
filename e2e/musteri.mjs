@@ -59,7 +59,12 @@ const phone = async () =>
 const text = (p) => p.innerText('body');
 /** Bayi: soldan açılan menüden bir öğe (Ramazan, 2026-12-09: alt sekmeler yerine menü). */
 async function openMenu(p, item) {
-  await p.getByRole('button', { name: 'Menü', exact: true }).filter({ visible: true }).first().click();
+  // Yeni tasarım (KARARLAR 56): ana bölümler alt çubukta, kalanı "Diğer" panelinde.
+  if (['Planlar', 'Çiftçiler', 'Ziyaret'].includes(item)) {
+    await p.getByRole('tab', { name: item, exact: true }).filter({ visible: true }).first().click();
+    return;
+  }
+  await p.getByRole('tab', { name: 'Diğer', exact: true }).filter({ visible: true }).first().click();
   await p.getByRole('button', { name: item, exact: true }).filter({ visible: true }).last().click();
 }
 
@@ -144,11 +149,7 @@ try {
       .filter({ visible: true })
       .last()
       .waitFor({ timeout: 15000 });
-    await owner
-      .getByRole('button', { name: 'Menü', exact: true })
-      .filter({ visible: true })
-      .first()
-      .waitFor();
+    await owner.getByRole('tab', { name: 'Diğer', exact: true }).filter({ visible: true }).first().waitFor();
   });
 
   // ------------------------------------------------------------------ 3. Çalışan
@@ -162,7 +163,7 @@ try {
       .waitFor({ timeout: 15000 });
     empNo = /ST\d{6}/.exec(await text(emp))[0];
   });
-  await step('Sahip: Menü → Çalışanlar → üye no ile ekler; çalışanın menüsü açılır', emp, async () => {
+  await step('Sahip: Diğer → Çalışanlar → üye no ile ekler; çalışanın menüsü açılır', emp, async () => {
     await openMenu(owner, 'Çalışanlar');
     await owner
       .getByLabel(/üye numarası/i)
@@ -363,7 +364,7 @@ try {
       await v(owner.getByRole('button', { name: 'Geri', exact: true }))
         .first()
         .click();
-      await v(owner.getByRole('button', { name: /Yeni gübreleme planı/ }))
+      await v(owner.getByRole('button', { name: 'Yeni plan', exact: true }))
         .first()
         .click();
       await v(owner.getByText('Hangi müşteri?')).first().waitFor({ timeout: 10000 });
@@ -374,7 +375,7 @@ try {
         .click();
     },
   );
-  await step('Menü: Yazı boyutu → "Büyük" yazıları büyütür, "Normal" geri alır', owner, async () => {
+  await step('Diğer: Yazı boyutu → "Büyük" yazıları büyütür, "Normal" geri alır', owner, async () => {
     await owner.goto(`${APP}/dealer/plans`);
     await openMenu(owner, 'Yazı boyutu');
     const sample = v(owner.getByText(/^Örnek: 1\. Sulama/)).first();
@@ -481,7 +482,7 @@ try {
     'Çiftçi planı açar: "2 sulama var" uyarısı, "dekar başına", "2,5 kg", not, "Planın sonu"; toplam YOK',
     farmer,
     async () => {
-      await farmer.getByText('Domates Serası').filter({ visible: true }).first().click();
+      await farmer.getByRole('button', { name: 'Planı aç' }).filter({ visible: true }).first().click();
       await farmer.getByText('1. Sulama').filter({ visible: true }).first().waitFor({ timeout: 10000 });
       const t = await text(farmer);
       for (const s of [
@@ -619,7 +620,7 @@ try {
   });
 
   // ------------------------------------------------------------------ 13. Katalog, bayi ürünü
-  await step('Menü → Gübre kataloğu → kendi ürününü ekle', owner, async () => {
+  await step('Diğer → Gübre kataloğu → kendi ürününü ekle', owner, async () => {
     await owner.goto(`${APP}/dealer/plans`);
     await openMenu(owner, 'Gübre kataloğu');
     await owner.getByText('Kendi ürününü ekle').filter({ visible: true }).first().click();
@@ -634,7 +635,7 @@ try {
       .click();
     await owner.getByText('Sıvı Kalsiyum Plus').filter({ visible: true }).first().waitFor({ timeout: 10000 });
   });
-  await step('Menü → Bayi bilgileri / Abonelik / İptal Edilenler açılır', owner, async () => {
+  await step('Diğer → Bayi bilgileri / Abonelik / İptal Edilenler açılır', owner, async () => {
     await owner.goto(`${APP}/dealer-info`);
     await owner.getByLabel('Bayi adı').filter({ visible: true }).waitFor({ timeout: 10000 });
     await owner.goto(`${APP}/dealer-subscription`);

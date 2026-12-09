@@ -1,8 +1,9 @@
 import { tr } from '@savran/i18n';
 import { formatNumberTr, isVisitStale, visitAge, type VisitAge } from '@savran/shared';
 import type { FieldVisitSummary } from '@savran/supabase-client';
-import { colors, fontFamily, sizes } from '@savran/theme';
-import { Pressable, StyleSheet } from 'react-native';
+import { colors, fontFamily } from '@savran/theme';
+import { StyleSheet } from 'react-native';
+import { Lead, ListCard } from './ListCard';
 import { Text } from '@/components/Text';
 
 export function visitAgeText(age: VisitAge): string {
@@ -38,30 +39,21 @@ export function VisitRow({
     .filter(Boolean)
     .join(' · ');
   return (
-    <Pressable
-      accessibilityRole="button"
+    <ListCard
       onPress={onOpen}
-      style={({ pressed }) => [s.card, pressed && { opacity: 0.7 }]}
-    >
-      {showFarmer ? <Text style={s.title}>{item.farmerName}</Text> : null}
-      <Text style={showFarmer ? s.place : s.title}>{place}</Text>
-      <Text style={[s.age, { color: stale ? '#B42318' : colors.text }]}>{visitAgeText(age)}</Text>
-      {item.lastVisitorName ? <Text style={s.meta}>{tr.visits.lastBy(item.lastVisitorName)}</Text> : null}
-    </Pressable>
+      lead={<Lead icon="pin" tint={stale ? '#B42318' : colors.blue} />}
+      title={showFarmer ? item.farmerName : place}
+      lines={[
+        showFarmer ? place : null,
+        <Text key="age" style={[s.age, { color: stale ? '#B42318' : colors.text }]}>
+          {visitAgeText(age)}
+        </Text>,
+        item.lastVisitorName ? tr.visits.lastBy(item.lastVisitorName) : null,
+      ]}
+    />
   );
 }
 
 const s = StyleSheet.create({
-  card: {
-    backgroundColor: colors.card,
-    borderWidth: 1,
-    borderColor: colors.line,
-    borderRadius: sizes.radius,
-    padding: 16,
-    gap: 4,
-  },
-  title: { fontFamily, fontSize: 21, fontWeight: '800', color: colors.text },
-  place: { fontFamily, fontSize: 18, fontWeight: '700', color: colors.text },
-  age: { fontFamily, fontSize: 19, fontWeight: '800' },
-  meta: { fontFamily, fontSize: 16, color: colors.textSecondary },
+  age: { fontFamily, fontSize: 15, fontWeight: '700' },
 });

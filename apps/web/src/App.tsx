@@ -112,7 +112,10 @@ function Home({ session }: { session: Session }) {
   return (
     <main>
       <header className="band">
-        <p className="band-label">{tr.appName}</p>
+        <p className="band-label brand">
+          <img src="/logo.png" alt="" width={28} height={28} />
+          {tr.appName}
+        </p>
         <h1>{title}</h1>
       </header>
       {tabs.length > 1 ? (

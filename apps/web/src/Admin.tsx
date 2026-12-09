@@ -561,9 +561,7 @@ function CentralCatalog() {
             <strong>{p.displayName}</strong>
             {p.isActive ? null : <span className="status suspended">{tr.catalog.inactive}</span>}
           </span>
-          <span className="meta">
-            {[tr.catalog.categories[p.category], p.formula].filter(Boolean).join(' · ')}
-          </span>
+          <span className="meta">{tr.catalog.categories[p.category]}</span>
           <div className="row">
             <button
               type="button"
