@@ -24,11 +24,14 @@ export function StageCard({
   lines,
   empty,
   footer,
+  perDecare,
 }: {
   stageNo: number;
   lines: StageLine[];
   empty?: string;
   footer?: ReactNode;
+  /** "dekar başına" başlıkta görünsün mü (verilmezse: satır varsa). Plan yazmada gübre varsa true. */
+  perDecare?: boolean;
 }) {
   const col = stageColor(stageNo);
   return (
@@ -40,7 +43,7 @@ export function StageCard({
         <Text style={[s.stepTitle, { color: col }]} accessibilityRole="header">
           {tr.plan.stage(stageNo)}
         </Text>
-        {lines.length > 0 ? <Text style={s.stepNote}>{tr.plan.perDecareStrip}</Text> : null}
+        {(perDecare ?? lines.length > 0) ? <Text style={s.stepNote}>{tr.plan.perDecareStrip}</Text> : null}
       </View>
       <View style={[s.card, { borderLeftWidth: 4, borderLeftColor: col }]}>
         {lines.length === 0 && empty ? <Text style={[s.meta, { padding: 16 }]}>{empty}</Text> : null}
