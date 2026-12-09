@@ -16,9 +16,10 @@ import {
 import { colors, fontFamily, sizes } from '@savran/theme';
 import { Redirect, router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useMemo, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Text } from '@/components/Text';
 import { Notice, TextLink } from '@/components/form';
-import { StageCard, statusText } from '@/components/PlanView';
+import { MultiStageAlert, PlanEnd, StageCard, statusText } from '@/components/PlanView';
 import { BigButton, TopBand } from '@/components/ui';
 import { useAuth, useMyDealer } from '@/lib/auth';
 import { useLatest } from '@/lib/latest';
@@ -145,6 +146,7 @@ export default function PlanDetailScreen() {
 
   const status = active ? statusText(shown) : tr.plan.status.cancelled;
   const facts = [
+    { label: tr.plan.date, value: formatTrDateOfTimestamp(shown.createdAt) },
     ...(plan.areaDecare
       ? [{ label: tr.plan.area, value: tr.fields.areaShort(formatNumberTr(plan.areaDecare)) }]
       : []),
@@ -154,6 +156,9 @@ export default function PlanDetailScreen() {
   return (
     <View style={{ flex: 1, backgroundColor: colors.page }}>
       <TopBand
+        onBack={() =>
+          router.canGoBack() ? router.back() : router.replace(asDealer ? '/dealer/plans' : '/farmer/plans')
+        }
         label={asDealer ? (plan.farmerName ?? tr.plan.title) : (plan.dealerName ?? tr.plan.title)}
         title={tr.plan.title}
         subtitle={[plan.fieldName, plan.crop].filter(Boolean).join(' · ')}
@@ -183,6 +188,7 @@ export default function PlanDetailScreen() {
           <Text style={s.updated}>{tr.plan.mine.updated}</Text>
         ) : null}
 
+        <MultiStageAlert count={plan.stages.length} />
         {plan.stages.map((st) => (
           <StageCard
             key={st.id}
@@ -204,6 +210,7 @@ export default function PlanDetailScreen() {
             <Text style={s.body}>{shown.note}</Text>
           </View>
         ) : null}
+        {plan.stages.length > 1 ? <PlanEnd /> : null}
 
         {asDealer && active && isLatest ? (
           <>
@@ -271,13 +278,6 @@ export default function PlanDetailScreen() {
             ))}
           </View>
         ) : null}
-
-        <TextLink
-          title={tr.common.back}
-          onPress={() =>
-            router.canGoBack() ? router.back() : router.replace(asDealer ? '/dealer/plans' : '/farmer/plans')
-          }
-        />
       </ScrollView>
     </View>
   );
@@ -286,8 +286,8 @@ export default function PlanDetailScreen() {
 const s = StyleSheet.create({
   card: {
     backgroundColor: colors.card,
-    borderWidth: sizes.cardBorder,
-    borderColor: colors.navy,
+    borderWidth: 1,
+    borderColor: colors.line,
     borderRadius: sizes.radius,
     padding: 16,
     gap: 8,

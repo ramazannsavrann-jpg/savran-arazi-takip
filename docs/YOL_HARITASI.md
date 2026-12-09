@@ -2,6 +2,30 @@
 
 Fazlar sırayla yapılır. Her faz: plan → onay → branch → kod + test → PR → testler geçince merge → `ILERLEME.md` notu. `[ ]` bekliyor, `[x]` bitti.
 
+## Toplu düzeltme listesi 2 (Ramazan'ın telefon denemesi, 2026-12-08 — toplu yapılacak)
+Ramazan: "Her dediğimi aynı anda yapma, not al, toplu yaparız." Liste birikir; Ramazan "başla" deyince hepsi tek seferde yapılır, test edilir, yeni APK çıkar. **2026-12-09: hepsi yapıldı (KARARLAR 54–55).**
+- [x] Planın durumunda nasıl gönderildiği: "Uygulamaya gönderildi" / "WhatsApp'ta paylaşıldı" / "Uygulama + WhatsApp" (KARARLAR 36 değişir) — *taslak hazır*
+- [x] Geri tuşu en üstte, sabit ("‹ Geri"); alttaki "Geri" yazıları kalkar — *taslak hazır*
+- [x] Bayi açılış ekranı **Özet**: bugün yazılan/gönderilen plan, bu ay, gönderilmeyi bekleyen, çiftçi/bağlı/arazi, ziyaret uyarıları — *taslak hazır, test sürüyor*
+- [x] "Yeni gübreleme planı" düğmesi (Planlar + Özet): önce müşteri, birden çok arazisi varsa arazi seçimi — *taslak hazır*
+- [x] Hata: bayi sahibi çiftçi rolüne geçince bayinin arazileri "Arazilerim"de görünüyor → yalnız kendisine bağlı kayıtlar — *taslak hazır*
+- [x] Arazi detayında Konum kartındaki "… tarihinde işaretlendi" yazısı kaldırılacak
+- [x] **Özet'te her sayı tıklanır, ilgili listeye gider** (Ramazan): bugün yazılan → bugün yazılan planlar listesi; bugün gönderilen → bugün gönderilenler (hangi çiftçiye hangi plan); gönderilmeyi bekleyen → taslaklar; çiftçi → çiftçi listesi; uygulamaya bağlı → bağlı çiftçiler; hiç gidilmeyen / 30+ gün → o arazilerin listesi
+- [x] **Özet'te çalışan bazında bugün yazılan plan sayısı** (ör. "Ayşe: 3 plan"); tıklayınca o çalışanın bugün hangi çiftçiye hangi planı yazdığı/gönderdiği listesi
+- [x] **Ziyaret süresi 30 gün yerine 7 gün** (Ramazan: seracılıkta 30 gün olmaz): Ziyaret sekmesi filtresi, Özet'teki uyarı, Harita iğne renkleri (7+ gün turuncu) ve kırmızı yazı 7 güne iner (KARARLAR 37/40 değişir)
+- [x] **Ziyaret süresi bayinin seçtiği gün sayısına göre:** Ziyaret sekmesinde "… günden uzun gidilmeyen" filtresinde gün sayısını bayi kendisi yazar/seçer (varsayılan 7); liste en uzun süredir gidilmeyenden başlar
+- [x] **Uygulama içinde "Yazı boyutu" ayarı** (Ramazan: yazılar ona büyük geliyor): bayide Menü → Yazı boyutu, çiftçide Profil → Yazı boyutu: Normal · Büyük · Çok büyük; seçim telefonda hatırlanır. Şu an uygulama telefonun yazı boyutu ayarına uyuyor; varsayılan boyutlar ileri yaştaki kullanıcı için bilerek büyük (TASARIM.md)
+- [x] **Arazi detayındaki "Düzenle" belirsiz** (Ramazan: sadece ekim tarihini düzeltecekmiş gibi duruyor): adı **"Araziyi düzenle"** olacak; arazi bilgileri (ad, alan, ekili ürün, çeşit, ekim tarihi, not) tek kartta toplanıp düğme o kartın içine/hemen altına gelecek
+- [x] **"Konumu işaretle" + "Haritada düzelt" tek düğme: "Konumu belirle"** (Ramazan: biri fazla gibi): harita telefonun o anki konumuyla açılır, iğne orada; araziysen "Bu konumu kaydet", değilsen iğneyi sürükle. Kayıtlı konum varsa o da görünür. Arazi ekranında Yol tarifi + Konumu belirle kalır (Claude önerisi; Ramazan itiraz etmezse)
+- [x] **Tasarım (toplu işle birlikte — Ramazan, 2026-12-08):** örnek görseller `docs/tasarim/ornek-2026-12-08/`. Lacivert + mavi kalır (logoyla uyumlu); **fotoğraf yok**; kartlar ince çerçeveli, tek düğme/kart sistemi; logo üst bantta
+- [x] **Bayi açılış ekranı = Gübreleme Planlaması** (Özet ayrı sekme değil): en üstte "Yeni gübreleme planı", altında tıklanır sayılar (bugün yazılan / gönderilen / bekleyen), bugünkü planlar listesi (durum etiketiyle), çalışanlar · bugün, çiftçi / uygulamada / 7+ gün gidilmedi
+- [x] **Yazı boyutu:** bayi tarafı normal boyut (bir kademe küçülür) + kendisi büyütebilir; çiftçi tarafı büyük yazı
+- [x] **Menü:** bayide soldan açılan menü (☰) mi, alt menü mü — karar: bayide soldan açılan menü, çiftçide alt sekmeler (KARARLAR 55)
+- [x] **Tanıtım sayfası (web):** fotoğrafsız; tek cümle + "Uygulamayı indir (Android)" / "iPhone'da aç" / "Giriş yap" + 4 kısa özellik + "Bayi başvurusu yap" (örnek 5)
+- [x] **Çiftçi plan ekranında birden çok sulama uyarısı** (Ramazan): planda 2+ sulama varsa en üstte, bandın hemen altında koyu renkli, kalın yazılı uyarı: "Bu planda 2 sulama var. Hepsini görmek için aşağı kaydırın ↓" (renk: **koyu turuncu** — Ramazan onayı). Son sulamanın altında "Planın sonu"
+- [x] **Çiftçide hep en yeni plan görünsün, eskiler arşivde** (Ramazan): Planlarım'da her arazi için yalnız **son gönderilen plan** en üstte görünür; aynı araziye yeni plan gönderilince öncekiler **"Eski planlar"** bölümüne iner (silinmez, süre sınırı yok). "Eski planlar"a dokununca liste açılır, plana dokununca görüntülenir. Bayinin Planlar listesi değişmez (tarihe göre hepsi)
+- [x] **Plan ekranı (çiftçi + bayi) düzeni** (Ramazan): (a) her sulamanın şerit rengi farklı (1. Sulama mavi, 2. Sulama başka renk, 3. Sulama başka…) — ayırt edilsin; renkler yüksek kontrastlı, sıralı ve hep aynı; (b) üstteki lacivert bantta planın **tarihi** (ör. "8 Aralık 2026") — yeni/eski karışmasın; (c) her satırdaki "/dekar" kalkar, sulama şeridinin sağına bir kez **"dekar başına"** yazılır; altta yalnız rakam ve birim ("2,5 kg"). WhatsApp metni değişmez ("2,5 kg/dekar")
+
 ## Faz 0 — Kurulum
 - [x] Görsel tasarım yönü seçimi (`TASARIM.md`)
 - [x] Repo iskeleti: `apps/mobile` (Expo, TypeScript, Expo Router; Android + iPhone), `apps/web`, `packages/`, `supabase/`; ESLint/Prettier, `.gitignore`, `.env.example`

@@ -2,7 +2,8 @@ import { tr } from '@savran/i18n';
 import { formatNumberTr } from '@savran/shared';
 import type { Field } from '@savran/supabase-client';
 import { colors, fontFamily, sizes } from '@savran/theme';
-import { Pressable, StyleSheet, Text } from 'react-native';
+import { Pressable, StyleSheet } from 'react-native';
+import { Text } from '@/components/Text';
 
 /** Arazi satırı: ad, ekili ürün · alan, konum işaretli mi. */
 export function FieldCard({ field, onPress, extra }: { field: Field; onPress?: () => void; extra?: string }) {
@@ -26,8 +27,8 @@ export function FieldCard({ field, onPress, extra }: { field: Field; onPress?: (
 const s = StyleSheet.create({
   card: {
     backgroundColor: colors.card,
-    borderWidth: sizes.cardBorder,
-    borderColor: colors.navy,
+    borderWidth: 1,
+    borderColor: colors.line,
     borderRadius: sizes.radius,
     padding: 16,
     gap: 4,

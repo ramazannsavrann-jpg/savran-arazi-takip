@@ -19,8 +19,9 @@ describe('visitAge (İstanbul takvim günü)', () => {
 
   it('uzun süredir gidilmeyen', () => {
     expect(isVisitStale({ kind: 'never' })).toBe(true);
-    expect(isVisitStale({ kind: 'days', days: 29 })).toBe(false);
-    expect(isVisitStale({ kind: 'days', days: 30 })).toBe(true);
+    expect(isVisitStale({ kind: 'days', days: 6 })).toBe(false);
+    expect(isVisitStale({ kind: 'days', days: 7 })).toBe(true);
+    expect(isVisitStale({ kind: 'days', days: 10 }, 15)).toBe(false);
     expect(isVisitStale({ kind: 'today' })).toBe(false);
   });
 });

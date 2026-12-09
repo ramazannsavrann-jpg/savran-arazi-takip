@@ -1,44 +1,20 @@
 import { tr } from '@savran/i18n';
 import { colors } from '@savran/theme';
-import { router } from 'expo-router';
 import { ScrollView, View } from 'react-native';
 import { AccountPanel } from '@/components/AccountPanel';
-import { BigButton, TopBand } from '@/components/ui';
+import { TopBand } from '@/components/ui';
 import { useMyDealer } from '@/lib/auth';
 
-/** Diğer: Gübre kataloğu, İptal Edilenler, (sahipse) Çalışanlar, Bayi bilgileri; Abonelik; herkes için hesap paneli. */
+/**
+ * Hesabım (eski "Diğer"): giriş yapan kişi, üye no, Rol değiştir, Çıkış yap. Katalog, İptal Edilenler, Çalışanlar,
+ * Bayi bilgileri, Abonelik, Yazı boyutu soldan açılan menüde (Ramazan, 2026-12-09).
+ */
 export default function More() {
   const { membership } = useMyDealer();
-  const owner = membership?.role === 'owner';
   return (
     <View style={{ flex: 1, backgroundColor: colors.page }}>
-      <TopBand label={membership?.dealerName ?? tr.appName} title={tr.dealerTabs.more} />
+      <TopBand label={membership?.dealerName ?? tr.appName} title={tr.menu.account} />
       <ScrollView contentContainerStyle={{ padding: 20, gap: 18 }}>
-        <BigButton title={tr.catalog.title} onPress={() => router.push('/catalog')} />
-        <BigButton
-          variant="secondary"
-          title={tr.plan.cancelled}
-          onPress={() => router.push('/plans/cancelled')}
-        />
-        {owner ? (
-          <>
-            <BigButton
-              variant="secondary"
-              title={tr.dealer.employees}
-              onPress={() => router.push('/dealer-employees')}
-            />
-            <BigButton
-              variant="secondary"
-              title={tr.dealer.info}
-              onPress={() => router.push('/dealer-info')}
-            />
-          </>
-        ) : null}
-        <BigButton
-          variant="secondary"
-          title={tr.subscription.title}
-          onPress={() => router.push('/dealer-subscription')}
-        />
         <AccountPanel />
       </ScrollView>
     </View>

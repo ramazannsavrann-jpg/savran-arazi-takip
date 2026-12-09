@@ -41,14 +41,17 @@ export default function Verify() {
   };
 
   return (
-    <FormScreen title={tr.auth.verifyTitle} subtitle={tr.auth.verifySubtitle(email)}>
+    <FormScreen
+      onBack={() => router.replace('/auth/sign-in')}
+      title={tr.auth.verifyTitle}
+      subtitle={tr.auth.verifySubtitle(email)}
+    >
       {error ? <Notice kind="error">{error}</Notice> : null}
       {info ? <Notice kind="info">{info}</Notice> : null}
       <CodeField value={code} onChangeText={setCode} error={codeError} onSubmitEditing={submit} autoFocus />
       <BigButton title={tr.auth.verify} onPress={submit} busy={busy} />
       <Notice kind="info">{tr.auth.checkSpam}</Notice>
       <TextLink title={tr.auth.resendCode} onPress={resend} />
-      <TextLink title={tr.common.back} onPress={() => router.replace('/auth/sign-in')} />
     </FormScreen>
   );
 }

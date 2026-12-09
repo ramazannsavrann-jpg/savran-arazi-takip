@@ -3,7 +3,8 @@ import { signOut } from '@savran/supabase-client';
 import { unregisterPush } from '@/lib/push';
 import { colors, fontFamily, sizes } from '@savran/theme';
 import { router } from 'expo-router';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
+import { Text } from '@/components/Text';
 import { useAuth } from '@/lib/auth';
 import { getSupabase } from '@/lib/supabase';
 import { BigButton } from './ui';
@@ -43,8 +44,8 @@ export function AccountPanel() {
 const s = StyleSheet.create({
   card: {
     backgroundColor: colors.card,
-    borderWidth: sizes.cardBorder,
-    borderColor: colors.navy,
+    borderWidth: 1,
+    borderColor: colors.line,
     borderRadius: sizes.radius,
     padding: 16,
     gap: 4,

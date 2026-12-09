@@ -1,10 +1,10 @@
 import { tr } from '@savran/i18n';
 import { Redirect, Tabs } from 'expo-router';
-import { NavyTabBar } from '@/components/TabBar';
+import { DealerMenuProvider } from '@/components/DealerMenu';
 import { useMyDealer } from '@/lib/auth';
 
 /**
- * Bayi menüsü: Çiftçiler · Ziyaret · Planlar · Harita · Diğer.
+ * Bayi menüsü: Planlar (açılış) · Çiftçiler · Ziyaret · Harita · Diğer.
  * Giriş + bayi üyeliği gerekir; başvuru yoksa / onay bekliyorsa bilgi ekranına gider.
  */
 export default function DealerLayout() {
@@ -19,12 +19,15 @@ export default function DealerLayout() {
   }
 
   return (
-    <Tabs screenOptions={{ headerShown: false }} tabBar={(props) => <NavyTabBar {...props} />}>
-      <Tabs.Screen name="farmers" options={{ title: t.farmers }} />
-      <Tabs.Screen name="visits" options={{ title: t.visits }} />
-      <Tabs.Screen name="plans" options={{ title: t.plans }} />
-      <Tabs.Screen name="map" options={{ title: t.map }} />
-      <Tabs.Screen name="more" options={{ title: t.more }} />
-    </Tabs>
+    <DealerMenuProvider>
+      {/* Alt menü yok: sekmeler soldan açılan menüden (Ramazan, 2026-12-09). */}
+      <Tabs screenOptions={{ headerShown: false }} tabBar={() => null}>
+        <Tabs.Screen name="plans" options={{ title: t.plans }} />
+        <Tabs.Screen name="farmers" options={{ title: t.farmers }} />
+        <Tabs.Screen name="visits" options={{ title: t.visits }} />
+        <Tabs.Screen name="map" options={{ title: t.map }} />
+        <Tabs.Screen name="more" options={{ title: t.more }} />
+      </Tabs>
+    </DealerMenuProvider>
   );
 }

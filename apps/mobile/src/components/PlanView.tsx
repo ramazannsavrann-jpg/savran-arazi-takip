@@ -1,8 +1,9 @@
 import { tr } from '@savran/i18n';
 import { amountPerDecareParts, planStatus, type AmountUnit, type VersionFlags } from '@savran/shared';
-import { colors, fontFamily, sizes, typography } from '@savran/theme';
+import { colors, fontFamily, sizes, stageColor, typography } from '@savran/theme';
 import type { ReactNode } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
+import { Text } from '@/components/Text';
 
 export type StageLine = {
   key: string;
@@ -15,8 +16,8 @@ export type StageLine = {
 };
 
 /**
- * Sulama kartı (TASARIM.md "Sulama kartı (C)"): mavi şerit "1. Sulama"; satırda solda gübre adı,
- * sağda büyük dekara miktar ("2 kg" büyük, altında "/dekar"). Toplam miktar YOK.
+ * Sulama kartı (TASARIM.md "Sulama kartı (C)"): renkli şerit "1. Sulama" (her sulama ayrı renk) ve sağında bir kez
+ * "dekar başına"; satırda solda gübre adı, sağda büyük miktar ("2 kg"). Toplam miktar YOK (Ramazan, 2026-12-09).
  */
 export function StageCard({
   stageNo,
@@ -31,10 +32,11 @@ export function StageCard({
 }) {
   return (
     <View style={s.card}>
-      <View style={s.strip}>
+      <View style={[s.strip, { backgroundColor: stageColor(stageNo) }]}>
         <Text style={s.stripText} accessibilityRole="header">
           {tr.plan.stage(stageNo)}
         </Text>
+        {lines.length > 0 ? <Text style={s.stripNote}>{tr.plan.perDecareStrip}</Text> : null}
       </View>
       {lines.length === 0 && empty ? <Text style={[s.meta, { padding: 16 }]}>{empty}</Text> : null}
       {lines.map((l, i) => {
@@ -45,10 +47,7 @@ export function StageCard({
               <Text style={s.name}>{l.name}</Text>
               {l.meta ? <Text style={s.meta}>{l.meta}</Text> : null}
             </View>
-            <View style={{ alignItems: 'flex-end' }}>
-              <Text style={s.amount}>{amount.main}</Text>
-              <Text style={s.meta}>{amount.suffix}</Text>
-            </View>
+            <Text style={s.amount}>{amount.main}</Text>
           </>
         );
         const rowStyle = [s.row, i > 0 && s.rowDivider];
@@ -103,13 +102,21 @@ export function StatusPill({ flags, cancelled = false }: { flags: VersionFlags; 
 const s = StyleSheet.create({
   card: {
     backgroundColor: colors.card,
-    borderWidth: sizes.cardBorder,
-    borderColor: colors.navy,
+    borderWidth: 1,
+    borderColor: colors.line,
     borderRadius: sizes.radius,
     overflow: 'hidden',
   },
-  strip: { backgroundColor: colors.blue, paddingHorizontal: 16, paddingVertical: 12 },
+  strip: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: 8,
+    paddingHorizontal: 16,
+    paddingVertical: 12,
+  },
   stripText: { ...typography.stageTitle, fontFamily, color: colors.white },
+  stripNote: { fontFamily, fontSize: 16, fontWeight: '700', color: colors.white },
   row: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -118,7 +125,7 @@ const s = StyleSheet.create({
     paddingVertical: 14,
     minHeight: 72,
   },
-  rowDivider: { borderTopWidth: 1, borderTopColor: '#C9D6E2' },
+  rowDivider: { borderTopWidth: 1, borderTopColor: colors.line },
   name: { ...typography.productName, fontFamily, color: colors.text },
   meta: { fontFamily, fontSize: 16, color: colors.textSecondary },
   amount: { ...typography.amount, fontFamily, color: colors.text },
@@ -131,4 +138,30 @@ const s = StyleSheet.create({
     paddingVertical: 4,
   },
   pillText: { fontFamily, fontSize: 16, fontWeight: '700' },
+  alert: { backgroundColor: colors.alert, borderRadius: sizes.radius, padding: 16 },
+  alertText: { fontFamily, fontSize: 19, fontWeight: '800', color: colors.white, lineHeight: 26 },
+  endRow: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 4 },
+  endLine: { flex: 1, height: 2, backgroundColor: colors.line },
+  endText: { fontFamily, fontSize: 17, fontWeight: '700', color: colors.textSecondary },
 });
+
+/** Çok sulamalı planda en üstte koyu turuncu uyarı (Ramazan, 2026-12-09: yaşlı çiftçi alttaki sulamayı kaçırmasın). */
+export function MultiStageAlert({ count }: { count: number }) {
+  if (count < 2) return null;
+  return (
+    <View style={s.alert} accessibilityRole="alert">
+      <Text style={s.alertText}>{tr.plan.multiStage(count)}</Text>
+    </View>
+  );
+}
+
+/** Son sulamadan sonra "Planın sonu" çizgisi. */
+export function PlanEnd() {
+  return (
+    <View style={s.endRow} accessible accessibilityLabel={tr.plan.planEnd}>
+      <View style={s.endLine} />
+      <Text style={s.endText}>{tr.plan.planEnd}</Text>
+      <View style={s.endLine} />
+    </View>
+  );
+}

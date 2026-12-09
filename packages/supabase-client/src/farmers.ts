@@ -13,6 +13,8 @@ export type Farmer = {
   phone: string;
   village: string | null;
   district: string | null;
+  /** Yalnız listede dolu: çiftçi uygulamaya bağlı mı (bağlantı kodunu kullanmış). */
+  linked?: boolean;
 };
 export type FarmerInput = { fullName: string; phone: string; village: string; district: string };
 export type FarmerResult<T = object> =
@@ -40,12 +42,15 @@ export const FARMER_LIST_LIMIT = 200;
 /** Bayinin çiftçileri, ada göre; arama: ad (Türkçe karaktersiz) veya telefon. */
 export async function listFarmers(client: Client, dealerId: string, query = ''): Promise<Farmer[]> {
   const search = farmerSearch(query);
-  let q = client.from('farmers').select(COLUMNS).eq('dealer_id', dealerId);
+  let q = client.from('farmers').select(`${COLUMNS}, farmer_links(farmer_id)`).eq('dealer_id', dealerId);
   if (search.kind === 'name') q = q.like('search_name', search.pattern);
   if (search.kind === 'phone') q = q.like('phone_key', search.pattern);
   const { data, error } = await q.order('search_name').limit(FARMER_LIST_LIMIT);
   if (error) throw error;
-  return (data ?? []).map(toFarmer);
+  return (data ?? []).map((r) => ({
+    ...toFarmer(r),
+    linked: ((r as { farmer_links?: unknown[] | null }).farmer_links ?? []).length > 0,
+  }));
 }
 
 export async function getFarmer(client: Client, id: string): Promise<Farmer | null> {

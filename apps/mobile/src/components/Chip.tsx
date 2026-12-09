@@ -1,5 +1,6 @@
 import { colors, fontFamily, sizes } from '@savran/theme';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
+import { Text } from '@/components/Text';
 import type { ReactNode } from 'react';
 
 /** Filtre düğmesi (Bugün · Dün…, Tümü · Hiç gidilmeyen…): yükseklik 52, seçili olan mavi. */

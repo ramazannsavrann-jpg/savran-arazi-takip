@@ -2,7 +2,7 @@ import { tr } from '@savran/i18n';
 import { createFarmer } from '@savran/supabase-client';
 import { Redirect, router } from 'expo-router';
 import { FarmerForm } from '@/components/FarmerForm';
-import { FormScreen, TextLink } from '@/components/form';
+import { FormScreen } from '@/components/form';
 import { useMyDealer } from '@/lib/auth';
 import { getSupabase } from '@/lib/supabase';
 
@@ -12,7 +12,7 @@ export default function NewFarmer() {
   if (!session || !membership) return <Redirect href="/" />;
 
   return (
-    <FormScreen label={membership.dealerName} title={tr.farmers.newTitle}>
+    <FormScreen onBack={() => router.back()} label={membership.dealerName} title={tr.farmers.newTitle}>
       <FarmerForm
         dealerId={membership.dealerId}
         onSave={async (input) => {
@@ -22,7 +22,6 @@ export default function NewFarmer() {
           return null;
         }}
       />
-      <TextLink title={tr.common.back} onPress={() => router.back()} />
     </FormScreen>
   );
 }

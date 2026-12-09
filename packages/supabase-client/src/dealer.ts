@@ -158,3 +158,41 @@ export function reviewDealerApplication(client: Client, dealerId: string, approv
     return error ? fail(error) : { ok: true };
   });
 }
+
+export type DealerDashboard = {
+  farmers: number;
+  linkedFarmers: number;
+  fields: number;
+  plansToday: number;
+  plansMonth: number;
+  drafts: number;
+  sentToday: number;
+  neverVisited: number;
+  staleFields: number;
+};
+
+/** Bayi ana sayfası özeti (RLS: yalnız kendi bayisi; KARARLAR 55). */
+export async function getDealerDashboard(
+  client: Client,
+  dealerId: string,
+  staleDays = 7,
+): Promise<DealerDashboard> {
+  const { data, error } = await client.rpc('dealer_dashboard', {
+    p_dealer_id: dealerId,
+    p_stale_days: staleDays,
+  });
+  if (error) throw error;
+  const j = (data ?? {}) as Record<string, number | undefined>;
+  const n = (k: string) => Number(j[k] ?? 0);
+  return {
+    farmers: n('farmers'),
+    linkedFarmers: n('linked_farmers'),
+    fields: n('fields'),
+    plansToday: n('plans_today'),
+    plansMonth: n('plans_month'),
+    drafts: n('drafts'),
+    sentToday: n('sent_today'),
+    neverVisited: n('never_visited'),
+    staleFields: n('stale_fields'),
+  };
+}

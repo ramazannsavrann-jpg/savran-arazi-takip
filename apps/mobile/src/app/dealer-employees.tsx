@@ -9,7 +9,8 @@ import {
 import { colors, fontFamily, sizes } from '@savran/theme';
 import { Redirect, router } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
+import { Text } from '@/components/Text';
 import { FormScreen, Notice, TextField, TextLink } from '@/components/form';
 import { BigButton } from '@/components/ui';
 import { useMyDealer } from '@/lib/auth';
@@ -67,7 +68,12 @@ export default function DealerEmployees() {
   };
 
   return (
-    <FormScreen label={membership.dealerName} title={tr.dealer.employees} subtitle={tr.dealer.employeesHint}>
+    <FormScreen
+      onBack={() => (router.canGoBack() ? router.back() : router.replace('/dealer/plans'))}
+      label={membership.dealerName}
+      title={tr.dealer.employees}
+      subtitle={tr.dealer.employeesHint}
+    >
       {message ? <Notice kind={message.kind}>{message.text}</Notice> : null}
       <TextField
         label={tr.dealer.memberNo}
@@ -107,7 +113,6 @@ export default function DealerEmployees() {
           </View>
         );
       })}
-      <TextLink title={tr.common.back} onPress={() => router.replace('/dealer/more')} />
     </FormScreen>
   );
 }
@@ -115,8 +120,8 @@ export default function DealerEmployees() {
 const s = StyleSheet.create({
   card: {
     backgroundColor: colors.card,
-    borderWidth: sizes.cardBorder,
-    borderColor: colors.navy,
+    borderWidth: 1,
+    borderColor: colors.line,
     borderRadius: sizes.radius,
     padding: 16,
     gap: 4,

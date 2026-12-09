@@ -3,7 +3,7 @@ import { parseTrDate } from '@savran/shared';
 import { createSeason, getField, type Field } from '@savran/supabase-client';
 import { Redirect, router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { FormScreen, Notice, TextField, TextLink } from '@/components/form';
+import { FormScreen, Notice, TextField } from '@/components/form';
 import { BigButton } from '@/components/ui';
 import { useMyDealer } from '@/lib/auth';
 import { getSupabase } from '@/lib/supabase';
@@ -55,7 +55,7 @@ export default function NewSeason() {
   };
 
   return (
-    <FormScreen label={field.name} title={tr.fields.seasonAdd}>
+    <FormScreen onBack={() => router.back()} label={field.name} title={tr.fields.seasonAdd}>
       {error ? <Notice kind="error">{error}</Notice> : null}
       <TextField
         label={tr.fields.seasonName}
@@ -81,7 +81,6 @@ export default function NewSeason() {
         keyboardType="numbers-and-punctuation"
       />
       <BigButton title={tr.fields.save} onPress={save} busy={busy} />
-      <TextLink title={tr.common.back} onPress={() => router.back()} />
     </FormScreen>
   );
 }

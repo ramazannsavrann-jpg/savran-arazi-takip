@@ -7,6 +7,8 @@ import {
   toEditStages,
   type EditStage,
   formatTrTimeOfTimestamp,
+  istanbulDayOf,
+  splitLatestPerField,
   istanbulToday,
   parseDose,
   planErrorKey,
@@ -180,5 +182,29 @@ describe('plan yazma ekranı: toplu seçim + satırda miktar', () => {
     expect(st).toEqual([
       { items: [{ key: 'k', productId: 'a', productName: 'A', doseText: '2,5', unit: 'L', brand: '' }] },
     ]);
+  });
+});
+
+describe('istanbulDayOf', () => {
+  it('UTC 21:30 → İstanbul ertesi gün', () => {
+    expect(istanbulDayOf('2026-12-08T21:30:00Z')).toBe('2026-12-09');
+    expect(istanbulDayOf('2026-12-08T20:59:00Z')).toBe('2026-12-08');
+  });
+});
+
+describe('splitLatestPerField', () => {
+  const p = (id: string, fieldId: string, activityAt: string) => ({ id, fieldId, activityAt });
+  it('her arazinin en yeni planı üstte, eskiler ayrı (en yeni önce)', () => {
+    const r = splitLatestPerField([
+      p('a1', 'A', '2026-11-01T10:00:00Z'),
+      p('b1', 'B', '2026-11-20T10:00:00Z'),
+      p('a3', 'A', '2026-12-05T10:00:00Z'),
+      p('a2', 'A', '2026-11-15T10:00:00Z'),
+    ]);
+    expect(r.latest.map((x) => x.id)).toEqual(['a3', 'b1']);
+    expect(r.older.map((x) => x.id)).toEqual(['a2', 'a1']);
+  });
+  it('boş liste', () => {
+    expect(splitLatestPerField([])).toEqual({ latest: [], older: [] });
   });
 });

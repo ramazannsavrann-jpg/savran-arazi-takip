@@ -16,7 +16,8 @@ import { savePlanDraft, type Product } from '@savran/supabase-client';
 import { colors, fontFamily, sizes } from '@savran/theme';
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
+import { Text, TextInput } from '@/components/Text';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { CatalogList } from './CatalogList';
 import { FormScreen, Notice, TextField, TextLink } from './form';
@@ -191,7 +192,12 @@ export function PlanEditor(props: PlanEditorProps) {
   };
 
   return (
-    <FormScreen label={props.label} title={props.title} subtitle={props.subtitle}>
+    <FormScreen
+      label={props.label}
+      title={props.title}
+      subtitle={props.subtitle}
+      onBack={() => router.back()}
+    >
       {props.notice ? <Notice kind="info">{props.notice}</Notice> : null}
       {stages.map((st, si) => (
         <StageCard

@@ -1,11 +1,15 @@
 import { tr } from '@savran/i18n';
 import { colors, fontFamily, sizes, typography } from '@savran/theme';
 import type { ReactNode } from 'react';
-import { Pressable, StyleSheet, Text, View, type PressableProps } from 'react-native';
+import { Image, Pressable, StyleSheet, View, type PressableProps } from 'react-native';
+import { Text } from '@/components/Text';
 import { subscriptionView } from '@savran/shared';
 import { router } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useDealerStatus } from '@/lib/dealer-status';
+import { useDealerMenu } from './DealerMenu';
+import { Icon } from './Icon';
+import logo from '../../assets/logo-sade.png';
 
 /**
  * Bayi rolünde üst bandın altındaki durum şeridi (Faz 15): askı / abonelik bitti (kırmızı) veya son 7 gün (sarı).
@@ -46,16 +50,56 @@ export function TopBand({
   title,
   subtitle,
   facts,
+  onBack,
 }: {
   label?: string;
   title: string;
   subtitle?: string;
   /** Bant altında 3 sütun bilgi (ör. Alan / Durum), solda açık mavi çizgi. */
   facts?: { label: string; value: string }[];
+  /**
+   * Verilirse bandın en üstünde büyük "‹ Geri" tuşu (Ramazan, 2026-12-08: alışkanlık olarak geri tuşu üstte
+   * aranıyor). Bant kaydırılan içeriğin dışında olduğu için sabit kalır.
+   */
+  onBack?: () => void;
 }) {
   const insets = useSafeAreaInsets();
+  const openMenu = useDealerMenu();
+  const menu = !onBack && openMenu;
   return (
-    <View style={[styles.band, { paddingTop: insets.top + 20 }]}>
+    <View style={[styles.band, { paddingTop: insets.top + (onBack || menu ? 12 : 20) }]}>
+      {menu ? (
+        <View style={styles.menuRow}>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={tr.menu.open}
+            onPress={menu}
+            hitSlop={8}
+            style={({ pressed }) => [styles.back, styles.menuBtn, pressed && { opacity: 0.6 }]}
+          >
+            <Icon name="menu" size={30} color={colors.white} />
+            <Text style={styles.backText}>{tr.menu.open}</Text>
+          </Pressable>
+          <View
+            style={styles.logoWrap}
+            accessibilityElementsHidden
+            importantForAccessibility="no-hide-descendants"
+          >
+            <Image source={logo} style={styles.logo} />
+          </View>
+        </View>
+      ) : null}
+      {onBack ? (
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={tr.common.back}
+          onPress={onBack}
+          hitSlop={8}
+          style={({ pressed }) => [styles.back, pressed && { opacity: 0.6 }]}
+        >
+          <Text style={styles.backText}>‹ {tr.common.back}</Text>
+        </Pressable>
+      ) : null}
       {label ? (
         <Text style={styles.bandLabel} accessibilityRole="text">
           {label.toLocaleUpperCase('tr-TR')}
@@ -160,6 +204,32 @@ export const styles = StyleSheet.create({
   fact: { flex: 1, borderLeftWidth: sizes.bandDivider, borderLeftColor: colors.lightBlue, paddingLeft: 10 },
   factLabel: { ...typography.bandLabel, fontSize: 13, fontFamily, color: colors.bandMuted },
   factValue: { fontFamily, fontSize: 19, fontWeight: '800', color: colors.white, marginTop: 4 },
+  menuBtn: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  menuRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  logoWrap: {
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    backgroundColor: colors.white,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  logo: { width: 34, height: 34 },
+  // Geri / Menü: yazı gibi değil düğme gibi görünsün (Ramazan, 2026-12-09): açık zemin + beyaz çerçeve.
+  back: {
+    minHeight: 52,
+    minWidth: 104,
+    justifyContent: 'center',
+    alignItems: 'center',
+    alignSelf: 'flex-start',
+    marginBottom: 8,
+    paddingHorizontal: 16,
+    borderRadius: 12,
+    borderWidth: 2,
+    borderColor: 'rgba(255,255,255,0.85)',
+    backgroundColor: 'rgba(255,255,255,0.14)',
+  },
+  backText: { fontFamily, fontSize: 20, fontWeight: '800', color: colors.white },
   strip: {
     marginTop: 18,
     borderWidth: 2,

@@ -1,10 +1,11 @@
 import { tr } from '@savran/i18n';
-import { addDays, formatTrDate, istanbulToday, parseTrDate } from '@savran/shared';
+import { addDays, formatTrDate, istanbulToday, parseTrDate, splitLatestPerField } from '@savran/shared';
 import { listPlans, PLAN_LIST_LIMIT, type PlanListItem } from '@savran/supabase-client';
 import { colors, fontFamily, sizes } from '@savran/theme';
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useEffect, useMemo, useState, type ReactElement } from 'react';
-import { FlatList, StyleSheet, Text, View } from 'react-native';
+import { FlatList, StyleSheet, View } from 'react-native';
+import { Text } from '@/components/Text';
 import { useLatest } from '@/lib/latest';
 import { useLiveTables } from '@/lib/live';
 import { getSupabase } from '@/lib/supabase';
@@ -13,7 +14,7 @@ import { Notice, TextField } from './form';
 import { PlanRow } from './PlanRow';
 import { BigButton, Body } from './ui';
 
-type Mode = 'dealer' | 'cancelled' | 'farmer' | 'farmer_cancelled';
+type Mode = 'dealer' | 'cancelled' | 'farmer' | 'farmer_old' | 'farmer_cancelled';
 /** null = tüm tarihler (yalnız İptal Edilenler'de). */
 type Day = string | null;
 
@@ -21,7 +22,8 @@ type Day = string | null;
  * Plan listeleri:
  *  - dealer: Planlar ekranı — açılışta Bugün; Bugün · Dün · Tarih seç; çiftçi adıyla arama (eski tarihler dahil).
  *  - cancelled: İptal Edilenler (bayi) — Tümü · Bugün · Dün · Tarih seç + arama.
- *  - farmer / farmer_cancelled: çiftçinin Planlarım / İptal Edilenler (filtre yok).
+ *  - farmer: çiftçinin Planlarım — her arazinin en yeni planı; farmer_old: aynı arazinin eski planları;
+ *    farmer_cancelled: çiftçinin İptal Edilenler (filtre yok).
  * Başka cihazda yazılan/gönderilen/iptal edilen plan yenilemeden gelir (Realtime, RLS).
  */
 export function PlanList({
@@ -33,9 +35,10 @@ export function PlanList({
   mode: Mode;
   dealerId?: string;
   header?: ReactElement;
-  footer?: ReactElement;
+  /** Çiftçi Planlarım'da liste sonu; eski plan sayısını alır. */
+  footer?: ReactElement | ((olderCount: number) => ReactElement);
 }) {
-  const farmer = mode === 'farmer' || mode === 'farmer_cancelled';
+  const farmer = mode === 'farmer' || mode === 'farmer_old' || mode === 'farmer_cancelled';
   const cancelled = mode === 'cancelled' || mode === 'farmer_cancelled';
   const filters = !farmer;
   const [day, setDay] = useState<Day>(mode === 'dealer' ? istanbulToday() : null);
@@ -184,13 +187,18 @@ export function PlanList({
         ? tr.plan.cancelledList.empty
         : tr.plan.cancelledList.emptyDay(dayLabel);
   if (mode === 'farmer_cancelled') empty = tr.plan.cancelledList.empty;
+  if (mode === 'farmer_old') empty = tr.plan.mine.olderEmpty;
+
+  const split = mode === 'farmer' || mode === 'farmer_old' ? splitLatestPerField(plans ?? []) : null;
+  const data = split ? (mode === 'farmer' ? split.latest : split.older) : (plans ?? []);
+  const foot = typeof footer === 'function' ? footer(split?.older.length ?? 0) : footer;
 
   return (
     <FlatList
-      data={plans ?? []}
+      data={data}
       keyExtractor={(p) => p.planId}
       ListHeaderComponent={top}
-      ListFooterComponent={footer}
+      ListFooterComponent={foot}
       ListEmptyComponent={plans ? <Body>{empty}</Body> : undefined}
       renderItem={({ item }) => (
         <PlanRow

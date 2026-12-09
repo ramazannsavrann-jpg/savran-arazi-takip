@@ -2,7 +2,8 @@ import { tr } from '@savran/i18n';
 import { formatMegabytes, type AvailableUpdate } from '@savran/shared';
 import { colors, fontFamily, sizes } from '@savran/theme';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { AppState, Modal, StyleSheet, Text, View } from 'react-native';
+import { AppState, Modal, StyleSheet, View } from 'react-native';
+import { Text } from '@/components/Text';
 import { checkForUpdate, downloadAndInstall } from '@/lib/app-update';
 import { BigButton } from './ui';
 

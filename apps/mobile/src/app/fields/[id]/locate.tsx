@@ -5,7 +5,7 @@ import { colors, sizes } from '@savran/theme';
 import { Redirect, router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { View } from 'react-native';
-import { Notice, TextLink } from '@/components/form';
+import { Notice } from '@/components/form';
 import { MapView } from '@/components/map/MapView';
 import type { MapCommand } from '@/components/map/types';
 import { BigButton, TopBand } from '@/components/ui';
@@ -14,10 +14,10 @@ import { captureLocation } from '@/lib/location';
 import { getSupabase } from '@/lib/supabase';
 
 /**
- * Arazi → "Haritada düzelt" (KARARLAR 30/40): iğne sürüklenir ya da haritada dokunulan yere gelir; "Bu konumu kaydet".
- * Konum kayıtlı değilse ekran açılınca (bayi "Haritada düzelt"e bastığında) GPS ön planda bir kez okunur ve harita
- * oraya açılır (Ramazan, 2026-12-08: önce Türkiye ortası açılıyordu, ayrı düğme gereksizdi). Sürekli takip yok.
- * Elle düzeltilen konumda doğruluk boş kalır.
+ * Arazi → "Konumu belirle" (KARARLAR 30/40; Ramazan, 2026-12-09: "Konumu işaretle" ile "Haritada düzelt" birleşti).
+ * Ekran açılınca GPS ön planda bir kez okunur, harita ve mavi iğne oraya açılır; kayıtlı konum varsa gri işaretle
+ * görünür. İğne sürüklenir ya da dokunulan yere gelir; "Bu konumu kaydet". GPS alınamazsa iğne kayıtlı konumda
+ * (yoksa Türkiye ortasında) açılır. Sürekli takip yok. Doğruluk yalnız iğne GPS'ten oynatılmadan kaydedilirse yazılır.
  */
 export default function LocateField() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -27,8 +27,10 @@ export default function LocateField() {
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<{ kind: 'error' | 'info'; text: string } | null>(null);
   const cmd = useRef<((c: MapCommand) => void) | null>(null);
-  /** Konumu kayıtlı olmayan arazide telefonun o anki konumu (undefined: alınıyor; null: alınamadı). */
-  const [here, setHere] = useState<{ lat: number; lng: number } | null | undefined>(undefined);
+  /** Telefonun o anki konumu (undefined: alınıyor; null: alınamadı). */
+  const [here, setHere] = useState<{ lat: number; lng: number; accuracy: number | null } | null | undefined>(
+    undefined,
+  );
 
   useEffect(() => {
     let alive = true;
@@ -36,18 +38,15 @@ export default function LocateField() {
       .then(async (f) => {
         if (!alive) return;
         setField(f);
-        if (f && f.latitude !== null && f.longitude !== null) {
-          setPos({ lat: f.latitude, lng: f.longitude });
-          return;
-        }
         if (!f) return;
         const r = await captureLocation();
         if (!alive) return;
         if (r.ok) {
-          setHere({ lat: r.latitude, lng: r.longitude });
+          setHere({ lat: r.latitude, lng: r.longitude, accuracy: r.accuracy });
           setPos({ lat: r.latitude, lng: r.longitude });
         } else {
           setHere(null);
+          if (f.latitude !== null && f.longitude !== null) setPos({ lat: f.latitude, lng: f.longitude });
           setMessage({ kind: 'error', text: tr.fields.locationErrors[r.error] });
         }
       })
@@ -61,15 +60,23 @@ export default function LocateField() {
   if (!session || !membership) return <Redirect href="/" />;
   if (!field) return <Notice kind="error">{tr.fields.notFound}</Notice>;
 
-  const start =
+  const saved =
     field.latitude !== null && field.longitude !== null
       ? { lat: field.latitude, lng: field.longitude }
-      : (here ?? null);
-  const locating = start === null && here === undefined;
+      : null;
+  const start = here ? { lat: here.lat, lng: here.lng } : saved;
+  const locating = here === undefined;
   const save = async () => {
     if (!pos) return;
     setBusy(true);
-    const r = await setFieldLocation(getSupabase(), field.id, pos.lat, pos.lng, null);
+    const untouched = here && pos.lat === here.lat && pos.lng === here.lng;
+    const r = await setFieldLocation(
+      getSupabase(),
+      field.id,
+      pos.lat,
+      pos.lng,
+      untouched ? here.accuracy : null,
+    );
     setBusy(false);
     if (!r.ok) return setMessage({ kind: 'error', text: tr.fields.errors[r.error] });
     router.replace({ pathname: '/fields/[id]', params: { id: field.id, located: '1' } });
@@ -77,7 +84,12 @@ export default function LocateField() {
 
   return (
     <View style={{ flex: 1, backgroundColor: colors.page }}>
-      <TopBand label={field.name} title={tr.map.fixTitle} subtitle={tr.map.fixHint} />
+      <TopBand
+        onBack={() => (router.canGoBack() ? router.back() : router.replace('/'))}
+        label={field.name}
+        title={tr.map.fixTitle}
+        subtitle={saved ? tr.map.fixHintSaved : tr.map.fixHint}
+      />
       <View style={{ flex: 1 }}>
         {locating ? (
           <View style={{ padding: sizes.screenPadding }}>
@@ -85,7 +97,7 @@ export default function LocateField() {
           </View>
         ) : (
           <MapView
-            init={{ mode: 'pick', pick: start ?? TURKEY_CENTER, zoom: start ? 17 : 6 }}
+            init={{ mode: 'pick', pick: start ?? TURKEY_CENTER, zoom: start ? 17 : 6, saved }}
             onEvent={(e) => {
               if (e.type === 'pick') setPos({ lat: e.lat, lng: e.lng });
               if (e.type === 'error') setMessage({ kind: 'error', text: tr.map.loadError });
@@ -98,10 +110,6 @@ export default function LocateField() {
       <View style={{ padding: sizes.screenPadding, gap: 10, backgroundColor: colors.card }}>
         {message ? <Notice kind={message.kind}>{message.text}</Notice> : null}
         <BigButton title={tr.map.fixSave} onPress={save} busy={busy} disabled={!pos} />
-        <TextLink
-          title={tr.common.back}
-          onPress={() => (router.canGoBack() ? router.back() : router.replace('/'))}
-        />
       </View>
     </View>
   );

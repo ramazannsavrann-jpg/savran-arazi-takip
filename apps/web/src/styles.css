@@ -11,7 +11,7 @@ body {
 .band {
   background: #102a43;
   color: #fff;
-  padding: 28px 24px;
+  padding: 18px 20px;
 }
 .band-label {
   margin: 0;
@@ -22,35 +22,35 @@ body {
   text-transform: uppercase;
 }
 .band h1 {
-  margin: 12px 0 0;
-  font-size: 30px;
+  margin: 8px 0 0;
+  font-size: 24px;
   font-weight: 800;
 }
 .band p.sub {
-  margin: 6px 0 0;
-  font-size: 18px;
+  margin: 4px 0 0;
+  font-size: 16px;
   color: #dce6f0;
 }
 .wrap {
   max-width: 480px;
   margin: 0 auto;
-  padding: 20px;
+  padding: 16px 20px;
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 12px;
 }
 label.field {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  font-size: 18px;
+  gap: 4px;
+  font-size: 16px;
   font-weight: 700;
 }
 label.field input {
   font: inherit;
   font-weight: 400;
-  font-size: 20px;
-  min-height: 60px;
+  font-size: 18px;
+  min-height: 50px;
   padding: 0 16px;
   border: 2px solid #102a43;
   border-radius: 14px;
@@ -78,12 +78,12 @@ label.field input[aria-invalid='true'] {
 button.big,
 a.big {
   font: inherit;
-  font-size: 22px;
+  font-size: 19px;
   font-weight: 800;
-  min-height: 62px;
-  border-radius: 14px;
+  min-height: 52px;
+  border-radius: 12px;
   cursor: pointer;
-  padding: 12px 20px;
+  padding: 10px 18px;
 }
 button.primary,
 a.big.primary {
@@ -103,13 +103,13 @@ button.big:disabled {
 }
 button.link {
   font: inherit;
-  font-size: 18px;
+  font-size: 16px;
   font-weight: 700;
   color: #1769d2;
   text-decoration: underline;
   background: none;
   border: none;
-  min-height: 48px;
+  min-height: 40px;
   cursor: pointer;
   align-self: center;
 }
@@ -241,6 +241,22 @@ button.link.left {
   font-size: 20px;
   font-weight: 800;
   padding: 12px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.stage-strip small {
+  font-size: 16px;
+  font-weight: 700;
+}
+.multi-stage {
+  background: #c2410c;
+  color: #fff;
+  font-size: 19px;
+  font-weight: 800;
+  padding: 14px 16px;
+  border-radius: 14px;
 }
 .stage-row {
   display: flex;
@@ -469,4 +485,47 @@ a.big {
   justify-content: center;
   text-decoration: none;
   align-self: stretch;
+}
+
+/* Tanıtım (giriş sayfası üstü; fotoğrafsız) */
+.band-label.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.band-label.brand img {
+  background: #fff;
+  border-radius: 50%;
+  padding: 3px;
+}
+.intro {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.intro-lead {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.4;
+  margin: 0;
+}
+.intro-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.intro-actions a.big {
+  text-decoration: none;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  padding: 8px 10px;
+}
+.intro-features {
+  margin: 0;
+  padding-left: 22px;
+  font-size: 17px;
+  line-height: 1.5;
 }

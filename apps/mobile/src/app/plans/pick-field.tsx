@@ -1,0 +1,138 @@
+import { tr } from '@savran/i18n';
+import { listFarmers, listFieldsByFarmer, type Farmer, type Field } from '@savran/supabase-client';
+import { colors, sizes } from '@savran/theme';
+import { Redirect, router } from 'expo-router';
+import { useEffect, useState } from 'react';
+import { FlatList, View } from 'react-native';
+import { FarmerCard } from '@/components/FarmerCard';
+import { FieldCard } from '@/components/FieldCard';
+import { Notice, TextField } from '@/components/form';
+import { BigButton, Body, TopBand } from '@/components/ui';
+import { useMyDealer } from '@/lib/auth';
+import { useLatest } from '@/lib/latest';
+import { getSupabase } from '@/lib/supabase';
+
+/**
+ * Planlar / Özet → "Yeni gübreleme planı" (Ramazan, 2026-12-08): önce müşteri (çiftçi) seçilir; tek arazisi varsa
+ * doğrudan plan yazma açılır, birden çoksa hangi arazi (ör. Domates serası / Biber serası) seçilir.
+ */
+export default function NewPlanPicker() {
+  const { session, membership } = useMyDealer();
+  const dealerId = membership?.dealerId;
+  const [query, setQuery] = useState('');
+  const [debounced, setDebounced] = useState('');
+  const [farmers, setFarmers] = useState<Farmer[] | null>(null);
+  const [farmer, setFarmer] = useState<Farmer | null>(null);
+  const [fields, setFields] = useState<Field[] | null>(null);
+  const [failed, setFailed] = useState(false);
+  const latest = useLatest();
+
+  useEffect(() => {
+    const t = setTimeout(() => setDebounced(query), 250);
+    return () => clearTimeout(t);
+  }, [query]);
+
+  useEffect(() => {
+    if (!dealerId) return;
+    latest(listFarmers(getSupabase(), dealerId, debounced))
+      .then((list) => {
+        setFarmers(list);
+        setFailed(false);
+      })
+      .catch(() => setFailed(true));
+  }, [dealerId, debounced, latest]);
+
+  const openPlan = (fieldId: string) => router.replace({ pathname: '/plans/new', params: { fieldId } });
+
+  const chooseFarmer = async (f: Farmer) => {
+    setFarmer(f);
+    setFields(null);
+    try {
+      const list = await listFieldsByFarmer(getSupabase(), f.id);
+      if (list.length === 1) return openPlan(list[0]!.id);
+      setFields(list);
+    } catch {
+      setFailed(true);
+    }
+  };
+
+  if (session === undefined || membership === undefined) return null;
+  if (!session || !membership) return <Redirect href="/" />;
+
+  // --- 2) Birden çok arazi: hangisi? ------------------------------------------------------------------
+  if (farmer) {
+    return (
+      <View style={{ flex: 1, backgroundColor: colors.page }}>
+        <TopBand
+          label={farmer.fullName}
+          title={tr.plan.pickField}
+          subtitle={tr.plan.pickFieldHint}
+          onBack={() => {
+            setFarmer(null);
+            setFields(null);
+          }}
+        />
+        <FlatList
+          data={fields ?? []}
+          keyExtractor={(f) => f.id}
+          ListEmptyComponent={
+            fields ? (
+              <View style={{ gap: 12 }}>
+                <Body>{tr.fields.empty}</Body>
+                <BigButton
+                  title={tr.fields.add}
+                  onPress={() => router.replace({ pathname: '/fields/new', params: { farmerId: farmer.id } })}
+                />
+              </View>
+            ) : undefined
+          }
+          renderItem={({ item }) => <FieldCard field={item} onPress={() => openPlan(item.id)} />}
+          contentContainerStyle={{ padding: sizes.screenPadding, gap: 10, paddingBottom: 40 }}
+        />
+      </View>
+    );
+  }
+
+  // --- 1) Müşteri seçimi ----------------------------------------------------------------------------
+  return (
+    <View style={{ flex: 1, backgroundColor: colors.page }}>
+      <TopBand
+        label={membership.dealerName}
+        title={tr.plan.pickFarmer}
+        subtitle={tr.plan.pickFarmerHint}
+        onBack={() => (router.canGoBack() ? router.back() : router.replace('/dealer/plans'))}
+      />
+      <FlatList
+        data={farmers ?? []}
+        keyExtractor={(f) => f.id}
+        ListHeaderComponent={
+          <View style={{ gap: 12, marginBottom: 4 }}>
+            <TextField
+              label={tr.farmers.search}
+              placeholder={tr.farmers.searchPlaceholder}
+              value={query}
+              onChangeText={setQuery}
+              autoCorrect={false}
+            />
+            {failed ? <Notice kind="error">{tr.farmers.errors.network}</Notice> : null}
+          </View>
+        }
+        ListEmptyComponent={
+          farmers ? (
+            debounced.trim() ? (
+              <Body>{tr.farmers.noResult(debounced.trim())}</Body>
+            ) : (
+              <View style={{ gap: 12 }}>
+                <Body>{tr.farmers.empty}</Body>
+                <BigButton title={tr.farmers.add} onPress={() => router.replace('/farmers/new')} />
+              </View>
+            )
+          ) : undefined
+        }
+        renderItem={({ item }) => <FarmerCard farmer={item} onPress={() => void chooseFarmer(item)} />}
+        contentContainerStyle={{ padding: sizes.screenPadding, gap: 10, paddingBottom: 40 }}
+        keyboardShouldPersistTaps="handled"
+      />
+    </View>
+  );
+}

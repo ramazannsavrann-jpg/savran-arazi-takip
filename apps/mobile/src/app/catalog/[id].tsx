@@ -2,7 +2,7 @@ import { tr } from '@savran/i18n';
 import { listProducts, updateDealerProduct, type Product } from '@savran/supabase-client';
 import { Redirect, router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { FormScreen, Notice, TextLink } from '@/components/form';
+import { FormScreen, Notice } from '@/components/form';
 import { ProductForm } from '@/components/ProductForm';
 import { BigButton } from '@/components/ui';
 import { useMyDealer } from '@/lib/auth';
@@ -33,7 +33,7 @@ export default function EditProduct() {
   };
 
   return (
-    <FormScreen label={membership.dealerName} title={tr.catalog.ownTitle}>
+    <FormScreen onBack={() => router.back()} label={membership.dealerName} title={tr.catalog.ownTitle}>
       {message ? <Notice kind={message.kind}>{message.text}</Notice> : null}
       <ProductForm
         initial={{
@@ -54,7 +54,6 @@ export default function EditProduct() {
         title={product.isActive ? tr.catalog.remove : tr.catalog.restore}
         onPress={toggle}
       />
-      <TextLink title={tr.common.back} onPress={() => router.back()} />
     </FormScreen>
   );
 }

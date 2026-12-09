@@ -9,7 +9,8 @@ import { createLinkCode, getFarmerLink } from '@savran/supabase-client';
 import { colors, fontFamily, sizes } from '@savran/theme';
 import { useFocusEffect } from 'expo-router';
 import { useCallback, useMemo, useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
+import { Text } from '@/components/Text';
 import QRCode from 'react-native-qrcode-svg';
 import { useLiveTables } from '@/lib/live';
 import { getSupabase } from '@/lib/supabase';
@@ -104,8 +105,8 @@ export function LinkCard({ farmerId }: { farmerId: string }) {
 const s = StyleSheet.create({
   card: {
     backgroundColor: colors.card,
-    borderWidth: sizes.cardBorder,
-    borderColor: colors.navy,
+    borderWidth: 1,
+    borderColor: colors.line,
     borderRadius: sizes.radius,
     padding: 16,
     gap: 10,

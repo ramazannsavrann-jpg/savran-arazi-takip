@@ -7,7 +7,7 @@ import { isVisitStale, type VisitAge } from './visit';
 export type LatLng = { lat: number; lng: number };
 export type VisitTone = 'recent' | 'stale' | 'never';
 
-/** İğne renkleri (tasarım paleti): son 30 gün yeşil, 30+ gün turuncu, hiç gidilmemiş kırmızı. */
+/** İğne renkleri: son 7 gün yeşil, 7+ gün turuncu, hiç gidilmemiş kırmızı (gün sayısı STALE_VISIT_DAYS). */
 export const VISIT_COLORS: Record<VisitTone, string> = {
   recent: '#2E7D32',
   stale: '#B54708',

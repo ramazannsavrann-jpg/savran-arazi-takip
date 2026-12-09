@@ -58,7 +58,7 @@ export type VersionFlags = {
   whatsappSharedAt: string | null;
 };
 
-/** Sürümün durumu: taslak → gönderildi ve/veya WhatsApp'ta paylaşıldı (ekranda ikisi de "Gönderildi"). */
+/** Sürümün durumu: taslak → uygulamaya gönderildi ve/veya WhatsApp'ta paylaşıldı (ekranda ayrı yazılır — KARARLAR 54). */
 export type PlanStatus = 'draft' | 'sent' | 'shared' | 'sent_shared';
 
 export function planStatus(v: VersionFlags): PlanStatus {
@@ -105,6 +105,34 @@ const ISTANBUL_OFFSET_MS = 3 * 3600 * 1000;
 /** İstanbul'da bugünün tarihi "YYYY-MM-DD" (Türkiye 2016'dan beri sabit UTC+3). */
 export function istanbulToday(now: Date = new Date()): string {
   return new Date(now.getTime() + ISTANBUL_OFFSET_MS).toISOString().slice(0, 10);
+}
+
+/** Bir zaman damgasının İstanbul günü "YYYY-MM-DD". */
+export function istanbulDayOf(ts: string): string {
+  return istanbulToday(new Date(ts));
+}
+
+/**
+ * Çiftçi Planlarım (Ramazan, 2026-12-09): her arazinin en yeni planı üstte; aynı arazinin daha eski planları
+ * "Eski planlar"a ayrılır (silinmez, süre dolmaz). Sıra: en yeni önce (activityAt azalan).
+ */
+export function splitLatestPerField<T extends { fieldId: string; activityAt: string }>(
+  plans: readonly T[],
+): { latest: T[]; older: T[] } {
+  const sorted = [...plans].sort((a, b) =>
+    a.activityAt < b.activityAt ? 1 : a.activityAt > b.activityAt ? -1 : 0,
+  );
+  const seen = new Set<string>();
+  const latest: T[] = [];
+  const older: T[] = [];
+  for (const p of sorted) {
+    if (seen.has(p.fieldId)) older.push(p);
+    else {
+      seen.add(p.fieldId);
+      latest.push(p);
+    }
+  }
+  return { latest, older };
 }
 
 /** "2026-12-07" + (-1) → "2026-12-06" */

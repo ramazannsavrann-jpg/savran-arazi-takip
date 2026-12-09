@@ -9,7 +9,13 @@
 export type MapPoint = { id: string; lat: number; lng: number; color: string; label: string };
 export type MapInit =
   | { mode: 'fields'; points: MapPoint[]; selected: string[] }
-  | { mode: 'pick'; pick: { lat: number; lng: number }; zoom: number };
+  | {
+      mode: 'pick';
+      pick: { lat: number; lng: number };
+      zoom: number;
+      /** Kayıtlı konum: gri, sürüklenmez işaret (yeni konum seçilirken eskisi de görünsün). */
+      saved?: { lat: number; lng: number } | null;
+    };
 
 export const MAPLIBRE = {
   js: 'https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.js',
@@ -89,6 +95,7 @@ export function mapHtml(init: MapInit): string {
     if (INIT.mode === 'fields') setPoints(INIT.points, INIT.selected, true);
     else {
       map.jumpTo({ center: [INIT.pick.lng, INIT.pick.lat], zoom: INIT.zoom });
+      if (INIT.saved) new maplibregl.Marker({ color: '#7B8794', scale: 1.1 }).setLngLat([INIT.saved.lng, INIT.saved.lat]).addTo(map);
       pickMarker = new maplibregl.Marker({ draggable: true, color: '#1769D2', scale: 1.6 })
         .setLngLat([INIT.pick.lng, INIT.pick.lat]).addTo(map);
       var report = function () { var c = pickMarker.getLngLat(); send({ type: 'pick', lat: c.lat, lng: c.lng }); };

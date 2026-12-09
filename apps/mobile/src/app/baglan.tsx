@@ -5,7 +5,7 @@ import { colors, sizes } from '@savran/theme';
 import { Redirect, router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { ScrollView, View } from 'react-native';
-import { Notice, TextField, TextLink } from '@/components/form';
+import { Notice, TextField } from '@/components/form';
 import { BigButton, TopBand } from '@/components/ui';
 import { useAuth } from '@/lib/auth';
 import { getSupabase } from '@/lib/supabase';
@@ -40,7 +40,11 @@ export default function LinkWithCode() {
 
   return (
     <View style={{ flex: 1, backgroundColor: colors.page }}>
-      <TopBand label={tr.appName} title={tr.link.enterTitle} />
+      <TopBand
+        onBack={() => (router.canGoBack() ? router.back() : router.replace('/farmer/plans'))}
+        label={tr.appName}
+        title={tr.link.enterTitle}
+      />
       <ScrollView
         contentContainerStyle={{ padding: sizes.screenPadding, gap: 16, paddingBottom: 48 }}
         keyboardShouldPersistTaps="handled"
@@ -63,10 +67,6 @@ export default function LinkWithCode() {
               style={{ fontSize: 34, letterSpacing: 12, fontWeight: '800', textAlign: 'center' }}
             />
             <BigButton title={tr.link.submit} onPress={submit} busy={busy} />
-            <TextLink
-              title={tr.common.back}
-              onPress={() => (router.canGoBack() ? router.back() : router.replace('/farmer/plans'))}
-            />
           </>
         )}
       </ScrollView>

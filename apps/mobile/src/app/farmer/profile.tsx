@@ -2,7 +2,8 @@ import { tr } from '@savran/i18n';
 import { formatTrDateOfTimestamp } from '@savran/shared';
 import { colors, fontFamily, sizes } from '@savran/theme';
 import { router } from 'expo-router';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
+import { Text } from '@/components/Text';
 import { AccountPanel } from '@/components/AccountPanel';
 import { Body, BigButton, TopBand } from '@/components/ui';
 import { useMyDealers } from '@/lib/dealers';
@@ -27,6 +28,7 @@ export default function Profile() {
           title={dealers && dealers.length > 0 ? tr.link.addDealer : tr.link.enterTitle}
           onPress={() => router.push('/baglan')}
         />
+        <BigButton variant="secondary" title={tr.textSize.title} onPress={() => router.push('/text-size')} />
         <AccountPanel />
       </ScrollView>
     </View>
@@ -37,8 +39,8 @@ const s = StyleSheet.create({
   section: { fontFamily, fontSize: 22, fontWeight: '800', color: colors.text },
   card: {
     backgroundColor: colors.card,
-    borderWidth: sizes.cardBorder,
-    borderColor: colors.navy,
+    borderWidth: 1,
+    borderColor: colors.line,
     borderRadius: sizes.radius,
     padding: 16,
     gap: 4,

@@ -4,8 +4,9 @@ import { listSubscriptionPeriods, type SubscriptionPeriod } from '@savran/supaba
 import { colors, fontFamily, sizes } from '@savran/theme';
 import { Redirect, router } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
-import { FormScreen, Notice, TextLink } from '@/components/form';
+import { StyleSheet, View } from 'react-native';
+import { Text } from '@/components/Text';
+import { FormScreen, Notice } from '@/components/form';
 import { useMyDealer } from '@/lib/auth';
 import { useDealerStatus } from '@/lib/dealer-status';
 import { getSupabase } from '@/lib/supabase';
@@ -36,7 +37,11 @@ export default function DealerSubscriptionScreen() {
   const view = subscription ? subscriptionView(subscription) : null;
 
   return (
-    <FormScreen label={membership.dealerName} title={t.title}>
+    <FormScreen
+      onBack={() => (router.canGoBack() ? router.back() : router.replace('/dealer/plans'))}
+      label={membership.dealerName}
+      title={t.title}
+    >
       {view?.state === 'active' ? (
         <View style={s.card} accessible>
           <Text style={s.big}>{t.active(t.kinds[view.kind], formatDateTr(view.endsOn))}</Text>
@@ -69,7 +74,6 @@ export default function DealerSubscriptionScreen() {
           ))}
         </>
       ) : null}
-      <TextLink title={tr.common.back} onPress={() => router.replace('/dealer/more')} />
     </FormScreen>
   );
 }
@@ -77,8 +81,8 @@ export default function DealerSubscriptionScreen() {
 const s = StyleSheet.create({
   card: {
     backgroundColor: colors.card,
-    borderWidth: sizes.cardBorder,
-    borderColor: colors.navy,
+    borderWidth: 1,
+    borderColor: colors.line,
     borderRadius: sizes.radius,
     padding: 16,
     gap: 4,

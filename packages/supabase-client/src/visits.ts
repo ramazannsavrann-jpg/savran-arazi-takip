@@ -3,6 +3,7 @@
  * RLS: yalnız bayi üyeleri ziyaret görür; çiftçi görmez. Şimdilik ayrı ziyaret kaydı yok:
  * yeni gübreleme planı yazılınca o araziye ziyaret sunucuda otomatik yazılır (KARARLAR 37).
  */
+import { STALE_VISIT_DAYS } from '@savran/shared';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Database } from './database.types';
 
@@ -34,7 +35,7 @@ export async function listFieldVisits(
     p_filter: input.filter ?? 'all',
     p_query: input.query?.trim() || (null as unknown as string),
     p_farmer_id: input.farmerId ?? (null as unknown as string),
-    p_stale_days: input.staleDays ?? 30,
+    p_stale_days: input.staleDays ?? STALE_VISIT_DAYS,
   });
   if (error) throw error;
   return (data ?? []).map((r) => ({

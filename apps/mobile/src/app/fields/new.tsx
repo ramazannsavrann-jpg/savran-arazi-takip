@@ -3,7 +3,7 @@ import { createField, getFarmer, type Farmer } from '@savran/supabase-client';
 import { Redirect, router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { FieldForm } from '@/components/FieldForm';
-import { FormScreen, TextLink } from '@/components/form';
+import { FormScreen } from '@/components/form';
 import { useMyDealer } from '@/lib/auth';
 import { getSupabase } from '@/lib/supabase';
 
@@ -23,7 +23,11 @@ export default function NewField() {
   if (!session || !membership || !farmerId) return <Redirect href="/" />;
 
   return (
-    <FormScreen label={farmer?.fullName ?? membership.dealerName} title={tr.fields.newTitle}>
+    <FormScreen
+      onBack={() => router.back()}
+      label={farmer?.fullName ?? membership.dealerName}
+      title={tr.fields.newTitle}
+    >
       <FieldForm
         onSave={async (input) => {
           const r = await createField(getSupabase(), membership.dealerId, farmerId, input);
@@ -32,7 +36,6 @@ export default function NewField() {
           return null;
         }}
       />
-      <TextLink title={tr.common.back} onPress={() => router.back()} />
     </FormScreen>
   );
 }
