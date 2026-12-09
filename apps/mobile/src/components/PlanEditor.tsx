@@ -205,6 +205,7 @@ export function PlanEditor(props: PlanEditorProps) {
           stageNo={si + 1}
           empty={st.items.length === 0 ? tr.plan.stageEmpty : undefined}
           lines={[]}
+          perDecare={st.items.length > 0}
           footer={
             <>
               {st.items.map((it) => (
@@ -342,7 +343,6 @@ function ItemRow({
             <Text style={[s.unitText, item.unit === u && { color: colors.white }]}>{u}</Text>
           </Pressable>
         ))}
-        <Text style={s.meta}>{tr.plan.perDecare}</Text>
       </View>
       <TextLink title={tr.plan.itemDetails} onPress={onDetails} align="left" />
     </View>

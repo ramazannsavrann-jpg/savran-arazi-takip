@@ -114,7 +114,7 @@ export const tr = {
     removeShort: 'Çıkar',
     itemTitle: 'Gübre ayrıntısı',
     dose: 'Dekara miktar',
-    dosePlaceholder: 'ör. 2,5',
+    dosePlaceholder: '2,5',
     unit: 'Birim',
     brand: 'Marka',
     optional: 'İsteğe bağlı',
