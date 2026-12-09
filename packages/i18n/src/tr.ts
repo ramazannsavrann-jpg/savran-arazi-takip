@@ -214,6 +214,10 @@ export const tr = {
     back: 'Geri',
     comingSoon: 'Bu bölüm hazırlanıyor.',
     loading: 'Yükleniyor…',
+    choose: 'Seç',
+    cancel: 'Vazgeç',
+    pickDate: 'Tarih seçin',
+    clearDate: 'Tarihi sil',
   },
   auth: {
     dealerTitle: 'Bayi girişi',
