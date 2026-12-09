@@ -145,7 +145,7 @@ const s = StyleSheet.create({
     justifyContent: 'center',
     borderRadius: 24,
     borderWidth: sizes.cardBorder,
-    borderColor: colors.navy,
+    borderColor: colors.border,
     backgroundColor: colors.card,
   },
   chipOn: { backgroundColor: colors.blue, borderColor: colors.blue },

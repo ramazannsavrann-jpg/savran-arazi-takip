@@ -179,30 +179,29 @@ export function OrDivider() {
 }
 
 const f = StyleSheet.create({
-  label: { fontFamily, fontSize: 18, fontWeight: '700', color: colors.text },
+  label: { fontFamily, fontSize: 16, fontWeight: '600', color: colors.text },
   input: {
     fontFamily,
-    minHeight: 60,
+    minHeight: 54,
     borderWidth: sizes.cardBorder,
-    borderColor: colors.navy,
+    borderColor: colors.border,
     borderRadius: sizes.radius,
     backgroundColor: colors.card,
     paddingHorizontal: 16,
-    fontSize: 20,
+    fontSize: 18,
     color: colors.text,
   },
   inputError: { borderColor: '#B42318' },
   error: { fontFamily, fontSize: 16, fontWeight: '700', color: '#B42318' },
   hint: { fontFamily, fontSize: 16, color: colors.textSecondary },
-  notice: { borderWidth: 2, borderRadius: sizes.radius, padding: 16 },
-  noticeText: { fontFamily, fontSize: 18, fontWeight: '700', lineHeight: 26 },
+  notice: { borderWidth: 1.5, borderRadius: sizes.radius, padding: 14 },
+  noticeText: { fontFamily, fontSize: 16, fontWeight: '600', lineHeight: 23 },
   link: { minHeight: sizes.minTouch, justifyContent: 'center', paddingHorizontal: 4 },
   linkText: {
     fontFamily,
-    fontSize: 18,
+    fontSize: 17,
     fontWeight: '700',
     color: colors.blue,
-    textDecorationLine: 'underline',
   },
-  rule: { flex: 1, height: 2, backgroundColor: '#C9D6E2' },
+  rule: { flex: 1, height: 1, backgroundColor: colors.line },
 });

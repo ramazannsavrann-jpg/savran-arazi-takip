@@ -58,9 +58,9 @@ const s = StyleSheet.create({
     borderColor: colors.line,
     backgroundColor: colors.card,
   },
-  optionOn: { borderColor: colors.navy },
+  optionOn: { borderColor: colors.blue, backgroundColor: colors.blueSoft },
   dot: { width: 22, height: 22, borderRadius: 11, borderWidth: 2, borderColor: colors.textSecondary },
-  dotOn: { borderColor: colors.navy, backgroundColor: colors.navy },
+  dotOn: { borderColor: colors.blue, backgroundColor: colors.blue },
   optionText: { fontFamily, fontSize: 20, fontWeight: '700', color: colors.text },
   sample: {
     padding: 18,

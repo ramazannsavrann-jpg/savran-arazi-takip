@@ -7,7 +7,7 @@ Her oturum sonunda en üste tarihli not ekle: yapılanlar, kalanlar, açık soru
 ## Yeni tasarım — çalışma notu (başlangıç: 2026-12-09, Ramazan "harmanla ve yap" dedi; KARARLAR 56)
 
 Dal: `claude/yeni-tasarim-1796802391`. Limit dolarsa başka hesap buradan devam eder: kutusu boş ilk adımdan başla, her adım sonunda commit + bu listeyi güncelle.
-- [ ] 1. Tema ve temel bileşenler (`packages/theme`, `components/ui.tsx`, `form.tsx`): açık zemin, beyaz kart + gölge, büyük başlıklı açık üst alan, yumuşak düğmeler, simge seti (`Icon.tsx`)
+- [x] 1. Tema ve temel bileşenler (`packages/theme`, `components/ui.tsx`, `form.tsx`): açık zemin, beyaz kart + gölge, büyük başlıklı açık üst alan, yumuşak düğmeler, simge seti (`Icon.tsx`)
 - [ ] 2. Gezinme: bayi alt çubuk (Planlar · Çiftçiler · + Yeni plan · Ziyaret · Diğer) + "Diğer" alttan paneli; soldan menü kaldırılır; çiftçi simgeli 3 sekme
 - [ ] 3. Listeler: plan / çiftçi / arazi / ziyaret satırları (baş harf/simge, durum hapı, ›), boş durumlar
 - [ ] 4. Plan ekranı + plan yazma: numaralı sulama adımları, formül yok (her yerde), bant kırılmaz, durum hapı

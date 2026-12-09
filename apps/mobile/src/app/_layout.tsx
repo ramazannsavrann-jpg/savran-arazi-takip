@@ -38,7 +38,7 @@ export default function RootLayout() {
     <AuthProvider>
       <TextSizeProvider>
         <DealerStatusProvider>
-          <StatusBar style="light" />
+          <StatusBar style="dark" />
           <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.page } }} />
           <UpdatePrompt />
         </DealerStatusProvider>
