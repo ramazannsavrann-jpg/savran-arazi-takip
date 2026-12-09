@@ -15,7 +15,7 @@ Dal: `claude/yeni-tasarim-1796802391`. Limit dolarsa başka hesap buradan devam 
 - [x] 6. Seçimler: bölmeli süzgeç, simgeli arama + ✕, iptal onay penceresi, alttan kısa bildirim, aşağı çekip yenile
 - [x] 7. Kalan ekranlar (detay/form/katalog/hesap) yeni görünümde kontrol
 - [x] 8. Web sitesi aynı görünüm (giriş, bayi görünümü, yönetici paneli; formül yok)
-- [ ] 9. Testler (birim, pgTAP, e2e güncelle), PR → CI → birleştir → APK → Ramazan
+- [ ] 9. Testler: birim 249, e2e 41/41 (yerel, alt menüye göre güncellendi), tarama temiz. PR #36 açıldı → CI → birleştir → APK → Ramazan. Not: yerel Expo `CI=1` ile dosya değişikliğini izlemiyor; test öncesi Expo'yu yeniden başlat.
 
 ## 2026-12-09 — Mobil yeniden tasarım: araştırma aşaması (İŞLEM YAPILMAZ)
 
