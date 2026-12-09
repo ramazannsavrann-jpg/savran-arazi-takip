@@ -1,7 +1,7 @@
 import { tr } from '@savran/i18n';
-import { addDays, formatTrDate, istanbulToday, splitLatestPerField } from '@savran/shared';
+import { addDays, formatTrDate, istanbulDayOf, istanbulToday, splitLatestPerField } from '@savran/shared';
 import { listPlans, PLAN_LIST_LIMIT, type PlanListItem } from '@savran/supabase-client';
-import { colors, fontFamily, sizes } from '@savran/theme';
+import { colors, fontFamily, shadow, sizes } from '@savran/theme';
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useEffect, useMemo, useState, type ReactElement } from 'react';
 import { FlatList, StyleSheet, View } from 'react-native';
@@ -12,6 +12,7 @@ import { getSupabase } from '@/lib/supabase';
 import { Chip, Chips } from './Chip';
 import { DatePick } from './DatePick';
 import { Notice, TextField } from './form';
+import { BigButton } from './ui';
 import { PlanRow } from './PlanRow';
 import { EmptyState } from './EmptyState';
 
@@ -163,12 +164,34 @@ export function PlanList({
   const split = mode === 'farmer' || mode === 'farmer_old' ? splitLatestPerField(plans ?? []) : null;
   const data = split ? (mode === 'farmer' ? split.latest : split.older) : (plans ?? []);
   const foot = typeof footer === 'function' ? footer(split?.older.length ?? 0) : footer;
+  // Çiftçi Planlarım (KARARLAR 56): en yeni plan büyük kartta, diğer arazilerin planları altında.
+  const hero = mode === 'farmer' ? data[0] : undefined;
+  const rest = hero ? data.slice(1) : data;
+  const open = (id: string) => router.push({ pathname: '/plans/[id]', params: { id } });
 
   return (
     <FlatList
-      data={data}
+      data={rest}
       keyExtractor={(p) => p.planId}
-      ListHeaderComponent={top}
+      ListHeaderComponent={
+        hero ? (
+          <View style={{ gap: 12 }}>
+            {top}
+            <View style={s.hero}>
+              <Text style={s.heroLabel}>
+                {tr.plan.mine.newest(formatTrDate(istanbulDayOf(hero.activityAt)))}
+              </Text>
+              <Text style={s.heroTitle}>{[hero.fieldName, hero.crop].filter(Boolean).join(' · ')}</Text>
+              {hero.dealerName ? <Text style={s.heroMeta}>{hero.dealerName}</Text> : null}
+              {hero.versionNo > 1 ? <Text style={s.heroUpdated}>{tr.plan.mine.updated}</Text> : null}
+              <BigButton title={tr.plan.mine.openPlan} onPress={() => open(hero.planId)} />
+            </View>
+            {rest.length > 0 ? <Text style={s.section}>{tr.plan.mine.otherFields}</Text> : null}
+          </View>
+        ) : (
+          top
+        )
+      }
       ListFooterComponent={foot}
       ListEmptyComponent={plans ? <EmptyState icon="plan" text={empty} /> : undefined}
       renderItem={({ item }) => (
@@ -176,7 +199,7 @@ export function PlanList({
           plan={item}
           mode={farmer ? (cancelled ? 'cancelled' : 'farmer') : cancelled ? 'cancelled' : 'dealer'}
           showDate={!!debounced || day === null || farmer}
-          onPress={() => router.push({ pathname: '/plans/[id]', params: { id: item.planId } })}
+          onPress={() => open(item.planId)}
         />
       )}
       contentContainerStyle={{ padding: sizes.screenPadding, gap: 12, paddingBottom: 40 }}
@@ -187,4 +210,18 @@ export function PlanList({
 
 const s = StyleSheet.create({
   count: { fontFamily, fontSize: 20, fontWeight: '800', color: colors.text },
+  hero: {
+    backgroundColor: colors.card,
+    borderRadius: sizes.radiusLg,
+    padding: 18,
+    gap: 6,
+    borderLeftWidth: 6,
+    borderLeftColor: colors.blue,
+    ...shadow,
+  },
+  heroLabel: { fontFamily, fontSize: 14, fontWeight: '700', color: colors.textSecondary },
+  heroTitle: { fontFamily, fontSize: 22, fontWeight: '800', color: colors.text },
+  heroMeta: { fontFamily, fontSize: 15, color: colors.textSecondary, marginBottom: 6 },
+  heroUpdated: { fontFamily, fontSize: 14, fontWeight: '800', color: colors.blue },
+  section: { fontFamily, fontSize: 15, fontWeight: '700', color: colors.textSecondary, marginTop: 6 },
 });

@@ -13,7 +13,8 @@ export type TextLevel = (typeof TEXT_LEVELS)[number];
 
 const FACTORS: Record<AppRole, Record<TextLevel, number>> = {
   dealer: { normal: 0.88, large: 1, xlarge: 1.15 },
-  farmer: { normal: 1, large: 1.15, xlarge: 1.3 },
+  // Ramazan, 2026-12-09: çiftçi de bayi gibi Normal başlar; isteyen Yazı boyutu'ndan büyütür.
+  farmer: { normal: 0.88, large: 1, xlarge: 1.15 },
 };
 
 const key = (role: AppRole) => `savran.textLevel.${role}`;

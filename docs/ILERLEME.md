@@ -11,7 +11,7 @@ Dal: `claude/yeni-tasarim-1796802391`. Limit dolarsa başka hesap buradan devam 
 - [x] 2. Gezinme: bayi alt çubuk (Planlar · Çiftçiler · + Yeni plan · Ziyaret · Diğer) + "Diğer" alttan paneli; soldan menü kaldırılır; çiftçi simgeli 3 sekme
 - [x] 3. Listeler: plan / çiftçi / arazi / ziyaret satırları (baş harf/simge, durum hapı, ›), boş durumlar
 - [x] 4. Plan ekranı + plan yazma: numaralı sulama adımları, formül yok (her yerde), bant kırılmaz, durum hapı
-- [ ] 5. Çiftçi Planlarım: en yeni plan büyük kart; çiftçi yazı varsayılanı Normal
+- [x] 5. Çiftçi Planlarım: en yeni plan büyük kart; çiftçi yazı varsayılanı Normal
 - [ ] 6. Seçimler: bölmeli süzgeç, simgeli arama + ✕, iptal onay penceresi, alttan kısa bildirim, aşağı çekip yenile
 - [ ] 7. Kalan ekranlar (detay/form/katalog/hesap) yeni görünümde kontrol
 - [ ] 8. Web sitesi aynı görünüm (giriş, bayi görünümü, yönetici paneli; formül yok)

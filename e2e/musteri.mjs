@@ -482,7 +482,7 @@ try {
     'Çiftçi planı açar: "2 sulama var" uyarısı, "dekar başına", "2,5 kg", not, "Planın sonu"; toplam YOK',
     farmer,
     async () => {
-      await farmer.getByText('Domates Serası').filter({ visible: true }).first().click();
+      await farmer.getByRole('button', { name: 'Planı aç' }).filter({ visible: true }).first().click();
       await farmer.getByText('1. Sulama').filter({ visible: true }).first().waitFor({ timeout: 10000 });
       const t = await text(farmer);
       for (const s of [
