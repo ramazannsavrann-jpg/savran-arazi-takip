@@ -219,6 +219,7 @@ export const tr = {
     comingSoon: 'Bu bölüm hazırlanıyor.',
     loading: 'Yükleniyor…',
     choose: 'Seç',
+    clear: 'Temizle',
     cancel: 'Vazgeç',
     pickDate: 'Tarih seçin',
     clearDate: 'Tarihi sil',

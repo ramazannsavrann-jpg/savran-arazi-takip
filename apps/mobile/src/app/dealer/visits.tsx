@@ -15,6 +15,7 @@ import { useLatest } from '@/lib/latest';
 import { useLiveTables } from '@/lib/live';
 import { getSupabase } from '@/lib/supabase';
 import { EmptyState } from '@/components/EmptyState';
+import { PullRefresh } from '@/components/PullRefresh';
 
 /**
  * Bayi → Ziyaret: tüm araziler; hiç gidilmeyen ve en uzun süredir gidilmeyen önce.
@@ -77,6 +78,7 @@ export default function Visits() {
     <View style={{ flex: 1, backgroundColor: colors.page }}>
       <TopBand label={membership?.dealerName ?? tr.appName} title={tr.visits.title} />
       <FlatList
+        refreshControl={<PullRefresh onRefresh={load} />}
         data={items ?? []}
         keyExtractor={(i) => i.fieldId}
         ListHeaderComponent={

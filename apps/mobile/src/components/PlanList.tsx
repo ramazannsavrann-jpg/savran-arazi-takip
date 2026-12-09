@@ -15,6 +15,7 @@ import { Notice, TextField } from './form';
 import { BigButton } from './ui';
 import { PlanRow } from './PlanRow';
 import { EmptyState } from './EmptyState';
+import { PullRefresh } from './PullRefresh';
 
 type Mode = 'dealer' | 'cancelled' | 'farmer' | 'farmer_old' | 'farmer_cancelled';
 /** null = tüm tarihler (yalnız İptal Edilenler'de). */
@@ -171,6 +172,7 @@ export function PlanList({
 
   return (
     <FlatList
+      refreshControl={<PullRefresh onRefresh={load} />}
       data={rest}
       keyExtractor={(p) => p.planId}
       ListHeaderComponent={
