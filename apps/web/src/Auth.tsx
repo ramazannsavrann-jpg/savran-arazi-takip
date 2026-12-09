@@ -10,7 +10,7 @@ import {
   verifySignUpCode,
 } from '@savran/supabase-client';
 import { useId, useState, type FormEvent, type InputHTMLAttributes, type ReactNode } from 'react';
-import { Intro } from './Intro';
+import { IntroBottom, IntroTop } from './Intro';
 import { getSupabase } from './supabase';
 
 type Step =
@@ -58,8 +58,8 @@ function Shell({
 }: {
   title: string;
   subtitle?: string;
-  /** Yalnız giriş sayfasında: bant ile form arasında tanıtım. */
-  intro?: ReactNode;
+  /** Yalnız giriş sayfasında: formun üstünde ve altında kısa tanıtım. */
+  intro?: { top: ReactNode; bottom: ReactNode };
   children: ReactNode;
 }) {
   return (
@@ -69,18 +69,13 @@ function Shell({
           <img src="/logo.png" alt="" width={36} height={36} />
           {tr.appName}
         </p>
-        {intro ? null : <h1>{title}</h1>}
+        <h1>{title}</h1>
         {subtitle && !intro ? <p className="sub">{subtitle}</p> : null}
       </header>
-      {intro ? <div className="wrap">{intro}</div> : null}
-      <div className="wrap" id={intro ? 'giris' : undefined}>
-        {intro ? (
-          <>
-            <h2>{title}</h2>
-            {subtitle ? <p className="meta">{subtitle}</p> : null}
-          </>
-        ) : null}
+      <div className="wrap">
+        {intro?.top}
         {children}
+        {intro?.bottom}
       </div>
     </main>
   );
@@ -190,7 +185,7 @@ function SignIn({ go }: { go: Go }) {
     <Shell
       title={tr.auth.dealerTitle}
       subtitle={tr.auth.signInSubtitle}
-      intro={<Intro onApply={() => go({ name: 'signUp' })} />}
+      intro={{ top: <IntroTop />, bottom: <IntroBottom onApply={() => go({ name: 'signUp' })} /> }}
     >
       <form onSubmit={submit} noValidate style={{ display: 'contents' }}>
         {error ? <Notice kind="error">{error}</Notice> : null}
