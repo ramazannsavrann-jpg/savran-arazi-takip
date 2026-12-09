@@ -243,6 +243,15 @@ function SignUp({ go }: { go: Go }) {
     if (r.needsCode) go({ name: 'verify', email });
   };
 
+  // Google ile ilk girişte hesap kendiliğinden açılır; kayıt ekranında da sunulur (Ramazan, 2026-12-09).
+  const google = async () => {
+    setError(null);
+    const r = await startGoogleSignIn(getSupabase(), window.location.origin + window.location.pathname, {
+      skipBrowserRedirect: false,
+    });
+    if (!r.ok) setError(errorText(r.error));
+  };
+
   return (
     <Shell title={tr.auth.signUpTitle} subtitle={tr.auth.signUpSubtitle}>
       <form onSubmit={submit} noValidate style={{ display: 'contents' }}>
@@ -266,6 +275,11 @@ function SignUp({ go }: { go: Go }) {
         <PasswordInput isNew value={password} onChange={setPassword} error={errs.password} />
         <Submit busy={busy}>{tr.auth.signUp}</Submit>
       </form>
+      <div className="divider">{tr.auth.or}</div>
+      <button type="button" className="big secondary" onClick={google}>
+        {tr.auth.googleSignUp}
+      </button>
+      <p className="field-hint">{tr.auth.googleSignUpHint}</p>
       <button type="button" className="link" onClick={() => go({ name: 'signIn' })}>
         {tr.auth.haveAccount}
       </button>

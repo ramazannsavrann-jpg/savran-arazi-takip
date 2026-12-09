@@ -3,9 +3,18 @@ import { isValidEmail, passwordProblem } from '@savran/shared';
 import { signUpWithPassword } from '@savran/supabase-client';
 import { Redirect, router } from 'expo-router';
 import { useState } from 'react';
-import { EmailField, FormScreen, Notice, PasswordField, TextField, TextLink } from '@/components/form';
+import {
+  EmailField,
+  FormScreen,
+  Notice,
+  OrDivider,
+  PasswordField,
+  TextField,
+  TextLink,
+} from '@/components/form';
 import { BigButton } from '@/components/ui';
 import { useAuth } from '@/lib/auth';
+import { signInWithGoogle } from '@/lib/google';
 import { errorText } from '@/lib/messages';
 import { getSupabase } from '@/lib/supabase';
 
@@ -17,6 +26,7 @@ export default function SignUp() {
   const [errs, setErrs] = useState<{ name?: string; email?: string; password?: string }>({});
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [googleBusy, setGoogleBusy] = useState(false);
 
   if (session) return <Redirect href="/" />;
 
@@ -42,6 +52,15 @@ export default function SignUp() {
     if (r.needsCode) router.replace({ pathname: '/auth/verify', params: { email } });
   };
 
+  // Google ile ilk girişte hesap kendiliğinden açılır; kayıt ekranında da sunulur (Ramazan, 2026-12-09).
+  const google = async () => {
+    setError(null);
+    setGoogleBusy(true);
+    const r = await signInWithGoogle();
+    setGoogleBusy(false);
+    if (!r.ok) setError(errorText(r.error));
+  };
+
   return (
     <FormScreen title={tr.auth.signUpTitle} subtitle={tr.auth.signUpSubtitle}>
       {error ? <Notice kind="error">{error}</Notice> : null}
@@ -62,7 +81,16 @@ export default function SignUp() {
         error={errs.password}
         onSubmitEditing={submit}
       />
-      <BigButton title={tr.auth.signUp} onPress={submit} busy={busy} />
+      <BigButton title={tr.auth.signUp} onPress={submit} busy={busy} disabled={googleBusy} />
+      <OrDivider />
+      <BigButton
+        variant="secondary"
+        title={tr.auth.googleSignUp}
+        hint={tr.auth.googleSignUpHint}
+        onPress={google}
+        busy={googleBusy}
+        disabled={busy}
+      />
       <TextLink title={tr.auth.haveAccount} onPress={() => router.replace('/auth/sign-in')} />
     </FormScreen>
   );

@@ -234,6 +234,8 @@ export const tr = {
     noAccount: 'Hesabınız yok mu?',
     haveAccount: 'Hesabınız var mı? Giriş yapın',
     google: 'Google ile giriş yap',
+    googleSignUp: 'Google ile kayıt ol',
+    googleSignUpHint: 'Şifre ve e-posta kodu gerekmez.',
     or: 'veya',
     forgot: 'Şifremi unuttum',
     forgotTitle: 'Şifre yenileme',
