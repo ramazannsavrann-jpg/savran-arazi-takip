@@ -196,9 +196,8 @@ export default function PlanDetailScreen() {
             lines={st.items.map((it) => ({
               key: it.id,
               name: it.productName,
-              meta: [it.productFormula !== it.productName ? it.productFormula : null, it.brand]
-                .filter(Boolean)
-                .join(' · '),
+              // Formül gösterilmez (Ramazan, 2026-12-09); yalnız marka.
+              meta: it.brand,
               dose: it.dose,
               unit: it.unit,
             }))}

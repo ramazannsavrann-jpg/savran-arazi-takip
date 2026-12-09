@@ -16,8 +16,8 @@ export type StageLine = {
 };
 
 /**
- * Sulama kartı (TASARIM.md "Sulama kartı (C)"): renkli şerit "1. Sulama" (her sulama ayrı renk) ve sağında bir kez
- * "dekar başına"; satırda solda gübre adı, sağda büyük miktar ("2 kg"). Toplam miktar YOK (Ramazan, 2026-12-09).
+ * Sulama adımı (KARARLAR 56): renkli numaralı yuvarlak + "1. Sulama" (her sulama ayrı renk), sağda bir kez
+ * "dekar başına"; altında beyaz kartta gübre adı ve büyük miktar ("2 kg"). Formül gösterilmez. Toplam miktar YOK.
  */
 export function StageCard({
   stageNo,
@@ -30,45 +30,51 @@ export function StageCard({
   empty?: string;
   footer?: ReactNode;
 }) {
+  const col = stageColor(stageNo);
   return (
-    <View style={s.card}>
-      <View style={[s.strip, { backgroundColor: stageColor(stageNo) }]}>
-        <Text style={s.stripText} accessibilityRole="header">
+    <View style={{ gap: 8 }}>
+      <View style={s.stepHead}>
+        <View style={[s.stepNo, { backgroundColor: col }]}>
+          <Text style={s.stepNoText}>{stageNo}</Text>
+        </View>
+        <Text style={[s.stepTitle, { color: col }]} accessibilityRole="header">
           {tr.plan.stage(stageNo)}
         </Text>
-        {lines.length > 0 ? <Text style={s.stripNote}>{tr.plan.perDecareStrip}</Text> : null}
+        {lines.length > 0 ? <Text style={s.stepNote}>{tr.plan.perDecareStrip}</Text> : null}
       </View>
-      {lines.length === 0 && empty ? <Text style={[s.meta, { padding: 16 }]}>{empty}</Text> : null}
-      {lines.map((l, i) => {
-        const amount = amountPerDecareParts(l.dose, l.unit);
-        const body = (
-          <>
-            <View style={{ flex: 1, gap: 2 }}>
-              <Text style={s.name}>{l.name}</Text>
-              {l.meta ? <Text style={s.meta}>{l.meta}</Text> : null}
+      <View style={[s.card, { borderLeftWidth: 4, borderLeftColor: col }]}>
+        {lines.length === 0 && empty ? <Text style={[s.meta, { padding: 16 }]}>{empty}</Text> : null}
+        {lines.map((l, i) => {
+          const amount = amountPerDecareParts(l.dose, l.unit);
+          const body = (
+            <>
+              <View style={{ flex: 1, gap: 2 }}>
+                <Text style={s.name}>{l.name}</Text>
+                {l.meta ? <Text style={s.meta}>{l.meta}</Text> : null}
+              </View>
+              <Text style={s.amount}>{amount.main}</Text>
+            </>
+          );
+          const rowStyle = [s.row, i > 0 && s.rowDivider];
+          const label = `${l.name}, ${amount.main}${amount.suffix}`;
+          return l.onPress ? (
+            <Pressable
+              key={l.key}
+              accessibilityRole="button"
+              accessibilityLabel={label}
+              onPress={l.onPress}
+              style={({ pressed }) => [...rowStyle, pressed && { opacity: 0.7 }]}
+            >
+              {body}
+            </Pressable>
+          ) : (
+            <View key={l.key} style={rowStyle} accessible accessibilityLabel={label}>
+              {body}
             </View>
-            <Text style={s.amount}>{amount.main}</Text>
-          </>
-        );
-        const rowStyle = [s.row, i > 0 && s.rowDivider];
-        const label = `${l.name}, ${amount.main}${amount.suffix}`;
-        return l.onPress ? (
-          <Pressable
-            key={l.key}
-            accessibilityRole="button"
-            accessibilityLabel={label}
-            onPress={l.onPress}
-            style={({ pressed }) => [...rowStyle, pressed && { opacity: 0.7 }]}
-          >
-            {body}
-          </Pressable>
-        ) : (
-          <View key={l.key} style={rowStyle} accessible accessibilityLabel={label}>
-            {body}
-          </View>
-        );
-      })}
-      {footer ? <View style={[s.footer, lines.length > 0 && s.rowDivider]}>{footer}</View> : null}
+          );
+        })}
+        {footer ? <View style={[s.footer, lines.length > 0 && s.rowDivider]}>{footer}</View> : null}
+      </View>
     </View>
   );
 }
@@ -106,16 +112,6 @@ const s = StyleSheet.create({
     borderRadius: sizes.radius,
     overflow: 'hidden',
   },
-  strip: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    gap: 8,
-    paddingHorizontal: 16,
-    paddingVertical: 12,
-  },
-  stripText: { ...typography.stageTitle, fontFamily, color: colors.white },
-  stripNote: { fontFamily, fontSize: 16, fontWeight: '700', color: colors.white },
   row: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -136,11 +132,22 @@ const s = StyleSheet.create({
     paddingVertical: 3,
   },
   pillText: { fontFamily, fontSize: 13, fontWeight: '700' },
-  alert: { backgroundColor: colors.alert, borderRadius: sizes.radius, padding: 16 },
-  alertText: { fontFamily, fontSize: 19, fontWeight: '800', color: colors.white, lineHeight: 26 },
+  alert: {
+    backgroundColor: '#FFF4ED',
+    borderWidth: 1.5,
+    borderColor: '#FDBA8C',
+    borderRadius: sizes.radius,
+    padding: 14,
+  },
+  alertText: { fontFamily, fontSize: 17, fontWeight: '800', color: colors.alert, lineHeight: 24 },
+  stepHead: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  stepNo: { width: 30, height: 30, borderRadius: 15, alignItems: 'center', justifyContent: 'center' },
+  stepNoText: { fontFamily, fontSize: 15, fontWeight: '800', color: colors.white },
+  stepTitle: { flex: 1, fontFamily, fontSize: 19, fontWeight: '800' },
+  stepNote: { fontFamily, fontSize: 14, fontWeight: '600', color: colors.textSecondary },
   endRow: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 4 },
-  endLine: { flex: 1, height: 2, backgroundColor: colors.line },
-  endText: { fontFamily, fontSize: 17, fontWeight: '700', color: colors.textSecondary },
+  endLine: { flex: 1, height: 1, backgroundColor: colors.border },
+  endText: { fontFamily, fontSize: 15, fontWeight: '600', color: colors.textSecondary },
 });
 
 /** Çok sulamalı planda en üstte koyu turuncu uyarı (Ramazan, 2026-12-09: yaşlı çiftçi alttaki sulamayı kaçırmasın). */
