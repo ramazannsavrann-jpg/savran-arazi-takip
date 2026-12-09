@@ -1,37 +1,39 @@
 import { tr } from '@savran/i18n';
 import type { Farmer } from '@savran/supabase-client';
-import { colors, fontFamily, shadow, sizes } from '@savran/theme';
-import { Pressable, StyleSheet } from 'react-native';
+import { fontFamily } from '@savran/theme';
+import { StyleSheet, View } from 'react-native';
 import { Text } from '@/components/Text';
+import { Lead, ListCard } from './ListCard';
 
-/** Çiftçi satırı: büyük ad, altında köy/ilçe ve telefon. Tüm kart dokunulabilir. */
+/** Çiftçi satırı: baş harf yuvarlağı, ad, köy/ilçe · telefon, uygulamaya bağlıysa yeşil hap. */
 export function FarmerCard({ farmer, onPress }: { farmer: Farmer; onPress: () => void }) {
   const place = [farmer.village, farmer.district].filter(Boolean).join(' / ');
   return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityLabel={[farmer.fullName, place, farmer.phone].filter(Boolean).join(', ')}
+    <ListCard
       onPress={onPress}
-      style={({ pressed }) => [s.card, pressed && { opacity: 0.8 }]}
-    >
-      <Text style={s.name}>{farmer.fullName}</Text>
-      {place ? <Text style={s.meta}>{place}</Text> : null}
-      <Text style={s.meta}>{farmer.phone}</Text>
-      {farmer.linked ? <Text style={s.linked}>{tr.farmers.linkedBadge}</Text> : null}
-    </Pressable>
+      accessibilityLabel={[farmer.fullName, place, farmer.phone].filter(Boolean).join(', ')}
+      lead={<Lead name={farmer.fullName} />}
+      title={farmer.fullName}
+      lines={[[place, farmer.phone].filter(Boolean).join(' · ')]}
+      footer={
+        farmer.linked ? (
+          <View style={s.pill}>
+            <Text style={s.pillText}>✓ {tr.farmers.linkedBadge}</Text>
+          </View>
+        ) : null
+      }
+    />
   );
 }
 
 const s = StyleSheet.create({
-  card: {
-    backgroundColor: colors.card,
-    ...shadow,
-    borderRadius: sizes.radius,
-    padding: 16,
-    gap: 4,
-    minHeight: 72,
+  pill: {
+    alignSelf: 'flex-start',
+    backgroundColor: '#DCFCE7',
+    borderRadius: 999,
+    paddingHorizontal: 10,
+    paddingVertical: 3,
+    marginTop: 4,
   },
-  name: { fontFamily, fontSize: 20, fontWeight: '700', color: colors.text },
-  meta: { fontFamily, fontSize: 17, color: colors.textSecondary },
-  linked: { fontFamily, fontSize: 15, fontWeight: '700', color: colors.blue },
+  pillText: { fontFamily, fontSize: 13, fontWeight: '700', color: '#166534' },
 });

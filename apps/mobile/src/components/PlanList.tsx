@@ -13,7 +13,7 @@ import { Chip, Chips } from './Chip';
 import { DatePick } from './DatePick';
 import { Notice, TextField } from './form';
 import { PlanRow } from './PlanRow';
-import { Body } from './ui';
+import { EmptyState } from './EmptyState';
 
 type Mode = 'dealer' | 'cancelled' | 'farmer' | 'farmer_old' | 'farmer_cancelled';
 /** null = tüm tarihler (yalnız İptal Edilenler'de). */
@@ -170,7 +170,7 @@ export function PlanList({
       keyExtractor={(p) => p.planId}
       ListHeaderComponent={top}
       ListFooterComponent={foot}
-      ListEmptyComponent={plans ? <Body>{empty}</Body> : undefined}
+      ListEmptyComponent={plans ? <EmptyState icon="plan" text={empty} /> : undefined}
       renderItem={({ item }) => (
         <PlanRow
           plan={item}

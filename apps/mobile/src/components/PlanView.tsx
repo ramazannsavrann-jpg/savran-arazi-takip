@@ -86,13 +86,13 @@ export function StatusPill({ flags, cancelled = false }: { flags: VersionFlags; 
       style={[
         s.pill,
         cancelled
-          ? { backgroundColor: '#FEF3F2', borderColor: '#B42318' }
+          ? { backgroundColor: '#FEE4E2' }
           : draft
-            ? { backgroundColor: '#FFF7E6', borderColor: '#B54708' }
-            : { backgroundColor: '#EAF4FF', borderColor: colors.blue },
+            ? { backgroundColor: '#FFEFD5' }
+            : { backgroundColor: colors.blueSoft },
       ]}
     >
-      <Text style={[s.pillText, { color: cancelled ? '#7A271A' : draft ? '#7A2E0E' : colors.navy }]}>
+      <Text style={[s.pillText, { color: cancelled ? '#912018' : draft ? '#93370D' : '#1557B0' }]}>
         {text}
       </Text>
     </View>
@@ -131,12 +131,11 @@ const s = StyleSheet.create({
   footer: { padding: 12, gap: 8 },
   pill: {
     alignSelf: 'flex-start',
-    borderWidth: 2,
-    borderRadius: 20,
-    paddingHorizontal: 12,
-    paddingVertical: 4,
+    borderRadius: 999,
+    paddingHorizontal: 10,
+    paddingVertical: 3,
   },
-  pillText: { fontFamily, fontSize: 16, fontWeight: '700' },
+  pillText: { fontFamily, fontSize: 13, fontWeight: '700' },
   alert: { backgroundColor: colors.alert, borderRadius: sizes.radius, padding: 16 },
   alertText: { fontFamily, fontSize: 19, fontWeight: '800', color: colors.white, lineHeight: 26 },
   endRow: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 4 },

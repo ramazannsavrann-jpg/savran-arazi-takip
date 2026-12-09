@@ -1,9 +1,10 @@
 import { tr } from '@savran/i18n';
 import { formatTrDateOfTimestamp, formatTrTimeOfTimestamp } from '@savran/shared';
 import type { PlanListItem } from '@savran/supabase-client';
-import { colors, fontFamily, shadow, sizes } from '@savran/theme';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { colors, fontFamily } from '@savran/theme';
+import { StyleSheet, View } from 'react-native';
 import { Text } from '@/components/Text';
+import { Lead, ListCard } from './ListCard';
 import { StatusPill } from './PlanView';
 
 /**
@@ -35,49 +36,34 @@ export function PlanRow({
   if (mode === 'farmer') line = plan.dealerName;
 
   return (
-    <Pressable
-      accessibilityRole="button"
+    <ListCard
       onPress={onPress}
-      style={({ pressed }) => [s.card, pressed && { opacity: 0.8 }]}
-    >
-      <View style={s.top}>
-        <Text style={s.title} numberOfLines={2}>
-          {title}
-        </Text>
-        {mode !== 'cancelled' ? <Text style={s.time}>{when}</Text> : null}
-      </View>
-      {mode !== 'farmer' && place ? <Text style={s.place}>{place}</Text> : null}
-      {line ? <Text style={s.meta}>{line}</Text> : null}
-      <View style={{ flexDirection: 'row', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
-        {mode === 'farmer' ? (
-          plan.versionNo > 1 ? (
-            <Text style={s.updated}>{tr.plan.mine.updated}</Text>
-          ) : null
-        ) : (
-          <>
-            <StatusPill flags={plan} cancelled={mode === 'cancelled'} />
-            {plan.versionNo > 1 && mode !== 'cancelled' ? (
-              <Text style={s.meta}>{tr.plan.updated}</Text>
-            ) : null}
-          </>
-        )}
-      </View>
-    </Pressable>
+      lead={mode === 'farmer' ? <Lead icon="leaf" tint={colors.blue} /> : <Lead name={plan.farmerName} />}
+      title={title ?? ''}
+      lines={[mode !== 'farmer' ? place : null, line]}
+      right={mode !== 'cancelled' ? <Text style={s.time}>{when}</Text> : null}
+      footer={
+        <View style={{ flexDirection: 'row', gap: 8, flexWrap: 'wrap', alignItems: 'center', marginTop: 4 }}>
+          {mode === 'farmer' ? (
+            plan.versionNo > 1 ? (
+              <Text style={s.updated}>{tr.plan.mine.updated}</Text>
+            ) : null
+          ) : (
+            <>
+              <StatusPill flags={plan} cancelled={mode === 'cancelled'} />
+              {plan.versionNo > 1 && mode !== 'cancelled' ? (
+                <Text style={s.meta}>{tr.plan.updated}</Text>
+              ) : null}
+            </>
+          )}
+        </View>
+      }
+    />
   );
 }
 
 const s = StyleSheet.create({
-  card: {
-    backgroundColor: colors.card,
-    ...shadow,
-    borderRadius: sizes.radius,
-    padding: 16,
-    gap: 6,
-  },
-  top: { flexDirection: 'row', alignItems: 'flex-start', gap: 10 },
-  title: { flex: 1, fontFamily, fontSize: 20, fontWeight: '800', color: colors.text },
-  time: { fontFamily, fontSize: 18, fontWeight: '700', color: colors.navy },
-  place: { fontFamily, fontSize: 18, fontWeight: '700', color: colors.text },
-  meta: { fontFamily, fontSize: 16, color: colors.textSecondary },
-  updated: { fontFamily, fontSize: 16, fontWeight: '800', color: colors.blue },
+  time: { fontFamily, fontSize: 14, fontWeight: '600', color: colors.textSecondary },
+  meta: { fontFamily, fontSize: 14, color: colors.textSecondary },
+  updated: { fontFamily, fontSize: 14, fontWeight: '800', color: colors.blue },
 });

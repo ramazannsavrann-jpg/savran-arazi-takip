@@ -7,11 +7,12 @@ import { FlatList, View } from 'react-native';
 import { Chip, Chips } from '@/components/Chip';
 import { FarmerCard } from '@/components/FarmerCard';
 import { Notice, TextField } from '@/components/form';
-import { BigButton, Body, TopBand } from '@/components/ui';
+import { BigButton, TopBand } from '@/components/ui';
 import { useMyDealer } from '@/lib/auth';
 import { useLiveTable } from '@/lib/live';
 import { useLatest } from '@/lib/latest';
 import { getSupabase } from '@/lib/supabase';
+import { EmptyState } from '@/components/EmptyState';
 
 type LinkFilter = 'all' | 'linked' | 'notLinked';
 
@@ -99,7 +100,10 @@ export default function Farmers() {
         ListHeaderComponent={header}
         ListEmptyComponent={
           farmers ? (
-            <Body>{debounced.trim() ? tr.farmers.noResult(debounced.trim()) : tr.farmers.empty}</Body>
+            <EmptyState
+              icon="users"
+              text={debounced.trim() ? tr.farmers.noResult(debounced.trim()) : tr.farmers.empty}
+            />
           ) : undefined
         }
         renderItem={({ item }) => (

@@ -8,12 +8,13 @@ import { FlatList, StyleSheet, View } from 'react-native';
 import { Text } from '@/components/Text';
 import { Chip, Chips } from '@/components/Chip';
 import { Notice, TextField } from '@/components/form';
-import { Body, TopBand } from '@/components/ui';
+import { TopBand } from '@/components/ui';
 import { VisitRow } from '@/components/VisitRow';
 import { useMyDealer } from '@/lib/auth';
 import { useLatest } from '@/lib/latest';
 import { useLiveTables } from '@/lib/live';
 import { getSupabase } from '@/lib/supabase';
+import { EmptyState } from '@/components/EmptyState';
 
 /**
  * Bayi → Ziyaret: tüm araziler; hiç gidilmeyen ve en uzun süredir gidilmeyen önce.
@@ -133,7 +134,7 @@ export default function Visits() {
             ) : null}
           </View>
         }
-        ListEmptyComponent={items ? <Body>{empty}</Body> : undefined}
+        ListEmptyComponent={items ? <EmptyState icon="pin" text={empty} /> : undefined}
         renderItem={({ item }) => (
           <VisitRow
             item={item}
