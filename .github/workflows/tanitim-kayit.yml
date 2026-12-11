@@ -64,7 +64,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -f tanitim/cikti
           git commit -m "Tanıtım ekran kaydı çıktısı" || exit 0
-          git push
+          for i in 1 2 3; do git pull -q --rebase -X theirs origin tanitim-video && git push -q origin HEAD:tanitim-video && break; sleep 5; done
       - name: Videoyu yeni ekranlarla yeniden çiz
         if: success()
         env:
