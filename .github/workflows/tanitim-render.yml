@@ -1,0 +1,47 @@
+name: Tanıtım videosu çizimi
+
+on:
+  push:
+    branches: [tanitim-video]
+    paths:
+      - 'tanitim/video/**'
+      - '!tanitim/video/cikti/**'
+      - '.github/workflows/tanitim-render.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tanitim-render
+  cancel-in-progress: true
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Araçlar
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-inter
+          pip install -q faster-whisper==1.1.1 numpy pillow
+      - name: Seslendirme (ai-saasavran seslendirme dalı)
+        run: git clone --depth 1 -b seslendirme https://github.com/ramazannsavrann-jpg/ai-saasavran.git /tmp/ais
+      - name: Çiz
+        run: bash tanitim/video/render.sh /tmp/ais
+      - name: Çıktıyı dala yaz
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tanitim/video/cikti
+          git commit -m "Tanıtım videosu çıktısı" || exit 0
+          git pull --rebase origin tanitim-video
+          git push origin HEAD:tanitim-video
