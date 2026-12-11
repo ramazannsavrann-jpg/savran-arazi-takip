@@ -2,66 +2,79 @@
  "sahneler": [
   {
    "ekran": "03-planlar-ana",
-   "baslik": "Sabah 7, sera turu başlıyor",
+   "baslik": "Sabah 9, sera turu başlıyor",
    "bas": 0.0
   },
   {
    "ekran": "04-ziyaret",
    "baslik": "Hangi seraya kaç gündür gidilmedi?",
-   "bas": 5.45
+   "bas": 5.29
   },
   {
    "ekran": "05-harita",
-   "baslik": "Bütün seralar haritada",
-   "bas": 9.01
+   "baslik": "Ziyaret durumu haritada",
+   "bas": 8.83,
+   "odak": [
+    0.2,
+    1.1
+   ]
   },
   {
    "ekran": "08-arazi",
    "baslik": "İlk durak: Hasan Demir'in serası",
-   "bas": 11.25
+   "bas": 14.35
   },
   {
    "ekran": "11-katalog-secim",
    "baslik": "Gübreler katalogdan seçilir",
-   "bas": 14.55
+   "bas": 17.55
   },
   {
    "ekran": "12-miktarlar",
    "baslik": "Miktar dekar başına",
-   "bas": 21.07
+   "bas": 22.87
   },
   {
    "ekran": "13-plan-dolu",
    "baslik": "2. sulama ve çiftçiye not",
-   "bas": 24.39
+   "bas": 25.85
   },
   {
    "ekran": "17-gonderildi",
    "baslik": "Kaydet, çiftçiye gönder",
-   "bas": 27.69
+   "bas": 29.03
+  },
+  {
+   "ekran": "bildirim",
+   "baslik": "Çiftçiye anında bildirim",
+   "bas": 30.49,
+   "bildirim": {
+    "baslik": "Yeşilvadi Tarım",
+    "metin": "Yeni gübreleme planlamanız hazır. Yukarı Sera"
+   }
   },
   {
    "ekran": "24-ciftci-plan",
    "baslik": "Plan çiftçinin telefonunda",
-   "bas": 29.77
+   "bas": 34.43
   },
   {
    "ekran": "18-whatsapp-sonrasi",
    "baslik": "WhatsApp ile de paylaşılır",
-   "bas": 35.15
+   "bas": 38.51
   },
   {
    "ekran": "20-baglanti-kodu",
    "baslik": "Yeni çiftçi: 4 haneli kod",
-   "bas": 37.77
+   "bas": 41.05
   },
   {
    "ekran": "19-planlar-son",
    "baslik": "Öğlene kadar 4 plan hazır",
-   "bas": 40.81
+   "bas": 44.09
   }
  ],
- "sure": 50.16,
+ "sure": 52.92,
  "kapak": {
   "baslik": "Sera ziyaretinden gübreleme planına",
   "ekran": "24-ciftci-plan"
