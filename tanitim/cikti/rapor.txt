@@ -1,3 +1,4 @@
+TAMAM Plan saatleri sabaha
 EKRAN tanitim/cikti/01-rol-secimi.png
 EKRAN tanitim/cikti/02-giris.png
 EKRAN tanitim/cikti/03-planlar-ana.png
