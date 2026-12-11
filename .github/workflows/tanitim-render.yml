@@ -32,7 +32,7 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg fonts-inter
-          pip install -q faster-whisper==1.1.1 numpy pillow
+          pip install -q faster-whisper==1.1.1 requests numpy pillow
       - name: Seslendirme (ai-saasavran seslendirme dalı)
         run: git clone --depth 1 -b seslendirme https://github.com/ramazannsavrann-jpg/ai-saasavran.git /tmp/ais
       - name: Çiz
