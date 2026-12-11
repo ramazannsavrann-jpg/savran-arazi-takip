@@ -13,6 +13,7 @@ concurrency:
 
 permissions:
   contents: write
+  actions: write
 
 jobs:
   kayit:
@@ -64,5 +65,10 @@ jobs:
           git add -f tanitim/cikti
           git commit -m "Tanıtım ekran kaydı çıktısı" || exit 0
           git push
+      - name: Videoyu yeni ekranlarla yeniden çiz
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run tanitim-render.yml --ref tanitim-video
       - if: always()
         run: npx supabase stop --no-backup
