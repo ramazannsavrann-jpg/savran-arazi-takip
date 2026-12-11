@@ -1,0 +1,65 @@
+name: Tanıtım videosu ekran kaydı
+
+# Yalnız tanitim-video dalında çalışır. Geçici yerel Supabase'e KURGUSAL demo verisi yazar,
+# uygulamanın web sürümünü telefon boyutunda açar ve ekranları kaydeder. Canlı veritabanına dokunmaz.
+on:
+  push:
+    branches: [tanitim-video]
+    paths: ['tanitim/**', '.github/workflows/tanitim-kayit.yml']
+
+concurrency:
+  group: tanitim-kayit
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  kayit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      CI: '1'
+      EXPO_PUBLIC_SUPABASE_URL: http://127.0.0.1:54321
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Yerel Supabase (temiz)
+        run: npx supabase start -x studio,imgproxy,vector,logflare,edge-runtime,storage-api,postgres-meta,supavisor
+      - name: Yerel anahtarlar (yalnız bu geçici veritabanının; sır değil)
+        run: |
+          npx supabase status -o json > /tmp/st.json
+          echo "EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY=$(jq -r .PUBLISHABLE_KEY /tmp/st.json)" >> "$GITHUB_ENV"
+          echo "LOCAL_ADMIN_KEY=$(jq -r '.SECRET_KEY // .SERVICE_ROLE_KEY' /tmp/st.json)" >> "$GITHUB_ENV"
+      - name: Demo kullanıcıları ve kurgusal veri
+        run: |
+          for u in "emre@demo.local|Emre Aydın" "yonetici@demo.local|Demo Yönetici" "hasan@demo.local|Hasan Demir"; do
+            email="${u%%|*}"; name="${u#*|}"
+            curl -sf -X POST http://127.0.0.1:54321/auth/v1/admin/users \
+              -H "apikey: $LOCAL_ADMIN_KEY" -H "Authorization: Bearer $LOCAL_ADMIN_KEY" -H 'Content-Type: application/json' \
+              -d "{\"email\":\"$email\",\"password\":\"Demo12345\",\"email_confirm\":true,\"user_metadata\":{\"full_name\":\"$name\"}}" > /dev/null
+          done
+          docker exec -i supabase_db_savran-arazi-takip psql -U postgres -v ON_ERROR_STOP=1 < tanitim/veri.sql
+      - name: Tarayıcı (Chromium)
+        run: npx playwright install --with-deps chromium
+      - name: Uygulamanın web sürümü (8081)
+        run: |
+          (cd apps/mobile && nohup npx expo start --web --port 8081 > /tmp/expo.log 2>&1 &)
+          for i in $(seq 1 90); do curl -sf http://localhost:8081 > /dev/null && break; sleep 2; done
+          node -e "import('playwright').then(async ({ chromium }) => { const b = await chromium.launch(); const p = await b.newPage(); await p.goto('http://localhost:8081'); await p.getByText('Bayi girişi').first().waitFor({ timeout: 240000 }); await b.close(); })"
+      - name: Ekran kaydı
+        run: node tanitim/kayit.mjs
+      - name: Çıktıyı dala yaz
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f tanitim/cikti
+          git commit -m "Tanıtım ekran kaydı çıktısı" || exit 0
+          git push
+      - if: always()
+        run: npx supabase stop --no-backup
