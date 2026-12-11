@@ -1,0 +1,69 @@
+{
+ "sahneler": [
+  {
+   "ekran": "03-planlar-ana",
+   "baslik": "Sabah 7, sera turu başlıyor",
+   "bas": 0.0
+  },
+  {
+   "ekran": "04-ziyaret",
+   "baslik": "Hangi seraya kaç gündür gidilmedi?",
+   "bas": 5.45
+  },
+  {
+   "ekran": "05-harita",
+   "baslik": "Bütün seralar haritada",
+   "bas": 9.01
+  },
+  {
+   "ekran": "08-arazi",
+   "baslik": "İlk durak: Hasan Demir'in serası",
+   "bas": 11.23
+  },
+  {
+   "ekran": "11-katalog-secim",
+   "baslik": "Gübreler katalogdan seçilir",
+   "bas": 14.55
+  },
+  {
+   "ekran": "12-miktarlar",
+   "baslik": "Miktar dekar başına",
+   "bas": 21.07
+  },
+  {
+   "ekran": "13-plan-dolu",
+   "baslik": "2. sulama ve çiftçiye not",
+   "bas": 24.41
+  },
+  {
+   "ekran": "17-gonderildi",
+   "baslik": "Kaydet, çiftçiye gönder",
+   "bas": 27.69
+  },
+  {
+   "ekran": "24-ciftci-plan",
+   "baslik": "Plan çiftçinin telefonunda",
+   "bas": 29.77
+  },
+  {
+   "ekran": "18-whatsapp-sonrasi",
+   "baslik": "WhatsApp ile de paylaşılır",
+   "bas": 35.15
+  },
+  {
+   "ekran": "20-baglanti-kodu",
+   "baslik": "Yeni çiftçi: 4 haneli kod",
+   "bas": 37.77
+  },
+  {
+   "ekran": "19-planlar-son",
+   "baslik": "Öğlene kadar 4 plan hazır",
+   "bas": 40.79
+  }
+ ],
+ "sure": 50.16,
+ "kapak": {
+  "baslik": "Sera ziyaretinden gübreleme planına",
+  "ekran": "13-plan-dolu"
+ }
+}
