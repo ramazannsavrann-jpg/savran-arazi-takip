@@ -5,7 +5,7 @@ name: Tanıtım videosu ekran kaydı
 on:
   push:
     branches: [tanitim-video]
-    paths: ['tanitim/**', '.github/workflows/tanitim-kayit.yml']
+    paths: ['tanitim/veri.sql', 'tanitim/kayit.mjs', '.github/workflows/tanitim-kayit.yml']
 
 concurrency:
   group: tanitim-kayit
@@ -53,6 +53,9 @@ jobs:
           node -e "import('playwright').then(async ({ chromium }) => { const b = await chromium.launch(); const p = await b.newPage(); await p.goto('http://localhost:8081'); await p.getByText('Bayi girişi').first().waitFor({ timeout: 240000 }); await b.close(); })"
       - name: Ekran kaydı
         run: node tanitim/kayit.mjs
+      - name: Bildirim metni (çiftçiye giden push)
+        if: always()
+        run: docker exec supabase_db_savran-arazi-takip psql -U postgres -At -c "select title || ' | ' || body from public.notifications where kind = 'plan_sent' order by created_at desc limit 3" > tanitim/cikti/bildirim.txt || true
       - name: Çıktıyı dala yaz
         if: always()
         run: |

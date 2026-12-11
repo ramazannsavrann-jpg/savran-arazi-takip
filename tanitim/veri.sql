@@ -28,7 +28,9 @@ from public.farmers f join (values
  ('Fatma Kaya','Mavikent Sera',5.0,'Biber','Sivri','2026-09-28',36.3065,30.3523),
  ('Mustafa Çelik','Sarıcasu Sera',6.0,'Salatalık','Silor','2026-10-12',36.3961,30.2655),
  ('Zeynep Arslan','Köy Altı Sera',2.5,'Patlıcan','Kemer','2026-09-15',36.3577,30.3042),
- ('İbrahim Koç','Ova Sera',7.0,'Domates','Pembe','2026-09-10',36.3241,30.1612)
+ ('İbrahim Koç','Ova Sera',7.0,'Domates','Pembe','2026-09-10',36.3241,30.1612),
+ ('Zeynep Arslan','Hacıveliler Sera',3.5,'Domates','Salkım','2026-09-25',36.3420,30.3290),
+ ('Mustafa Çelik','Yamaç Sera',4.0,'Biber','Sivri','2026-10-01',36.4180,30.2550)
 ) v(farmer,name,area,crop,variety,planted,lat,lng) on v.farmer=f.full_name;
 select id as hasan from public.farmers where full_name='Hasan Demir' \gset
 select public.create_link_code(:'hasan')->>'code' as code \gset
@@ -62,7 +64,7 @@ from src, lateral (select to_jsonb(public.save_plan_draft(:'dealer', (select id 
 insert into public.plan_shares (dealer_id, plan_id, version_id, channel) select :'dealer', plan_id, version_id, 'app' from made;
 insert into public.visits (dealer_id, field_id, visited_at, note)
 select f.dealer_id, f.id, now() - (v.d || ' days')::interval, v.note from public.fields f join (values
- ('Köy Altı Sera','2','Yaprak kontrolü yapıldı.'),
- ('Sarıcasu Sera','3','Sulama düzeni konuşuldu.'),
+ ('Sarıcasu Sera','9','Sulama düzeni konuşuldu.'),
+ ('Hacıveliler Sera','12','Yaprak kontrolü yapıldı.'),
  ('Yukarı Sera','6','Bitkiler sağlıklı.')) v(name,d,note) on v.name=f.name;
 commit;
