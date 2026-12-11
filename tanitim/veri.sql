@@ -47,7 +47,7 @@ with pp as (select display_name, id from public.products),
 src(fname, note, stages) as (values
  ('Dere Kenarı Sera','Sabah erken saatte verin.', jsonb_build_array(
     jsonb_build_object('items', jsonb_build_array(
-      jsonb_build_object('product_id',(select id from pp where display_name like 'Kalsiyum nitrat%' limit 1),'dose',3,'unit','kg'),
+      jsonb_build_object('product_id',(select id from pp where display_name like '16-8-24%' limit 1),'dose',3,'unit','kg'),
       jsonb_build_object('product_id',(select id from pp where display_name like 'Humik%' limit 1),'dose',1,'unit','L'))))),
  ('Mavikent Sera','Çiçeklenme dönemi.', jsonb_build_array(
     jsonb_build_object('items', jsonb_build_array(
@@ -57,7 +57,7 @@ src(fname, note, stages) as (values
  ('Ova Sera','Meyve tutumu için.', jsonb_build_array(
     jsonb_build_object('items', jsonb_build_array(
       jsonb_build_object('product_id',(select id from pp where display_name like 'Potasyum nitrat%' limit 1),'dose',3,'unit','kg'),
-      jsonb_build_object('product_id',(select id from pp where display_name like 'Kalsiyum nitrat%' limit 1),'dose',2,'unit','kg')))))
+      jsonb_build_object('product_id',(select id from pp where display_name like '16-8-24%' limit 1),'dose',2,'unit','kg')))))
 )
 insert into made select (r->>'plan_id')::uuid, (r->>'version_id')::uuid
 from src, lateral (select to_jsonb(public.save_plan_draft(:'dealer', (select id from public.fields where name=src.fname), null, null, src.note, src.stages)) as r) x;

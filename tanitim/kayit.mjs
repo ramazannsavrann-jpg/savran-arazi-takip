@@ -114,15 +114,15 @@ await beat('Plan: 1. Sulama gübre seçimi', async () => {
   await v(d.getByRole('button', { name: 'Gübre ekle' })).first().click();
   await v(d.getByText(/1\. Sulama için gübre seçin/)).first().waitFor({ timeout: 10000 });
   await shot(d, 'katalog');
-  await typeSlow(v(d.getByLabel('Gübre ara')).first(), 'kalsiyum');
-  await v(d.getByRole('checkbox', { name: /Kalsiyum nitrat/ })).first().click();
+  await typeSlow(v(d.getByLabel('Gübre ara')).first(), '16-8-24');
+  await v(d.getByRole('checkbox', { name: /16-8-24/ })).first().click();
   await typeSlow(v(d.getByLabel('Gübre ara')).first(), '20-20-20');
   await v(d.getByRole('checkbox', { name: /20-20-20/ })).first().click();
   await shot(d, 'katalog-secim');
   await v(d.getByRole('button', { name: '2 gübreyi 1. Sulamaya ekle' })).click();
 });
 await beat('Plan: dekara miktarlar', async () => {
-  await typeSlow(v(d.getByLabel(/Kalsiyum nitrat.*: Dekara miktar/)).first(), '3');
+  await typeSlow(v(d.getByLabel(/16-8-24.*: Dekara miktar/)).first(), '3');
   await typeSlow(v(d.getByLabel('20-20-20: Dekara miktar')).first(), '2,5');
   await shot(d, 'miktarlar');
 });

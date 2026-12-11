@@ -1,5 +1,5 @@
 {
- "ad": "savran-sera-v2-tr",
+ "ad": "savran-sera-v3-tr",
  "sahneler": [
   {
    "ekran": "03-planlar-ana",
@@ -28,7 +28,7 @@
   {
    "ekran": "11-katalog-secim",
    "baslik": "Gübreler katalogdan seçilir",
-   "metin": "Emre gübreleme planını serada yazıyor. Katalogdan kalsiyum nitratla yirmi yirmi yirmiyi seçiyor."
+   "metin": "Emre gübreleme planını serada yazıyor. Katalogdan on altı sekiz yirmi dört ve yirmi yirmi yirmiyi seçiyor."
   },
   {
    "ekran": "12-miktarlar",
