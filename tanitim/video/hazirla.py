@@ -22,7 +22,7 @@ for i, s in enumerate(sahneler):
 
 sure = round(kel[-1]["e"] + 2.6, 2)
 json.dump(
-    {"sahneler": cikti, "sure": sure, "kapak": {"baslik": "Sera ziyaretinden gübreleme planına", "ekran": "13-plan-dolu"}},
+    {"sahneler": cikti, "sure": sure, "kapak": {"baslik": "Sera ziyaretinden gübreleme planına", "ekran": "24-ciftci-plan"}},
     open(out, "w", encoding="utf-8"),
     ensure_ascii=False,
     indent=1,

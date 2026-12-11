@@ -39,7 +39,7 @@ const Zemin: React.FC = () => {
 
 const Ust: React.FC = () => (
   <div style={{position: 'absolute', left: 80, top: 160, display: 'flex', alignItems: 'center', gap: 18, fontFamily: FONT}}>
-    <Img src={staticFile('logo.png')} style={{width: 84, height: 84}} />
+    <Img src={staticFile('logo.png')} style={{width: 84, height: 84, borderRadius: 20}} />
     <div>
       <div style={{fontWeight: 800, fontSize: 34, color: NAVY}}>Savran Arazi Takip</div>
       <div style={{fontWeight: 500, fontSize: 24, color: '#46597A'}}>Gübreleme Planlaması</div>
@@ -150,7 +150,7 @@ const Altyazi: React.FC<{kel: Kelime[]}> = ({kel}) => {
         {g.k.map((k, i) => {
           const aktif = t >= k.s - 0.03;
           return (
-            <span key={i} style={{color: aktif ? '#8CC4FF' : '#FFFFFF', opacity: aktif ? 1 : 0.75}}>
+            <span key={i} style={{color: aktif ? '#8CC4FF' : '#FFFFFF', opacity: aktif ? 1 : 0.75, whiteSpace: 'nowrap'}}>
               {k.w}
               {i < g.k.length - 1 ? ' ' : ''}
             </span>
@@ -167,7 +167,7 @@ const Kapanis: React.FC = () => {
   return (
     <AbsoluteFill style={{alignItems: 'center', justifyContent: 'center', fontFamily: FONT, opacity: a}}>
       <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', translate: `0px ${(1 - a) * 40 - 120}px`}}>
-        <Img src={staticFile('logo.png')} style={{width: 260, height: 260}} />
+        <Img src={staticFile('logo.png')} style={{width: 260, height: 260, borderRadius: 58, boxShadow: '0 24px 60px rgba(11,42,91,0.25)'}} />
         <div style={{fontWeight: 900, fontSize: 76, color: NAVY, marginTop: 20, letterSpacing: -1.5}}>Savran Arazi Takip</div>
         <div style={{fontWeight: 700, fontSize: 40, color: MAVI, marginTop: 14}}>Gübreleme Planlaması</div>
         <div style={{fontWeight: 500, fontSize: 32, color: '#46597A', marginTop: 26, textAlign: 'center', lineHeight: 1.35}}>
