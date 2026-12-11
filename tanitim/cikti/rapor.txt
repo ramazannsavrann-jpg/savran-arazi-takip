@@ -1,0 +1,42 @@
+EKRAN tanitim/cikti/01-rol-secimi.png
+EKRAN tanitim/cikti/02-giris.png
+EKRAN tanitim/cikti/03-planlar-ana.png
+TAMAM Giriş
+EKRAN tanitim/cikti/04-ziyaret.png
+TAMAM Ziyaret listesi
+EKRAN tanitim/cikti/05-harita.png
+TAMAM Harita
+EKRAN tanitim/cikti/06-ciftciler.png
+EKRAN tanitim/cikti/07-ciftci-hasan.png
+TAMAM Çiftçiler
+EKRAN tanitim/cikti/08-arazi.png
+TAMAM Arazi
+EKRAN tanitim/cikti/09-yeni-plan.png
+EKRAN tanitim/cikti/10-katalog.png
+EKRAN tanitim/cikti/11-katalog-secim.png
+TAMAM Plan: 1. Sulama gübre seçimi
+EKRAN tanitim/cikti/12-miktarlar.png
+TAMAM Plan: dekara miktarlar
+EKRAN tanitim/cikti/13-plan-dolu.png
+EKRAN tanitim/cikti/14-plan-dolu-tam.png
+TAMAM Plan: 2. Sulama
+EKRAN tanitim/cikti/15-taslak.png
+EKRAN tanitim/cikti/16-taslak-tam.png
+TAMAM Kaydet → taslak
+EKRAN tanitim/cikti/17-gonderildi.png
+TAMAM Çiftçiye gönder
+EKRAN tanitim/cikti/18-whatsapp-sonrasi.png
+TAMAM WhatsApp ile Paylaş
+EKRAN tanitim/cikti/19-planlar-son.png
+TAMAM Planlar listesi (gönderildikten sonra)
+EKRAN tanitim/cikti/20-baglanti-kodu.png
+TAMAM Bağlantı kodu (Fatma Kaya)
+EKRAN tanitim/cikti/21-ciftci-rol-secimi.png
+EKRAN tanitim/cikti/22-ciftci-giris.png
+EKRAN tanitim/cikti/23-ciftci-planlarim.png
+TAMAM Çiftçi girişi → Planlarım
+EKRAN tanitim/cikti/24-ciftci-plan.png
+EKRAN tanitim/cikti/25-ciftci-plan-tam.png
+TAMAM Çiftçi planı açar
+EKRAN tanitim/cikti/26-ciftci-arazilerim.png
+TAMAM Çiftçi arazileri
