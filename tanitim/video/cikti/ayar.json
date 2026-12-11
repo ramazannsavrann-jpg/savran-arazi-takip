@@ -18,7 +18,7 @@
   {
    "ekran": "08-arazi",
    "baslik": "İlk durak: Hasan Demir'in serası",
-   "bas": 11.23
+   "bas": 11.25
   },
   {
    "ekran": "11-katalog-secim",
@@ -33,7 +33,7 @@
   {
    "ekran": "13-plan-dolu",
    "baslik": "2. sulama ve çiftçiye not",
-   "bas": 24.41
+   "bas": 24.39
   },
   {
    "ekran": "17-gonderildi",
@@ -58,12 +58,12 @@
   {
    "ekran": "19-planlar-son",
    "baslik": "Öğlene kadar 4 plan hazır",
-   "bas": 40.79
+   "bas": 40.81
   }
  ],
  "sure": 50.16,
  "kapak": {
   "baslik": "Sera ziyaretinden gübreleme planına",
-  "ekran": "13-plan-dolu"
+  "ekran": "24-ciftci-plan"
  }
 }
