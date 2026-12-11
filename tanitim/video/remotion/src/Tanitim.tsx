@@ -1,11 +1,12 @@
 // Savran Arazi Takip tanıtımı: gerçek uygulama ekranları telefon çerçevesinde, kelime kelime altyazı, sesle eşlenmiş sahneler.
 import React from 'react';
-import {AbsoluteFill, Easing, Img, Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+import {AbsoluteFill, Easing, Img, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {Audio} from '@remotion/media';
 import {loadFont} from '@remotion/fonts';
 
 for (const [w, f] of [
   ['500', 'Inter-Medium.otf'],
+  ['600', 'Inter-SemiBold.otf'],
   ['700', 'Inter-Bold.otf'],
   ['800', 'Inter-ExtraBold.otf'],
   ['900', 'Inter-Black.otf'],
@@ -14,6 +15,11 @@ for (const [w, f] of [
 }
 
 const FONT = 'Inter, sans-serif';
+// Instagram hikâyesi güvenli alanı: üstte ~250, altta ~280 px arayüz payı
+const UST_Y = 250;
+const BASLIK_Y = 350;
+const TEL_H = 1100;
+const ALTYAZI_Y = 1470;
 const NAVY = '#0B2A5B';
 const MAVI = '#1E63D6';
 const yumusak = Easing.bezier(0.16, 1, 0.3, 1);
@@ -21,7 +27,8 @@ const ac = (frame: number, bas: number, sure = 12) =>
   interpolate(frame, [bas, bas + sure], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: yumusak});
 
 type Kelime = {w: string; s: number; e: number; c: number};
-type Sahne = {ekran: string; baslik: string; odak?: [number, number]; bas: number};
+type Bildirim = {baslik: string; metin: string};
+type Sahne = {ekran: string; baslik: string; odak?: [number, number]; bas: number; bildirim?: Bildirim};
 type Ayar = {sahneler: Sahne[]; sure: number; kapak: {baslik: string; ekran: string}};
 export type TanitimProps = {ayar?: Ayar; kel?: Kelime[]};
 
@@ -38,7 +45,7 @@ const Zemin: React.FC = () => {
 };
 
 const Ust: React.FC = () => (
-  <div style={{position: 'absolute', left: 80, top: 160, display: 'flex', alignItems: 'center', gap: 18, fontFamily: FONT}}>
+  <div style={{position: 'absolute', left: 80, top: UST_Y, display: 'flex', alignItems: 'center', gap: 18, fontFamily: FONT}}>
     <Img src={staticFile('logo.png')} style={{width: 84, height: 84, borderRadius: 20}} />
     <div>
       <div style={{fontWeight: 800, fontSize: 34, color: NAVY}}>Savran Arazi Takip</div>
@@ -48,8 +55,8 @@ const Ust: React.FC = () => (
 );
 
 // Telefon: ekran görüntüsü (1170x2532) çerçevede; odak [y oranı, büyütme] ile yavaşça yakınlaşır
-const Telefon: React.FC<{ekran: string; odak?: [number, number]; frame: number; sure: number; top: number}> = ({ekran, odak, frame, sure, top}) => {
-  const h = 1300;
+const Telefon: React.FC<{ekran: string; odak?: [number, number]; frame: number; sure: number; top: number; children?: React.ReactNode}> = ({ekran, odak, frame, sure, top, children}) => {
+  const h = TEL_H;
   const w = Math.round((h * 1170) / 2532);
   const [oy, buyuk] = odak ?? [0.4, 1.06];
   const z = interpolate(frame, [8, Math.max(30, sure - 10)], [1, buyuk], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.inOut(Easing.cubic)});
@@ -67,10 +74,45 @@ const Telefon: React.FC<{ekran: string; odak?: [number, number]; frame: number; 
         padding: 18,
       }}
     >
-      <div style={{width: w, height: h, borderRadius: 54, overflow: 'hidden', background: '#fff'}}>
-        <Img src={staticFile(`ekran/${ekran}.png`)} style={{width: w, height: h, transform: `scale(${z})`, transformOrigin: `50% ${oy * 100}%`}} />
+      <div style={{width: w, height: h, borderRadius: 54, overflow: 'hidden', background: '#fff', position: 'relative'}}>
+        {children ?? <Img src={staticFile(`ekran/${ekran}.png`)} style={{width: w, height: h, transform: `scale(${z})`, transformOrigin: `50% ${oy * 100}%`}} />}
       </div>
     </div>
+  );
+};
+
+// Çiftçinin telefonu: kilit ekranı ve üstten kayan push bildirimi (metin uygulamanın gerçek bildirim metni)
+const KilitEkrani: React.FC<{b: Bildirim; frame: number}> = ({b, frame}) => {
+  const {fps} = useVideoConfig();
+  const g = spring({frame: frame - 14, fps, config: {damping: 14, stiffness: 120}});
+  const titre = frame >= 14 && frame < 30 ? Math.sin(frame * 2.2) * 4 : 0;
+  return (
+    <AbsoluteFill style={{background: 'linear-gradient(170deg, #1F4D3A 0%, #2E7D5B 45%, #9CC9A8 100%)', fontFamily: FONT, alignItems: 'center', translate: `${titre}px 0px`}}>
+      <div style={{marginTop: 120, color: 'rgba(255,255,255,0.9)', fontWeight: 500, fontSize: 24}}>11 Aralık Cuma</div>
+      <div style={{color: '#fff', fontWeight: 700, fontSize: 112, letterSpacing: -2, lineHeight: 1.05}}>09:47</div>
+      <div
+        style={{
+          position: 'absolute',
+          top: 330,
+          left: 22,
+          right: 22,
+          borderRadius: 30,
+          padding: '20px 22px',
+          background: 'rgba(255,255,255,0.93)',
+          boxShadow: '0 18px 40px rgba(0,0,0,0.28)',
+          translate: `0px ${(1 - g) * -260}px`,
+          opacity: interpolate(g, [0, 0.4], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}),
+        }}
+      >
+        <div style={{display: 'flex', alignItems: 'center', gap: 12}}>
+          <Img src={staticFile('logo.png')} style={{width: 44, height: 44, borderRadius: 11}} />
+          <div style={{flex: 1, fontWeight: 600, fontSize: 21, color: '#5B6475', letterSpacing: 0.3}}>SAVRAN ARAZİ TAKİP</div>
+          <div style={{fontWeight: 500, fontSize: 20, color: '#7A8394'}}>şimdi</div>
+        </div>
+        <div style={{marginTop: 12, fontWeight: 800, fontSize: 28, color: '#101828'}}>{b.baslik}</div>
+        <div style={{marginTop: 4, fontWeight: 500, fontSize: 26, color: '#232B3A', lineHeight: 1.3}}>{b.metin}</div>
+      </div>
+    </AbsoluteFill>
   );
 };
 
@@ -85,7 +127,7 @@ const SahneGorunum: React.FC<{s: Sahne; sure: number; gecis: boolean}> = ({s, su
         style={{
           position: 'absolute',
           left: 80,
-          top: 272,
+          top: BASLIK_Y,
           width: 920,
           fontFamily: FONT,
           fontWeight: 800,
@@ -100,7 +142,9 @@ const SahneGorunum: React.FC<{s: Sahne; sure: number; gecis: boolean}> = ({s, su
         {s.baslik}
       </div>
       <div style={{translate: `0px ${(1 - giris) * 60}px`}}>
-        <Telefon ekran={s.ekran} odak={s.odak} frame={frame} sure={sure} top={s.baslik.length > 26 ? 440 : 380} />
+        <Telefon ekran={s.ekran} odak={s.odak} frame={frame} sure={sure} top={s.baslik.length > 26 ? 530 : 460}>
+          {s.bildirim ? <KilitEkrani b={s.bildirim} frame={frame} /> : undefined}
+        </Telefon>
       </div>
     </AbsoluteFill>
   );
@@ -132,7 +176,7 @@ const Altyazi: React.FC<{kel: Kelime[]}> = ({kel}) => {
   const g = gruplar[idx];
   const giris = interpolate(t, [g.s - 0.05, g.s + 0.12], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: yumusak});
   return (
-    <div style={{position: 'absolute', left: 80, width: 920, top: 1215, height: 170, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
+    <div style={{position: 'absolute', left: 80, width: 920, top: ALTYAZI_Y, height: 150, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
       <div
         style={{
           background: 'rgba(11,26,52,0.92)',
@@ -216,9 +260,9 @@ export const Kapak: React.FC<TanitimProps> = ({ayar}) => (
   <AbsoluteFill>
     <Zemin />
     <Ust />
-    <div style={{position: 'absolute', left: 80, top: 272, width: 920, fontFamily: FONT, fontWeight: 900, fontSize: 76, lineHeight: 1.08, letterSpacing: -1.6, color: NAVY}}>
+    <div style={{position: 'absolute', left: 80, top: BASLIK_Y, width: 920, fontFamily: FONT, fontWeight: 900, fontSize: 76, lineHeight: 1.08, letterSpacing: -1.6, color: NAVY}}>
       {ayar!.kapak.baslik}
     </div>
-    <Telefon ekran={ayar!.kapak.ekran} odak={[0.4, 1]} frame={0} sure={60} top={470} />
+    <Telefon ekran={ayar!.kapak.ekran} odak={[0.4, 1]} frame={0} sure={60} top={570} />
   </AbsoluteFill>
 );

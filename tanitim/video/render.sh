@@ -12,7 +12,7 @@ if grep -qs HATA "$A/video/ses-out/$ad-kontrol.txt"; then echo "HATA: ses kontro
 mkdir -p "$P/ekran" "$V/cikti"
 cp tanitim/cikti/*.png "$P/ekran/"
 cp apps/mobile/assets/icon.png "$P/logo.png"
-for w in Medium Bold ExtraBold Black; do cp "/usr/share/fonts/opentype/inter/Inter-$w.otf" "$P/"; done
+for w in Medium SemiBold Bold ExtraBold Black; do cp "/usr/share/fonts/opentype/inter/Inter-$w.otf" "$P/"; done
 
 # 1) Ses: sessizliği kırp + Türkçe tempo 1.24
 ffmpeg -y -v error -f s16le -ar 24000 -ac 1 -i "$pcm" -af "silenceremove=start_periods=1:start_threshold=-45dB,atempo=1.24,aresample=44100" "$P/voice.wav"

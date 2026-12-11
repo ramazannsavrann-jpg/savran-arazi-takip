@@ -1,29 +1,78 @@
 {
-  "ad": "savran-sera-tr",
-  "sahneler": [
-    {"ekran": "03-planlar-ana", "baslik": "Sabah 7, sera turu başlıyor",
-     "metin": "Sabah yedi. Ziraat mühendisi Emre, Kumluca'da sera turuna çıkıyor. Günün planları telefonunda hazır."},
-    {"ekran": "04-ziyaret", "baslik": "Hangi seraya kaç gündür gidilmedi?",
-     "metin": "Ziyaret listesi, hangi seraya kaç gündür gidilmediğini gösteriyor."},
-    {"ekran": "05-harita", "baslik": "Bütün seralar haritada",
-     "metin": "Haritada bütün seralar yerli yerinde."},
-    {"ekran": "08-arazi", "baslik": "İlk durak: Hasan Demir'in serası",
-     "metin": "İlk durak, Hasan Demir'in dört buçuk dekarlık domates serası."},
-    {"ekran": "11-katalog-secim", "baslik": "Gübreler katalogdan seçilir",
-     "metin": "Emre bitkilere bakıyor ve gübreleme planını orada yazıyor. Katalogdan kalsiyum nitratla yirmi yirmi yirmiyi seçiyor."},
-    {"ekran": "12-miktarlar", "baslik": "Miktar dekar başına",
-     "metin": "Miktarlar dekar başına: üç kilo ve iki buçuk kilo."},
-    {"ekran": "13-plan-dolu", "baslik": "2. sulama ve çiftçiye not",
-     "metin": "İkinci sulamaya potasyum nitrat ekliyor, çiftçiye kısa bir not bırakıyor."},
-    {"ekran": "17-gonderildi", "baslik": "Kaydet, çiftçiye gönder",
-     "metin": "Kaydet ve çiftçiye gönder."},
-    {"ekran": "24-ciftci-plan", "baslik": "Plan çiftçinin telefonunda",
-     "metin": "Plan anında Hasan'ın telefonunda. Hangi sulamada, hangi gübreden dekara ne kadar vereceği açıkça yazıyor."},
-    {"ekran": "18-whatsapp-sonrasi", "baslik": "WhatsApp ile de paylaşılır",
-     "metin": "İsterse aynı planı WhatsApp'tan da paylaşıyor."},
-    {"ekran": "20-baglanti-kodu", "baslik": "Yeni çiftçi: 4 haneli kod",
-     "metin": "Yeni bir çiftçiyi bağlamak için dört haneli kod ya da karekod yeterli."},
-    {"ekran": "19-planlar-son", "baslik": "Öğlene kadar 4 plan hazır",
-     "metin": "Öğlene kadar dört plan hazır. Kâğıt yok, karışıklık yok. Sera ziyaretiniz, dakikalar içinde gübreleme planına dönüşsün."}
-  ]
+ "ad": "savran-sera-v2-tr",
+ "sahneler": [
+  {
+   "ekran": "03-planlar-ana",
+   "baslik": "Sabah 9, sera turu başlıyor",
+   "metin": "Sabah dokuz. Ziraat mühendisi Emre, Kumluca'da sera turuna çıkıyor. Günün planları telefonunda hazır."
+  },
+  {
+   "ekran": "04-ziyaret",
+   "baslik": "Hangi seraya kaç gündür gidilmedi?",
+   "metin": "Ziyaret listesi, hangi seraya kaç gündür gidilmediğini gösteriyor."
+  },
+  {
+   "ekran": "05-harita",
+   "baslik": "Ziyaret durumu haritada",
+   "metin": "Haritada yeşil, son yedi günde gidilenler. Turuncu, yedi günü geçenler. Kırmızı, hiç gidilmeyenler.",
+   "odak": [
+    0.2,
+    1.1
+   ]
+  },
+  {
+   "ekran": "08-arazi",
+   "baslik": "İlk durak: Hasan Demir'in serası",
+   "metin": "İlk durak: Hasan Demir'in domates serası, dört buçuk dekar."
+  },
+  {
+   "ekran": "11-katalog-secim",
+   "baslik": "Gübreler katalogdan seçilir",
+   "metin": "Emre gübreleme planını serada yazıyor. Katalogdan kalsiyum nitratla yirmi yirmi yirmiyi seçiyor."
+  },
+  {
+   "ekran": "12-miktarlar",
+   "baslik": "Miktar dekar başına",
+   "metin": "Miktarlar dekar başına: üç kilo ve iki buçuk kilo."
+  },
+  {
+   "ekran": "13-plan-dolu",
+   "baslik": "2. sulama ve çiftçiye not",
+   "metin": "İkinci sulamaya potasyum nitrat ekliyor, çiftçiye kısa bir not bırakıyor."
+  },
+  {
+   "ekran": "17-gonderildi",
+   "baslik": "Kaydet, çiftçiye gönder",
+   "metin": "Kaydet ve çiftçiye gönder."
+  },
+  {
+   "ekran": "bildirim",
+   "baslik": "Çiftçiye anında bildirim",
+   "metin": "Hasan'ın telefonuna bildirim düşüyor: yeni gübreleme planlamanız hazır.",
+   "bildirim": {
+    "baslik": "Yeşilvadi Tarım",
+    "metin": "Yeni gübreleme planlamanız hazır. Yukarı Sera"
+   }
+  },
+  {
+   "ekran": "24-ciftci-plan",
+   "baslik": "Plan çiftçinin telefonunda",
+   "metin": "Planı açınca, hangi sulamada hangi gübreden dekara ne kadar vereceği açıkça yazıyor."
+  },
+  {
+   "ekran": "18-whatsapp-sonrasi",
+   "baslik": "WhatsApp ile de paylaşılır",
+   "metin": "İsterse aynı planı WhatsApp'tan da paylaşıyor."
+  },
+  {
+   "ekran": "20-baglanti-kodu",
+   "baslik": "Yeni çiftçi: 4 haneli kod",
+   "metin": "Yeni bir çiftçiyi bağlamak için dört haneli kod ya da karekod yeterli."
+  },
+  {
+   "ekran": "19-planlar-son",
+   "baslik": "Öğlene kadar 4 plan hazır",
+   "metin": "Öğlene kadar dört plan hazır. Kâğıt yok, karışıklık yok. Sera ziyaretiniz, dakikalar içinde gübreleme planına dönüşsün."
+  }
+ ]
 }

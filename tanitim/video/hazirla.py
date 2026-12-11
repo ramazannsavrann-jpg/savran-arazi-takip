@@ -17,7 +17,7 @@ c, cikti = 0, []
 for i, s in enumerate(sahneler):
     if c not in ilk:
         sys.exit(f"HATA: {i + 1}. sahnenin cümlesi ({c}) seste yok")
-    cikti.append({"ekran": s["ekran"], "baslik": s["baslik"], "bas": 0.0 if i == 0 else round(ilk[c] - 0.15, 3), **({"odak": s["odak"]} if "odak" in s else {})})
+    cikti.append({"ekran": s["ekran"], "baslik": s["baslik"], "bas": 0.0 if i == 0 else round(ilk[c] - 0.15, 3), **{k: s[k] for k in ("odak", "bildirim") if k in s}})
     c += sum(1 for w in s["metin"].split() if re.search(r"[.?!]$", w))
 
 sure = round(kel[-1]["e"] + 2.6, 2)
