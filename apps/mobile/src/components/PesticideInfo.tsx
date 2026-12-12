@@ -128,7 +128,7 @@ export function PesticideInfo() {
           >
             <Text style={s.moreText}>{busy ? tr.common.loading : t.loadMore}</Text>
           </Pressable>
-        ) : null
+        ) : undefined
       }
       renderItem={({ item }) => <PesticideCardView card={item} harvestSource={harvestSource} />}
       contentContainerStyle={{ padding: sizes.screenPadding, gap: 12, paddingBottom: 40 }}
