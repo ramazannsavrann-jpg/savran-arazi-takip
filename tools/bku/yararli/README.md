@@ -19,3 +19,12 @@
 ## Sıradaki
 1. Biber ruhsatlı ürünleri BKÜ verisinden çıkar, etkili maddeyi bu tabloyla eşle.
 2. Eksik maddeler (spirotetramat vb.) için Koppert One'da Orius/Swirskii/Persimilis/Aphidius seçerek bak.
+
+## 2026-12-12 22:59 durum (biber)
+- `eslestir_biber.py` → `biber_yararli.csv` + `biber_yararli_ozet.json`: 1.115 biber ürün-bitki kaydı, 460'ında en az bir yararlı için bilgi var (yalnız Agrobio ES).
+- Ek veri için `arastirma_yararli.csv` (sütunlar: etkili_madde, yararli, sinif, kalicilik_hafta, kaynak) eklenince script onu da okur. `yararli` değerleri: Orius_laevigatus, A_swirskii, Phytoseiulus_persimilis, Aphidius_colemani, Nesidiocoris_tenuis.
+- Bulunan açık kaynak: Hort Innovation 2020 "Cucurbits and fruiting vegetables – pesticide effects on beneficials"
+  (https://ausveg.com.au/app/uploads/2020/10/Cucurbits-and-fruiting-veg-guide-2.pdf). Laboratuvar ölüm oranı ölçeği 0–100%.
+  IOBC laboratuvar sınıfına çevrilir: <%30 → 1, %30–79 → 2, %80–99 → 3, ≥%99 → 4. Kalıcılık (gün) vermez.
+  Türler: Orius tantillus (Orius verisi olarak, notla), Aphidius colemani, Phytoseiulus persimilis, N. californicus, Encarsia. Swirskii ve Nesidiocoris YOK.
+  Harfler grafikte üçgen konumuyla verilir; pdftotext -bbox ile x konumu → yüzde: (x_merkez − x(0%)) / (x(100%) − x(0%)). Aynı türe iki değer varsa kötü olanı alınır.
