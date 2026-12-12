@@ -8,6 +8,7 @@ Her oturum sonunda en üste tarihli not ekle: yapılanlar, kalanlar, açık soru
 
 - **İstek (Ramazan):** pilot denemeler sera sebzelerinde. Bitki düğmeleri Domates, Biber, Salatalık, Patlıcan, Kabak ve Tümü (Tümü kalır, diğer bitkiler de orada). Beş sebzenin yanında WhatsApp simgeleri gibi küçük resim, Tümü simgesiz. Bombus kutusunda arı simgesi.
 - **Yapılanlar:** `private.pesticide_crop_group()` (Bakanlıktaki "HIYAR" = Salatalık), kısıt beş gruba genişletildi, yüklü kartlar yeniden gruplandı. Simgeler 🍅 🌶️ 🥒 🍆, Kabak için standart emoji olmadığından küçük yeşil kabak çizimi (mobil `CropIcon.tsx`, web `Pesticides.tsx`). Web'de bitki seçimi açılır listeden düğmelere geçti. Bombus satırı yalnız domates kartlarında (veri yalnız domates için).
+- **Canlı veritabanı:** migration `20261212193751_ilac_bilgisi_bitkiler` uygulandı (PR #42). Kart sayıları: domates 2.890 (2.572'sinde bombus), biber 1.224, salatalık 1.326, patlıcan 807, kabak 279, grupsuz 24.739; toplam 31.265, değişmedi.
 - **Not:** TASARIM.md'deki "emoji yok" kuralının bilinçli istisnası, yalnız bu ekranın bitki düğmeleri ve bombus kutusu; Ramazan istedi.
 
 ## 2026-12-12 — İlaç Bilgisi menüsü (mobil + web) — TAMAMLANDI
