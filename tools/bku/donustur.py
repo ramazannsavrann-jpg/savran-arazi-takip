@@ -28,6 +28,16 @@ def parse(v: str):
     return int(m.group(1)) if m else None
 
 
+def kind(v: str):
+    v = (v or "").strip()
+    n = parse(v)
+    if n is not None:
+        return ("n", n)
+    if re.sub(r"[\s\-–—.]", "", v) == "":
+        return ("b", None)
+    return ("t", re.sub(r"\s+", " ", v))
+
+
 names = {str(a[0]): a for a in d["list"]}
 rows, report = [], Counter()
 unparsed = Counter()
@@ -62,28 +72,36 @@ for pid, p in d["products"].items():
     if not by_crop:
         report["tavsiyesi_olmayan_urun"] += 1
     for bitki, vals in by_crop.items():
-        for _, h in vals:
-            if h and h != "-" and parse(h) is None:
+        # Her degerin turu: sayi (gun), bos ("-", "--", ""), metin ("4 ay", "45-50 gun"...)
+        groups = {}
+        for z, h in vals:
+            k = kind(h)
+            if k[0] == "t":
                 unparsed[h] += 1
-        nums = {parse(h) for _, h in vals if parse(h) is not None}
-        if len(nums) <= 1:
-            gun = nums.pop() if nums else None
-            hams = " | ".join(sorted({h for _, h in vals}))
-            if gun is None:
+            groups.setdefault(k, set()).add(z or "?")
+        nums = [k[1] for k in groups if k[0] == "n"]
+        if len(groups) == 1:
+            k = next(iter(groups))
+            if k[0] == "n":
+                add(pid, meta, bitki, k[1], str(k[1]), "", "")
+            elif k[0] == "b":
                 report["sure_yok_bakanlik_yazmamis"] += 1
-            add(pid, meta, bitki, gun, hams, "", "" if gun is not None else "Bakanlik kaydinda sure yok")
+                add(pid, meta, bitki, None, "", "", "Bakanlik kaydinda sure yok")
+            else:
+                report["sure_metin"] += 1
+                add(pid, meta, bitki, None, k[1], "", "Sure metin olarak yazilmis, kontrol edin")
         else:
-            # Zararliya gore farkli sure: her sure icin ayri satir, zararlilar yazilir
             report["zararliya_gore_farkli_sure"] += 1
-            if not v2:
-                report["zararli_bilgisi_eksik_eski_kayit"] += 1
-            by_gun = {}
-            for z, h in vals:
-                g = parse(h)
-                by_gun.setdefault(g, set()).add(z or "?")
-            for g, zs in sorted(by_gun.items(), key=lambda x: (x[0] is None, x[0] or 0)):
-                add(pid, meta, bitki, g, "", ", ".join(sorted(zs)),
-                    "Zararliya gore farkli sure (en uzun: %d gun)" % max(nums))
+            en_uzun = (" (en uzun: %d gun)" % max(nums)) if nums else ""
+            for k, zs in sorted(groups.items(), key=lambda x: (x[0][0] != "n", x[0][1] if x[0][0] == "n" else 0, str(x[0][1]))):
+                if k[0] == "n":
+                    g, ham, ek = k[1], str(k[1]), ""
+                elif k[0] == "b":
+                    g, ham, ek = None, "", "; bu zararlida Bakanlik sure yazmamis"
+                else:
+                    g, ham, ek = None, k[1], "; sure metin, kontrol edin"
+                    report["sure_metin"] += 1
+                add(pid, meta, bitki, g, ham, ", ".join(sorted(zs)), "Zararliya gore farkli sure" + en_uzun + ek)
 
 rows.sort(key=lambda r: (r["ticari_urun"], r["bitki"]))
 
@@ -104,6 +122,7 @@ for pid, p in d["products"].items():
             "zararli_hastalik": re.sub(r"\s+", " ", r[1]).strip(),
             "hasat_suresi_gun": parse(r[2]),
             "hasat_suresi_ham": r[2],
+            "not": {"n": "", "b": "Bakanlik kaydinda sure yok", "t": "Sure metin olarak yazilmis, kontrol edin"}[kind(r[2])[0]],
         })
 detay.sort(key=lambda r: (r["ticari_urun"], r["bitki"], r["zararli_hastalik"]))
 with open(out / "bku_urun_bitki_zararli.csv", "w", newline="", encoding="utf-8-sig") as f:
