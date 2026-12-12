@@ -33,7 +33,7 @@
 Kapsam (1.115 biber ürün-bitki kaydı, en az bir yararlı için bilgi):
 - Önce: 460 (yalnız Agrobio ES)
 - Repodaki veriyle (Agrobio + Hort 2020 + 2 makale): **816**, eksik 299
-- Koppert One dahil (repoya eklenmedi, aşağıya bak): **981**, eksik 134
+- Koppert One dahil (şu anki `biber_yararli.csv`): **981**, eksik 134
 
 ### `arastirma_yararli.csv` (repoda, 116 madde-yararlı satırı)
 - **Hort Innovation 2020** "Cucurbits and fruiting vegetables – a guide to pesticide effects on beneficials" (sayfa 4–7, ilaç adına göre liste; 8+ ticari isme göre tekrar, alınmadı).
@@ -48,11 +48,11 @@ Kapsam (1.115 biber ürün-bitki kaydı, en az bir yararlı için bilgi):
 - **Ziaei Madbouni vd. 2017**, PLoS ONE, doi:10.1371/journal.pone.0187439 — N. tenuis, laboratuvar, kuru kalıntı; metinde "harmless" yazan 9 madde → 1. Cypermethrin (sınıf metinde tutarsız) alınmadı.
 - Uyarı: Hort ve Ziaei laboratuvar ölçeği (<%30 = 1), Dader ve Koppert alan/yarı-alan ölçeği (<%25 = 1). İkisi aynı sütunda.
 
-### Koppert One (repoya eklenmedi)
+### Koppert One (`arastirma_yararli_koppert.csv`, 2026-12-12 Ramazan'ın kararıyla repoya eklendi)
 - Ramazan'ın hesabıyla Yan Etkiler ekranından okundu (Thripor-L, Swirski Mite, Spidex, Aphipar, Nesibug × 48 etkili madde). Ölçek 1 <%25, 2 %25–50, 3 %50–75, 4 >%75; "azim/persistence" hafta.
 - Bir madde için tüm yaşam evreleri ve uygulama şekilleri (sprey, damla) içinden en kötü sınıf; kalıcılıkta aralığın üst değeri ("<1" → 1, "4–12" → 12, ">4" → 4).
-- Koppert One'ın yasal notu içeriğin Koppert'in mülkü olduğunu söylüyor ve repo herkese açık; bu yüzden `arastirma_yararli_koppert.csv` `.gitignore`'da, proje klasöründe saklanıyor (`bku/yararli/`). Repoya konması Ramazan'ın kararı / Koppert izni.
-- Script dosya varsa onu da okur; repodaki `biber_yararli.csv` Koppert'siz üretildi.
+- Koppert One'ın yasal notu içeriğin Koppert'in mülkü olduğunu söylüyor; repo herkese açık. Ramazan repoya eklenmesine karar verdi (2026-12-12 23:36).
+- `biber_yararli.csv` artık Koppert dahil üretiliyor (981 / 1.115).
 
 ### Hâlâ hiç bilgisi olmayan maddeler (Koppert dahil, satır sayısı)
 metalaxyl-M 275, hymexazol 135, fosthiazate 60, metrafenone 55, ametoctradin 40, fluazinam 15, fluxapyroxad 10, penthiopyrad 5; biyolojik/doğal ürünler (Bacillus, Trichoderma, Burkholderia, Pythium, Paecilomyces, COS-OGA, çay ağacı yağı, neem yağı, mineral yağ, fosforöz asit, Reynoutria, terpenoid QRD 460, p-anisaldehit) ve gamma-cyhalothrin birer ürün.
