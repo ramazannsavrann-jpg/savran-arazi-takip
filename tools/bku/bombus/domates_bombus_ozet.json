@@ -1,19 +1,19 @@
 {
  "domates_urun": 2502,
  "eslesme": {
-  "dogrudan": 1869,
-  "bilgi_yok": 384,
-  "bilesenlerden": 123,
-  "dolayli_karisimdan": 116,
-  "sadece_talimat_gun_yok": 10
+  "dogrudan": 1887,
+  "bilgi_yok": 370,
+  "bilesenlerden": 126,
+  "dolayli_karisimdan": 117,
+  "sadece_talimat_gun_yok": 2
  },
  "kapsam_ici_urun": 2184,
  "kapsam_ici_eslesme": {
-  "dogrudan": 1869,
-  "bilesenlerden": 123,
-  "dolayli_karisimdan": 116,
-  "bilgi_yok": 66,
-  "sadece_talimat_gun_yok": 10
+  "dogrudan": 1887,
+  "bilesenlerden": 126,
+  "dolayli_karisimdan": 117,
+  "bilgi_yok": 52,
+  "sadece_talimat_gun_yok": 2
  },
  "kapsam_disi_tur": {
   "Herbisit": 207,
@@ -25,15 +25,10 @@
   "phosphorousacid": 28,
   "pseudomonasfluorescens": 1,
   "penthiopyrad": 1,
-  "cyantraniliprole": 2,
-  "acibenzolarsmethyl": 1,
   "sulfoxaflor": 1,
   "ziram": 2,
   "isopyrazam": 1,
   "valiphenal": 1,
-  "orangeoil": 2,
-  "pyrethrin": 4,
-  "bacillussubtilis": 1,
   "cosoga": 1,
   "mineralyag": 1,
   "burkholderiarinojensis": 1,
@@ -43,13 +38,10 @@
   "trichodermaasperellum": 1,
   "terpenoidblendqrd460": 1,
   "mefentrifluconazole": 1,
-  "bacillusamyloliquefaciens": 2,
-  "flupyradifurone": 1,
   "gliocladiumvirens": 1,
   "kalsiyumpolisulfur": 1,
   "proquinazid": 1,
   "laminarin": 1,
-  "gammacyhalothrin": 1,
-  "benalaxylm": 1
+  "gammacyhalothrin": 1
  }
 }

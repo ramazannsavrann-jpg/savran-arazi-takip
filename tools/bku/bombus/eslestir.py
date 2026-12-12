@@ -53,6 +53,7 @@ SYN = {
     "fosetyl": "fosetylal",
     "myclobutanyl": "myclobutanil",
     "formetanatehydrochloride": "formetanate",
+    "pyrethrins": "pyrethrin",
     "malation": "malathion",
     "polyoxinb": "polyoxin",
     "copperhydroxide": "bakirhidroksit",
@@ -92,7 +93,7 @@ def comps(am: str):
     return tuple(sorted({key(p) for p in re.split(r"\s*\+\s*", am) if key(p)}))
 
 
-# Kaynakları oku. Öncelik: Agrobio Türkiye broşürü > Agrobio İspanya veri tabanı (agrobio.es) > Agropol > Araştırma.
+# Kaynakları oku. Öncelik: Agrobio Türkiye broşürü > Agrobio İspanya veri tabanı (agrobio.es) > Agropol > Araştırma (Koppert One).
 ORDER = ["Agrobio", "Agrobio_ES", "Agropol", "Arastirma"]
 single = {k: defaultdict(list) for k in ORDER}   # madde -> [(kaynak, gun, kategori, not)]
 combo = {k: defaultdict(list) for k in ORDER}    # (madde, ...) -> [...]
@@ -119,7 +120,7 @@ def load(src, fname, daycol, katcol=None, notcol=None, katmap=None, gunsuz=False
 load("Agrobio", "agrobio.csv", "kovan_bekleme_gun", "kategori", "ticari_isim")
 load("Agrobio_ES", "agrobio_es.csv", "bombus_bekleme_gun", "isaret", "not", katmap=KAT_ES, gunsuz=True)
 load("Agropol", "agropol.csv", "ari_bekleme_gun")
-load("Arastirma", "arastirma.csv", "bombus_bekleme_gun", "kategori", "kaynak")
+load("Arastirma", "arastirma.csv", "bombus_bekleme_gun", "kategori", "kaynak", gunsuz=True)
 
 # Bombusla ilgisi olmayan / püskürtülmeyen gruplar (bilgi yok ama ayrı raporlanır)
 def tur(am: str) -> str:
@@ -213,7 +214,7 @@ def main():
         if vals and gun is None:
             sev = "sadece_talimat_gun_yok"
         kats = {v[2] for v in vals if v[2]}
-        kat = "x" if "x" in kats else ("→" if "→" in kats else ("o" if "o" in kats else ("uyumlu" if "uyumlu" in kats else "")))
+        kat = "x" if "x" in kats else ("→" if "→" in kats else ("o" if "o" in kats else ("orta_zararli" if "orta_zararli" in kats else ("uyumlu" if "uyumlu" in kats else ""))))
         yd = yasak_durum(c)
         if any(d == "yasakli" for d, _ in yd):
             continue  # ülkede kullanımı sona ermiş madde içeren ürün listeden çıkarılır
