@@ -4,9 +4,9 @@ Fazlar sırayla yapılır. Her faz: plan → onay → branch → kod + test → 
 
 ## Toplu düzeltme listesi 4 (Ramazan, 2026-12-09 — not; Ramazan "başla" demeden yapılmaz)
 - [x] **Ziyaret süzgeci gizli menü gibi** (2026-12-13: 4 durum, haritayla aynı) (Ramazan): "Tümü · Hiç gidilmeyen · 7+ gün gidilmedi" tek satıra sığmıyor, "7+ gün gidilmedi" alt satıra düşüyor; gün seçenekleri (3 · 7 · 15 · 30 · Başka) yalnız "7+ gün"e basınca çıkıyor, seçimden sonra gizleniyor → ne olduğu anlaşılmıyor. Süzgeç tek satıra sığmalı (kısa adlar ya da yatay kaydırma) ve gün seçimi görünür, anlaşılır olmalı (ör. "Gidilmeyen: 7 gün ▾" gibi tek düğme ya da her zaman görünen gün seçimi)
-- [ ] **Bölmeli seçim satıra sığmayınca** ikinci satıra kayıyor (Ziyaret, Çiftçiler, katalog): tüm ekranlarda kontrol
-- [ ] **Gübre kataloğu / gübre seçimi kategori düğmeleri** eski görünümde kaldı (kalın çerçeveli yuvarlak düğmeler) → yeni bölmeli görünüm
-- [ ] Sitede plan sayfasına "Çiftçiye gönder" / "WhatsApp ile paylaş" — **Ramazan 2026-12-13: konsun** (sırada)
+- [x] **Bölmeli seçim satıra sığmayınca** (2026-12-13: Ziyaret 2×2, katalog 2 sütun; Çiftçiler 360 px'te sığıyor) ikinci satıra kayıyor (Ziyaret, Çiftçiler, katalog): tüm ekranlarda kontrol
+- [x] **Gübre kataloğu / gübre seçimi kategori düğmeleri** (2026-12-13) eski görünümde kaldı (kalın çerçeveli yuvarlak düğmeler) → yeni bölmeli görünüm
+- [x] Sitede plan sayfasına "Çiftçiye gönder" / "WhatsApp ile paylaş" — Ramazan 2026-12-13 (yapıldı)
 
 ## Toplu düzeltme listesi 3 (Ramazan, 2026-12-09 — öneriler, seçim bekliyor)
 Ayrıntı ve kaynaklar: `docs/tasarim/modern-kullanim-onerileri.md`. Ramazan seçer, "başla" deyince toplu yapılır.

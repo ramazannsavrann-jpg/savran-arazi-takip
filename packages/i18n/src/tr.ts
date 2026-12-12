@@ -769,7 +769,8 @@ export const tr = {
         'Hesap oluşturup bayi bilgilerinizi girin. Başvurunuz onaylandığında kullanmaya başlayabilirsiniz.',
       apply: 'Bayi başvurusu yap',
     },
-    readOnly: 'Bu sayfada yalnız görüntüleme yapılır. Kayıt ve gübreleme planı yazma mobil uygulamada.',
+    readOnly:
+      'Planları buradan gönderebilir ve WhatsApp ile paylaşabilirsiniz. Kayıt ve gübreleme planı yazma mobil uygulamada.',
     suspended: 'Bayiniz askıya alındı: kayıtları görebilirsiniz, yeni kayıt yapılamaz.',
     tabs: {
       plans: 'Planlar',
