@@ -1,0 +1,41 @@
+{
+ "urun_bitki": 1115,
+ "genel_orius_swirskii": {
+  "Sıkılmaz": 360,
+  "Dikkatli": 293,
+  "Sıkılabilir": 307,
+  "Bilgi yok": 155
+ },
+ "ture_gore": {
+  "orius": {
+   "Sıkılmaz": 293,
+   "Dikkatli": 237,
+   "Sıkılabilir": 384,
+   "Bilgi yok": 201
+  },
+  "swirskii": {
+   "Sıkılmaz": 328,
+   "Sıkılabilir": 464,
+   "Dikkatli": 133,
+   "Bilgi yok": 190
+  },
+  "aphidius": {
+   "Sıkılmaz": 297,
+   "Bilgi yok": 256,
+   "Sıkılabilir": 426,
+   "Dikkatli": 136
+  },
+  "persimilis": {
+   "Sıkılmaz": 351,
+   "Sıkılabilir": 504,
+   "Bilgi yok": 161,
+   "Dikkatli": 99
+  },
+  "nesidiocoris": {
+   "Sıkılmaz": 167,
+   "Bilgi yok": 350,
+   "Dikkatli": 223,
+   "Sıkılabilir": 375
+  }
+ }
+}

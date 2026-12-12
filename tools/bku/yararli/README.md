@@ -57,3 +57,11 @@ Kapsam (1.115 biber ürün-bitki kaydı, en az bir yararlı için bilgi):
 ### Hâlâ hiç bilgisi olmayan maddeler (Koppert dahil, satır sayısı)
 metalaxyl-M 275, hymexazol 135, fosthiazate 60, metrafenone 55, ametoctradin 40, fluazinam 15, fluxapyroxad 10, penthiopyrad 5; biyolojik/doğal ürünler (Bacillus, Trichoderma, Burkholderia, Pythium, Paecilomyces, COS-OGA, çay ağacı yağı, neem yağı, mineral yağ, fosforöz asit, Reynoutria, terpenoid QRD 460, p-anisaldehit) ve gamma-cyhalothrin birer ürün.
 Koppert'siz eksikler ayrıca: fludioxonil, fluopyram, boscalid, methoxyfenozide, pyraclostrobin, spiromesifen, imazalil, fenhexamid, pyridalyl, flutriafol, iminoctadine, portakal yağı, pyrethrin, isopyrazam, acequinocyl, cyprodinil, flupyradifurone.
+
+## 2026-12-13 00:10 Kontrol + sezon ayrımı
+- Duet'in Hort 2020 ölçümleri bağımsız yöntemle (pdftotext -bbox) kontrol edildi: 49 ölçümün hepsi ±1 puan içinde, sınıflar aynı (Indoxacarb–Orius %79,5 sınırda, 2 kaldı).
+- `sezon_biber.py` → `biber_sezon.csv`: yararlı salındıktan sonra sezon içinde ilaç durumu (her tür ayrı + genel).
+  Sınıf 1 = Sıkılabilir, 2 = Dikkatli (az zararlı), 3–4 = Sıkılmaz, bilgi yok = Bilgi yok.
+  `genel_biber_serasi` = Orius ve Swirskii'den kötü olanı (ikisinden biri biliniyorsa "Tek türün bilgisi var" notu).
+  `*_bekleme_gun` = sıkılmaz ilaç kullanıldıysa yararlıyı salmadan önce beklenecek gün (kaynakta kalıcılık varsa).
+- Not: Koppert'te bir madde için bütün evrelerin en kötüsü alındığı için bazı maddeler (ör. Methoxyfenozide–Orius 4) beklenenden sert çıkabilir.
