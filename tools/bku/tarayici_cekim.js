@@ -41,6 +41,16 @@ window.bkuFetchOne = async function (id, name) {
   localStorage.setItem('bku_p_' + id, JSON.stringify({ v: 2, n: tot, r: Object.values(u) }));
 };
 
+// Büyük veri için IndexedDB arşivi (localStorage ~5M karakter sınırı). bkuArsivle() bitmiş kayıtları taşır.
+window.bkuDB = () => new Promise((res, rej) => { const r = indexedDB.open('bku', 1); r.onupgradeneeded = () => r.result.createObjectStore('p'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
+window.bkuArsivle = async function () {
+  const db = await bkuDB(); const keys = Object.keys(localStorage).filter(k => k.startsWith('bku_p_'));
+  await new Promise((res, rej) => { const tx = db.transaction('p', 'readwrite'); const st = tx.objectStore('p'); keys.forEach(k => st.put(localStorage.getItem(k), k)); tx.oncomplete = res; tx.onerror = () => rej(tx.error); });
+  keys.forEach(k => localStorage.removeItem(k)); return keys.length;
+};
+window.bkuArsivKeys = async function () { const db = await bkuDB(); return new Promise(res => { const q = db.transaction('p', 'readonly').objectStore('p').getAllKeys(); q.onsuccess = () => res(new Set(q.result)); }); };
+window.bkuGet = async function (key) { const v = localStorage.getItem(key); if (v) return v; const db = await bkuDB(); return new Promise(res => { const g = db.transaction('p', 'readonly').objectStore('p').get(key); g.onsuccess = () => res(g.result || null); }); };
+
 window.bkuRun = async function () {
   if (window.__S && window.__S.running) return 'zaten calisiyor';
   const S = window.__S = { running: true, phase: 'liste', ok: 0, fail: 0, consec: 0, stopped: null, last: null, times: [], started: new Date().toISOString() };
@@ -70,7 +80,7 @@ window.bkuRun = async function () {
     // 2) Zararlısız (eski biçim) kayıtları yeniden çek
     const done = +(localStorage.getItem('bku_idx') || 0);
     const redo = [];
-    for (let i = 0; i < done; i++) { const p = JSON.parse(localStorage.getItem('bku_p_' + list[i][0]) || 'null'); if (!p || p.v !== 2) redo.push(list[i]); }
+    for (let i = 0; i < done; i++) { const p = JSON.parse((await bkuGet('bku_p_' + list[i][0])) || 'null'); if (!p || p.v !== 2) redo.push(list[i]); }
     S.phase = 'duzeltme'; S.redoTotal = redo.length; S.redoDone = 0;
     for (const [id, name] of redo) { if (S.pause) { S.stopped = 'durduruldu'; break; } await proc(id, name); S.redoDone++; if (S.consec >= 10) { S.stopped = '10 ardisik hata'; break; } }
     // 3) Kalan ürünler
@@ -79,6 +89,7 @@ window.bkuRun = async function () {
       for (let i = S.idx; i < list.length; i++) {
         if (S.pause) { S.stopped = 'durduruldu'; break; }
         await proc(list[i][0], list[i][1]); S.idx = i + 1; localStorage.setItem('bku_idx', String(i + 1));
+        if (i % 500 === 499) await bkuArsivle();
         if (S.consec >= 10) { S.stopped = '10 ardisik hata'; break; }
       }
       if (!S.stopped) S.phase = 'bitti';
