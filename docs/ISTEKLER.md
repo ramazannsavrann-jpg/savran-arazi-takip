@@ -16,8 +16,8 @@ Aklına geldikçe buraya eklenir. Kod değişikliği onaysız yapılmaz.
 5. **Yararlı böcek bilgisi sadece Biber'de:** İlaç Bilgisi ekranında yararlı böcek bölümü/filtreleri yalnız "Biber" seçiliyken görünür (Kumluca'da yararlı sadece bibere salınıyor). Veri: `tools/bku/yararli/biber_sezon.csv`. Diğer sebzelerin araştırma verisi `sebze_yararli.csv`'de duruyor, şimdilik gösterilmez.
 6. **Bitki adı:** İlaç Bilgisi bitki seçiminde "Salatalık" yerine **"Hıyar"** yazsın (Bakanlık verisinde de HIYAR). Arama/filtre ve diğer ekranlarda da aynı ad.
 7. **Harita renkleri sade hali (2026-12-13, 2–4. maddelerin yerine geçer):** 4 durum, 4 renk:
-   - 🟢 Yakın zamanda ziyaret edildi (ziyaret sınırı dolmadı)
-   - 🔵 Ziyaret sınırını aştı (son ziyaretten X gün; varsayılan 7, bayi ayarlar)
+   - 🔵 Yakın zamanda ziyaret edildi (ziyaret sınırı dolmadı)
+   - 🟣 Ziyaret sınırını aştı (son ziyaretten X gün; varsayılan 7, bayi ayarlar)
    - 🔴 Uzun süredir gidilmedi (son ziyaretten Y gün; varsayılan 15, bayi ayarlar)
    - ⚫ Hiç gidilmedi (ziyaret kaydı yok)
-   Ayarlar ekranında sadece 2 gün kutusu; renk değişimi renkli noktaya dokununca açılır (her zaman görünen renk paleti yok). Sarı/turuncu kullanılmaz.
+   Ayarlar ekranında sadece 2 gün kutusu; renk değişimi renkli noktaya dokununca açılır (her zaman görünen renk paleti yok). Sarı, turuncu ve yeşil kullanılmaz (Ramazan: sarı-yeşil yan yana gelmesin, yeşil olmasın; harita zemini de yeşil).
