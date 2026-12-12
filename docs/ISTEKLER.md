@@ -21,3 +21,7 @@ Aklına geldikçe buraya eklenir. Kod değişikliği onaysız yapılmaz.
    - 🔴 Uzun süredir gidilmedi: B+1 gün ve üstü (otomatik)
    - ⚫ Hiç gidilmedi (ziyaret kaydı yok; gün kutusu yok)
    Renk her gün kendiliğinden değişir. Sarının başlangıcı her zaman A+1 (A=15 → 16. gün, A=12 → 13. gün); kırmızının başlangıcı B+1. A değişince ekrandaki aralık yazıları anında güncellenir. Ayarlar ekranında 2 gün kutusu (B > A kontrolü); renk değişimi renkli noktaya dokununca açılır. Yeşil, turuncu, mor kullanılmaz.
+8. **Kayıtsız (hızlı) plan – ÖNERİ, Ramazan'ın kararı bekleniyor (kapsam değişikliği):**
+   Şu an plan için çiftçi + arazi kaydı gerekiyor; WhatsApp paylaşımı zaten var (çiftçinin uygulaması gerekmez).
+   Öneri: "Hızlı plan" düğmesi → çiftçi/arazi kaydı yok; sadece ekili ürün (+ isteğe bağlı isim, dekar) ve gübreler → "WhatsApp ile Paylaş".
+   Planlar ayrı "Hızlı planlar" listesinde durur; istenirse sonra "Çiftçiye bağla" ile bir çiftçi/araziye taşınır. Haritada ve ziyaret takibinde görünmez.
