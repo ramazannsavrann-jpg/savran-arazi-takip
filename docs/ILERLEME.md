@@ -310,3 +310,4 @@ Limit dolarsa 07:02'de hatırlatma kurulu (trig_018gAxtoyPcnSvx8YFjf3pv7). Hafta
   Agrobio ES yan etki tablosu 10 yararlı × 106 madde → `tools/bku/yararli/agrobio_es_yararli.csv`. Ayrıntı: `tools/bku/yararli/README.md`.
 - Kalan: BME tam listesi (ürün/tavsiye) dosyaya alınmadı; IOBC A–D kalıcılık sınıfı doğrulanmadı; Movento Koppert One'da kontrol edilmedi.
 - Sıradaki: Biber fazı (Ramazan onayı ile): biber ruhsatlı ürünler × yararlı etkisi + bekleme süresi.
+- (2026-12-12 23:50) Biber × yararlı böcek: 1.115 ürün-bitki kaydından bilgili olan 460 → 816 (repodaki veri: Agrobio ES + Hort 2020 rehberi + Dáder 2019 + Ziaei 2017) → 981 (Koppert One dahil; Koppert verisi public repoya konmadı, proje klasöründe). Hort rehberi ağ izni yüzünden indirilemedi, sayfa görüntülerinden piksel ölçümüyle okundu. Ayrıntı ve eksik madde listesi: `tools/bku/yararli/README.md`. Arayüze bir şey eklenmedi.

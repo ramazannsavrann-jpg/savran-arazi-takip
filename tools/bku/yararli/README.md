@@ -28,3 +28,32 @@
   IOBC laboratuvar sınıfına çevrilir: <%30 → 1, %30–79 → 2, %80–99 → 3, ≥%99 → 4. Kalıcılık (gün) vermez.
   Türler: Orius tantillus (Orius verisi olarak, notla), Aphidius colemani, Phytoseiulus persimilis, N. californicus, Encarsia. Swirskii ve Nesidiocoris YOK.
   Harfler grafikte üçgen konumuyla verilir; pdftotext -bbox ile x konumu → yüzde: (x_merkez − x(0%)) / (x(100%) − x(0%)). Aynı türe iki değer varsa kötü olanı alınır.
+
+## 2026-12-12 23:50 durum (biber, ek kaynaklar)
+Kapsam (1.115 biber ürün-bitki kaydı, en az bir yararlı için bilgi):
+- Önce: 460 (yalnız Agrobio ES)
+- Repodaki veriyle (Agrobio + Hort 2020 + 2 makale): **816**, eksik 299
+- Koppert One dahil (repoya eklenmedi, aşağıya bak): **981**, eksik 134
+
+### `arastirma_yararli.csv` (repoda, 116 madde-yararlı satırı)
+- **Hort Innovation 2020** "Cucurbits and fruiting vegetables – a guide to pesticide effects on beneficials" (sayfa 4–7, ilaç adına göre liste; 8+ ticari isme göre tekrar, alınmadı).
+  - Rehberin adresi bu çalışma ortamından indirilemedi (ağ izni yok). pdftotext yerine: sayfa, tarayıcıda 90° döndürülüp tam sayfa görüntülendi, PNG ekran görüntüsünde çubuk ve üçgenler piksel olarak ölçüldü (`hort2020_olcum/olc.py`, kutu oklar `box.py`). Harfler her satırda görüntüden okundu ve otomatik bulunan uç noktalarıyla sayıca eşleşmesi kontrol edildi (`build.py`, `assert`).
+  - Ölçek: başlıktaki "0%" etiketinin başı = %0, "100%" etiketinin sonu = %100 (çubuk kenarıyla 0,5 puan içinde aynı; "30%" etiketi bu ölçekte %29,96). Başlığı olmayan sayfada önceki başlık kullanıldı (s.5 ve s.6 insektisit → s.4; s.7 → s.6 fungisit).
+  - Sınıf: <%30 → 1, %30–79 → 2, %80–98 → 3, ≥%99 → 4. Aynı türe iki değer → kötü olan.
+  - Ham ölçümler: `hort2020_konumlar.csv` (yuzde = etiket ölçeği, cubuk_kenari_yuzde = çubuk kenarı ölçeği).
+  - Sınırda (iki ölçek farklı sınıf veriyor): Imidacloprid Aphidius %80,0 / %79,5; Metalaxyl Persimilis %80,0 / %79,3 → etiket ölçeğiyle 3 alındı.
+  - Not: Sağ kenardaki üçgen çizim gereği %98'i geçemiyor (Abamectin Aphidius %97,9 → 3). 4 yalnız kutu oklarında (Bifenthrin, Chlorpyrifos "All").
+  - "Metalaxyl /Ridomil Gold" kaynakta "Metalaxyl" yazdığı için Metalaxyl olarak girildi (Metalaxyl-M'e uygulanmadı).
+- **Dáder vd. 2019**, Insect Science, doi:10.1111/1744-7917.12723 — ticari biber (A. swirskii) ve domates (N. tenuis) seraları, IOBC alan sınıfı (1 <%25, 2 %25–50, 3 %51–75, 4 >%75). Tablo 5.
+- **Ziaei Madbouni vd. 2017**, PLoS ONE, doi:10.1371/journal.pone.0187439 — N. tenuis, laboratuvar, kuru kalıntı; metinde "harmless" yazan 9 madde → 1. Cypermethrin (sınıf metinde tutarsız) alınmadı.
+- Uyarı: Hort ve Ziaei laboratuvar ölçeği (<%30 = 1), Dader ve Koppert alan/yarı-alan ölçeği (<%25 = 1). İkisi aynı sütunda.
+
+### Koppert One (repoya eklenmedi)
+- Ramazan'ın hesabıyla Yan Etkiler ekranından okundu (Thripor-L, Swirski Mite, Spidex, Aphipar, Nesibug × 48 etkili madde). Ölçek 1 <%25, 2 %25–50, 3 %50–75, 4 >%75; "azim/persistence" hafta.
+- Bir madde için tüm yaşam evreleri ve uygulama şekilleri (sprey, damla) içinden en kötü sınıf; kalıcılıkta aralığın üst değeri ("<1" → 1, "4–12" → 12, ">4" → 4).
+- Koppert One'ın yasal notu içeriğin Koppert'in mülkü olduğunu söylüyor ve repo herkese açık; bu yüzden `arastirma_yararli_koppert.csv` `.gitignore`'da, proje klasöründe saklanıyor (`bku/yararli/`). Repoya konması Ramazan'ın kararı / Koppert izni.
+- Script dosya varsa onu da okur; repodaki `biber_yararli.csv` Koppert'siz üretildi.
+
+### Hâlâ hiç bilgisi olmayan maddeler (Koppert dahil, satır sayısı)
+metalaxyl-M 275, hymexazol 135, fosthiazate 60, metrafenone 55, ametoctradin 40, fluazinam 15, fluxapyroxad 10, penthiopyrad 5; biyolojik/doğal ürünler (Bacillus, Trichoderma, Burkholderia, Pythium, Paecilomyces, COS-OGA, çay ağacı yağı, neem yağı, mineral yağ, fosforöz asit, Reynoutria, terpenoid QRD 460, p-anisaldehit) ve gamma-cyhalothrin birer ürün.
+Koppert'siz eksikler ayrıca: fludioxonil, fluopyram, boscalid, methoxyfenozide, pyraclostrobin, spiromesifen, imazalil, fenhexamid, pyridalyl, flutriafol, iminoctadine, portakal yağı, pyrethrin, isopyrazam, acequinocyl, cyprodinil, flupyradifurone.

@@ -1,5 +1,5 @@
 """Biber ruhsatlı ürünler x yararlı böcek etkisi.
-Kaynak: agrobio_es_yararli.csv (IOBC 1-4 + kalıcılık hafta), arastirma_yararli.csv (Koppert One vb., elle).
+Kaynak: agrobio_es_yararli.csv (IOBC 1-4 + kalıcılık hafta), arastirma_yararli.csv (Hort 2020 rehberi, makaleler; Agrobio boşsa kullanılır).
 Kullanım: python3 yararli/eslestir_biber.py"""
 import csv, json, sys
 from collections import Counter, defaultdict
@@ -22,13 +22,26 @@ for r in csv.DictReader(open(HERE / "agrobio_es_yararli.csv", encoding="utf-8"))
         k = r[f"{y}_kategori"]
         if k and y not in hedef:
             hedef[y] = (int(k), r[f"{y}_kalicilik_hafta"], "A")
-ek = HERE / "arastirma_yararli.csv"
-if ek.exists():
-    for r in csv.DictReader(open(ek, encoding="utf-8")):
-        c = comps(r["etkili_madde"])
-        y = r["yararli"]
-        if r["sinif"] and y not in tek[c[0]]:
-            tek[c[0]][y] = (int(r["sinif"]), r["kalicilik_hafta"], "K")
+# Ek kaynaklar: arastirma_yararli.csv (repoda) + arastirma_yararli_koppert.csv (varsa; repoya eklenmez).
+# Aynı madde+yararlı için birden çok değer varsa kötü (yüksek) sınıf alınır. Agrobio değeri varsa o kalır.
+ek = {}
+for fn in ["arastirma_yararli.csv", "arastirma_yararli_koppert.csv"]:
+    f = HERE / fn
+    if not f.exists():
+        continue
+    for r in csv.DictReader(open(f, encoding="utf-8")):
+        if not r["sinif"]:
+            continue
+        k = (comps(r["etkili_madde"]), r["yararli"])
+        s_, h_ = int(r["sinif"]), r["kalicilik_hafta"]
+        if k not in ek or s_ > ek[k][0]:
+            ek[k] = (s_, h_ or (ek[k][1] if k in ek else ""))
+        elif h_ and (not ek[k][1] or int(h_) > int(ek[k][1])):
+            ek[k] = (ek[k][0], h_)
+for (c, y), (s_, h_) in ek.items():
+    hedef = tek[c[0]] if len(c) == 1 else karisim[c]  # karışım satırı tek maddeye yazılmaz
+    if y not in hedef:
+        hedef[y] = (s_, h_, "K")
 
 
 def etki(c, y):
