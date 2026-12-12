@@ -1,4 +1,4 @@
-"""Biber, domates, salatalık (hıyar), patlıcan, kabak ruhsatlı ürünler x yararlı böcek etkisi.
+"""Biber, domates, hıyar, patlıcan, kabak ruhsatlı ürünler x yararlı böcek etkisi.
 Kaynak: agrobio_es_yararli.csv (IOBC 1-4 + kalıcılık hafta), arastirma_yararli.csv (Hort 2020 rehberi, makaleler; Agrobio boşsa kullanılır).
 Kullanım: python3 yararli/eslestir_biber.py"""
 import csv, json, sys
@@ -12,7 +12,7 @@ YARARLI = {"Orius_laevigatus": "Orius laevigatus", "A_swirskii": "Amblyseius swi
            "Phytoseiulus_persimilis": "Phytoseiulus persimilis", "Aphidius_colemani": "Aphidius colemani",
            "Nesidiocoris_tenuis": "Nesidiocoris tenuis"}
 # Uygulamadaki bitki seçimleri -> BKÜ bitki adları (depolanmış ürün kayıtları hariç)
-GRUPLAR = {"Biber": ["BİBER"], "Domates": ["DOMATES"], "Salatalık": ["HIYAR"], "Patlıcan": ["PATLICAN"], "Kabak": ["KABAK"]}
+GRUPLAR = {"Biber": ["BİBER"], "Domates": ["DOMATES"], "Hıyar": ["HIYAR"], "Patlıcan": ["PATLICAN"], "Kabak": ["KABAK"]}
 SINIF = {"1": "zararsız", "2": "az zararlı", "3": "orta zararlı", "4": "zararlı"}
 
 # tek madde -> {yararlı: (sınıf, hafta, kaynak)} ; karışım kayıtları ayrı

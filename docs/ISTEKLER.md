@@ -12,3 +12,4 @@ Aklına geldikçe buraya eklenir. Kod değişikliği onaysız yapılmaz.
    gün eşikleri (ör. 7 / 10 / 15 / 40 gün) ve her eşiğin rengi (hazır, birbirine karışmayan renk listesinden seçim). "Varsayılana dön" düğmesi olsun.
    (2. ve 3. maddeler bu ayar ekranıyla birlikte yapılır.)
 5. **Yararlı böcek bilgisi sadece Biber'de:** İlaç Bilgisi ekranında yararlı böcek bölümü/filtreleri yalnız "Biber" seçiliyken görünür (Kumluca'da yararlı sadece bibere salınıyor). Veri: `tools/bku/yararli/biber_sezon.csv`. Diğer sebzelerin araştırma verisi `sebze_yararli.csv`'de duruyor, şimdilik gösterilmez.
+6. **Bitki adı:** İlaç Bilgisi bitki seçiminde "Salatalık" yerine **"Hıyar"** yazsın (Bakanlık verisinde de HIYAR). Arama/filtre ve diğer ekranlarda da aynı ad.

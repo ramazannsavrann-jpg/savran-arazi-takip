@@ -11,7 +11,7 @@ KISA = {"Orius laevigatus": "orius", "Amblyseius swirskii": "swirskii", "Aphidiu
         "Phytoseiulus persimilis": "persimilis", "Nesidiocoris tenuis": "nesidiocoris"}
 DURUM = {1: "Sıkılabilir", 2: "Dikkatli", 3: "Sıkılmaz", 4: "Sıkılmaz"}
 # Genel sütun: o bitkide en çok salınan yararlılar (domateste Nesidiocoris; diğerlerinde Orius + Swirskii)
-ANA = {"Biber": ("orius", "swirskii"), "Salatalık": ("orius", "swirskii"), "Patlıcan": ("orius", "swirskii"),
+ANA = {"Biber": ("orius", "swirskii"), "Hıyar": ("orius", "swirskii"), "Patlıcan": ("orius", "swirskii"),
        "Kabak": ("orius", "swirskii"), "Domates": ("nesidiocoris",)}
 SIRA = {"Sıkılabilir": 0, "Dikkatli": 1, "Sıkılmaz": 2}
 
