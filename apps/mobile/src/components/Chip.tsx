@@ -7,7 +7,18 @@ import type { ReactNode } from 'react';
  * Bölmeli seçim (KARARLAR 56): gri zemin içinde seçenekler; seçili olan beyaz, gölgeli, ✓ işaretli.
  * Bugün · Dün…, Tümü · Uygulamada…
  */
-export function Chip({ label, on, onPress }: { label: string; on: boolean; onPress: () => void }) {
+export function Chip({
+  label,
+  on,
+  onPress,
+  icon,
+}: {
+  label: string;
+  on: boolean;
+  onPress: () => void;
+  /** Etiketin önündeki küçük simge (ör. İlaç Bilgisi bitki düğmeleri). */
+  icon?: ReactNode;
+}) {
   return (
     <Pressable
       accessibilityRole="button"
@@ -16,7 +27,9 @@ export function Chip({ label, on, onPress }: { label: string; on: boolean; onPre
       onPress={onPress}
       style={[s.chip, on && s.chipOn]}
     >
-      <Text style={[s.chipText, on && s.chipTextOn]}>{on ? `✓ ${label}` : label}</Text>
+      {on ? <Text style={[s.chipText, s.chipTextOn]}>✓</Text> : null}
+      {icon}
+      <Text style={[s.chipText, on && s.chipTextOn]}>{label}</Text>
     </Pressable>
   );
 }
@@ -38,7 +51,10 @@ const s = StyleSheet.create({
   chip: {
     minHeight: 44,
     paddingHorizontal: 14,
+    flexDirection: 'row',
+    alignItems: 'center',
     justifyContent: 'center',
+    gap: 6,
     borderRadius: 12,
   },
   chipOn: { backgroundColor: colors.card, ...shadow },

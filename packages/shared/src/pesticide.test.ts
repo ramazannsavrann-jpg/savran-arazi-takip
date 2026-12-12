@@ -1,6 +1,15 @@
 import { tr } from '@savran/i18n';
 import { describe, expect, it } from 'vitest';
-import { bumblebeeLine, cropLabel, harvestLabel, pestSummary, type BumblebeeKind } from './pesticide';
+import {
+  PESTICIDE_CROP_EMOJI,
+  PESTICIDE_CROP_GROUPS,
+  bumblebeeLine,
+  cropLabel,
+  harvestLabel,
+  isPesticideCropGroup,
+  pestSummary,
+  type BumblebeeKind,
+} from './pesticide';
 
 const t = tr.pesticides;
 
@@ -70,5 +79,19 @@ describe('cropLabel / pestSummary', () => {
   it('zararlı listesi kısaltılır', () => {
     expect(pestSummary(['A', 'B'], t)).toBe('A, B');
     expect(pestSummary(['A', 'B', 'C', 'D'], t, 2)).toBe('A, B ve 2 zararlı/hastalık daha');
+  });
+});
+
+describe('bitki grupları', () => {
+  it('beş sera sebzesi, her birinin simgesi tanımlı (kabak çizim)', () => {
+    expect(PESTICIDE_CROP_GROUPS).toEqual(['domates', 'biber', 'salatalik', 'patlican', 'kabak']);
+    expect(PESTICIDE_CROP_EMOJI.domates).toBe('🍅');
+    expect(PESTICIDE_CROP_EMOJI.salatalik).toBe('🥒');
+    expect(PESTICIDE_CROP_EMOJI.kabak).toBeNull();
+  });
+  it('isPesticideCropGroup yalnız bilinen grupları kabul eder', () => {
+    expect(isPesticideCropGroup('patlican')).toBe(true);
+    expect(isPesticideCropGroup('hiyar')).toBe(false);
+    expect(isPesticideCropGroup(null)).toBe(false);
   });
 });
