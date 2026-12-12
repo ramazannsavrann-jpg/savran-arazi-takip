@@ -1,23 +1,23 @@
-﻿madde,urun_sayisi,sera_domates_kayitli,tur,koppert,ornek_etkili_madde,urunler
-phosphorousacid,28,19,Hastalık/zararlı ilacı,Koppert: bilinmiyor,300 g/LPhosphorous Acid (mono ve di-potasyum tuzları) + 75 g/L Ametoctradin,AGRIZATE (İMAL); AGRİ-FOS 400 (İMAL); ARGERUS 400 (İMAL); DRİFTÇE 400 (İMAL); DRİFTÇE® 600 (İMAL); EFDAL GART 600 (İMAL); FERRİGARD 600 (İMAL); FORLEPS 400 (İMAL); FOSFOGARD 400 (İMAL); FRS FOROZ 400 (İMAL); GALERON® 600 (İMAL); GUERRA 400 (İMAL); HARDESTY 400 (İMAL); KOAN (İMAL); LAZARUS (İMAL); MİKONY 600 (İMAL); NARDEN (İMAL); NEPHİS (İMAL); POSS (İMAL); PRIVEST® SC (İTHAL); PROGUARD 600 (İTHAL); RITA 400 (İMAL); ROOTGUARD 600 (İMAL); TASH (İMAL); TELEDE® (İMAL); TEZGUARD 600 (İMAL); VALUNETTE® (İMAL); VAYAGER (İMAL)
-teatreeoil,3,2,Hastalık/zararlı ilacı,Koppert listesinde yok,150 g/l Tea tree oil + 100 g/l Fludioxonil,REGEV (İTHAL); STK YARDEN (İTHAL); TİMOREX GOLD (İTHAL)
-ziram,2,0,Hastalık/zararlı ilacı,Koppert: bilinmiyor,%76 Ziram,EFDAL KASPORA (İMAL); ZİRAM 76 DF (İTHAL)
-(gün yok) Orange oil,2,2,Hastalık/zararlı ilacı,Koppert listesinde yok,60 g/l Orange oil,ESSEN'CIEL (İTHAL); PREV-AM (İTHAL)
-oxathiapiprolin,2,2,Hastalık/zararlı ilacı,Koppert: bilinmiyor,155 g/l Azoxystrobin + 15 g/l Oxathiapiprolin,ORONDIS (İTHAL); VINABEL® (İTHAL)
-pseudomonasfluorescens,1,1,Biyolojik,Koppert listesinde yok,"%1,6 Pseudomonas fluorescens PRX1 1 X 10 üzeri 7 kob/ml min",AGROCURE PFX (İMAL)
-penthiopyrad,1,1,Hastalık/zararlı ilacı,Koppert: bilinmiyor,200 g/l Penthiopyrad,APHET (İTHAL)
-sulfoxaflor,1,1,Hastalık/zararlı ilacı,Koppert: bilinmiyor (3 ürün denendi),240 g/l Sulfoxaflor,BREAKER™ 240 SC (İTHAL)
-isopyrazam,1,1,Hastalık/zararlı ilacı,Koppert: bilinmiyor,100 g/l Isopyrazam + 40 g/l Difenoconazole,EMBRELİA 140 SC (İTHAL)
-valiphenal,1,0,Hastalık/zararlı ilacı,Koppert listesinde yok,%15 Metalik bakıra eşdeğer bakır hidroksit + %15 Metalik bakıra eşdeğer bakır oksiklorid + %6 Valiphenal,EMENDO (İTHAL)
-cosoga,1,1,Hastalık/zararlı ilacı,Koppert: bilinmiyor,"12,5 g/l COS-OGA",FYTOSAVE (İTHAL)
-mineralyag,1,0,Hastalık/zararlı ilacı,Koppert: bilinmiyor (parafin yağı),800 g/l Mineral Yağ,KUPPON 800 (İMAL)
-burkholderiarinojensis,1,1,Biyolojik,Koppert listesinde yok,"954,05 g/l Burkholderia rinojensis strain A396",MAJESTENE (İTHAL)
-pythiumoligandrum,1,1,Biyolojik,Koppert listesinde yok,"Pythium oligandrum strain M1, 1x10 üzeri 6 oospor/1 gr",POLYDOCTOR ® (İTHAL)
-trichodermaasperellum,1,1,Biyolojik,Koppert: bilinmiyor,10 üzeri 8 cfu/g + Trichoderma aspellerum ırk ICC 012 ve Trichoderma gamsii ırk ICC 080,REMEDİER® (İTHAL)
-terpenoidblendqrd460,1,1,Hastalık/zararlı ilacı,Koppert: bilinmiyor (Requiem),"152,3 g/l Terpenoid blend QRD 460",REQUIEM EC 152.3 (İTHAL)
-mefentrifluconazole,1,0,Hastalık/zararlı ilacı,Koppert: bilinmiyor,75 g/l Mefentrifluconazole,REVYONA (İTHAL)
-gliocladiumvirens,1,1,Biyolojik,Koppert listesinde yok,%12 Gliocladium virens strain GL21 içerir 1x10 üzeri 6 CfU/g,SOILGARD 12 G® (İTHAL)
-kalsiyumpolisulfur,1,1,Hastalık/zararlı ilacı,Koppert: bilinmiyor,380 g/l Kalsiyum polisülfür,SUPRAKAL (İMAL)
-proquinazid,1,1,Hastalık/zararlı ilacı,Koppert: bilinmiyor,200 g/l Proquinazid,TALENDO (İTHAL)
-laminarin,1,1,Hastalık/zararlı ilacı,Koppert: bilinmiyor,45 g/l Laminarin,VACCIPLANT (İTHAL)
-gammacyhalothrin,1,0,Hastalık/zararlı ilacı,Koppert listesinde yok,60 g/l Gamma-cyhalothrin,VANTEX 60 CS (İTHAL)
+﻿madde,urun_sayisi,sera_domates_kayitli,tur,koppert,ornek_etkili_madde,urunler,biobest
+phosphorousacid,28,19,Hastalık/zararlı ilacı,Koppert: bilinmiyor,300 g/LPhosphorous Acid (mono ve di-potasyum tuzları) + 75 g/L Ametoctradin,AGRIZATE (İMAL); AGRİ-FOS 400 (İMAL); ARGERUS 400 (İMAL); DRİFTÇE 400 (İMAL); DRİFTÇE® 600 (İMAL); EFDAL GART 600 (İMAL); FERRİGARD 600 (İMAL); FORLEPS 400 (İMAL); FOSFOGARD 400 (İMAL); FRS FOROZ 400 (İMAL); GALERON® 600 (İMAL); GUERRA 400 (İMAL); HARDESTY 400 (İMAL); KOAN (İMAL); LAZARUS (İMAL); MİKONY 600 (İMAL); NARDEN (İMAL); NEPHİS (İMAL); POSS (İMAL); PRIVEST® SC (İTHAL); PROGUARD 600 (İTHAL); RITA 400 (İMAL); ROOTGUARD 600 (İMAL); TASH (İMAL); TELEDE® (İMAL); TEZGUARD 600 (İMAL); VALUNETTE® (İMAL); VAYAGER (İMAL),Biobest uygulamasında madde yok
+teatreeoil,3,2,Hastalık/zararlı ilacı,Koppert listesinde yok,150 g/l Tea tree oil + 100 g/l Fludioxonil,REGEV (İTHAL); STK YARDEN (İTHAL); TİMOREX GOLD (İTHAL),Biobest uygulamasında madde yok
+ziram,2,0,Hastalık/zararlı ilacı,Koppert: bilinmiyor,%76 Ziram,EFDAL KASPORA (İMAL); ZİRAM 76 DF (İTHAL),Biobest uygulamasında madde yok
+(gün yok) Orange oil,2,2,Hastalık/zararlı ilacı,Koppert listesinde yok,60 g/l Orange oil,ESSEN'CIEL (İTHAL); PREV-AM (İTHAL),Biobest uygulamasında madde yok
+oxathiapiprolin,2,2,Hastalık/zararlı ilacı,Koppert: bilinmiyor,155 g/l Azoxystrobin + 15 g/l Oxathiapiprolin,ORONDIS (İTHAL); VINABEL® (İTHAL),Biobest uygulamasında madde yok
+pseudomonasfluorescens,1,1,Biyolojik,Koppert listesinde yok,"%1,6 Pseudomonas fluorescens PRX1 1 X 10 üzeri 7 kob/ml min",AGROCURE PFX (İMAL),Biobest uygulamasında madde yok
+penthiopyrad,1,1,Hastalık/zararlı ilacı,Koppert: bilinmiyor,200 g/l Penthiopyrad,APHET (İTHAL),Biobest uygulamasında madde yok
+sulfoxaflor,1,1,Hastalık/zararlı ilacı,Koppert: bilinmiyor (3 ürün denendi),240 g/l Sulfoxaflor,BREAKER™ 240 SC (İTHAL),Biobest uygulaması: bombus verisi yok (madde soluk/pasif)
+isopyrazam,1,1,Hastalık/zararlı ilacı,Koppert: bilinmiyor,100 g/l Isopyrazam + 40 g/l Difenoconazole,EMBRELİA 140 SC (İTHAL),Biobest uygulamasında madde yok
+valiphenal,1,0,Hastalık/zararlı ilacı,Koppert listesinde yok,%15 Metalik bakıra eşdeğer bakır hidroksit + %15 Metalik bakıra eşdeğer bakır oksiklorid + %6 Valiphenal,EMENDO (İTHAL),Biobest uygulamasında madde yok
+cosoga,1,1,Hastalık/zararlı ilacı,Koppert: bilinmiyor,"12,5 g/l COS-OGA",FYTOSAVE (İTHAL),Biobest uygulamasında madde yok
+mineralyag,1,0,Hastalık/zararlı ilacı,Koppert: bilinmiyor (parafin yağı),800 g/l Mineral Yağ,KUPPON 800 (İMAL),Biobest uygulamasında madde yok
+burkholderiarinojensis,1,1,Biyolojik,Koppert listesinde yok,"954,05 g/l Burkholderia rinojensis strain A396",MAJESTENE (İTHAL),Biobest uygulaması: bombus verisi yok (madde soluk/pasif)
+pythiumoligandrum,1,1,Biyolojik,Koppert listesinde yok,"Pythium oligandrum strain M1, 1x10 üzeri 6 oospor/1 gr",POLYDOCTOR ® (İTHAL),Biobest uygulamasında madde yok
+trichodermaasperellum,1,1,Biyolojik,Koppert: bilinmiyor,10 üzeri 8 cfu/g + Trichoderma aspellerum ırk ICC 012 ve Trichoderma gamsii ırk ICC 080,REMEDİER® (İTHAL),Biobest uygulamasında madde yok
+terpenoidblendqrd460,1,1,Hastalık/zararlı ilacı,Koppert: bilinmiyor (Requiem),"152,3 g/l Terpenoid blend QRD 460",REQUIEM EC 152.3 (İTHAL),Biobest uygulamasında madde yok
+mefentrifluconazole,1,0,Hastalık/zararlı ilacı,Koppert: bilinmiyor,75 g/l Mefentrifluconazole,REVYONA (İTHAL),Biobest uygulamasında madde yok
+gliocladiumvirens,1,1,Biyolojik,Koppert listesinde yok,%12 Gliocladium virens strain GL21 içerir 1x10 üzeri 6 CfU/g,SOILGARD 12 G® (İTHAL),Biobest uygulamasında madde yok
+kalsiyumpolisulfur,1,1,Hastalık/zararlı ilacı,Koppert: bilinmiyor,380 g/l Kalsiyum polisülfür,SUPRAKAL (İMAL),Biobest uygulamasında madde yok
+proquinazid,1,1,Hastalık/zararlı ilacı,Koppert: bilinmiyor,200 g/l Proquinazid,TALENDO (İTHAL),Biobest uygulaması: bombus verisi yok (madde soluk/pasif)
+laminarin,1,1,Hastalık/zararlı ilacı,Koppert: bilinmiyor,45 g/l Laminarin,VACCIPLANT (İTHAL),Biobest uygulamasında madde yok
+gammacyhalothrin,1,0,Hastalık/zararlı ilacı,Koppert listesinde yok,60 g/l Gamma-cyhalothrin,VANTEX 60 CS (İTHAL),Biobest uygulamasında madde yok
