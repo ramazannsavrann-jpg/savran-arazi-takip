@@ -716,6 +716,23 @@ button.link {
 }
 
 /* İlaç Bilgisi: tablo, bombus kutuları (yeşil bilgi / sarı uyarı), kaynak satırları */
+.pesticide-crops {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.pesticide-crops-label {
+  font-weight: 700;
+}
+.pesticide-crops .chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.crop-icon {
+  font-size: 22px;
+  line-height: 1;
+}
 .pesticide-filters {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));

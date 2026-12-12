@@ -6,8 +6,27 @@ import { formatNumberTr } from './format';
  * Metin kalıpları @savran/i18n `tr.pesticides` içindedir; burada yalnız birleştirilir.
  */
 
-export const PESTICIDE_CROP_GROUPS = ['domates', 'biber'] as const;
+/** Sera sebzeleri; "Salatalık" Bakanlık kaydında "HIYAR" adıyla geçer. Diğer bitkiler grupsuzdur ("Tümü"). */
+export const PESTICIDE_CROP_GROUPS = ['domates', 'biber', 'salatalik', 'patlican', 'kabak'] as const;
 export type PesticideCropGroup = (typeof PESTICIDE_CROP_GROUPS)[number];
+
+export const isPesticideCropGroup = (v: unknown): v is PesticideCropGroup =>
+  (PESTICIDE_CROP_GROUPS as readonly unknown[]).includes(v);
+
+/**
+ * Bitki düğmesindeki küçük simge (Ramazan'ın isteği, 2026-12-12). Kabak için standart emoji
+ * olmadığından null: uygulama ve web kendi çizdiği küçük kabak simgesini gösterir.
+ */
+export const PESTICIDE_CROP_EMOJI: Record<PesticideCropGroup, string | null> = {
+  domates: '🍅',
+  biber: '🌶️',
+  salatalik: '🥒',
+  patlican: '🍆',
+  kabak: null,
+};
+
+/** Bombus kutusunun başındaki simge. */
+export const BUMBLEBEE_EMOJI = '🐝';
 
 export type BumblebeeKind = 'remove' | 'close' | 'compatible' | 'wait' | 'warning';
 

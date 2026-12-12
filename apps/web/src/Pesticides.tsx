@@ -1,5 +1,8 @@
 import { tr } from '@savran/i18n';
 import {
+  BUMBLEBEE_EMOJI,
+  PESTICIDE_CROP_EMOJI,
+  PESTICIDE_CROP_GROUPS,
   bumblebeeLine,
   cropLabel,
   formatDateTr,
@@ -20,7 +23,7 @@ import { getSupabase } from './supabase';
 
 const t = tr.pesticides;
 type CropChoice = PesticideCropGroup | 'all';
-const CROPS: CropChoice[] = ['domates', 'biber', 'all'];
+const CROPS: CropChoice[] = [...PESTICIDE_CROP_GROUPS, 'all'];
 
 /**
  * İlaç Bilgisi (web): Ticari isim | Etkili madde | Zararlı/hastalık | Hasat arası | Bombus.
@@ -92,23 +95,27 @@ export function PesticidesPage() {
           onChange={(e) => setQuery(e.target.value)}
         />
       </label>
+      <div className="pesticide-crops" role="group" aria-label={t.cropFilter}>
+        <span className="pesticide-crops-label">{t.cropFilter}</span>
+        <div className="chips">
+          {CROPS.map((c) => (
+            <button
+              key={c}
+              type="button"
+              className={crop === c ? 'chip on' : 'chip'}
+              aria-pressed={crop === c}
+              onClick={() => {
+                setCrop(c);
+                setPest('');
+              }}
+            >
+              {c === 'all' ? null : <CropIcon crop={c} />}
+              {t.crops[c]}
+            </button>
+          ))}
+        </div>
+      </div>
       <div className="pesticide-filters">
-        <label className="field">
-          {t.cropFilter}
-          <select
-            value={crop}
-            onChange={(e) => {
-              setCrop(e.target.value as CropChoice);
-              setPest('');
-            }}
-          >
-            {CROPS.map((c) => (
-              <option key={c} value={c}>
-                {t.crops[c]}
-              </option>
-            ))}
-          </select>
-        </label>
         <label className="field">
           {t.pestFilter}
           <select value={pest} onChange={(e) => setPest(e.target.value)}>
@@ -172,6 +179,7 @@ export function PesticidesPage() {
 
 function PesticideRow({ card }: { card: PesticideCard }) {
   const bee = card.cropGroup === 'domates' ? bumblebeeLine(card.bumblebee, t) : null;
+  const beeText = bee ? `${BUMBLEBEE_EMOJI} ${bee.text}` : '';
   return (
     <tr>
       <td className="name">{card.tradeName}</td>
@@ -181,7 +189,35 @@ function PesticideRow({ card }: { card: PesticideCard }) {
         {card.pests.length > 0 ? ` · ${pestSummary(card.pests, t)}` : null}
       </td>
       <td>{harvestLabel(card, t)}</td>
-      <td>{bee ? <span className={bee.tone === 'ok' ? 'bee ok' : 'bee warn'}>{bee.text}</span> : null}</td>
+      <td>{bee ? <span className={bee.tone === 'ok' ? 'bee ok' : 'bee warn'}>{beeText}</span> : null}</td>
     </tr>
+  );
+}
+
+/**
+ * Bitki düğmesindeki küçük renkli simge (Ramazan'ın isteği, 2026-12-12). Kabak için standart emoji
+ * yok: küçük yeşil kabak çizimi.
+ */
+function CropIcon({ crop }: { crop: PesticideCropGroup }) {
+  const emoji = PESTICIDE_CROP_EMOJI[crop];
+  if (emoji) {
+    return (
+      <span className="crop-icon" aria-hidden="true">
+        {emoji}
+      </span>
+    );
+  }
+  return (
+    <svg className="crop-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+      <ellipse cx="12" cy="13" rx="10" ry="5.2" fill="#3F8F3A" transform="rotate(-35 12 13)" />
+      <path
+        d="M6 17.5 C9 15 14 11 18.5 8"
+        stroke="#A7D48B"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        fill="none"
+      />
+      <path d="M18.4 6.2 L21 3.5" stroke="#6B4F2A" strokeWidth="2.2" strokeLinecap="round" />
+    </svg>
   );
 }

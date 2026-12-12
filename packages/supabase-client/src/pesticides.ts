@@ -2,7 +2,13 @@
  * İlaç Bilgisi: ortak, salt okunur veri (Bakanlık BKÜ hasat arası süresi + domates için bombus).
  * Giriş yapmış herkes okur, kimse yazamaz (RLS + yalnız SELECT izni). Yükleme sunucuda yapılır.
  */
-import { trFold, type BumblebeeKind, type PesticideCard, type PesticideCropGroup } from '@savran/shared';
+import {
+  isPesticideCropGroup,
+  trFold,
+  type BumblebeeKind,
+  type PesticideCard,
+  type PesticideCropGroup,
+} from '@savran/shared';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Database } from './database.types';
 
@@ -36,7 +42,7 @@ export const toPesticideCard = (r: Row): PesticideCard => ({
   tradeName: r.trade_name,
   activeIngredient: r.active_ingredient,
   crop: r.crop,
-  cropGroup: r.crop_group === 'domates' || r.crop_group === 'biber' ? r.crop_group : null,
+  cropGroup: isPesticideCropGroup(r.crop_group) ? r.crop_group : null,
   pests: r.pests ?? [],
   harvestMin: num(r.harvest_min),
   harvestMax: num(r.harvest_max),

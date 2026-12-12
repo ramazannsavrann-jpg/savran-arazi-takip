@@ -1,5 +1,7 @@
 import { tr } from '@savran/i18n';
 import {
+  BUMBLEBEE_EMOJI,
+  PESTICIDE_CROP_GROUPS,
   bumblebeeLine,
   cropLabel,
   formatDateTr,
@@ -16,12 +18,13 @@ import { Text } from '@/components/Text';
 import { useLatest } from '@/lib/latest';
 import { getSupabase } from '@/lib/supabase';
 import { Chip, Chips } from './Chip';
+import { CropIcon } from './CropIcon';
 import { Notice, TextField } from './form';
 import { Body } from './ui';
 
 const t = tr.pesticides;
 type CropChoice = PesticideCropGroup | 'all';
-const CROPS: CropChoice[] = ['domates', 'biber', 'all'];
+const CROPS: CropChoice[] = [...PESTICIDE_CROP_GROUPS, 'all'];
 
 /**
  * İlaç Bilgisi listesi (bayi ve çiftçi): arama + bitki düğmeleri + ürün kartları. Salt okunur.
@@ -103,9 +106,16 @@ export function PesticideInfo() {
         autoCorrect={false}
         returnKeyType="search"
       />
-      <Chips>
+      <Chips style={s.cropGrid}>
         {CROPS.map((c) => (
-          <Chip key={c} label={t.crops[c]} on={crop === c} onPress={() => setCrop(c)} />
+          <Chip
+            key={c}
+            label={t.crops[c]}
+            icon={c === 'all' ? undefined : <CropIcon crop={c} />}
+            on={crop === c}
+            onPress={() => setCrop(c)}
+            style={s.cropChip}
+          />
         ))}
       </Chips>
       {failed ? <Notice kind="error">{t.errors.network}</Notice> : null}
@@ -152,7 +162,7 @@ function PesticideCardView({ card, harvestSource }: { card: PesticideCard; harve
       {bee ? (
         <View style={[s.bee, bee.tone === 'ok' ? s.beeOk : s.beeWarn]}>
           <Text style={[s.beeText, { color: bee.tone === 'ok' ? colors.okText : colors.warnText }]}>
-            {bee.text}
+            {`${BUMBLEBEE_EMOJI} ${bee.text}`}
           </Text>
         </View>
       ) : null}
@@ -166,6 +176,9 @@ function PesticideCardView({ card, harvestSource }: { card: PesticideCard; harve
 }
 
 const s = StyleSheet.create({
+  // Örnek ekrandaki gibi iki sütun, üç sıra (Ramazan onayladı)
+  cropGrid: { alignSelf: 'stretch' },
+  cropChip: { flexBasis: '48%', flexGrow: 1, justifyContent: 'flex-start' },
   card: {
     backgroundColor: colors.card,
     ...shadow,

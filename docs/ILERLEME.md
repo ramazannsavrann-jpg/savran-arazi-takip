@@ -4,6 +4,12 @@ Her oturum sonunda en üste tarihli not ekle: yapılanlar, kalanlar, açık soru
 
 ---
 
+## 2026-12-12 — İlaç Bilgisi: sera sebzesi düğmeleri ve simgeler
+
+- **İstek (Ramazan):** pilot denemeler sera sebzelerinde. Bitki düğmeleri Domates, Biber, Salatalık, Patlıcan, Kabak ve Tümü (Tümü kalır, diğer bitkiler de orada). Beş sebzenin yanında WhatsApp simgeleri gibi küçük resim, Tümü simgesiz. Bombus kutusunda arı simgesi.
+- **Yapılanlar:** `private.pesticide_crop_group()` (Bakanlıktaki "HIYAR" = Salatalık), kısıt beş gruba genişletildi, yüklü kartlar yeniden gruplandı. Simgeler 🍅 🌶️ 🥒 🍆, Kabak için standart emoji olmadığından küçük yeşil kabak çizimi (mobil `CropIcon.tsx`, web `Pesticides.tsx`). Web'de bitki seçimi açılır listeden düğmelere geçti. Bombus satırı yalnız domates kartlarında (veri yalnız domates için).
+- **Not:** TASARIM.md'deki "emoji yok" kuralının bilinçli istisnası, yalnız bu ekranın bitki düğmeleri ve bombus kutusu; Ramazan istedi.
+
 ## 2026-12-12 — İlaç Bilgisi menüsü (mobil + web) — TAMAMLANDI
 
 - **İstek:** Ramazan'ın devir yazısı, İŞ 1. Bayi ve çiftçi hasat arası süreyi ve domateste bombus bekleme süresini salt okunur ayrı bir menüde görür. Plan onaylandı; iki kaynak satırı ("Hasat arası: Bakanlık BKÜ · tarih", "Bombus: üretici yan etki tabloları"), firma adı yok, doz ve ruhsat durumu yok.
