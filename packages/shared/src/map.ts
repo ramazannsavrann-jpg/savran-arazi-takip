@@ -124,3 +124,29 @@ export function boundsOf(points: LatLng[]): [[number, number], [number, number]]
   ];
 }
 export const TURKEY_CENTER: LatLng = { lat: 39.0, lng: 35.2 };
+
+/**
+ * Ziyaret süzgeci (Ramazan, 2026-12-13: haritayla aynı dil). over = sınırı aşan (sarı + kırmızı + hiç gidilmeyen),
+ * long = uzun süredir gidilmeyen (kırmızı), never = hiç gidilmeyen. Gün sınırları bayinin harita ayarından.
+ */
+export type VisitToneFilter = 'all' | 'over' | 'long' | 'never';
+export const VISIT_TONE_FILTERS: VisitToneFilter[] = ['all', 'over', 'long', 'never'];
+
+export function matchesVisitFilter(tone: VisitTone, filter: VisitToneFilter): boolean {
+  switch (filter) {
+    case 'over':
+      return tone !== 'recent';
+    case 'long':
+      return tone === 'long';
+    case 'never':
+      return tone === 'never';
+    default:
+      return true;
+  }
+}
+
+/** Açık zeminde okunur yazı rengi (sarı nokta yazıda koyu sarı olur). */
+export function visitToneTextColor(tone: VisitTone, settings: VisitSettings): string {
+  const c = settings.colors[tone];
+  return c === '#F2B705' ? '#8A6100' : c;
+}

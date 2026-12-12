@@ -156,7 +156,12 @@ function Home({ session }: { session: Session }) {
           <div className="notice error">{tr.web.suspended}</div>
         ) : null}
         {dealerView && section !== 'yonetim' ? (
-          <DealerSection dealerId={dealer.dealerId} section={section} id={known ? p1 : ''} />
+          <DealerSection
+            dealerId={dealer.dealerId}
+            owner={dealer.role === 'owner'}
+            section={section}
+            id={known ? p1 : ''}
+          />
         ) : null}
         {admin && section === 'yonetim' ? (
           <AdminPanel tab={adminTab} id={section === 'yonetim' ? (path[2] ?? '') : ''} />
@@ -174,12 +179,22 @@ function Home({ session }: { session: Session }) {
 }
 
 /** Bayi web görünümü: adres (#/…) hangi ekranın açılacağını belirler; sayfa yenilenince aynı ekran gelir. */
-function DealerSection({ dealerId, section, id }: { dealerId: string; section: string; id: string }) {
+function DealerSection({
+  dealerId,
+  owner,
+  section,
+  id,
+}: {
+  dealerId: string;
+  owner: boolean;
+  section: string;
+  id: string;
+}) {
   if (section === 'ciftciler')
     return id ? <FarmerDetail dealerId={dealerId} farmerId={id} /> : <FarmerList dealerId={dealerId} />;
   if (section === 'araziler' && id) return <FieldDetail dealerId={dealerId} fieldId={id} />;
   if (section === 'ziyaret') return <VisitsPage dealerId={dealerId} />;
-  if (section === 'harita') return <MapPage dealerId={dealerId} />;
+  if (section === 'harita') return <MapPage dealerId={dealerId} owner={owner} />;
   if (section === 'ilac') return <PesticidesPage />;
   if (section === 'iptal')
     return id ? <WebPlanDetail planId={id} /> : <DealerPlans dealerId={dealerId} cancelled />;

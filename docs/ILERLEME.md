@@ -9,7 +9,8 @@ Her oturum sonunda en üste tarihli not ekle: yapılanlar, kalanlar, açık soru
 - **İstek (Ramazan):** 4 durum: mavi "Yakın zamanda ziyaret edildi" (0–A gün), sarı "Ziyaret sınırını aştı" (A+1–B), kırmızı "Uzun süredir gidilmedi" (B+1+), siyah "Hiç gidilmedi". Yeşil/turuncu yok (harita zemini yeşil). A ve B'yi bayi sahibi Diğer → Harita renkleri'nden yazar; sonraki rengin başlangıcı kendiliğinden (15 → 16. gün). Renk, noktaya dokununca hazır listeden.
 - **Yapılanlar:** `dealers.visit_recent_days/visit_warn_days/visit_color_*` (varsayılan 6/14 = önceki "7 gün ve üstü"), mobil `map-colors.tsx`, harita lejantı gün aralıklarıyla (mobil + web), canlı güncelleme. Yararlı böcek bölümüne "Bu bilgi yol göstermek içindir, kesin değildir. Uygulamadan önce yararlı böcek firmanızla iletişime geçin." (Ramazan).
 - **Canlı veritabanı:** `yararli_bocek` uygulandı (sürüm 20261212214809, dosya adı eşlendi), veri yüklendi: 1.115 biber kartı eşleşti, 981'inde bilgi var.
-- **Not:** Ziyaret listesindeki gün seçimi (3/7/15/30) ayrı bir süzgeç olarak aynen kaldı.
+- **Ziyaret süzgeci (toplu liste 4, madde 1):** gizli gün seçimi kalktı; Tümü · Sınırı aşan · Uzun süredir · Hiç gidilmeyen (2×2, taşmaz), günler harita ayarından; satır rengi haritayla aynı; açılış ekranındaki "N+ gün gidilmedi" N'yi ayardan alır (mobil + web).
+- **Web:** sahip Harita'da "Renkleri ayarla" ile aynı ayarı yapar.
 
 ## 2026-12-13 — İlaç Bilgisi: yararlı böcek (biber), Hıyar, "Son ilaçlama ile hasat arası"
 

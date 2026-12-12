@@ -1,5 +1,13 @@
 import { tr } from '@savran/i18n';
-import { formatNumberTr, isVisitStale, visitAge, type VisitAge } from '@savran/shared';
+import {
+  DEFAULT_VISIT_SETTINGS,
+  formatNumberTr,
+  visitAge,
+  visitTone,
+  visitToneTextColor,
+  type VisitAge,
+  type VisitSettings,
+} from '@savran/shared';
 import type { FieldVisitSummary } from '@savran/supabase-client';
 import { colors, fontFamily } from '@savran/theme';
 import { StyleSheet } from 'react-native';
@@ -14,23 +22,24 @@ export function visitAgeText(age: VisitAge): string {
 }
 
 /**
- * Ziyaret listesinde bir arazi: çiftçi, arazi · ürün · dekar, "12 gündür gidilmedi" (seçilen gün — varsayılan 7 — ve üstü /
- * hiç gidilmeyen kırmızı), son ziyareti yapan. Dokununca arazi detayı. (Ziyaret = yeni plan yazılması.)
+ * Ziyaret listesinde bir arazi: çiftçi, arazi · ürün · dekar, "12 gündür gidilmedi" (haritadaki renkle: yakın zamanda
+ * normal yazı, sınırı aşan / uzun süredir / hiç gidilmeyen kendi renginde), son ziyareti yapan. Dokununca arazi detayı.
  */
 export function VisitRow({
   item,
   showFarmer = true,
-  staleDays,
+  settings = DEFAULT_VISIT_SETTINGS,
   onOpen,
 }: {
   item: FieldVisitSummary;
   showFarmer?: boolean;
-  /** Kırmızı yazı eşiği (gün); verilmezse varsayılan (7). */
-  staleDays?: number;
+  /** Bayinin harita renk ayarı; verilmezse varsayılan. */
+  settings?: VisitSettings;
   onOpen: () => void;
 }) {
   const age = visitAge(item.lastVisitAt);
-  const stale = isVisitStale(age, staleDays);
+  const tone = visitTone(age, settings);
+  const toneColor = tone === 'recent' ? null : visitToneTextColor(tone, settings);
   const place = [
     item.fieldName,
     item.crop,
@@ -41,11 +50,11 @@ export function VisitRow({
   return (
     <ListCard
       onPress={onOpen}
-      lead={<Lead icon="pin" tint={stale ? '#B42318' : colors.blue} />}
+      lead={<Lead icon="pin" tint={toneColor ?? colors.blue} />}
       title={showFarmer ? item.farmerName : place}
       lines={[
         showFarmer ? place : null,
-        <Text key="age" style={[s.age, { color: stale ? '#B42318' : colors.text }]}>
+        <Text key="age" style={[s.age, { color: toneColor ?? colors.text }]}>
           {visitAgeText(age)}
         </Text>,
         item.lastVisitorName ? tr.visits.lastBy(item.lastVisitorName) : null,

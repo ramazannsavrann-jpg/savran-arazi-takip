@@ -6,15 +6,6 @@
 -- Varsayılan 6 / 14: önceki "7 gün ve üstü uyarı" (KARARLAR) ile aynı başlar, 15. gün kırmızı.
 -- Renkler yalnız hazır, birbirine karışmayan listeden seçilir (yeşil, turuncu yok: harita zemini yeşil).
 
-create or replace function private.is_visit_color(p text)
-returns boolean
-language sql
-immutable
-set search_path = ''
-as $$
-  select p in ('#1769D2', '#F2B705', '#D62828', '#2B2B2B', '#7B3FC4', '#8A5A2B');
-$$;
-
 alter table public.dealers
   add column visit_recent_days smallint not null default 6,
   add column visit_warn_days smallint not null default 14,
@@ -25,9 +16,12 @@ alter table public.dealers
   add constraint dealers_visit_days_check check (
     visit_recent_days between 1 and 365 and visit_warn_days > visit_recent_days and visit_warn_days <= 730
   ),
+  -- Renk listesi (uygulamadaki VISIT_PALETTE ile aynı); fonksiyonsuz, her rol eklerken çalışır.
   add constraint dealers_visit_colors_check check (
-    private.is_visit_color(visit_color_recent) and private.is_visit_color(visit_color_warn)
-    and private.is_visit_color(visit_color_long) and private.is_visit_color(visit_color_never)
+    visit_color_recent in ('#1769D2', '#F2B705', '#D62828', '#2B2B2B', '#7B3FC4', '#8A5A2B')
+    and visit_color_warn in ('#1769D2', '#F2B705', '#D62828', '#2B2B2B', '#7B3FC4', '#8A5A2B')
+    and visit_color_long in ('#1769D2', '#F2B705', '#D62828', '#2B2B2B', '#7B3FC4', '#8A5A2B')
+    and visit_color_never in ('#1769D2', '#F2B705', '#D62828', '#2B2B2B', '#7B3FC4', '#8A5A2B')
   );
 
 comment on column public.dealers.visit_recent_days is
@@ -40,6 +34,3 @@ grant update (
   visit_recent_days, visit_warn_days,
   visit_color_recent, visit_color_warn, visit_color_long, visit_color_never
 ) on public.dealers to authenticated;
-
-revoke all on function private.is_visit_color(text) from public, anon;
-grant execute on function private.is_visit_color(text) to authenticated;

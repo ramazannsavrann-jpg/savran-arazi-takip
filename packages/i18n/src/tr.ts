@@ -900,6 +900,10 @@ export const tr = {
     search: 'Çiftçi veya arazi adıyla ara',
     searchPlaceholder: 'ör. Ahmet',
     filters: { all: 'Tümü', never: 'Hiç gidilmeyen', stale: (days: number) => `${days}+ gün gidilmedi` },
+    /** Haritayla aynı 4 durum (Ramazan, 2026-12-13); günler Harita renkleri ayarından. */
+    toneFilters: { all: 'Tümü', over: 'Sınırı aşan', long: 'Uzun süredir', never: 'Hiç gidilmeyen' },
+    toneHint: (recent: number, warn: number) =>
+      `Sınırı aşan: ${recent + 1} gün ve üstü · Uzun süredir: ${warn + 1} gün ve üstü (Harita renkleri ayarından)`,
     staleDays: 'Kaç günden uzun?',
     staleDaysHint: 'Gün sayısını seçin ya da yazın.',
     staleDaysOther: 'Başka',

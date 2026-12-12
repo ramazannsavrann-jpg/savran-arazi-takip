@@ -2,6 +2,8 @@ import { tr } from '@savran/i18n';
 import {
   DEFAULT_VISIT_SETTINGS,
   mapHtml,
+  validVisitDays,
+  VISIT_PALETTE,
   VISIT_TONES,
   visitAge,
   visitTone,
@@ -10,7 +12,7 @@ import {
   type VisitSettings,
   type VisitTone,
 } from '@savran/shared';
-import { getVisitSettings, listMapFields, type MapField } from '@savran/supabase-client';
+import { getVisitSettings, listMapFields, updateVisitSettings, type MapField } from '@savran/supabase-client';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { visitAgeText } from './Farmers';
 import { useLive } from './live';
@@ -37,9 +39,11 @@ const rangeText = (tone: VisitTone, vs: VisitSettings) => {
 /**
  * Web Harita: mobildeki aynı MapLibre + OpenFreeMap sayfası (iframe). Ziyaret durumuna göre renkli iğneler;
  * iğneye tıklayınca kart (Yol tarifi · Araziyi aç). Yeni konum / ziyaret canlı gelir. Rota telefonda.
- * Renkler ve gün sınırları bayinin ayarından (değiştirme telefonda: Diğer → Harita renkleri).
+ * Renkler ve gün sınırları bayinin ayarından; sahip "Renkleri ayarla" ile buradan da değiştirir (telefonda: Diğer →
+ * Harita renkleri).
  */
-export function MapPage({ dealerId }: { dealerId: string }) {
+export function MapPage({ dealerId, owner = false }: { dealerId: string; owner?: boolean }) {
+  const [editing, setEditing] = useState(false);
   const [data, setData] = useState<{ fields: MapField[]; withoutLocation: number } | null>(null);
   const [failed, setFailed] = useState(false);
   const [mapError, setMapError] = useState(false);
@@ -122,7 +126,22 @@ export function MapPage({ dealerId }: { dealerId: string }) {
             {rangeText(tone, vs) ? <span className="legend-range">{` · ${rangeText(tone, vs)}`}</span> : null}
           </span>
         ))}
+        {owner && !editing ? (
+          <button type="button" className="text-button" onClick={() => setEditing(true)}>
+            {tr.map.colors.edit}
+          </button>
+        ) : null}
       </div>
+      {owner && editing ? (
+        <MapColorsForm
+          dealerId={dealerId}
+          initial={vs}
+          onDone={() => {
+            setEditing(false);
+            load();
+          }}
+        />
+      ) : null}
       {failed ? (
         <div className="notice error" role="alert">
           {tr.visits.errors.network}
@@ -177,5 +196,108 @@ export function MapPage({ dealerId }: { dealerId: string }) {
         </div>
       ) : null}
     </section>
+  );
+}
+
+/** Web: harita renkleri ayarı (yalnız sahip; sunucu da denetler). Telefondaki ekranla aynı kurallar. */
+function MapColorsForm({
+  dealerId,
+  initial,
+  onDone,
+}: {
+  dealerId: string;
+  initial: VisitSettings;
+  onDone: () => void;
+}) {
+  const t = tr.map.colors;
+  const [recent, setRecent] = useState(String(initial.recentDays));
+  const [warn, setWarn] = useState(String(initial.warnDays));
+  const [colors, setColors] = useState(initial.colors);
+  const [msg, setMsg] = useState<{ kind: 'error' | 'info'; text: string } | null>(null);
+  const [busy, setBusy] = useState(false);
+  const r = Number.parseInt(recent, 10);
+  const w = Number.parseInt(warn, 10);
+  const ok = validVisitDays(r, w);
+  const shown: VisitSettings = {
+    recentDays: ok ? r : initial.recentDays,
+    warnDays: ok ? w : initial.warnDays,
+    colors,
+  };
+
+  const save = async () => {
+    setMsg(null);
+    if (!ok) return setMsg({ kind: 'error', text: t.invalidDays });
+    if (new Set(Object.values(colors)).size < VISIT_TONES.length)
+      return setMsg({ kind: 'error', text: t.sameColor });
+    setBusy(true);
+    const res = await updateVisitSettings(getSupabase(), dealerId, shown);
+    setBusy(false);
+    if (res.ok) onDone();
+    else setMsg({ kind: 'error', text: t.ownerOnly });
+  };
+
+  return (
+    <div className="card map-colors">
+      <strong className="row-title">{t.title}</strong>
+      {msg ? <div className={`notice ${msg.kind}`}>{msg.text}</div> : null}
+      {VISIT_TONES.map((tone) => (
+        <div key={tone} className="map-colors-row">
+          <span className="legend-item">
+            <span className="dot" style={{ background: colors[tone] }} />
+            <strong>{tr.map.tones[tone]}</strong>
+          </span>
+          {tone === 'recent' || tone === 'warn' ? (
+            <label className="map-colors-days">
+              {tone === 'recent' ? '0 –' : `${shown.recentDays + 1} –`}
+              <input
+                inputMode="numeric"
+                aria-label={tone === 'recent' ? t.recentDays : t.warnDays}
+                value={tone === 'recent' ? recent : warn}
+                onChange={(e) =>
+                  (tone === 'recent' ? setRecent : setWarn)(e.target.value.replace(/[^0-9]/g, '').slice(0, 3))
+                }
+              />
+              gün
+            </label>
+          ) : tone === 'long' ? (
+            <span className="meta">{tr.map.rangeUp(shown.warnDays + 1)}</span>
+          ) : null}
+          <div className="map-colors-palette" role="radiogroup" aria-label={t.pickColor(tr.map.tones[tone])}>
+            {VISIT_PALETTE.map((c) => (
+              <button
+                key={c}
+                type="button"
+                role="radio"
+                aria-checked={colors[tone] === c}
+                aria-label={t.colorNames[c] ?? c}
+                className={colors[tone] === c ? 'swatch on' : 'swatch'}
+                style={{ background: c }}
+                onClick={() => setColors({ ...colors, [tone]: c })}
+              />
+            ))}
+          </div>
+        </div>
+      ))}
+      <p className="meta">{t.hint}</p>
+      <div className="row">
+        <button type="button" className="big" disabled={busy} onClick={() => void save()}>
+          {busy ? tr.common.loading : t.save}
+        </button>
+        <button
+          type="button"
+          className="big secondary"
+          onClick={() => {
+            setRecent(String(DEFAULT_VISIT_SETTINGS.recentDays));
+            setWarn(String(DEFAULT_VISIT_SETTINGS.warnDays));
+            setColors(DEFAULT_VISIT_SETTINGS.colors);
+          }}
+        >
+          {t.reset}
+        </button>
+        <button type="button" className="big secondary" onClick={onDone}>
+          {tr.common.cancel}
+        </button>
+      </div>
+    </div>
   );
 }

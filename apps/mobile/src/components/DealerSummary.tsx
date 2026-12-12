@@ -1,6 +1,11 @@
 import { tr } from '@savran/i18n';
 import { istanbulToday } from '@savran/shared';
-import { getDealerDashboard, listPlans, type DealerDashboard } from '@savran/supabase-client';
+import {
+  getDealerDashboard,
+  getVisitSettings,
+  listPlans,
+  type DealerDashboard,
+} from '@savran/supabase-client';
 import { colors, fontFamily, shadow, sizes } from '@savran/theme';
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useState, type ReactNode } from 'react';
@@ -9,10 +14,15 @@ import { Text } from '@/components/Text';
 import { useLiveTables } from '@/lib/live';
 import { getSupabase } from '@/lib/supabase';
 
-/** Ziyaret uyarısının varsayılan gün sayısı (seracılık — Ramazan, 2026-12-09). */
+/** Ziyaret uyarısının varsayılan gün sayısı (seracılık — Ramazan, 2026-12-09); bayinin harita ayarı yoksa. */
 export const DEFAULT_STALE_DAYS = 7;
 
-type Summary = { dashboard: DealerDashboard; authors: { name: string; count: number }[] };
+type Summary = {
+  dashboard: DealerDashboard;
+  authors: { name: string; count: number }[];
+  /** "Sınırı aşan" başlangıç günü = harita ayarındaki "yakın zamanda" sınırı + 1. */
+  staleDays: number;
+};
 
 /**
  * Bayi açılış ekranı (Gübreleme Planlaması) özeti: sayılar sunucudan (dealer_dashboard), çalışanların bugünkü
@@ -23,11 +33,17 @@ export function useDealerSummary(dealerId: string | undefined) {
   const load = useCallback(() => {
     if (!dealerId) return;
     const supabase = getSupabase();
-    Promise.all([
-      getDealerDashboard(supabase, dealerId, DEFAULT_STALE_DAYS),
-      listPlans(supabase, { dealerId, day: istanbulToday() }),
-    ])
-      .then(([dashboard, today]) => {
+    getVisitSettings(supabase, dealerId)
+      .then((v) => v.recentDays + 1)
+      .catch(() => DEFAULT_STALE_DAYS)
+      .then((staleDays) =>
+        Promise.all([
+          getDealerDashboard(supabase, dealerId, staleDays),
+          listPlans(supabase, { dealerId, day: istanbulToday() }),
+          staleDays,
+        ]),
+      )
+      .then(([dashboard, today, staleDays]) => {
         const counts = new Map<string, number>();
         for (const p of today) {
           const n = p.authorName ?? '—';
@@ -35,7 +51,7 @@ export function useDealerSummary(dealerId: string | undefined) {
         }
         const authors = [...counts].map(([name, count]) => ({ name, count }));
         authors.sort((a, b) => b.count - a.count || a.name.localeCompare(b.name, 'tr'));
-        setData({ dashboard, authors });
+        setData({ dashboard, authors, staleDays });
       })
       .catch(() => {
         // Özet yüklenemezse liste yine çalışır; sayılar "–" kalır.
@@ -50,6 +66,7 @@ export function useDealerSummary(dealerId: string | undefined) {
       { table: 'farmers', filter: `dealer_id=eq.${dealerId}` },
       { table: 'farmer_links', filter: `dealer_id=eq.${dealerId}` },
       { table: 'visits', filter: `dealer_id=eq.${dealerId}` },
+      { table: 'dealers', filter: `id=eq.${dealerId}` },
     ],
     load,
   );
@@ -90,7 +107,7 @@ export function DealerSummaryTop({ data }: { data: Summary | null }) {
   );
 }
 
-/** Alt kısım: çiftçi / uygulamada / 7+ gün gidilmeyen (dokununca ilgili liste). */
+/** Alt kısım: çiftçi / uygulamada / N+ gün gidilmeyen (N = harita ayarı; dokununca ilgili liste). */
 export function DealerSummaryBottom({ data }: { data: Summary | null }) {
   const t = tr.dashboard;
   const d = data?.dashboard;
@@ -104,9 +121,9 @@ export function DealerSummaryBottom({ data }: { data: Summary | null }) {
       />
       <Stat
         value={d ? d.staleFields + d.neverVisited : undefined}
-        label={t.stale(DEFAULT_STALE_DAYS)}
+        label={t.stale(data?.staleDays ?? DEFAULT_STALE_DAYS)}
         warn={!!d && d.staleFields + d.neverVisited > 0}
-        onPress={() => router.push({ pathname: '/dealer/visits', params: { filter: 'stale' } })}
+        onPress={() => router.push({ pathname: '/dealer/visits', params: { filter: 'over' } })}
       />
     </View>
   );

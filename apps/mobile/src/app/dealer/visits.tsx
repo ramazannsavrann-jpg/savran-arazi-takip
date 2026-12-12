@@ -1,7 +1,15 @@
 import { tr } from '@savran/i18n';
-import { listFieldVisits, type FieldVisitSummary, type VisitFilter } from '@savran/supabase-client';
+import { getVisitSettings, listFieldVisits, type FieldVisitSummary } from '@savran/supabase-client';
 import { colors, fontFamily, sizes } from '@savran/theme';
-import { STALE_VISIT_DAYS } from '@savran/shared';
+import {
+  DEFAULT_VISIT_SETTINGS,
+  matchesVisitFilter,
+  VISIT_TONE_FILTERS,
+  visitAge,
+  visitTone,
+  type VisitSettings,
+  type VisitToneFilter,
+} from '@savran/shared';
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { FlatList, StyleSheet, View } from 'react-native';
@@ -19,8 +27,9 @@ import { PullRefresh } from '@/components/PullRefresh';
 
 /**
  * Bayi → Ziyaret: tüm araziler; hiç gidilmeyen ve en uzun süredir gidilmeyen önce.
- * Tümü · Hiç gidilmeyen · "N+ gün gidilmedi" (N'yi bayi seçer/yazar, varsayılan 7 — Ramazan, 2026-12-09);
- * çiftçi/arazi adıyla arama. Açılış ekranındaki "7+ gün gidilmedi" sayısı bu ekranı süzgeçli açar.
+ * Tümü · Sınırı aşan · Uzun süredir · Hiç gidilmeyen — haritayla aynı 4 durum, günler bayinin Harita renkleri
+ * ayarından (Ramazan, 2026-12-13; eski gizli gün seçimi kalktı). Çiftçi/arazi adıyla arama.
+ * Açılış ekranındaki "N+ gün gidilmedi" sayısı bu ekranı "Sınırı aşan" süzgeciyle açar.
  * Şimdilik ziyaret = o araziye yeni gübreleme planı yazılması (KARARLAR 37); başka telefonda yazılan
  * plan yenilemeden gelir (Realtime).
  */
@@ -28,18 +37,20 @@ export default function Visits() {
   const { membership } = useMyDealer();
   const dealerId = membership?.dealerId;
   const params = useLocalSearchParams<{ filter?: string }>();
-  const [filter, setFilter] = useState<VisitFilter>(params.filter === 'stale' ? 'stale' : 'all');
+  const fromParam = (v?: string): VisitToneFilter | null =>
+    v === 'stale' || v === 'over' ? 'over' : v === 'long' || v === 'never' ? v : null;
+  const [filter, setFilter] = useState<VisitToneFilter>(fromParam(params.filter) ?? 'all');
   // Açılış ekranından süzgeçli gelindiğinde (parametre değişince) süzgeci uygula: render sırasında ayarla.
   const [seenParam, setSeenParam] = useState(params.filter);
   if (params.filter !== seenParam) {
     setSeenParam(params.filter);
-    if (params.filter === 'stale') setFilter('stale');
+    const next = fromParam(params.filter);
+    if (next) setFilter(next);
   }
-  const [staleDays, setStaleDays] = useState(STALE_VISIT_DAYS);
-  const [otherDays, setOtherDays] = useState('');
+  const [vs, setVs] = useState<VisitSettings>(DEFAULT_VISIT_SETTINGS);
+  const [all, setAll] = useState<FieldVisitSummary[] | null>(null);
   const [query, setQuery] = useState('');
   const [debounced, setDebounced] = useState('');
-  const [items, setItems] = useState<FieldVisitSummary[] | null>(null);
   const [failed, setFailed] = useState(false);
 
   useEffect(() => {
@@ -50,24 +61,32 @@ export default function Visits() {
   const latest = useLatest();
   const load = useCallback(() => {
     if (!dealerId) return;
-    latest(listFieldVisits(getSupabase(), { dealerId, filter, query: debounced, staleDays }))
+    getVisitSettings(getSupabase(), dealerId)
+      .then(setVs)
+      .catch(() => undefined);
+    latest(listFieldVisits(getSupabase(), { dealerId, filter: 'all', query: debounced }))
       .then((list) => {
-        setItems(list);
+        setAll(list);
         setFailed(false);
       })
       .catch(() => setFailed(true));
-  }, [dealerId, filter, debounced, staleDays, latest]);
+  }, [dealerId, debounced, latest]);
+  const items = useMemo(
+    () => all?.filter((i) => matchesVisitFilter(visitTone(visitAge(i.lastVisitAt), vs), filter)) ?? null,
+    [all, vs, filter],
+  );
   useFocusEffect(load);
   const tables = useMemo(
     () => [
       { table: 'visits', filter: `dealer_id=eq.${dealerId}` },
       { table: 'fields', filter: `dealer_id=eq.${dealerId}` },
+      { table: 'dealers', filter: `id=eq.${dealerId}` },
     ],
     [dealerId],
   );
   useLiveTables(dealerId ? `ziyaret-${dealerId}` : undefined, tables, load);
 
-  const f = tr.visits.filters;
+  const f = tr.visits.toneFilters;
   const empty = debounced
     ? tr.visits.noResult(debounced)
     : filter === 'all'
@@ -92,42 +111,12 @@ export default function Visits() {
               returnKeyType="search"
               clearButtonMode="while-editing"
             />
-            <Chips>
-              <Chip label={f.all} on={filter === 'all'} onPress={() => setFilter('all')} />
-              <Chip label={f.never} on={filter === 'never'} onPress={() => setFilter('never')} />
-              <Chip label={f.stale(staleDays)} on={filter === 'stale'} onPress={() => setFilter('stale')} />
+            <Chips style={{ alignSelf: 'stretch' }}>
+              {VISIT_TONE_FILTERS.map((k) => (
+                <Chip key={k} label={f[k]} on={filter === k} onPress={() => setFilter(k)} style={s.half} />
+              ))}
             </Chips>
-            {filter === 'stale' ? (
-              <View style={{ gap: 8 }}>
-                <Text style={s.label}>{tr.visits.staleDays}</Text>
-                <Chips>
-                  {[3, 7, 15, 30].map((d) => (
-                    <Chip
-                      key={d}
-                      label={String(d)}
-                      on={staleDays === d && !otherDays}
-                      onPress={() => {
-                        setOtherDays('');
-                        setStaleDays(d);
-                      }}
-                    />
-                  ))}
-                </Chips>
-                <TextField
-                  label={tr.visits.staleDaysOther}
-                  hint={tr.visits.staleDaysHint}
-                  value={otherDays}
-                  onChangeText={(t) => {
-                    const v = t.replace(/[^0-9]/g, '').slice(0, 3);
-                    setOtherDays(v);
-                    const n = Number(v);
-                    if (n >= 1) setStaleDays(n);
-                  }}
-                  keyboardType="number-pad"
-                  inputMode="numeric"
-                />
-              </View>
-            ) : null}
+            <Text style={s.hint}>{tr.visits.toneHint(vs.recentDays, vs.warnDays)}</Text>
             {failed ? <Notice kind="error">{tr.visits.errors.network}</Notice> : null}
             {items ? (
               <Text style={s.count} accessibilityLiveRegion="polite">
@@ -140,7 +129,7 @@ export default function Visits() {
         renderItem={({ item }) => (
           <VisitRow
             item={item}
-            staleDays={staleDays}
+            settings={vs}
             onOpen={() => router.push({ pathname: '/fields/[id]', params: { id: item.fieldId } })}
           />
         )}
@@ -153,5 +142,7 @@ export default function Visits() {
 
 const s = StyleSheet.create({
   count: { fontFamily, fontSize: 20, fontWeight: '800', color: colors.text },
-  label: { fontFamily, fontSize: 17, fontWeight: '700', color: colors.text },
+  // İki sütun, iki sıra: dört düğme taşmadan sığar (Ramazan: süzgeç tek bakışta anlaşılmalı)
+  half: { flexBasis: '48%', flexGrow: 1 },
+  hint: { fontFamily, fontSize: 15, color: colors.textSecondary },
 });
