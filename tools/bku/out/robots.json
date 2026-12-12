@@ -1,0 +1,4 @@
+{
+  "url": "https://bku.tarimorman.gov.tr/robots.txt",
+  "error": "ReadTimeout(ReadTimeoutError(\"HTTPSConnectionPool(host='bku.tarimorman.gov.tr', port=443): Read timed out. (read timeout=40)\"))"
+}

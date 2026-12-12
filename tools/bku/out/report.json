@@ -1,0 +1,98 @@
+{
+  "calisma_zamani": "2026-12-12T11:05:54.539175+00:00",
+  "istek_sayisi": 11,
+  "basarili_kayit": 0,
+  "basarisiz": [
+    {
+      "ruhsat_page_id": 8162,
+      "reason": {
+        "url": "https://bku.tarimorman.gov.tr/BKURuhsat/Details/8162",
+        "error": "ReadTimeout(ReadTimeoutError(\"HTTPSConnectionPool(host='bku.tarimorman.gov.tr', port=443): Read timed out. (read timeout=40)\"))"
+      }
+    },
+    {
+      "ruhsat_page_id": 1509,
+      "reason": {
+        "url": "https://bku.tarimorman.gov.tr/BKURuhsat/Details/1509",
+        "error": "ReadTimeout(ReadTimeoutError(\"HTTPSConnectionPool(host='bku.tarimorman.gov.tr', port=443): Read timed out. (read timeout=40)\"))"
+      }
+    },
+    {
+      "ruhsat_page_id": 2638,
+      "reason": {
+        "url": "https://bku.tarimorman.gov.tr/BKURuhsat/Details/2638",
+        "error": "ReadTimeout(ReadTimeoutError(\"HTTPSConnectionPool(host='bku.tarimorman.gov.tr', port=443): Read timed out. (read timeout=40)\"))"
+      }
+    },
+    {
+      "ruhsat_page_id": 6907,
+      "reason": {
+        "url": "https://bku.tarimorman.gov.tr/BKURuhsat/Details/6907",
+        "error": "ReadTimeout(ReadTimeoutError(\"HTTPSConnectionPool(host='bku.tarimorman.gov.tr', port=443): Read timed out. (read timeout=40)\"))"
+      }
+    },
+    {
+      "ruhsat_page_id": 4724,
+      "reason": {
+        "url": "https://bku.tarimorman.gov.tr/BKURuhsat/Details/4724",
+        "error": "ReadTimeout(ReadTimeoutError(\"HTTPSConnectionPool(host='bku.tarimorman.gov.tr', port=443): Read timed out. (read timeout=40)\"))"
+      }
+    },
+    {
+      "ruhsat_page_id": 11325,
+      "reason": {
+        "url": "https://bku.tarimorman.gov.tr/BKURuhsat/Details/11325",
+        "error": "ReadTimeout(ReadTimeoutError(\"HTTPSConnectionPool(host='bku.tarimorman.gov.tr', port=443): Read timed out. (read timeout=40)\"))"
+      }
+    }
+  ],
+  "eksik_sure": 0,
+  "celiskili_sure": 0,
+  "bombus_dolu": 0,
+  "istek_gunlugu": [
+    {
+      "url": "https://bku.tarimorman.gov.tr/",
+      "error": "ReadTimeout(ReadTimeoutError(\"HTTPSConnectionPool(host='bku.tarimorman.gov.tr', port=443): Read timed out. (read timeout=40)\"))"
+    },
+    {
+      "url": "https://bku.tarimorman.gov.tr/BKURuhsat/Index",
+      "error": "ReadTimeout(ReadTimeoutError(\"HTTPSConnectionPool(host='bku.tarimorman.gov.tr', port=443): Read timed out. (read timeout=40)\"))"
+    },
+    {
+      "url": "https://bku.tarimorman.gov.tr/Kullanim/TavsiyeArama",
+      "error": "ReadTimeout(ReadTimeoutError(\"HTTPSConnectionPool(host='bku.tarimorman.gov.tr', port=443): Read timed out. (read timeout=40)\"))"
+    },
+    {
+      "url": "https://bku.tarimorman.gov.tr/Kullanim/Details/159",
+      "error": "ReadTimeout(ReadTimeoutError(\"HTTPSConnectionPool(host='bku.tarimorman.gov.tr', port=443): Read timed out. (read timeout=40)\"))"
+    },
+    {
+      "url": "https://bku.tarimorman.gov.tr/AktifMadde/YasakliKisitliExcelFileList",
+      "error": "ReadTimeout(ReadTimeoutError(\"HTTPSConnectionPool(host='bku.tarimorman.gov.tr', port=443): Read timed out. (read timeout=40)\"))"
+    },
+    {
+      "url": "https://bku.tarimorman.gov.tr/BKURuhsat/Details/8162",
+      "error": "ReadTimeout(ReadTimeoutError(\"HTTPSConnectionPool(host='bku.tarimorman.gov.tr', port=443): Read timed out. (read timeout=40)\"))"
+    },
+    {
+      "url": "https://bku.tarimorman.gov.tr/BKURuhsat/Details/1509",
+      "error": "ReadTimeout(ReadTimeoutError(\"HTTPSConnectionPool(host='bku.tarimorman.gov.tr', port=443): Read timed out. (read timeout=40)\"))"
+    },
+    {
+      "url": "https://bku.tarimorman.gov.tr/BKURuhsat/Details/2638",
+      "error": "ReadTimeout(ReadTimeoutError(\"HTTPSConnectionPool(host='bku.tarimorman.gov.tr', port=443): Read timed out. (read timeout=40)\"))"
+    },
+    {
+      "url": "https://bku.tarimorman.gov.tr/BKURuhsat/Details/6907",
+      "error": "ReadTimeout(ReadTimeoutError(\"HTTPSConnectionPool(host='bku.tarimorman.gov.tr', port=443): Read timed out. (read timeout=40)\"))"
+    },
+    {
+      "url": "https://bku.tarimorman.gov.tr/BKURuhsat/Details/4724",
+      "error": "ReadTimeout(ReadTimeoutError(\"HTTPSConnectionPool(host='bku.tarimorman.gov.tr', port=443): Read timed out. (read timeout=40)\"))"
+    },
+    {
+      "url": "https://bku.tarimorman.gov.tr/BKURuhsat/Details/11325",
+      "error": "ReadTimeout(ReadTimeoutError(\"HTTPSConnectionPool(host='bku.tarimorman.gov.tr', port=443): Read timed out. (read timeout=40)\"))"
+    }
+  ]
+}
