@@ -1,0 +1,14 @@
+{
+ "urun_bitki": 1115,
+ "genel": {
+  "Biber": {
+   "Sıkılabilir": 307,
+   "Dikkatli": 293,
+   "Sıkılmaz": 360,
+   "Bilgi yok": 155
+  }
+ },
+ "kayit_sayisi": {
+  "Biber": 1115
+ }
+}

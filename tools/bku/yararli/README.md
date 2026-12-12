@@ -72,3 +72,4 @@ Koppert'siz eksikler ayrıca: fludioxonil, fluopyram, boscalid, methoxyfenozide,
 - `genel` sütunu: domateste Nesidiocoris; biber/salatalık/patlıcan/kabakta Orius + Swirskii (kötü olanı). `genel_turler` sütununda yazar.
 - Genel durum (ürün-bitki kaydı): Biber 307/293/360/155 · Domates 718/285/422/1.147 · Salatalık 413/268/316/288 · Patlıcan 224/177/272/96 · Kabak 101/68/59/36 (Sıkılabilir/Dikkatli/Sıkılmaz/Bilgi yok).
 - Domateste "Bilgi yok" yüksek: Nesidiocoris verisi az. Sıradaki araştırma (en çok eksik): cymoxanil (tek başına), metalaxyl-M, hymexazol, bakırlar, metrafenone, famoxadone, fosforöz asit, fosthiazate, fluazinam, ametoctradin, esfenvalerate, cyflumetofen, tau-fluvalinate.
+- (2026-12-13 00:10) Ramazan: sezon ayrımı şimdilik **yalnız biber** (Kumluca'da yararlı sadece bibere salınıyor). `sezon_sebze.py` → `biber_sezon.csv` (GOSTER = {"Biber"}). `sebze_yararli.csv` (5 sebze, ham etki verisi) araştırma için duruyor.

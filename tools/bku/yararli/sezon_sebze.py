@@ -15,8 +15,12 @@ ANA = {"Biber": ("orius", "swirskii"), "Salatalık": ("orius", "swirskii"), "Pat
        "Kabak": ("orius", "swirskii"), "Domates": ("nesidiocoris",)}
 SIRA = {"Sıkılabilir": 0, "Dikkatli": 1, "Sıkılmaz": 2}
 
+# Şimdilik yalnız biber (Kumluca'da yararlı böcek sadece bibere salınıyor). Diğerleri için bu kümeye ekleyin.
+GOSTER = {"Biber"}
 urun = OrderedDict()
 for r in csv.DictReader(open(HERE / "sebze_yararli.csv", encoding="utf-8")):
+    if r["grup"] not in GOSTER:
+        continue
     k = (r["ruhsat_id"], r["bitki"])
     u = urun.setdefault(k, {"ruhsat_id": r["ruhsat_id"], "ticari_urun": r["ticari_urun"],
                             "etkili_madde": r["etkili_madde"], "grup": r["grup"], "bitki": r["bitki"]})
@@ -38,11 +42,11 @@ for u in urun.values():
 cols = ["ruhsat_id", "ticari_urun", "etkili_madde", "grup", "bitki", "genel", "genel_turler", "genel_not"]
 for t in TURLER:
     cols += [KISA[t], KISA[t] + "_bekleme_gun"]
-with open(HERE / "sebze_sezon.csv", "w", newline="", encoding="utf-8") as f:
+with open(HERE / "biber_sezon.csv", "w", newline="", encoding="utf-8") as f:
     w = csv.DictWriter(f, fieldnames=cols); w.writeheader(); w.writerows(urun.values())
 gruplar = sorted({u["grup"] for u in urun.values()})
 out = {"urun_bitki": len(urun),
        "genel": {g: {d: oz[(g, d)] for d in ("Sıkılabilir", "Dikkatli", "Sıkılmaz", "Bilgi yok")} for g in gruplar},
        "kayit_sayisi": dict(Counter(u["grup"] for u in urun.values()))}
-json.dump(out, open(HERE / "sebze_sezon_ozet.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+json.dump(out, open(HERE / "biber_sezon_ozet.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print(json.dumps(out, ensure_ascii=False, indent=1))
