@@ -1,4 +1,4 @@
-"""Biber ruhsatlı ürünler x yararlı böcek etkisi.
+"""Biber, domates, salatalık (hıyar), patlıcan, kabak ruhsatlı ürünler x yararlı böcek etkisi.
 Kaynak: agrobio_es_yararli.csv (IOBC 1-4 + kalıcılık hafta), arastirma_yararli.csv (Hort 2020 rehberi, makaleler; Agrobio boşsa kullanılır).
 Kullanım: python3 yararli/eslestir_biber.py"""
 import csv, json, sys
@@ -11,6 +11,8 @@ from eslestir import comps, key, tur, yasak_durum, KAPSAM  # noqa: E402
 YARARLI = {"Orius_laevigatus": "Orius laevigatus", "A_swirskii": "Amblyseius swirskii",
            "Phytoseiulus_persimilis": "Phytoseiulus persimilis", "Aphidius_colemani": "Aphidius colemani",
            "Nesidiocoris_tenuis": "Nesidiocoris tenuis"}
+# Uygulamadaki bitki seçimleri -> BKÜ bitki adları (depolanmış ürün kayıtları hariç)
+GRUPLAR = {"Biber": ["BİBER"], "Domates": ["DOMATES"], "Salatalık": ["HIYAR"], "Patlıcan": ["PATLICAN"], "Kabak": ["KABAK"]}
 SINIF = {"1": "zararsız", "2": "az zararlı", "3": "orta zararlı", "4": "zararlı"}
 
 # tek madde -> {yararlı: (sınıf, hafta, kaynak)} ; karışım kayıtları ayrı
@@ -59,7 +61,8 @@ def etki(c, y):
 
 out, ozet, eksik = [], Counter(), Counter()
 for r in csv.DictReader(open(HERE.parent / "veri/bku_urun_bitki.csv", encoding="utf-8-sig")):
-    if not r["bitki"].startswith("BİBER"):
+    grup = next((g for g, ons in GRUPLAR.items() if any(r["bitki"].startswith(o) for o in ons)), None)
+    if not grup:
         continue
     if tur(r["etkili_madde"]) not in KAPSAM:
         continue
@@ -69,7 +72,7 @@ for r in csv.DictReader(open(HERE.parent / "veri/bku_urun_bitki.csv", encoding="
     for y, ad in YARARLI.items():
         e, sev = etki(c, y)
         row = {"ruhsat_id": r["ruhsat_id"], "ticari_urun": r["ticari_urun"], "etkili_madde": r["etkili_madde"],
-               "bitki": r["bitki"], "yararli_tur": ad, "zarar_sinifi": "", "zarar": "", "bekleme_gun": "",
+               "grup": grup, "bitki": r["bitki"], "yararli_tur": ad, "zarar_sinifi": "", "zarar": "", "bekleme_gun": "",
                "eslesme": sev, "uyari": ""}
         if e:
             s, h, _ = e
@@ -80,18 +83,18 @@ for r in csv.DictReader(open(HERE.parent / "veri/bku_urun_bitki.csv", encoding="
         else:
             row["uyari"] = "Yararlı böceğe etkisi bilgisi bulunamadı."
             eksik[r["etkili_madde"]] += 1
-        ozet[(ad, row["zarar"] or "bilgi yok")] += 1
+        ozet[(grup, ad, row["zarar"] or "bilgi yok")] += 1
         out.append(row)
 
-with open(HERE / "biber_yararli.csv", "w", newline="", encoding="utf-8") as f:
+with open(HERE / "sebze_yararli.csv", "w", newline="", encoding="utf-8") as f:
     w = csv.DictWriter(f, fieldnames=list(out[0]))
     w.writeheader(); w.writerows(out)
 urunler = {(o["ruhsat_id"], o["bitki"]) for o in out}
 bilgili = {(o["ruhsat_id"], o["bitki"]) for o in out if o["zarar"]}
 oz = {"urun_bitki": len(urunler), "en_az_bir_bilgili": len(bilgili),
-      "dagilim": {f"{a} | {b}": n for (a, b), n in sorted(ozet.items())},
+      "dagilim": {f"{g} | {a} | {b}": n for (g, a, b), n in sorted(ozet.items())},
       "eksik_madde_sayisi": len({key(m) for m in eksik})}
-json.dump(oz, open(HERE / "biber_yararli_ozet.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+json.dump(oz, open(HERE / "sebze_yararli_ozet.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print(json.dumps(oz, ensure_ascii=False, indent=1))
 em = Counter()
 for m, n in eksik.items():

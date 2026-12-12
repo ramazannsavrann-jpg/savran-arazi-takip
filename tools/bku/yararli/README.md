@@ -65,3 +65,10 @@ Koppert'siz eksikler ayrıca: fludioxonil, fluopyram, boscalid, methoxyfenozide,
   `genel_biber_serasi` = Orius ve Swirskii'den kötü olanı (ikisinden biri biliniyorsa "Tek türün bilgisi var" notu).
   `*_bekleme_gun` = sıkılmaz ilaç kullanıldıysa yararlıyı salmadan önce beklenecek gün (kaynakta kalıcılık varsa).
 - Not: Koppert'te bir madde için bütün evrelerin en kötüsü alındığı için bazı maddeler (ör. Methoxyfenozide–Orius 4) beklenenden sert çıkabilir.
+
+## 2026-12-13 00:15 Tüm sebzeler (uygulamadaki bitki seçimleri)
+- Biber'e özel scriptler genelleştirildi: `eslestir_sebze.py` → `sebze_yararli.csv`, `sezon_sebze.py` → `sebze_sezon.csv` (+ `_ozet.json`). Eski `biber_*` dosyaları kaldırıldı (biber sonuçları aynı, yeni dosyalarda `grup=Biber`).
+- Gruplar (uygulamadaki seçimler): Biber (BİBER*), Domates (DOMATES*), Salatalık (BKÜ'de HIYAR*), Patlıcan (PATLICAN*), Kabak (KABAK*). Depolanmış ürün kayıtları hariç. "Tümü" = hepsi.
+- `genel` sütunu: domateste Nesidiocoris; biber/salatalık/patlıcan/kabakta Orius + Swirskii (kötü olanı). `genel_turler` sütununda yazar.
+- Genel durum (ürün-bitki kaydı): Biber 307/293/360/155 · Domates 718/285/422/1.147 · Salatalık 413/268/316/288 · Patlıcan 224/177/272/96 · Kabak 101/68/59/36 (Sıkılabilir/Dikkatli/Sıkılmaz/Bilgi yok).
+- Domateste "Bilgi yok" yüksek: Nesidiocoris verisi az. Sıradaki araştırma (en çok eksik): cymoxanil (tek başına), metalaxyl-M, hymexazol, bakırlar, metrafenone, famoxadone, fosforöz asit, fosthiazate, fluazinam, ametoctradin, esfenvalerate, cyflumetofen, tau-fluvalinate.
