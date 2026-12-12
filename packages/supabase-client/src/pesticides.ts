@@ -1,10 +1,15 @@
 /**
- * İlaç Bilgisi: ortak, salt okunur veri (Bakanlık BKÜ hasat arası süresi + domates için bombus).
+ * İlaç Bilgisi: ortak, salt okunur veri (Bakanlık BKÜ son ilaçlama–hasat süresi + domates için bombus
+ * + biber için yararlı böcek).
  * Giriş yapmış herkes okur, kimse yazamaz (RLS + yalnız SELECT izni). Yükleme sunucuda yapılır.
  */
 import {
+  BENEFICIAL_SPECIES,
   isPesticideCropGroup,
   trFold,
+  type BeneficialInfo,
+  type BeneficialSpecies,
+  type BeneficialStatus,
   type BumblebeeKind,
   type PesticideCard,
   type PesticideCropGroup,
@@ -15,7 +20,7 @@ import type { Database } from './database.types';
 type Client = SupabaseClient<Database>;
 
 const COLUMNS =
-  'id, registration_id, trade_name, active_ingredient, crop, crop_group, pests, harvest_min, harvest_max, harvest_missing, harvest_texts, bumblebee_kind, bumblebee_days, bumblebee_warning';
+  'id, registration_id, trade_name, active_ingredient, crop, crop_group, pests, harvest_min, harvest_max, harvest_missing, harvest_texts, bumblebee_kind, bumblebee_days, bumblebee_warning, beneficial_orius, beneficial_orius_wait, beneficial_swirskii, beneficial_swirskii_wait, beneficial_persimilis, beneficial_persimilis_wait, beneficial_aphidius, beneficial_aphidius_wait, beneficial_nesidiocoris, beneficial_nesidiocoris_wait';
 
 type Row = {
   id: number;
@@ -32,9 +37,24 @@ type Row = {
   bumblebee_kind: string | null;
   bumblebee_days: number | null;
   bumblebee_warning: string | null;
-};
+} & Partial<Record<`beneficial_${BeneficialSpecies}`, string | null>> &
+  Partial<Record<`beneficial_${BeneficialSpecies}_wait`, number | string | null>>;
 
-const num = (v: number | string | null) => (v === null ? null : Number(v));
+const num = (v: number | string | null | undefined) => (v === null || v === undefined ? null : Number(v));
+
+const toStatus = (v: string | null | undefined): BeneficialStatus | null =>
+  v === 'ok' || v === 'caution' || v === 'no' ? v : null;
+
+/** Yalnız biber kartlarında yararlı böcek bilgisi gösterilir. */
+const toBeneficials = (r: Row): Record<BeneficialSpecies, BeneficialInfo> | null => {
+  if (r.crop_group !== 'biber') return null;
+  return Object.fromEntries(
+    BENEFICIAL_SPECIES.map((sp) => [
+      sp,
+      { status: toStatus(r[`beneficial_${sp}`]), waitDays: num(r[`beneficial_${sp}_wait`]) },
+    ]),
+  ) as Record<BeneficialSpecies, BeneficialInfo>;
+};
 
 export const toPesticideCard = (r: Row): PesticideCard => ({
   id: r.id,
@@ -55,6 +75,7 @@ export const toPesticideCard = (r: Row): PesticideCard => ({
         warning: r.bumblebee_warning,
       }
     : null,
+  beneficials: toBeneficials(r),
 });
 
 export const PESTICIDE_PAGE_SIZE = 30;
@@ -66,6 +87,8 @@ export async function searchPesticides(
     query?: string;
     cropGroup?: PesticideCropGroup | null;
     pest?: string | null;
+    /** Yalnız biber: seçilen yararlı böceklerin hepsi için "sıkılabilir" olanlar. */
+    safeFor?: readonly BeneficialSpecies[];
     offset?: number;
     limit?: number;
   } = {},
@@ -75,6 +98,9 @@ export async function searchPesticides(
   let q = client.from('pesticide_cards').select(COLUMNS);
   if (opts.cropGroup) q = q.eq('crop_group', opts.cropGroup);
   if (opts.pest) q = q.contains('pests', [opts.pest]);
+  if (opts.cropGroup === 'biber') {
+    for (const sp of opts.safeFor ?? []) q = q.eq(`beneficial_${sp}`, 'ok');
+  }
   const folded = trFold(opts.query ?? '');
   if (folded) q = q.like('search_text', `%${folded.replace(/[\\%_]/g, (c) => `\\${c}`)}%`);
   const { data, error } = await q

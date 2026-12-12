@@ -4,6 +4,13 @@ Her oturum sonunda en üste tarihli not ekle: yapılanlar, kalanlar, açık soru
 
 ---
 
+## 2026-12-13 — İlaç Bilgisi: yararlı böcek (biber), Hıyar, "Son ilaçlama ile hasat arası"
+
+- **İstek (Ramazan, 2026-12-12/13; "yap başla"):** `docs/ISTEKLER.md` (bku-veri dalı) 1, 5, 6. maddeler. Sıra: 1) bu iş, 2) harita renkleri (4 durum, bayi ayarı), 3) kayıtsız çiftçi planı, 4) Bayi / Danışman.
+- **Yapılanlar:** bitki düğmesi "Salatalık" → "Hıyar"; Bakanlık terimi "Son ilaçlama ile hasat arası" (kart, alt başlık, kaynak satırı, web sütunu). Biberde yararlı böcek: seradaki yararlıları seçme (varsayılan Orius + Swirskii), "Sadece sıkılabilenleri göster", kartta/tabloda Sıkılabilir · Dikkatli · Sıkılmaz · Bilgi yok, sıkılmazda "salmadan önce N gün bekleyin". Migration `20261213003500_yararli_bocek` (+ `private.pesticide_beneficial_apply/_load_from_github`, tam yükleme bunu da yapar).
+- **Testler:** pgTAP `19_yararli_bocek`, vitest `pesticide.test.ts` (beneficialLine, safeForAll); yerelde pgTAP 547, birim 269, e2e 41/41.
+- **Not:** Expo web geliştirme ekranındaki "Received false for a non-boolean attribute" uyarısı bu işten önce de vardı (yalnız geliştirme modunda).
+
 ## 2026-12-12 — İlaç Bilgisi: sera sebzesi düğmeleri ve simgeler
 
 - **İstek (Ramazan):** pilot denemeler sera sebzelerinde. Bitki düğmeleri Domates, Biber, Salatalık, Patlıcan, Kabak ve Tümü (Tümü kalır, diğer bitkiler de orada). Beş sebzenin yanında WhatsApp simgeleri gibi küçük resim, Tümü simgesiz. Bombus kutusunda arı simgesi.

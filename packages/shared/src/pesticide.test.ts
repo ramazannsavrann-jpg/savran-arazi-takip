@@ -2,6 +2,8 @@ import { tr } from '@savran/i18n';
 import { describe, expect, it } from 'vitest';
 import {
   PESTICIDE_CROP_EMOJI,
+  beneficialLine,
+  safeForAll,
   PESTICIDE_CROP_GROUPS,
   bumblebeeLine,
   cropLabel,
@@ -93,5 +95,42 @@ describe('bitki grupları', () => {
     expect(isPesticideCropGroup('patlican')).toBe(true);
     expect(isPesticideCropGroup('hiyar')).toBe(false);
     expect(isPesticideCropGroup(null)).toBe(false);
+  });
+});
+
+describe('yararlı böcek (biber)', () => {
+  const tb = tr.pesticides.beneficial;
+  it('durum yazıları ve bekleme notu', () => {
+    expect(beneficialLine({ status: 'ok', waitDays: null }, tb)).toEqual({
+      tone: 'ok',
+      label: 'Sıkılabilir',
+      note: null,
+    });
+    expect(beneficialLine({ status: 'caution', waitDays: null }, tb).label).toBe('Dikkatli');
+    expect(beneficialLine({ status: 'no', waitDays: 14 }, tb)).toEqual({
+      tone: 'no',
+      label: 'Sıkılmaz',
+      note: 'Kullanıldıysa salmadan önce 14 gün bekleyin',
+    });
+    expect(beneficialLine({ status: 'no', waitDays: null }, tb).note).toBeNull();
+    expect(beneficialLine({ status: null, waitDays: null }, tb).label).toBe('Bilgi yok');
+    expect(beneficialLine(undefined, tb).tone).toBe('unknown');
+  });
+  it('sadece sıkılabilenler: seçili yararlıların hepsi "ok" olmalı', () => {
+    const info = (status: 'ok' | 'caution' | 'no' | null) => ({ status, waitDays: null });
+    const card = {
+      beneficials: {
+        orius: info('ok'),
+        swirskii: info('caution'),
+        persimilis: info('ok'),
+        aphidius: info(null),
+        nesidiocoris: info('no'),
+      },
+    };
+    expect(safeForAll(card, ['orius', 'persimilis'])).toBe(true);
+    expect(safeForAll(card, ['orius', 'swirskii'])).toBe(false);
+    expect(safeForAll(card, ['aphidius'])).toBe(false);
+    expect(safeForAll(card, [])).toBe(false);
+    expect(safeForAll({ beneficials: null }, ['orius'])).toBe(false);
   });
 });

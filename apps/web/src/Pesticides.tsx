@@ -1,6 +1,9 @@
 import { tr } from '@savran/i18n';
 import {
+  BENEFICIAL_SPECIES,
   BUMBLEBEE_EMOJI,
+  DEFAULT_BENEFICIALS,
+  beneficialLine,
   PESTICIDE_CROP_EMOJI,
   PESTICIDE_CROP_GROUPS,
   bumblebeeLine,
@@ -8,6 +11,7 @@ import {
   formatDateTr,
   harvestLabel,
   pestSummary,
+  type BeneficialSpecies,
   type PesticideCard,
   type PesticideCropGroup,
 } from '@savran/shared';
@@ -22,11 +26,13 @@ import { useDebounced } from './live';
 import { getSupabase } from './supabase';
 
 const t = tr.pesticides;
+const tb = tr.pesticides.beneficial;
 type CropChoice = PesticideCropGroup | 'all';
 const CROPS: CropChoice[] = [...PESTICIDE_CROP_GROUPS, 'all'];
 
 /**
- * İlaç Bilgisi (web): Ticari isim | Etkili madde | Zararlı/hastalık | Hasat arası | Bombus.
+ * İlaç Bilgisi (web): Ticari isim | Etkili madde | Zararlı/hastalık | Son ilaçlama–hasat | Bombus;
+ * biberde bombus yerine seçili yararlı böcek sütunları.
  * Salt okunur. Doz ve ruhsat durumu yok; bombus bilgisinin kaynağı (firma adı) yazılmaz.
  */
 export function PesticidesPage() {
@@ -42,6 +48,18 @@ export function PesticidesPage() {
   const [sourceDate, setSourceDate] = useState<string | null>(null);
   const seq = useRef(0);
   const cropGroup = crop === 'all' ? null : crop;
+  // Yararlı böcek (yalnız biber)
+  const [species, setSpecies] = useState<BeneficialSpecies[]>(DEFAULT_BENEFICIALS);
+  const [onlySafe, setOnlySafe] = useState(false);
+  const isBiber = crop === 'biber';
+  const safeKey = isBiber && onlySafe ? species.join(',') : '';
+  const shown: BeneficialSpecies[] = species.length > 0 ? species : [...BENEFICIAL_SPECIES];
+  const toggleSpecies = (sp: BeneficialSpecies) =>
+    setSpecies((prev) =>
+      prev.includes(sp)
+        ? prev.filter((x) => x !== sp)
+        : BENEFICIAL_SPECIES.filter((x) => x === sp || prev.includes(x)),
+    );
 
   useEffect(() => {
     getPesticideSourceDate(getSupabase())
@@ -62,7 +80,8 @@ export function PesticidesPage() {
   const fetchPage = useCallback(
     (offset: number, append: boolean) => {
       const mine = ++seq.current;
-      searchPesticides(getSupabase(), { query: q, cropGroup, pest: pest || null, offset })
+      const safeFor = safeKey ? (safeKey.split(',') as BeneficialSpecies[]) : [];
+      searchPesticides(getSupabase(), { query: q, cropGroup, pest: pest || null, safeFor, offset })
         .then((list) => {
           if (mine !== seq.current) return;
           setItems((prev) => (append ? [...(prev ?? []), ...list] : list));
@@ -76,7 +95,7 @@ export function PesticidesPage() {
           setBusy(false);
         });
     },
-    [q, cropGroup, pest],
+    [q, cropGroup, pest, safeKey],
   );
 
   useEffect(() => fetchPage(0, false), [fetchPage]);
@@ -128,6 +147,34 @@ export function PesticidesPage() {
           </select>
         </label>
       </div>
+      {isBiber ? (
+        <div className="pesticide-beneficial" role="group" aria-label={tb.released}>
+          <span className="pesticide-crops-label">{tb.released}</span>
+          <div className="chips">
+            {BENEFICIAL_SPECIES.map((sp) => (
+              <button
+                key={sp}
+                type="button"
+                className={species.includes(sp) ? 'chip on' : 'chip'}
+                aria-pressed={species.includes(sp)}
+                onClick={() => toggleSpecies(sp)}
+              >
+                {tb.species[sp]}
+              </button>
+            ))}
+          </div>
+          <label className="safe-toggle">
+            <input
+              type="checkbox"
+              checked={onlySafe && species.length > 0}
+              disabled={species.length === 0}
+              onChange={(e) => setOnlySafe(e.target.checked)}
+            />
+            {tb.onlySafe}
+          </label>
+          {species.length === 0 ? <p className="hint">{tb.chooseHint}</p> : null}
+        </div>
+      ) : null}
       {failed ? (
         <div className="notice error" role="alert">
           {t.errors.network}
@@ -144,12 +191,20 @@ export function PesticidesPage() {
                 <th scope="col">{t.columns.activeIngredient}</th>
                 <th scope="col">{t.columns.pest}</th>
                 <th scope="col">{t.columns.harvest}</th>
-                <th scope="col">{t.columns.bumblebee}</th>
+                {isBiber ? (
+                  shown.map((sp) => (
+                    <th key={sp} scope="col">
+                      {tb.species[sp]}
+                    </th>
+                  ))
+                ) : (
+                  <th scope="col">{t.columns.bumblebee}</th>
+                )}
               </tr>
             </thead>
             <tbody>
               {items.map((c) => (
-                <PesticideRow key={c.id} card={c} />
+                <PesticideRow key={c.id} card={c} beneficials={isBiber ? shown : null} />
               ))}
             </tbody>
           </table>
@@ -169,15 +224,22 @@ export function PesticidesPage() {
         </button>
       ) : null}
       <footer className="pesticide-source">
+        {isBiber ? <p>{tb.legend}</p> : null}
         <p>{harvestSource}</p>
-        <p>{t.sourceBumblebee}</p>
+        {isBiber ? null : <p>{t.sourceBumblebee}</p>}
         <p className="strong">{t.readLabel}</p>
       </footer>
     </section>
   );
 }
 
-function PesticideRow({ card }: { card: PesticideCard }) {
+function PesticideRow({
+  card,
+  beneficials,
+}: {
+  card: PesticideCard;
+  beneficials: BeneficialSpecies[] | null;
+}) {
   const bee = card.cropGroup === 'domates' ? bumblebeeLine(card.bumblebee, t) : null;
   const beeText = bee ? `${BUMBLEBEE_EMOJI} ${bee.text}` : '';
   return (
@@ -189,7 +251,19 @@ function PesticideRow({ card }: { card: PesticideCard }) {
         {card.pests.length > 0 ? ` · ${pestSummary(card.pests, t)}` : null}
       </td>
       <td>{harvestLabel(card, t)}</td>
-      <td>{bee ? <span className={bee.tone === 'ok' ? 'bee ok' : 'bee warn'}>{beeText}</span> : null}</td>
+      {beneficials ? (
+        beneficials.map((sp) => {
+          const line = beneficialLine(card.beneficials?.[sp], tb);
+          return (
+            <td key={sp}>
+              <span className={`benefit ${line.tone}`}>{line.label}</span>
+              {line.note ? <span className="benefit-note">{line.note}</span> : null}
+            </td>
+          );
+        })
+      ) : (
+        <td>{bee ? <span className={bee.tone === 'ok' ? 'bee ok' : 'bee warn'}>{beeText}</span> : null}</td>
+      )}
     </tr>
   );
 }
