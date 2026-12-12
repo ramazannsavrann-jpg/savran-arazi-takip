@@ -1,0 +1,46 @@
+{
+ "domates_urun": 2502,
+ "eslesme": {
+  "dogrudan": 1857,
+  "bilgi_yok": 418,
+  "bilesenlerden": 111,
+  "dolayli_karisimdan": 116
+ },
+ "bilgi_yok_tur": {
+  "Herbisit": 207,
+  "Fungisit/İnsektisit/Akarisit/diğer": 82,
+  "Toprak fumiganti": 30,
+  "Biyolojik": 18,
+  "Bitki gelişim düzenleyici": 66,
+  "Feromon/tuzak": 15
+ },
+ "bilgi_yok_madde": {
+  "phosphorousacid": 28,
+  "tetraconazole": 10,
+  "penthiopyrad": 1,
+  "flutriafol": 8,
+  "cyantraniliprole": 2,
+  "acibenzolarsmethyl": 1,
+  "sulfoxaflor": 1,
+  "etridiazole": 4,
+  "formetanatehydrochloride": 1,
+  "ziram": 2,
+  "isopyrazam": 1,
+  "valiphenal": 1,
+  "orangeoil": 2,
+  "pyrethrin": 4,
+  "cosoga": 1,
+  "mineralyag": 1,
+  "oxathiapiprolin": 2,
+  "teatreeoil": 3,
+  "terpenoidblendqrd460": 1,
+  "mefentrifluconazole": 1,
+  "flupyradifurone": 1,
+  "kalsiyumpolisulfur": 1,
+  "proquinazid": 1,
+  "laminarin": 1,
+  "gammacyhalothrin": 1,
+  "benalaxylm": 1,
+  "etofenprox": 1
+ }
+}
