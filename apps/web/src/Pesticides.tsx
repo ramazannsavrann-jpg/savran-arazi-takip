@@ -201,7 +201,11 @@ function PesticideRow({ card }: { card: PesticideCard }) {
 function CropIcon({ crop }: { crop: PesticideCropGroup }) {
   const emoji = PESTICIDE_CROP_EMOJI[crop];
   if (emoji) {
-    return <span className="crop-icon" aria-hidden="true">{emoji}</span>;
+    return (
+      <span className="crop-icon" aria-hidden="true">
+        {emoji}
+      </span>
+    );
   }
   return (
     <svg className="crop-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
