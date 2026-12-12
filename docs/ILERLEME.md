@@ -4,6 +4,15 @@ Her oturum sonunda en üste tarihli not ekle: yapılanlar, kalanlar, açık soru
 
 ---
 
+## 2026-12-12 — İlaç Bilgisi menüsü (mobil + web) — TAMAMLANDI
+
+- **İstek:** Ramazan'ın devir yazısı, İŞ 1. Bayi ve çiftçi hasat arası süreyi ve domateste bombus bekleme süresini salt okunur ayrı bir menüde görür. Plan onaylandı; iki kaynak satırı ("Hasat arası: Bakanlık BKÜ · tarih", "Bombus: üretici yan etki tabloları"), firma adı yok, doz ve ruhsat durumu yok.
+- **Yapılanlar (PR #41):** `pesticide_cards` + `pesticide_dataset` tabloları (RLS açık, giriş yapan herkes yalnız okur, anon hiçbir şey). Mobil: bayi Diğer → İlaç Bilgisi, çiftçi 4. alt sekme. Web: üst menü İlaç Bilgisi (arama, bitki ve zararlı süzgeci, tablo). Metinler `tr.ts`'de, yardımcılar `packages/shared/src/pesticide.ts`.
+- **Canlı veritabanı:** migration `20261212183436_ilac_bilgisi` uygulandı, ilk yükleme yapıldı: 31.265 kart, 2.184 bombus kaydı (2.572 domates kartında), kaynak tarihi 2026-12-12, tablo 24 MB.
+- **3 ayda bir güncelleme:** `docs/ILAC_BILGISI.md`. Yükleme tek işlem; kaynak açılmazsa, başlık bozuksa veya veri %80'in altına düşerse hata verir ve eski veri kalır.
+- **Testler:** pgTAP `17_ilac_bilgisi`, vitest `pesticide.test.ts`; CI yeşil.
+- **Sıradaki:** Ramazan yeni APK'da ve web sitesinde dener. İŞ 2 (yararlı böcek) ayrı iş, bu PR'a dahil değil.
+
 ## Yeni tasarım — TAMAMLANDI (başlangıç: 2026-12-09, Ramazan "harmanla ve yap" dedi; KARARLAR 56)
 
 Dal: `claude/yeni-tasarim-1796802391`. Limit dolarsa başka hesap buradan devam eder: kutusu boş ilk adımdan başla, her adım sonunda commit + bu listeyi güncelle.
