@@ -20,4 +20,4 @@ Aklına geldikçe buraya eklenir. Kod değişikliği onaysız yapılmaz.
    - 🟡 Ziyaret sınırını aştı: A+1 – B gün (başlangıç otomatik; B bayi girer, varsayılan 30)
    - 🔴 Uzun süredir gidilmedi: B+1 gün ve üstü (otomatik)
    - ⚫ Hiç gidilmedi (ziyaret kaydı yok; gün kutusu yok)
-   Renk her gün kendiliğinden değişir (ör. A=15 ise 16. gün sarı). Ayarlar ekranında 2 gün kutusu (B > A kontrolü); renk değişimi renkli noktaya dokununca açılır. Yeşil, turuncu, mor kullanılmaz.
+   Renk her gün kendiliğinden değişir. Sarının başlangıcı her zaman A+1 (A=15 → 16. gün, A=12 → 13. gün); kırmızının başlangıcı B+1. A değişince ekrandaki aralık yazıları anında güncellenir. Ayarlar ekranında 2 gün kutusu (B > A kontrolü); renk değişimi renkli noktaya dokununca açılır. Yeşil, turuncu, mor kullanılmaz.
