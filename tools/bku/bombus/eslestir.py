@@ -197,6 +197,18 @@ def bilgi(c):
 
 
 KAPSAM = ("Hastalık/zararlı ilacı", "Biyolojik")
+RISKLI = {"sulfoxaflor", "gammacyhalothrin"}  # arılar için riskli bilinen gruplar (sulfoximine, piretroit)
+
+
+def uyari(sev, kat, c):
+    u = []
+    if sev in ("bilgi_yok", "sadece_talimat_gun_yok"):
+        u.append("Bu ürün için bombus bekleme süresi bilgisi bulunamadı. Uygulamadan önce bombus tedarikçinize danışın.")
+    if RISKLI & set(c):
+        u.append("Arılar için riskli bilinen madde grubu; bombuslu serada önerilmez.")
+    if kat == "x":
+        u.append("Tozlaşma (bombus kovanı serada) süresince kullanılmaz.")
+    return " ".join(u)
 
 
 def main():
@@ -231,6 +243,7 @@ def main():
             "kaynak_ayrinti": "; ".join(sorted({(f"{v[0]}: {v[1]:g} gün" if v[1] is not None else f"{v[0]}: gün yok") + (f" ({v[3]})" if v[0] in ("Arastirma", "Agrobio_ES") and v[3] else "") for v in vals})),
             "bilgisi_olmayan_bilesen": ", ".join(eksik),
             "yasak_durumu": "; ".join(t for _, t in yd),
+            "uyari": uyari(sev, kat, c) if tur(u["etkili_madde"]) in KAPSAM else "",
         })
     keys = list(out[0])
     with open(HERE / "domates_bombus.csv", "w", newline="", encoding="utf-8-sig") as f:
