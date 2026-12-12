@@ -1,6 +1,16 @@
 import { tr } from '@savran/i18n';
-import { mapHtml, VISIT_COLORS, visitAge, visitTone, type MapPoint, type VisitTone } from '@savran/shared';
-import { listMapFields, type MapField } from '@savran/supabase-client';
+import {
+  DEFAULT_VISIT_SETTINGS,
+  mapHtml,
+  VISIT_TONES,
+  visitAge,
+  visitTone,
+  visitToneRange,
+  type MapPoint,
+  type VisitSettings,
+  type VisitTone,
+} from '@savran/shared';
+import { getVisitSettings, listMapFields, type MapField } from '@savran/supabase-client';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { visitAgeText } from './Farmers';
 import { useLive } from './live';
@@ -9,18 +19,25 @@ import { getSupabase } from './supabase';
 
 type MapEvent = { type: 'ready' } | { type: 'tap'; id: string } | { type: 'error'; message: string };
 
-const toPoints = (fields: MapField[]): MapPoint[] =>
+const toPoints = (fields: MapField[], vs: VisitSettings): MapPoint[] =>
   fields.map((f) => ({
     id: f.fieldId,
     lat: f.lat,
     lng: f.lng,
-    color: VISIT_COLORS[visitTone(visitAge(f.lastVisitAt))],
+    color: vs.colors[visitTone(visitAge(f.lastVisitAt), vs)],
     label: `${f.farmerName}, ${f.fieldName}`,
   }));
+
+const rangeText = (tone: VisitTone, vs: VisitSettings) => {
+  const r = visitToneRange(tone, vs);
+  if (!r) return '';
+  return r[1] === null ? tr.map.rangeUp(r[0]) : tr.map.range(r[0], r[1]);
+};
 
 /**
  * Web Harita: mobildeki aynı MapLibre + OpenFreeMap sayfası (iframe). Ziyaret durumuna göre renkli iğneler;
  * iğneye tıklayınca kart (Yol tarifi · Araziyi aç). Yeni konum / ziyaret canlı gelir. Rota telefonda.
+ * Renkler ve gün sınırları bayinin ayarından (değiştirme telefonda: Diğer → Harita renkleri).
  */
 export function MapPage({ dealerId }: { dealerId: string }) {
   const [data, setData] = useState<{ fields: MapField[]; withoutLocation: number } | null>(null);
@@ -30,6 +47,8 @@ export function MapPage({ dealerId }: { dealerId: string }) {
   const frame = useRef<HTMLIFrameElement | null>(null);
   const ready = useRef(false);
   const latest = useRef<MapField[]>([]);
+  const [vs, setVs] = useState<VisitSettings>(DEFAULT_VISIT_SETTINGS);
+  const vsRef = useRef<VisitSettings>(DEFAULT_VISIT_SETTINGS);
 
   const send = (cmd: unknown) => {
     const w = frame.current?.contentWindow as (Window & { __cmd?: (c: unknown) => void }) | null;
@@ -37,12 +56,17 @@ export function MapPage({ dealerId }: { dealerId: string }) {
   };
 
   const load = useCallback(() => {
-    listMapFields(getSupabase(), dealerId)
-      .then((d) => {
+    Promise.all([
+      listMapFields(getSupabase(), dealerId),
+      getVisitSettings(getSupabase(), dealerId).catch(() => DEFAULT_VISIT_SETTINGS),
+    ])
+      .then(([d, v]) => {
         latest.current = d.fields;
+        vsRef.current = v;
+        setVs(v);
         setData(d);
         setFailed(false);
-        if (ready.current) send({ type: 'points', points: toPoints(d.fields), selected: [] });
+        if (ready.current) send({ type: 'points', points: toPoints(d.fields, v), selected: [] });
       })
       .catch(() => setFailed(true));
   }, [dealerId]);
@@ -52,6 +76,7 @@ export function MapPage({ dealerId }: { dealerId: string }) {
     [
       { table: 'fields', filter: `dealer_id=eq.${dealerId}` },
       { table: 'visits', filter: `dealer_id=eq.${dealerId}` },
+      { table: 'dealers', filter: `id=eq.${dealerId}` },
     ],
     load,
   );
@@ -69,7 +94,7 @@ export function MapPage({ dealerId }: { dealerId: string }) {
       }
       if (ev.type === 'ready') {
         ready.current = true;
-        send({ type: 'points', points: toPoints(latest.current), selected: [], fit: true });
+        send({ type: 'points', points: toPoints(latest.current, vsRef.current), selected: [], fit: true });
       } else if (ev.type === 'tap') setOpenId(ev.id);
       else if (ev.type === 'error') setMapError(true);
     };
@@ -86,20 +111,15 @@ export function MapPage({ dealerId }: { dealerId: string }) {
   const byId = useMemo(() => new Map((data?.fields ?? []).map((f) => [f.fieldId, f])), [data]);
   const open = openId ? byId.get(openId) : undefined;
 
-  const legend: [VisitTone, string][] = [
-    ['recent', tr.map.legendRecent],
-    ['stale', tr.map.legendStale],
-    ['never', tr.map.legendNever],
-  ];
-
   return (
     <section className="plans" aria-label={tr.map.title}>
       <h2>{tr.map.title}</h2>
       <div className="legend">
-        {legend.map(([tone, text]) => (
+        {VISIT_TONES.map((tone) => (
           <span key={tone} className="legend-item">
-            <span className="dot" style={{ background: VISIT_COLORS[tone] }} />
-            {text}
+            <span className="dot" style={{ background: vs.colors[tone] }} />
+            {tr.map.tones[tone]}
+            {rangeText(tone, vs) ? <span className="legend-range">{` · ${rangeText(tone, vs)}`}</span> : null}
           </span>
         ))}
       </div>
@@ -128,7 +148,14 @@ export function MapPage({ dealerId }: { dealerId: string }) {
         <div className="card map-card">
           <strong className="row-title">{open.farmerName}</strong>
           <div>{[open.fieldName, open.crop].filter(Boolean).join(' · ')}</div>
-          <div className="age" style={{ color: VISIT_COLORS[visitTone(visitAge(open.lastVisitAt))] }}>
+          <div
+            className="age"
+            style={{
+              color: ((c) => (c === '#F2B705' ? '#8A6100' : c))(
+                vs.colors[visitTone(visitAge(open.lastVisitAt), vs)],
+              ),
+            }}
+          >
             {visitAgeText(visitAge(open.lastVisitAt))}
           </div>
           <div className="row">

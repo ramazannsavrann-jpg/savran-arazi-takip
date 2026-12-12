@@ -857,3 +857,8 @@ button.link {
   color: var(--text);
   font-weight: 700;
 }
+
+.legend-range {
+  font-weight: 400;
+  color: var(--muted);
+}

@@ -1,12 +1,48 @@
 import { describe, expect, it } from 'vitest';
-import { boundsOf, distanceKm, MAX_ROUTE_STOPS, orderStops, routeUrl, visitTone } from './map';
+import {
+  boundsOf,
+  DEFAULT_VISIT_SETTINGS,
+  distanceKm,
+  MAX_ROUTE_STOPS,
+  orderStops,
+  routeUrl,
+  validVisitDays,
+  visitTone,
+  visitToneRange,
+} from './map';
 
 describe('harita', () => {
   it('ziyaret rengi', () => {
     expect(visitTone({ kind: 'never' })).toBe('never');
     expect(visitTone({ kind: 'today' })).toBe('recent');
     expect(visitTone({ kind: 'days', days: 6 })).toBe('recent');
-    expect(visitTone({ kind: 'days', days: 7 })).toBe('stale');
+    expect(visitTone({ kind: 'days', days: 7 })).toBe('warn');
+    expect(visitTone({ kind: 'days', days: 14 })).toBe('warn');
+    expect(visitTone({ kind: 'days', days: 15 })).toBe('long');
+  });
+
+  it('bayinin gün sınırı: 15 yazan → 16. gün sarı; 12 yazan → 13. gün sarı', () => {
+    const s15 = { ...DEFAULT_VISIT_SETTINGS, recentDays: 15, warnDays: 30 };
+    expect(visitTone({ kind: 'days', days: 15 }, s15)).toBe('recent');
+    expect(visitTone({ kind: 'days', days: 16 }, s15)).toBe('warn');
+    expect(visitTone({ kind: 'days', days: 30 }, s15)).toBe('warn');
+    expect(visitTone({ kind: 'days', days: 31 }, s15)).toBe('long');
+    const s12 = { ...DEFAULT_VISIT_SETTINGS, recentDays: 12, warnDays: 20 };
+    expect(visitTone({ kind: 'days', days: 13 }, s12)).toBe('warn');
+    expect(visitToneRange('warn', s12)).toEqual([13, 20]);
+    expect(visitToneRange('long', s12)).toEqual([21, null]);
+    expect(visitToneRange('never', s12)).toBeNull();
+    expect(visitTone({ kind: 'yesterday' }, { ...DEFAULT_VISIT_SETTINGS, recentDays: 1, warnDays: 2 })).toBe(
+      'recent',
+    );
+  });
+
+  it('gün sınırı doğrulama', () => {
+    expect(validVisitDays(6, 14)).toBe(true);
+    expect(validVisitDays(15, 15)).toBe(false);
+    expect(validVisitDays(0, 5)).toBe(false);
+    expect(validVisitDays(10, 731)).toBe(false);
+    expect(validVisitDays(2.5, 5)).toBe(false);
   });
 
   it('mesafe: Antalya → Alanya ~115 km', () => {

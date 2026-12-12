@@ -1,22 +1,65 @@
-import { isVisitStale, type VisitAge } from './visit';
+import type { VisitAge } from './visit';
 
 /**
  * Harita (Faz 12): ziyaret rengi, rota sıralaması ve çok duraklı yol tarifi bağlantısı.
  * Harita altyapısı MapLibre + OpenFreeMap (ücretsiz, anahtarsız; KARARLAR 40). Yol tarifi Google Haritalar bağlantısı.
  */
 export type LatLng = { lat: number; lng: number };
-export type VisitTone = 'recent' | 'stale' | 'never';
+/**
+ * Harita renkleri (Ramazan, 2026-12-13): 4 durum. Gün sınırlarını ve renkleri bayi sahibi Ayarlar'dan değiştirir.
+ *   recent: 0 – recentDays gün · warn: recentDays+1 – warnDays · long: warnDays+1 ve üstü · never: hiç gidilmedi
+ */
+export type VisitTone = 'recent' | 'warn' | 'long' | 'never';
+export const VISIT_TONES: VisitTone[] = ['recent', 'warn', 'long', 'never'];
 
-/** İğne renkleri: son 7 gün yeşil, 7+ gün turuncu, hiç gidilmemiş kırmızı (gün sayısı STALE_VISIT_DAYS). */
-export const VISIT_COLORS: Record<VisitTone, string> = {
-  recent: '#2E7D32',
-  stale: '#B54708',
-  never: '#B42318',
+/** Seçilebilir renkler: birbirine karışmayan; yeşil ve turuncu yok (harita zemini yeşil). Veritabanıyla aynı liste. */
+export const VISIT_PALETTE = ['#1769D2', '#F2B705', '#D62828', '#2B2B2B', '#7B3FC4', '#8A5A2B'] as const;
+
+export type VisitSettings = {
+  recentDays: number;
+  warnDays: number;
+  colors: Record<VisitTone, string>;
 };
 
-export function visitTone(age: VisitAge): VisitTone {
+/** Varsayılan: 0–6 gün mavi, 7–14 sarı, 15+ kırmızı, hiç gidilmedi siyah. */
+export const DEFAULT_VISIT_SETTINGS: VisitSettings = {
+  recentDays: 6,
+  warnDays: 14,
+  colors: { recent: '#1769D2', warn: '#F2B705', long: '#D62828', never: '#2B2B2B' },
+};
+
+/** Gün sınırları geçerli mi? (1–365, ikinci sınır birinciden büyük, en çok 730.) */
+export function validVisitDays(recentDays: number, warnDays: number): boolean {
+  return (
+    Number.isInteger(recentDays) &&
+    Number.isInteger(warnDays) &&
+    recentDays >= 1 &&
+    recentDays <= 365 &&
+    warnDays > recentDays &&
+    warnDays <= 730
+  );
+}
+
+export function visitTone(age: VisitAge, settings: VisitSettings = DEFAULT_VISIT_SETTINGS): VisitTone {
   if (age.kind === 'never') return 'never';
-  return isVisitStale(age) ? 'stale' : 'recent';
+  const days = age.kind === 'today' ? 0 : age.kind === 'yesterday' ? 1 : age.days;
+  if (days <= settings.recentDays) return 'recent';
+  if (days <= settings.warnDays) return 'warn';
+  return 'long';
+}
+
+/** Lejant için gün aralığı: [başlangıç, bitiş]; bitiş null = "ve üstü"; hiç gidilmedi için null. */
+export function visitToneRange(tone: VisitTone, settings: VisitSettings): [number, number | null] | null {
+  switch (tone) {
+    case 'recent':
+      return [0, settings.recentDays];
+    case 'warn':
+      return [settings.recentDays + 1, settings.warnDays];
+    case 'long':
+      return [settings.warnDays + 1, null];
+    default:
+      return null;
+  }
 }
 
 /** İki nokta arası kuş uçuşu mesafe (km). */

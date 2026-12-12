@@ -173,6 +173,7 @@ export function PesticidesPage() {
             {tb.onlySafe}
           </label>
           {species.length === 0 ? <p className="hint">{tb.chooseHint}</p> : null}
+          <p className="hint">{tb.disclaimer}</p>
         </div>
       ) : null}
       {failed ? (
