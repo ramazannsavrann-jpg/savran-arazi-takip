@@ -27,6 +27,10 @@ export const colors = {
   warnBg: '#FFF4E5',
   warnLine: '#F3C38B',
   warnText: '#B54708',
+  /** Yararlı böcek "Sıkılmaz": kırmızı hap (İlaç Bilgisi, biber). */
+  noBg: '#FEF3F2',
+  noLine: '#FDA29B',
+  noText: '#B42318',
   /** Çok sulama uyarısı: koyu turuncu zemin, beyaz yazı (Ramazan, 2026-12-09). */
   alert: '#C2410C',
 } as const;

@@ -219,12 +219,12 @@ export const tr = {
   /** İlaç Bilgisi: Bakanlık BKÜ hasat arası süresi + bombus. Doz ve ruhsat durumu yok; bombus kaynağı firma adı yazılmaz. */
   pesticides: {
     title: 'İlaç Bilgisi',
-    subtitle: 'Hasat arası süre ve bombus',
+    subtitle: 'Son ilaçlama–hasat süresi ve bombus',
     search: 'Ticari isim veya etkili madde',
     crops: {
       domates: 'Domates',
       biber: 'Biber',
-      salatalik: 'Salatalık',
+      salatalik: 'Hıyar',
       patlican: 'Patlıcan',
       kabak: 'Kabak',
       all: 'Tümü',
@@ -232,7 +232,8 @@ export const tr = {
     cropFilter: 'Bitki',
     pestFilter: 'Zararlı/hastalık',
     allPests: 'Tümü',
-    harvestTitle: 'Hasat arası süre',
+    /** Bakanlık BKÜ'deki terim: "Son İlaçlama ile Hasat Arası Süre". */
+    harvestTitle: 'Son ilaçlama ile hasat arası',
     harvestDays: (days: string) => `${days} gün`,
     harvestVaries: (maxDays: string) => `zararlıya göre değişir (en uzun ${maxDays} gün)`,
     harvestNone: 'Bakanlık kaydında süre yok',
@@ -244,17 +245,38 @@ export const tr = {
     bumblebeeCompatibleWait: (days: string) => `Bombus: uyumlu, ${days} gün bekleyin`,
     bumblebeeWait: (days: string) => `Bombus: ${days} gün bekleyin`,
     morePests: (count: number) => `ve ${count} zararlı/hastalık daha`,
-    sourceHarvest: (date: string) => `Hasat arası: Bakanlık BKÜ · ${date}`,
-    sourceHarvestNoDate: 'Hasat arası: Bakanlık BKÜ',
+    sourceHarvest: (date: string) => `Son ilaçlama–hasat süresi: Bakanlık BKÜ · ${date}`,
+    sourceHarvestNoDate: 'Son ilaçlama–hasat süresi: Bakanlık BKÜ',
     sourceBumblebee: 'Bombus: üretici yan etki tabloları',
     readLabel: 'Uygulamadan önce ürün etiketini okuyun.',
+    /** Yararlı böcek (yalnız biber). Kaynak adı yazılmaz. */
+    beneficial: {
+      title: 'Yararlı böcek',
+      released: 'Serada salınan yararlı böcekler',
+      onlySafe: 'Sadece sıkılabilenleri göster',
+      chooseHint: 'Önce seradaki yararlı böcekleri seçin.',
+      species: {
+        orius: 'Orius',
+        swirskii: 'Swirskii',
+        persimilis: 'Persimilis',
+        aphidius: 'Aphidius',
+        nesidiocoris: 'Nesidiocoris',
+      },
+      statusOk: 'Sıkılabilir',
+      statusCaution: 'Dikkatli',
+      statusNo: 'Sıkılmaz',
+      statusUnknown: 'Bilgi yok',
+      waitBeforeRelease: (days: string) => `Kullanıldıysa salmadan önce ${days} gün bekleyin`,
+      legend:
+        'Sıkılabilir: yararlıya zararsız · Dikkatli: az zararlı, gerekirse · Sıkılmaz: yararlı salındıysa kullanmayın',
+    },
     empty: 'Aramanıza uyan ilaç bulunamadı.',
     loadMore: 'Daha fazla göster',
     columns: {
       tradeName: 'Ticari isim',
       activeIngredient: 'Etkili madde',
       pest: 'Zararlı/hastalık',
-      harvest: 'Hasat arası',
+      harvest: 'Son ilaçlama–hasat',
       bumblebee: 'Bombus',
     },
     errors: {

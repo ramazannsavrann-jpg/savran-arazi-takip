@@ -789,6 +789,61 @@ button.link {
   border-color: #f3c38b;
   color: #b54708;
 }
+/* Yararlı böcek (yalnız biber) */
+.pesticide-beneficial {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 8px 0 12px;
+}
+.safe-toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 17px;
+  background: #e8f1fd;
+  border-radius: 10px;
+  padding: 10px 12px;
+  width: fit-content;
+}
+.safe-toggle input {
+  width: 22px;
+  height: 22px;
+}
+.pesticide-beneficial .hint {
+  margin: 0;
+  color: var(--muted);
+}
+.benefit {
+  display: inline-block;
+  border-radius: 14px;
+  padding: 5px 11px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.benefit.ok {
+  background: #ecfdf3;
+  color: #05603a;
+}
+.benefit.caution {
+  background: #fff4e5;
+  color: #b54708;
+}
+.benefit.no {
+  background: #fef3f2;
+  color: #b42318;
+}
+.benefit.unknown {
+  background: #eef2f6;
+  color: #5b6b7d;
+}
+.benefit-note {
+  display: block;
+  font-size: 14px;
+  color: #b42318;
+  margin-top: 4px;
+}
 .pesticide-source {
   border-top: 1px solid var(--line);
   padding-top: 10px;

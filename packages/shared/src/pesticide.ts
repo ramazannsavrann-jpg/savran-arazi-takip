@@ -6,7 +6,7 @@ import { formatNumberTr } from './format';
  * Metin kalıpları @savran/i18n `tr.pesticides` içindedir; burada yalnız birleştirilir.
  */
 
-/** Sera sebzeleri; "Salatalık" Bakanlık kaydında "HIYAR" adıyla geçer. Diğer bitkiler grupsuzdur ("Tümü"). */
+/** Sera sebzeleri; "salatalik" grubu ekranda "Hıyar" yazar (Bakanlık kaydında "HIYAR"). Diğer bitkiler grupsuzdur ("Tümü"). */
 export const PESTICIDE_CROP_GROUPS = ['domates', 'biber', 'salatalik', 'patlican', 'kabak'] as const;
 export type PesticideCropGroup = (typeof PESTICIDE_CROP_GROUPS)[number];
 
@@ -30,6 +30,21 @@ export const BUMBLEBEE_EMOJI = '🐝';
 
 export type BumblebeeKind = 'remove' | 'close' | 'compatible' | 'wait' | 'warning';
 
+/**
+ * Yararlı böcekler (yalnız biber kartlarında; Kumluca'da yararlı böcek bibere salınıyor).
+ * Sıra = ekrandaki sıra. Varsayılan seçili: Orius + Swirskii (biber serasında en çok salınanlar).
+ */
+export const BENEFICIAL_SPECIES = ['orius', 'swirskii', 'persimilis', 'aphidius', 'nesidiocoris'] as const;
+export type BeneficialSpecies = (typeof BENEFICIAL_SPECIES)[number];
+export const DEFAULT_BENEFICIALS: BeneficialSpecies[] = ['orius', 'swirskii'];
+
+/** ok = sıkılabilir, caution = dikkatli (az zararlı), no = sıkılmaz; null = bilgi yok. */
+export type BeneficialStatus = 'ok' | 'caution' | 'no';
+export type BeneficialInfo = { status: BeneficialStatus | null; waitDays: number | null };
+
+export const isBeneficialSpecies = (v: unknown): v is BeneficialSpecies =>
+  (BENEFICIAL_SPECIES as readonly unknown[]).includes(v);
+
 export type PesticideCard = {
   id: number;
   registrationId: number;
@@ -47,6 +62,8 @@ export type PesticideCard = {
   harvestTexts: string[];
   /** Yalnız domates kartlarında; bilgi yoksa null (satır gösterilmez). */
   bumblebee: { kind: BumblebeeKind; days: number | null; warning: string | null } | null;
+  /** Yalnız biber kartlarında; diğer bitkilerde null. */
+  beneficials: Record<BeneficialSpecies, BeneficialInfo> | null;
 };
 
 export type PesticideTexts = {
@@ -127,4 +144,45 @@ export function cropLabel(crop: string): string {
 export function pestSummary(pests: string[], t: PesticideTexts, max = 5): string {
   if (pests.length <= max) return pests.join(', ');
   return `${pests.slice(0, max).join(', ')} ${t.morePests(pests.length - max)}`;
+}
+
+export type BeneficialTexts = {
+  statusOk: string;
+  statusCaution: string;
+  statusNo: string;
+  statusUnknown: string;
+  waitBeforeRelease: (days: string) => string;
+};
+
+export type BeneficialLine = {
+  tone: 'ok' | 'caution' | 'no' | 'unknown';
+  label: string;
+  note: string | null;
+};
+
+/** Bir yararlı böcek satırı: renk tonu, durum yazısı ve (sıkılmaz + gün biliniyorsa) bekleme notu. */
+export function beneficialLine(info: BeneficialInfo | undefined | null, t: BeneficialTexts): BeneficialLine {
+  switch (info?.status) {
+    case 'ok':
+      return { tone: 'ok', label: t.statusOk, note: null };
+    case 'caution':
+      return { tone: 'caution', label: t.statusCaution, note: null };
+    case 'no':
+      return {
+        tone: 'no',
+        label: t.statusNo,
+        note: info.waitDays ? t.waitBeforeRelease(days(info.waitDays)) : null,
+      };
+    default:
+      return { tone: 'unknown', label: t.statusUnknown, note: null };
+  }
+}
+
+/** Seçili yararlıların hepsi için "sıkılabilir" mi? (Ekrandaki süzgeçle aynı kural.) */
+export function safeForAll(
+  card: Pick<PesticideCard, 'beneficials'>,
+  species: readonly BeneficialSpecies[],
+): boolean {
+  if (!card.beneficials || species.length === 0) return false;
+  return species.every((sp) => card.beneficials?.[sp]?.status === 'ok');
 }

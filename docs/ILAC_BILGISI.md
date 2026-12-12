@@ -11,6 +11,14 @@ Salt okunur: kimse uygulamadan değiştiremez. Doz ve ruhsat durumu gösterilmez
 - Kaynak dosyalar `bku-veri` dalında: `tools/bku/veri/bku_urun_bitki_zararli.json`, `tools/bku/bombus/domates_bombus.csv`,
   tarih `tools/bku/veri/rapor.json` → `cekim_tarihi`. `kaynak`/`kaynak_ayrinti` sütunları (firma adları) yüklenmez.
 
+## Yararlı böcek (yalnız biber, 2026-12-13)
+- `pesticide_cards.beneficial_<tür>` (orius, swirskii, persimilis, aphidius, nesidiocoris): `ok` sıkılabilir,
+  `caution` dikkatli, `no` sıkılmaz, boş = bilgi yok; `beneficial_<tür>_wait` = sıkılmaz ilaç kullanıldıysa yararlıyı
+  salmadan önce beklenecek gün. Yalnız biber kartlarında gösterilir (Kumluca'da yararlı böcek bibere salınıyor).
+- Kaynak: `bku-veri` dalı `tools/bku/yararli/biber_sezon.csv` (yöntem: `tools/bku/yararli/README.md`). Kaynak adı gösterilmez.
+- Yalnız bu veriyi yenilemek: `select private.pesticide_beneficial_load_from_github('bku-veri');`
+  (500'den az satır kartla eşleşirse hata verir, eski veri kalır). Tam yükleme (aşağıda) bunu da yapar.
+
 ## Güncelleme (3 ayda bir)
 1. Bakanlık BKÜ verisini yeniden çek ve `tools/bku/donustur.py` + `tools/bku/bombus/eslestir.py` ile dosyaları üret
    (`tools/bku/README.md`, `bku-veri` dalı). Dosyaları `bku-veri` dalına commit/push et.
