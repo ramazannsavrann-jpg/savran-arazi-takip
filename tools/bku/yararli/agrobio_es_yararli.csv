@@ -1,0 +1,107 @@
+etkili_madde,A_swirskii_kategori,A_cucumeris_kategori,A_californicus_kategori,Orius_laevigatus_kategori,Eretmocerus_mundus_kategori,Nesidiocoris_tenuis_kategori,Phytoseiulus_persimilis_kategori,Diglyphus_isaea_kategori,Aphidius_colemani_kategori,Macrolophus_kategori,A_swirskii_kalicilik_hafta,A_cucumeris_kalicilik_hafta,A_californicus_kalicilik_hafta,Orius_laevigatus_kalicilik_hafta,Eretmocerus_mundus_kalicilik_hafta,Nesidiocoris_tenuis_kalicilik_hafta,Phytoseiulus_persimilis_kalicilik_hafta,Diglyphus_isaea_kalicilik_hafta,Aphidius_colemani_kalicilik_hafta,Macrolophus_kalicilik_hafta
+Abamectin,4,3,3,4,4,4,3,3,3,4,,2,2,2,2,1,2,2,2,2
+Acrinathrin,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4
+Alpha-cypermethrin,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4
+Azadirachtin,1,1,1,2,1,2,1,1,1,2,0,0,0,0,0,0,0,0,0,0
+Azoxystrobin,1,,,1,1,1,1,,1,1,0,,,0,0,0,0,,0,0
+Wettable sulfur,1,1,1,1,1,1,1,1,1,4,0,0,0,0,0,0,0,0,0,0
+Sulfur dust,3,3,4,2,3,4,2,4,4,1,0,0,0,0,0,0,0,0,0,0
+Sublimated sulfur,3,2,,1,2,1,1,3,2,1,0,0,,0,0,0,0,2,0,0
+Sulfur +Myclobutanil,3,2,,1,2,1,1,3,2,1,0,0,,0,0,0,0,2,0,0
+Bacillus thuringiensis Kurstaki,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0
+Bacillus thuringiensis Kurstaki +Tebufenocide,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0
+Beauveria bassiana,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0
+Bifenthrin,4,4,4,4,4,4,4,4,4,4,8,8,8,8,8,8,8,8,8,8
+Bromopropylate,1,1,1,1,1,1,2,1,1,1,0,0,0,0,0,0,0,0,0,0
+Bupirimate,1,1,1,2,1,2,2,2,1,2,0,0,0,0,0,0,0,0,0,0
+Buprofezin,2,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0
+Buprofezin +Methyl-pirimiphos,4,4,4,4,4,4,4,4,4,4,0,0,0,0,0,0,0,0,0,0
+Piperonyl butoxide +Pyrethrins,3,3,3,3,3,3,3,3,3,3,1,1,1,1,1,1,1,1,1,1
+Cadusafos,4,4,4,4,4,4,4,4,4,4,8,8,8,8,8,8,8,8,8,8
+Captan,,1,1,1,1,1,1,1,1,1,,0,0,0,0,0,0,0,0,0
+Cyfluthrin,,4,,4,4,4,4,4,4,,,12,,12,12,12,12,12,12,
+Cymoxanil +Chlorothalonil +Mancozeb,4,2,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0
+Cymoxanil +Folpet +Mancozeb,4,2,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0
+Cymoxanil +Fosetyl-Al +Mancozeb,4,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0
+Cymoxanil +Mancozeb,4,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0
+Cymoxanil +Metiram,2,,1,1,1,,4,,1,1,0,,0,0,,,0,,0,0
+Cypermethrin,4,4,4,4,4,4,4,4,4,4,8,8,8,8,8,8,8,8,8,8
+Cypermethrin +Malathion,4,4,4,4,4,4,4,4,4,4,8,8,8,8,8,8,8,8,8,8
+Cyproconazole,1,,,1,,,1,,2,,0,,,0,,,0,,0,
+Cyprodinil +Fludioxonil,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0
+Cyromazine,1,1,1,1,1,2,1,1,1,3,0,0,0,0,0,0,0,0,0,1
+Clofentezine,,1,1,1,1,1,1,1,1,1,,0,0,0,0,,0,0,0,0
+Chlorpyrifos,4,4,4,4,4,4,4,4,4,4,0,0,0,0,0,0,0,0,0,0
+Chlorpyrifos +Endosulfan,4,4,4,4,4,4,4,4,4,4,0,0,0,0,0,0,0,0,0,0
+Chlorothalonil,2,2,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0
+Deltamethrin,4,4,4,4,4,4,4,4,4,4,8,8,8,8,8,8,8,8,8,8
+Difenoconazole,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0
+Dimethomorf +Mancozeb,4,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0
+Dithianon,,1,1,1,1,1,1,1,1,1,,0,0,0,0,0,0,0,0,0
+Diethofencarb,3,3,3,1,1,1,1,1,1,1,,,,0,0,0,0,0,0,0
+Endosulfan,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4
+Etofenprox,,,,,,,,,,,,,,,,,,,,
+Etofenprox +Methomyl,4,4,4,4,4,4,4,4,4,4,0,0,0,0,0,0,0,0,0,0
+Etridiazole,,1,1,,1,1,1,1,1,1,,0,0,,0,0,0,0,0,0
+Fenamiphos,,,,,,,,,,,,,,,,,,,,
+Fenbutestan,1,1,1,2,1,2,1,1,1,2,0,0,0,0,0,0,0,0,0,0
+Flufenoxuron,1,1,1,2,1,2,1,1,1,,0,0,0,2,0,2,0,0,0,
+Flutriafol,,,,,,,,,,,,,,,,,,,,
+Folpet,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0
+Formetanate,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4
+Fosetyl+Propamocarb,3,1,1,,1,1,1,1,1,1,0,0,0,,,0,0,,0,0
+Fosetyl-Al,3,,1,,,,1,1,,,0,,0,,,,0,0,,
+Fosetyl-Al +Mancozeb,4,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0
+Hexaconazole,1,1,1,1,,1,1,,1,1,0,0,0,0,,0,0,,0,0
+Hexythiazox,,1,1,1,1,1,1,1,1,1,,0,0,0,0,0,0,0,0,0
+Copper hydroxide,,,,,,,,,,,,,,,,,,,,
+Imidacloprid,4,4,4,4,4,4,4,4,4,4,4,4,4,6,4,6,4,4,4,6
+Indoxacarb,3,,,2,,,1,,4,,0,,,0,,,0,,0,
+Iprodione,2,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0
+Kasugamycin,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0
+Kresoxim-methyl,2,1,1,1,1,,1,1,1,,0,0,0,0,0,,0,0,0,
+Lambda-Cyhalothrin,4,4,4,4,4,4,4,4,4,4,6,6,6,6,6,6,6,6,6,6
+Lufenuron,1,1,1,2,1,2,1,1,1,2,0,0,0,2,0,2,0,0,0,2
+Malation,4,4,4,4,4,4,4,4,4,4,8,8,8,8,8,8,8,8,8,8
+Mancozeb,4,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0
+Mancozeb +Thiophanate-Methyl,1,3,1,1,1,1,3,1,1,1,0,3,0,0,0,0,3,0,0,0
+Mancozeb +Copper oxychloride,4,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0
+Mancozeb +Calcium sulphate,4,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0
+Mepanipyrim,1,1,1,1,1,,1,,1,,0,0,0,0,0,,0,,0,
+Metalaxyl +Thiram,,3,1,2,2,1,3,1,1,1,,0,0,0,0,0,0,0,0,0
+Chlorpyrifos-methyl,4,4,4,4,4,4,4,4,4,4,0,0,0,0,0,0,0,0,0,0
+Pirimiphos-methyl,4,4,4,4,4,4,4,4,4,4,8,8,8,8,8,8,8,8,8,8
+Thiophanate-methyl,1,3,,,1,1,3,1,1,1,0,3,,,0,0,3,0,0,0
+Methiocarb,4,4,4,4,4,4,4,4,4,4,8,8,8,8,8,8,8,8,8,8
+Metiram,2,,,1,,,4,,1,,0,,,0,,,0,,0,
+Methomyl,4,4,4,4,4,4,4,4,4,4,3,3,3,3,3,3,3,3,3,3
+Myclobutanyl,2,,1,1,1,1,1,,,1,0,,0,0,0,0,0,,,0
+Oxamyl,1,1,1,4,1,4,4,1,1,4,0,0,0,2,0,2,1,0,0,2
+Copper oxychloride,,1,1,,1,1,,,,1,,0,0,,0,0,,,,0
+Copper oxychloride +Calcium sulphate,,1,1,,1,1,,,,1,,0,0,,0,0,,,,0
+Cuprous oxide,1,,,,,,4,,,,0,,,,,,0,,,
+Pymetrozine,1,1,1,1,2,3,2,1,3,3,0,0,0,0,1,3,0,0,0,3
+Pyridaben,4,4,4,4,4,4,4,4,4,4,1,2,1,3,1,3,1,3,1,3
+Pyrimethanil,3,1,1,1,,,1,1,,,0,0,0,,,,0,0,,
+Pirimicarb,2,2,2,3,2,3,2,2,2,3,0,0,0,1,0,2,0,0,0,2
+Pyriproxyfen,1,1,1,2,1,2,1,1,1,2,0,0,0,0,0,0,0,0,0,0
+Polyoxin B,1,,,,,,,1,,,0,,,,,,,0,,
+Procymidone,,1,1,3,1,1,1,1,1,1,,0,0,0,0,0,0,0,0,0
+Propargite,,,,,,,,,,,,,,,,,,,,
+Propineb,4,1,1,2,2,1,4,1,1,1,0,0,0,2,2,0,4,0,0,0
+Spinosad,4,2,2,4,3,4,2,3,4,4,0,2,2,1,3,1,2,3,2,1
+Tau-Fluvalinate,,,,,,,,,,,,,,,,,,,,
+Tebuconazole,1,,,1,,1,1,,2,1,0,,,0,,0,0,,0,0
+Tebufenocide,1,1,1,2,1,2,1,1,1,2,0,0,0,2,0,2,0,0,0,2
+Tebufenpyrad,,1,1,3,1,2,4,1,4,2,,0,0,3,0,0,2,0,0,0
+Teflubenzuron,1,1,1,2,1,2,1,1,1,2,0,0,0,4,0,4,0,0,0,4
+Tetraconazole,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0
+Tetradifon,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0
+Thiacloprid,1,,,4,1,4,3,,3,4,0,,,2,0,0,0,,0,0
+Thiamethoxam,1,1,1,3,1,3,1,1,1,3,0,0,0,4,0,4,0,0,0,4
+Triadimenol,1,,1,1,1,,1,,1,,0,,0,0,0,,0,,0,
+Trifloxystrobin,,,,2,,,1,,,,,,,2,,,0,,,
+Triflumizole,1,1,1,1,1,,1,1,1,,0,0,0,0,0,,0,0,0,
+Zeta-Cypermethrin,4,4,4,4,4,4,4,4,4,4,8,8,8,8,8,8,8,8,8,8
+Propamocarb,1,1,1,,1,1,1,1,1,1,0,0,0,,0,0,0,0,0,0
+Propamocarb,,,,,,,,,,,,,,,,,,,,
