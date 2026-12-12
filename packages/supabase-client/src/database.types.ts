@@ -349,14 +349,14 @@ isOneToOne: false
                   ]
                 },"pesticide_cards": {
                   Row: {
-                    "active_ingredient": string,"bumblebee_days": number | null,"bumblebee_kind": string | null,"bumblebee_warning": string | null,"crop": string,"crop_group": string | null,"harvest_max": number | null,"harvest_min": number | null,"harvest_missing": boolean,"harvest_texts": string[],"id": number,"pests": string[],"registration_id": number,"search_text": string,"trade_name": string
+                    "active_ingredient": string,"bumblebee_days": number | null,"bumblebee_kind": string | null,"bumblebee_warning": string | null,"crop": string,"crop_group": string | null,"harvest_max": number | null,"harvest_min": number | null,"harvest_missing": boolean,"harvest_texts": (string)[],"id": number,"pests": (string)[],"registration_id": number,"search_text": string,"trade_name": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "active_ingredient"?: string,"bumblebee_days"?: number | null,"bumblebee_kind"?: string | null,"bumblebee_warning"?: string | null,"crop": string,"crop_group"?: string | null,"harvest_max"?: number | null,"harvest_min"?: number | null,"harvest_missing"?: boolean,"harvest_texts"?: string[],"id"?: never,"pests"?: string[],"registration_id": number,"search_text": string,"trade_name": string
+                    "active_ingredient"?: string,"bumblebee_days"?: number | null,"bumblebee_kind"?: string | null,"bumblebee_warning"?: string | null,"crop": string,"crop_group"?: string | null,"harvest_max"?: number | null,"harvest_min"?: number | null,"harvest_missing"?: boolean,"harvest_texts"?: (string)[],"id"?: never,"pests"?: (string)[],"registration_id": number,"search_text": string,"trade_name": string
                   }
                   Update: {
-                    "active_ingredient"?: string,"bumblebee_days"?: number | null,"bumblebee_kind"?: string | null,"bumblebee_warning"?: string | null,"crop"?: string,"crop_group"?: string | null,"harvest_max"?: number | null,"harvest_min"?: number | null,"harvest_missing"?: boolean,"harvest_texts"?: string[],"id"?: never,"pests"?: string[],"registration_id"?: number,"search_text"?: string,"trade_name"?: string
+                    "active_ingredient"?: string,"bumblebee_days"?: number | null,"bumblebee_kind"?: string | null,"bumblebee_warning"?: string | null,"crop"?: string,"crop_group"?: string | null,"harvest_max"?: number | null,"harvest_min"?: number | null,"harvest_missing"?: boolean,"harvest_texts"?: (string)[],"id"?: never,"pests"?: (string)[],"registration_id"?: number,"search_text"?: string,"trade_name"?: string
                   }
                   Relationships: [
                     

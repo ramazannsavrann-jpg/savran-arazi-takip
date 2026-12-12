@@ -61,7 +61,6 @@ export function PesticideInfo() {
   );
 
   const load = useCallback(() => {
-    setBusy(true);
     latest(fetchPage(0))
       .then((list) => {
         setItems(list);

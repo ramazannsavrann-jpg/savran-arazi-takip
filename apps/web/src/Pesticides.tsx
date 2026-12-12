@@ -48,7 +48,6 @@ export function PesticidesPage() {
 
   useEffect(() => {
     let alive = true;
-    setPest('');
     listPesticidePests(getSupabase(), cropGroup)
       .then((list) => alive && setPests(list))
       .catch(() => alive && setPests([]));
@@ -60,7 +59,6 @@ export function PesticidesPage() {
   const fetchPage = useCallback(
     (offset: number, append: boolean) => {
       const mine = ++seq.current;
-      setBusy(true);
       searchPesticides(getSupabase(), { query: q, cropGroup, pest: pest || null, offset })
         .then((list) => {
           if (mine !== seq.current) return;
@@ -97,7 +95,13 @@ export function PesticidesPage() {
       <div className="pesticide-filters">
         <label className="field">
           {t.cropFilter}
-          <select value={crop} onChange={(e) => setCrop(e.target.value as CropChoice)}>
+          <select
+            value={crop}
+            onChange={(e) => {
+              setCrop(e.target.value as CropChoice);
+              setPest('');
+            }}
+          >
             {CROPS.map((c) => (
               <option key={c} value={c}>
                 {t.crops[c]}
@@ -149,7 +153,10 @@ export function PesticidesPage() {
           type="button"
           className="big secondary"
           disabled={busy}
-          onClick={() => fetchPage(items.length, true)}
+          onClick={() => {
+            setBusy(true);
+            fetchPage(items.length, true);
+          }}
         >
           {busy ? tr.common.loading : t.loadMore}
         </button>
