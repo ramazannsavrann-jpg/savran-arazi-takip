@@ -12,7 +12,7 @@ import {
   type EditItem,
   type EditStage,
 } from '@savran/shared';
-import { savePlanDraft, type Product } from '@savran/supabase-client';
+import { saveGuestPlanDraft, savePlanDraft, type Product } from '@savran/supabase-client';
 import { colors, fontFamily, sizes } from '@savran/theme';
 import { router } from 'expo-router';
 import { useState } from 'react';
@@ -39,6 +39,8 @@ export type PlanEditorProps = {
   /** Düzenleme */
   planId?: string;
   baseVersionNo?: number;
+  /** Kayıtsız çiftçi planı: isim ve ekili ürün isteğe bağlı (Ramazan, 2026-12-13). */
+  guest?: { name: string; crop: string };
 };
 
 /** Satır anahtarı (yalnız ekranda; sunucuya gitmez). */
@@ -60,6 +62,8 @@ export function PlanEditor(props: PlanEditorProps) {
     return initial.length ? initial : [{ items: [] }];
   });
   const [note, setNote] = useState(props.initialNote);
+  const [guestName, setGuestName] = useState(props.guest?.name ?? '');
+  const [guestCrop, setGuestCrop] = useState(props.guest?.crop ?? '');
   const [picking, setPicking] = useState<Picking | null>(null);
   const [chosen, setChosen] = useState<Map<string, string>>(new Map());
   const [detail, setDetail] = useState<{ stage: number; key: string } | null>(null);
@@ -178,14 +182,24 @@ export function PlanEditor(props: PlanEditorProps) {
     setInvalid(new Set());
     setError(null);
     setBusy(true);
-    const r = await savePlanDraft(getSupabase(), {
-      dealerId: props.dealerId,
-      fieldId: props.fieldId,
-      planId: props.planId,
-      baseVersionNo: props.baseVersionNo,
-      note,
-      stages: draft,
-    });
+    const r = props.guest
+      ? await saveGuestPlanDraft(getSupabase(), {
+          dealerId: props.dealerId,
+          planId: props.planId,
+          baseVersionNo: props.baseVersionNo,
+          guestName,
+          crop: guestCrop,
+          note,
+          stages: draft,
+        })
+      : await savePlanDraft(getSupabase(), {
+          dealerId: props.dealerId,
+          fieldId: props.fieldId,
+          planId: props.planId,
+          baseVersionNo: props.baseVersionNo,
+          note,
+          stages: draft,
+        });
     setBusy(false);
     if (!r.ok) return setError(tr.plan.errors[r.error]);
     router.replace({ pathname: '/plans/[id]', params: { id: r.planId, saved: '1' } });
@@ -199,6 +213,23 @@ export function PlanEditor(props: PlanEditorProps) {
       onBack={() => router.back()}
     >
       {props.notice ? <Notice kind="info">{props.notice}</Notice> : null}
+      {props.guest ? (
+        <>
+          <TextField
+            label={`${tr.plan.guest.name} (${tr.plan.optional})`}
+            value={guestName}
+            onChangeText={setGuestName}
+            maxLength={120}
+            autoCapitalize="words"
+          />
+          <TextField
+            label={`${tr.plan.guest.crop} (${tr.plan.optional})`}
+            value={guestCrop}
+            onChangeText={setGuestCrop}
+            maxLength={80}
+          />
+        </>
+      ) : null}
       {stages.map((st, si) => (
         <StageCard
           key={si}

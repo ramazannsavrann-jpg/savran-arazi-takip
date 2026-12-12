@@ -10,9 +10,9 @@ import { PlanEditor } from '@/components/PlanEditor';
 import { useMyDealer } from '@/lib/auth';
 import { getSupabase } from '@/lib/supabase';
 
-/** Yeni gübreleme planı (arazi detayından "Gübreleme planı yaz"). */
+/** Yeni gübreleme planı (arazi detayından "Gübreleme planı yaz") veya kayıtsız çiftçi planı (guest=1). */
 export default function NewPlan() {
-  const { fieldId } = useLocalSearchParams<{ fieldId: string }>();
+  const { fieldId, guest } = useLocalSearchParams<{ fieldId?: string; guest?: string }>();
   const { session, membership } = useMyDealer();
   const [data, setData] = useState<{ field: Field | null; farmer: Farmer | null } | undefined>(undefined);
 
@@ -32,6 +32,19 @@ export default function NewPlan() {
   }, [fieldId]);
 
   if (session === undefined || membership === undefined) return null;
+  if (session && membership && guest === '1') {
+    return (
+      <PlanEditor
+        dealerId={membership.dealerId}
+        label={membership.dealerName}
+        title={tr.plan.guest.option}
+        subtitle={tr.plan.guest.optionHint}
+        guest={{ name: '', crop: '' }}
+        initialStages={[]}
+        initialNote=""
+      />
+    );
+  }
   if (!session || !membership || !fieldId) return <Redirect href="/" />;
   if (data === undefined) return null;
   if (!data.field) {

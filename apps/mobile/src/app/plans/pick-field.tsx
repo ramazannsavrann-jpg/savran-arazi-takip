@@ -1,9 +1,10 @@
 import { tr } from '@savran/i18n';
 import { listFarmers, listFieldsByFarmer, type Farmer, type Field } from '@savran/supabase-client';
-import { colors, sizes } from '@savran/theme';
+import { colors, fontFamily, shadow, sizes } from '@savran/theme';
 import { Redirect, router } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { FlatList, View } from 'react-native';
+import { FlatList, Pressable, StyleSheet, View } from 'react-native';
+import { Text } from '@/components/Text';
 import { FarmerCard } from '@/components/FarmerCard';
 import { FieldCard } from '@/components/FieldCard';
 import { Notice, TextField } from '@/components/form';
@@ -114,6 +115,16 @@ export default function NewPlanPicker() {
               onChangeText={setQuery}
               autoCorrect={false}
             />
+            {/* Kayıtsız çiftçi: listenin en üstünde (Ramazan, 2026-12-13) */}
+            <Pressable
+              accessibilityRole="button"
+              accessibilityHint={tr.plan.guest.optionHint}
+              onPress={() => router.replace({ pathname: '/plans/new', params: { guest: '1' } })}
+              style={({ pressed }) => [s.guest, pressed && { opacity: 0.8 }]}
+            >
+              <Text style={s.guestTitle}>{tr.plan.guest.option}</Text>
+              <Text style={s.guestHint}>{tr.plan.guest.optionHint}</Text>
+            </Pressable>
             {failed ? <Notice kind="error">{tr.farmers.errors.network}</Notice> : null}
           </View>
         }
@@ -136,3 +147,20 @@ export default function NewPlanPicker() {
     </View>
   );
 }
+
+const s = StyleSheet.create({
+  guest: {
+    backgroundColor: colors.card,
+    ...shadow,
+    borderRadius: sizes.radius,
+    borderWidth: 2,
+    borderColor: colors.blue,
+    borderStyle: 'dashed',
+    padding: 16,
+    gap: 4,
+    minHeight: sizes.minTouch + 20,
+    justifyContent: 'center',
+  },
+  guestTitle: { fontFamily, fontSize: 19, fontWeight: '800', color: colors.blue },
+  guestHint: { fontFamily, fontSize: 15, color: colors.textSecondary },
+});

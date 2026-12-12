@@ -91,6 +91,15 @@ export const tr = {
     newPlanHint: 'Müşteriyi seçin, planı yazın',
     pickFarmer: 'Hangi müşteri?',
     pickFarmerHint: 'Çiftçiye dokunun. Birden çok arazisi varsa sonra araziyi seçersiniz.',
+    /** Kayıtsız çiftçi planı (Ramazan, 2026-12-13): kayıt yok, isim ve ürün isteğe bağlı, yalnız WhatsApp. */
+    guest: {
+      option: 'Kayıtsız çiftçi',
+      optionHint: 'Çiftçiyi kaydetmeden plan yazın, WhatsApp ile gönderin.',
+      label: (name: string | null) => (name ? `Kayıtsız çiftçi · ${name}` : 'Kayıtsız çiftçi'),
+      name: 'Çiftçi adı',
+      crop: 'Ekili ürün',
+      notice: 'Kayıtsız çiftçi planı uygulamaya gönderilemez; WhatsApp ile paylaşın.',
+    },
     pickField: 'Hangi arazi?',
     pickFieldHint: 'Gübreleme planı yazılacak araziye dokunun.',
     writeHint: 'Sulama sulama gübre ve dekara miktar',

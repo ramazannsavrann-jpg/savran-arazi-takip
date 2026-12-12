@@ -4,6 +4,12 @@ Her oturum sonunda en üste tarihli not ekle: yapılanlar, kalanlar, açık soru
 
 ---
 
+## 2026-12-13 — Kayıtsız çiftçi planı
+
+- **İstek (Ramazan):** planlama ekranında çiftçi seçiminin en üstünde "Kayıtsız çiftçi"; çiftçi/arazi kaydı yok, isim ve ekili ürün isteğe bağlı, WhatsApp ile paylaşılır. Sonradan çiftçiye bağlama YOK (Ramazan: kime ait olduğu bilinmez).
+- **Yapılanlar:** migration `kayitsiz_ciftci` (`fertilization_plans.farmer_id/field_id` boş olabilir + `guest_name`; `save_guest_plan_draft`; `list_plans` kayıtsızları da listeler, isimle arar; kayıtsız plan uygulamaya gönderilemez; ziyaret yazılmaz). Mobil: "Yeni plan" → listenin üstünde "Kayıtsız çiftçi" kartı → plan yazma (isim + ürün kutuları); düzenleme; listede "Kayıtsız çiftçi · İsim". Web: liste/detay etiketi, "Çiftçiye gönder" gizli.
+- **Testler:** pgTAP `21_kayitsiz_ciftci` (570), e2e 41/41.
+
 ## 2026-12-13 — Web sitesinden plan gönderme
 
 - **İstek (Ramazan, 2026-12-13):** web plan sayfasına "WhatsApp ile Paylaş" ve "Çiftçiye gönder". Mobil ile aynı kurallar (önce kayıt, sürüm kilitlenir; iptal/eski sürümde düğme yok; yetki sunucuda). WhatsApp Web, tıklamada açılan yeni sekmede (açılır pencere engeline takılmaz).

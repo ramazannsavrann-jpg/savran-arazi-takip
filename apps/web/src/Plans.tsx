@@ -9,6 +9,7 @@ import {
   formatTrDateOfTimestamp,
   formatTrTimeOfTimestamp,
   istanbulToday,
+  planFarmerLabel,
   planStatus,
 } from '@savran/shared';
 import {
@@ -39,7 +40,7 @@ export function PlanRow({
   return (
     <a className="card plan-row" href={href('planlar', p.planId)}>
       <span className="plan-top">
-        <strong>{showFarmer ? p.farmerName : p.fieldName}</strong>
+        <strong>{showFarmer ? planFarmerLabel(p, tr.plan.guest.label) : p.fieldName}</strong>
         <span>
           {showDate || cancelled ? `${formatTrDateOfTimestamp(p.activityAt)} ` : ''}
           {formatTrTimeOfTimestamp(p.activityAt)}
@@ -252,7 +253,7 @@ export function WebPlanDetail({ planId }: { planId: string }) {
   return (
     <section className="plans" aria-label={tr.plan.title}>
       {back}
-      <h2>{plan.farmerName}</h2>
+      <h2>{planFarmerLabel(plan, tr.plan.guest.label)}</h2>
       <p className="meta">
         {[
           plan.fieldName,
@@ -310,7 +311,7 @@ export function WebPlanDetail({ planId }: { planId: string }) {
           <button type="button" className="big primary" disabled={busy !== null} onClick={() => void share()}>
             {busy === 'share' ? tr.common.loading : tr.plan.shareWhatsApp}
           </button>
-          {!v.sentAt ? (
+          {!v.sentAt && plan.farmerId ? (
             <button
               type="button"
               className="big secondary"
@@ -321,11 +322,14 @@ export function WebPlanDetail({ planId }: { planId: string }) {
             </button>
           ) : null}
           {v.lockedAt ? <p className="meta">{tr.plan.lockedNotice}</p> : null}
+          {!plan.farmerId ? <p className="meta">{tr.plan.guest.notice}</p> : null}
         </>
       ) : null}
-      <button type="button" className="big secondary" onClick={() => go('ciftciler', plan.farmerId)}>
-        {tr.web.openFarmer}
-      </button>
+      {plan.farmerId ? (
+        <button type="button" className="big secondary" onClick={() => go('ciftciler', plan.farmerId!)}>
+          {tr.web.openFarmer}
+        </button>
+      ) : null}
     </section>
   );
 }
