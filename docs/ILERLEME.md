@@ -300,3 +300,4 @@ Limit dolarsa 07:02'de hatırlatma kurulu (trig_018gAxtoyPcnSvx8YFjf3pv7). Hafta
 - `tools/bku/pilot.py` + `.github/workflows/bku-pilot.yml` eklendi (robots.txt'ye uyar, istekler arası 3 sn, doz/zararlı/ruhsat durumu dışa aktarılmaz, bombus boş).
 - GitHub Actions'tan 12 isteğin 12'si zaman aşımı (40 sn): bku.tarimorman.gov.tr yurt dışı sunuculara cevap vermiyor. Başarılı kayıt: 0.
 - Sıradaki adım: Ramazan'ın bilgisayarında Chrome + Claude eklentisi açıkken pilotu tarayıcıdan (Türkiye IP'si) yapmak. Bombus süreleri için Koppert Türkiye'den kullanım izni istenecek.
+- (devam) Ramazan'ın Chrome'u üzerinden pilot başarılı: 10 ürün-bitki kaydı Bakanlık ekranıyla birebir uyumlu (`tools/bku/out/pilot_tarayici.*`, `tools/bku/BULGULAR.md`). Veri JSON servislerinden geliyor; 5582 ürün. Sıradaki: Ramazan onaylarsa toplu çekim (~9 saat, Chrome açık kalmalı).
