@@ -347,6 +347,34 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"pesticide_cards": {
+                  Row: {
+                    "active_ingredient": string,"bumblebee_days": number | null,"bumblebee_kind": string | null,"bumblebee_warning": string | null,"crop": string,"crop_group": string | null,"harvest_max": number | null,"harvest_min": number | null,"harvest_missing": boolean,"harvest_texts": (string)[],"id": number,"pests": (string)[],"registration_id": number,"search_text": string,"trade_name": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "active_ingredient"?: string,"bumblebee_days"?: number | null,"bumblebee_kind"?: string | null,"bumblebee_warning"?: string | null,"crop": string,"crop_group"?: string | null,"harvest_max"?: number | null,"harvest_min"?: number | null,"harvest_missing"?: boolean,"harvest_texts"?: (string)[],"id"?: never,"pests"?: (string)[],"registration_id": number,"search_text": string,"trade_name": string
+                  }
+                  Update: {
+                    "active_ingredient"?: string,"bumblebee_days"?: number | null,"bumblebee_kind"?: string | null,"bumblebee_warning"?: string | null,"crop"?: string,"crop_group"?: string | null,"harvest_max"?: number | null,"harvest_min"?: number | null,"harvest_missing"?: boolean,"harvest_texts"?: (string)[],"id"?: never,"pests"?: (string)[],"registration_id"?: number,"search_text"?: string,"trade_name"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"pesticide_dataset": {
+                  Row: {
+                    "bumblebee_count": number,"card_count": number,"id": boolean,"loaded_at": string,"source_date": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "bumblebee_count": number,"card_count": number,"id"?: boolean,"loaded_at"?: string,"source_date": string
+                  }
+                  Update: {
+                    "bumblebee_count"?: number,"card_count"?: number,"id"?: boolean,"loaded_at"?: string,"source_date"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
                 },"plan_items": {
                   Row: {
                     "brand": string | null,"created_at": string,"dealer_id": string,"dose_per_decare": number,"id": string,"position": number,"product_category": string | null,"product_formula": string | null,"product_id": string | null,"product_name": string,"stage_id": string,"unit": string,"version_id": string
@@ -626,6 +654,9 @@ isOneToOne: false
                            },
 "my_dealer_subscription":
 { Args: { "p_dealer_id": string }; Returns: Json
+                           },
+"pesticide_pests":
+{ Args: { "p_crop_group"?: string }; Returns: string[]
                            },
 "redeem_link_code":
 { Args: { "p_code": string }; Returns: Json

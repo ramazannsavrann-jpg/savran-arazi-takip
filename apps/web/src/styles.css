@@ -714,3 +714,74 @@ button.link {
   font-size: 13px;
   padding: 3px 10px;
 }
+
+/* İlaç Bilgisi: tablo, bombus kutuları (yeşil bilgi / sarı uyarı), kaynak satırları */
+.pesticide-filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+.pesticide-table-wrap {
+  overflow-x: auto;
+  background: var(--card);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+}
+.pesticide-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 17px;
+}
+.pesticide-table th,
+.pesticide-table td {
+  text-align: left;
+  vertical-align: top;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--line);
+}
+.pesticide-table th {
+  font-size: 15px;
+  color: var(--muted);
+  font-weight: 700;
+  background: var(--page);
+}
+.pesticide-table tr:last-child td {
+  border-bottom: none;
+}
+.pesticide-table td.name {
+  font-weight: 800;
+  font-size: 18px;
+}
+.pesticide-table .crop {
+  font-weight: 700;
+}
+.bee {
+  display: inline-block;
+  border-radius: 10px;
+  padding: 6px 10px;
+  font-weight: 700;
+  border: 1.5px solid;
+}
+.bee.ok {
+  background: #ecfdf3;
+  border-color: #a6e3bf;
+  color: #05603a;
+}
+.bee.warn {
+  background: #fff4e5;
+  border-color: #f3c38b;
+  color: #b54708;
+}
+.pesticide-source {
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+  color: var(--muted);
+  font-size: 16px;
+}
+.pesticide-source p {
+  margin: 2px 0;
+}
+.pesticide-source .strong {
+  color: var(--text);
+  font-weight: 700;
+}

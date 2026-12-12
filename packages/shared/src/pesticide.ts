@@ -1,0 +1,111 @@
+import { formatNumberTr } from './format';
+
+/**
+ * İlaç Bilgisi (Bakanlık BKÜ hasat arası süresi + domates için bombus bekleme süresi).
+ * Salt okunur bilgi: doz ve ruhsat durumu gösterilmez. Bombus bilgisinin kaynağı (firma adı) yazılmaz.
+ * Metin kalıpları @savran/i18n `tr.pesticides` içindedir; burada yalnız birleştirilir.
+ */
+
+export const PESTICIDE_CROP_GROUPS = ['domates', 'biber'] as const;
+export type PesticideCropGroup = (typeof PESTICIDE_CROP_GROUPS)[number];
+
+export type BumblebeeKind = 'remove' | 'close' | 'compatible' | 'wait' | 'warning';
+
+export type PesticideCard = {
+  id: number;
+  registrationId: number;
+  tradeName: string;
+  activeIngredient: string;
+  /** Bakanlık kaydındaki bitki adı (ör. "DOMATES (Sera)"). */
+  crop: string;
+  cropGroup: PesticideCropGroup | null;
+  pests: string[];
+  harvestMin: number | null;
+  harvestMax: number | null;
+  /** Bazı zararlılar için süre yazılmamış. */
+  harvestMissing: boolean;
+  /** Bakanlığın sayıya çevrilemeyen süre yazıları, olduğu gibi. */
+  harvestTexts: string[];
+  /** Yalnız domates kartlarında; bilgi yoksa null (satır gösterilmez). */
+  bumblebee: { kind: BumblebeeKind; days: number | null; warning: string | null } | null;
+};
+
+export type PesticideTexts = {
+  harvestDays: (days: string) => string;
+  harvestVaries: (maxDays: string) => string;
+  harvestNone: string;
+  bumblebeeRemove: (days: string) => string;
+  bumblebeeRemoveNow: string;
+  bumblebeeClose: (days: string) => string;
+  bumblebeeCloseNow: string;
+  bumblebeeCompatible: string;
+  bumblebeeCompatibleWait: (days: string) => string;
+  bumblebeeWait: (days: string) => string;
+  morePests: (count: number) => string;
+};
+
+const days = (n: number) => formatNumberTr(n, 1);
+
+/** "Hasat arası süre" satırının değeri. Veri uydurulmaz: süre yoksa "Bakanlık kaydında süre yok". */
+export function harvestLabel(
+  card: Pick<PesticideCard, 'harvestMin' | 'harvestMax' | 'harvestMissing' | 'harvestTexts'>,
+  t: PesticideTexts,
+): string {
+  const texts = card.harvestTexts.filter((s) => s.trim() !== '');
+  if (card.harvestMax === null || card.harvestMin === null) {
+    return texts.length > 0 ? texts.join(', ') : t.harvestNone;
+  }
+  if (card.harvestMin === card.harvestMax && !card.harvestMissing && texts.length === 0) {
+    return t.harvestDays(days(card.harvestMax));
+  }
+  const varies = t.harvestVaries(days(card.harvestMax));
+  return texts.length > 0 ? `${varies}; ${texts.join(', ')}` : varies;
+}
+
+export type BumblebeeLine = { tone: 'ok' | 'warn'; text: string };
+
+/** Bombus satırı: yeşil (bilgi var) veya sarı (uyarı metni aynen). Bilgi yoksa null. */
+export function bumblebeeLine(
+  bumblebee: PesticideCard['bumblebee'],
+  t: PesticideTexts,
+): BumblebeeLine | null {
+  if (!bumblebee) return null;
+  const d = bumblebee.days;
+  switch (bumblebee.kind) {
+    case 'warning':
+      return bumblebee.warning ? { tone: 'warn', text: bumblebee.warning } : null;
+    case 'remove':
+      if (d === null) return null;
+      return { tone: 'ok', text: d === 0 ? t.bumblebeeRemoveNow : t.bumblebeeRemove(days(d)) };
+    case 'close':
+      if (d === null) return null;
+      return { tone: 'ok', text: d === 0 ? t.bumblebeeCloseNow : t.bumblebeeClose(days(d)) };
+    case 'wait':
+      return d === null ? null : { tone: 'ok', text: t.bumblebeeWait(days(d)) };
+    case 'compatible':
+      return { tone: 'ok', text: d ? t.bumblebeeCompatibleWait(days(d)) : t.bumblebeeCompatible };
+    default:
+      return null;
+  }
+}
+
+const lowerTr = (s: string) => s.replace(/İ/g, 'i').replace(/I/g, 'ı').toLowerCase();
+const upperFirstTr = (s: string) => {
+  const c = s.charAt(0);
+  const up = c === 'i' ? 'İ' : c === 'ı' ? 'I' : c.toUpperCase();
+  return up + s.slice(1);
+};
+
+/** "DOMATES (sera)" → "Domates (Sera)", "BİBER" → "Biber". */
+export function cropLabel(crop: string): string {
+  return lowerTr(crop.trim())
+    .split(/(\s+|\()/)
+    .map((part) => (/^\s+$|^\($/.test(part) || part === '' ? part : upperFirstTr(part)))
+    .join('');
+}
+
+/** Zararlı/hastalık listesi: ilk `max` tanesi, kalanı "ve N zararlı daha". */
+export function pestSummary(pests: string[], t: PesticideTexts, max = 5): string {
+  if (pests.length <= max) return pests.join(', ');
+  return `${pests.slice(0, max).join(', ')} ${t.morePests(pests.length - max)}`;
+}

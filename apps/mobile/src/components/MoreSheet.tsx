@@ -22,6 +22,7 @@ export function MoreSheet({ visible, onClose }: { visible: boolean; onClose: () 
     { icon: 'map', label: m.map, href: '/dealer/map', tab: true },
     { icon: 'ban', label: m.cancelled, href: '/plans/cancelled' },
     { icon: 'book', label: m.catalog, href: '/catalog' },
+    { icon: 'drop', label: m.pesticides, href: '/pesticides' },
     { icon: 'team', label: m.employees, href: '/dealer-employees', ownerOnly: true },
     { icon: 'shop', label: m.dealerInfo, href: '/dealer-info', ownerOnly: true },
     { icon: 'card', label: m.subscription, href: '/dealer-subscription' },
