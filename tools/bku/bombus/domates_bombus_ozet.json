@@ -1,46 +1,55 @@
 {
  "domates_urun": 2502,
  "eslesme": {
-  "dogrudan": 1857,
-  "bilgi_yok": 418,
-  "bilesenlerden": 111,
-  "dolayli_karisimdan": 116
+  "dogrudan": 1869,
+  "bilgi_yok": 384,
+  "bilesenlerden": 123,
+  "dolayli_karisimdan": 116,
+  "sadece_talimat_gun_yok": 10
  },
- "bilgi_yok_tur": {
+ "kapsam_ici_urun": 2184,
+ "kapsam_ici_eslesme": {
+  "dogrudan": 1869,
+  "bilesenlerden": 123,
+  "dolayli_karisimdan": 116,
+  "bilgi_yok": 66,
+  "sadece_talimat_gun_yok": 10
+ },
+ "kapsam_disi_tur": {
   "Herbisit": 207,
-  "Fungisit/İnsektisit/Akarisit/diğer": 82,
   "Toprak fumiganti": 30,
-  "Biyolojik": 18,
   "Bitki gelişim düzenleyici": 66,
   "Feromon/tuzak": 15
  },
  "bilgi_yok_madde": {
   "phosphorousacid": 28,
-  "tetraconazole": 10,
+  "pseudomonasfluorescens": 1,
   "penthiopyrad": 1,
-  "flutriafol": 8,
   "cyantraniliprole": 2,
   "acibenzolarsmethyl": 1,
   "sulfoxaflor": 1,
-  "etridiazole": 4,
-  "formetanatehydrochloride": 1,
   "ziram": 2,
   "isopyrazam": 1,
   "valiphenal": 1,
   "orangeoil": 2,
   "pyrethrin": 4,
+  "bacillussubtilis": 1,
   "cosoga": 1,
   "mineralyag": 1,
+  "burkholderiarinojensis": 1,
   "oxathiapiprolin": 2,
+  "pythiumoligandrum": 1,
   "teatreeoil": 3,
+  "trichodermaasperellum": 1,
   "terpenoidblendqrd460": 1,
   "mefentrifluconazole": 1,
+  "bacillusamyloliquefaciens": 2,
   "flupyradifurone": 1,
+  "gliocladiumvirens": 1,
   "kalsiyumpolisulfur": 1,
   "proquinazid": 1,
   "laminarin": 1,
   "gammacyhalothrin": 1,
-  "benalaxylm": 1,
-  "etofenprox": 1
+  "benalaxylm": 1
  }
 }

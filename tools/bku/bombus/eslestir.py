@@ -49,7 +49,15 @@ SYN = {
     "metalikbakiraesdegerbakirkalsiyumoksiklorid": "bakiroksiklorid",
     "8hydroxyquinolinesulphate": "hydroxyquinolinesulphate",
     "azadirachtina": "azadirachtin",
-    "fosetyl": "fosetylal",               # PREVICUR ENERGY: Agrobio'da "Propamocarb + Fosetyl-Al"
+    "uzeri8cfug": "",                     # REMEDİER: sayı bilgisi "+" ile ayrılmış, madde değil
+    "fosetyl": "fosetylal",
+    "myclobutanyl": "myclobutanil",
+    "formetanatehydrochloride": "formetanate",
+    "malation": "malathion",
+    "polyoxinb": "polyoxin",
+    "copperhydroxide": "bakirhidroksit",
+    "cuprousoxide": "bakiroksit",
+    "wettablesulfur": "kukurt",               # PREVICUR ENERGY: Agrobio'da "Propamocarb + Fosetyl-Al"
     "indoxacarbmethyl": "indoxacarb",     # ARREZO: BKÜ'de "Indoxacarb methyl" yazılmış
     "bakirtuzlariyagverosinasitleri": "bakirtuzlariyagverosinasitleri",
     "emamectinbenzoate": "emamectinbenzoate",
@@ -62,10 +70,21 @@ SYN = {
 CONC = re.compile(r"^\s*(\*\s*)?%?\s*[\d.,]+\s*(x\s*10\s*(uzeri)?\s*\d+)?\s*(%|g/l|g/kg|gr/lt|gr/l|g|ml/l|mg/l|mg|cfu/ml|cfu/g|kob/ml|kob/g|iu/mg|clu/mg|dbm/mg)?\s*", re.I)
 
 
+# Biyolojiklerde ırk/sayı bilgisi atılır, tür adına indirgenir
+BIO = ["paecilomyceslilacinus", "paecilomycesfumosoroseus", "bacillusthuringiensis", "bacillusthuringgiensis",
+       "bacillusamyloliquefaciens", "bacillussubtilis", "beauveriabassiana", "pythiumoligandrum", "pseudomonasfluorescens",
+       "burkholderiarinojensis", "trichodermaharzianum", "trichodermaaspellerum", "trichodermaasperellum", "gliocladiumvirens", "liocladiumvirens"]
+
+
 def key(name: str) -> str:
     n = re.sub(r"\(.*?\)", "", name)
     n = CONC.sub("", n)
     k = fold(n)
+    for b in BIO:
+        if b in k:
+            k = {"bacillusthuringgiensis": "bacillusthuringiensis", "liocladiumvirens": "gliocladiumvirens",
+                 "trichodermaaspellerum": "trichodermaasperellum"}.get(b, b)
+            break
     return SYN.get(k, k)
 
 
@@ -73,17 +92,34 @@ def comps(am: str):
     return tuple(sorted({key(p) for p in re.split(r"\s*\+\s*", am) if key(p)}))
 
 
-# Kaynakları oku
-src_single = defaultdict(list)   # madde -> [(kaynak, gun, kategori, ticari)]
-src_combo = defaultdict(list)    # (madde, madde...) -> [...]
-for row in csv.DictReader(open(HERE / "agrobio.csv", encoding="utf-8")):
-    c = comps(row["etkili_madde"])
-    target = src_single[c[0]] if len(c) == 1 else src_combo[c]
-    target.append(("Agrobio", float(row["kovan_bekleme_gun"]), row["kategori"], row["ticari_isim"]))
-for row in csv.DictReader(open(HERE / "agropol.csv", encoding="utf-8")):
-    c = comps(row["etkili_madde"])
-    target = src_single[c[0]] if len(c) == 1 else src_combo[c]
-    target.append(("Agropol", float(row["ari_bekleme_gun"]), "", ""))
+# Kaynakları oku. Öncelik: Agrobio Türkiye broşürü > Agrobio İspanya veri tabanı (agrobio.es) > Agropol > Araştırma.
+ORDER = ["Agrobio", "Agrobio_ES", "Agropol", "Arastirma"]
+single = {k: defaultdict(list) for k in ORDER}   # madde -> [(kaynak, gun, kategori, not)]
+combo = {k: defaultdict(list) for k in ORDER}    # (madde, ...) -> [...]
+
+
+KAT_ES = {"->": "→", "^": "o", "x": "x", "0": "uyumlu", "O": "uyumlu"}
+
+
+def load(src, fname, daycol, katcol=None, notcol=None, katmap=None, gunsuz=False):
+    f = HERE / fname
+    if not f.exists():
+        return
+    for row in csv.DictReader(open(f, encoding="utf-8")):
+        kat = row.get(katcol, "") if katcol else ""
+        if katmap:
+            kat = katmap.get(kat, "")
+        if not row.get(daycol) and not (gunsuz and kat):
+            continue
+        c = comps(row["etkili_madde"])
+        t = single[src][c[0]] if len(c) == 1 else combo[src][c]
+        t.append((src, float(row[daycol]) if row.get(daycol) else None, kat, row.get(notcol, "") if notcol else ""))
+
+
+load("Agrobio", "agrobio.csv", "kovan_bekleme_gun", "kategori", "ticari_isim")
+load("Agrobio_ES", "agrobio_es.csv", "bombus_bekleme_gun", "isaret", "not", katmap=KAT_ES, gunsuz=True)
+load("Agropol", "agropol.csv", "ari_bekleme_gun")
+load("Arastirma", "arastirma.csv", "bombus_bekleme_gun", "kategori", "kaynak")
 
 # Bombusla ilgisi olmayan / püskürtülmeyen gruplar (bilgi yok ama ayrı raporlanır)
 def tur(am: str) -> str:
@@ -98,24 +134,68 @@ def tur(am: str) -> str:
         return "Toprak fumiganti"
     if any(w in a for w in ["pendimethalin", "metribuzin", "clethodim", "rimsulfuron", "metolachlor", "quizalofop", "fluazifop", "haloxyfop", "cycloxydim", "bifenox", "prosulfocarb", "propaquizafop", "benoxacor"]):
         return "Herbisit"
-    return "Fungisit/İnsektisit/Akarisit/diğer"
+    return "Hastalık/zararlı ilacı"
+
+
+# Bakanlık yasaklı aktif madde listesi (2026_yili_yasakli_aktif_maddeler.xlsx) ile ruhsatlı ürünlerde eşleşenler
+YASAK = {}
+for row in csv.DictReader(open(HERE / "yasakli.csv", encoding="utf-8")):
+    YASAK[key(row["etkili_madde"])] = row
+BUGUN = "2026-12-12"
+
+
+def yasak_durum(c):
+    notlar = []
+    for x in c:
+        for k, row in YASAK.items():
+            if x == k or x.startswith(k):
+                if row["durum"] == "sona_erecek" and row["kullanim_sonu"] > BUGUN:
+                    notlar.append(("sona_erecek", f"{row['etkili_madde']}: kullanım {row['kullanim_sonu']} tarihinde sona erecek"))
+                elif row["durum"] == "celiskili":
+                    notlar.append(("kontrol", row["not"]))
+                else:
+                    notlar.append(("yasakli", f"{row['etkili_madde']}: kullanımı {row['kullanim_sonu']} tarihinde sona erdi"))
+    return notlar
+
+
+def ilk_gunlu(d, k):
+    """Öncelik sırasına göre gün değeri olan ilk kaynağı döndürür; hiçbirinde gün yoksa ilk talimatı."""
+    yedek = None
+    for src in ORDER:
+        if k in d[src]:
+            if any(v[1] is not None for v in d[src][k]):
+                return d[src][k]
+            yedek = yedek or d[src][k]
+    return yedek
+
+
+def tek(x):
+    return ilk_gunlu(single, x)
 
 
 def bilgi(c):
-    if c in src_combo:
-        return "dogrudan", src_combo[c], []
-    if len(c) == 1 and c[0] in src_single:
-        return "dogrudan", src_single[c[0]], []
-    eksik = [x for x in c if x not in src_single]
+    cv = ilk_gunlu(combo, c)
+    if cv:
+        return "dogrudan", cv, []
+    if len(c) == 1 and tek(c[0]):
+        return "dogrudan", tek(c[0]), []
+    found = {x: tek(x) for x in c}
+    eksik = [x for x in c if not found[x]]
     if not eksik:
-        allv = [v for x in c for v in src_single[x]]
-        return "bilesenlerden", allv, []
-    # Eksik bileşen kaynakta sadece karışım içinde geçiyorsa: dolaylı (tek başına süresi bilinmiyor)
-    dol = {x: [v for k2, vs in src_combo.items() if x in k2 for v in vs] for x in eksik}
-    if all(dol[x] for x in eksik):
-        allv = [v for x in c if x in src_single for v in src_single[x]] + [v for x in eksik for v in dol[x]]
-        return "dolayli_karisimdan", allv, eksik
-    return "bilgi_yok", [], [x for x in eksik if not dol[x]]
+        return "bilesenlerden", [v for x in c for v in found[x]], []
+    dol = {}
+    for x in eksik:
+        for src in ORDER:
+            vs = [v for k2, v2 in combo[src].items() if x in k2 for v in v2]
+            if vs:
+                dol[x] = vs
+                break
+    if all(x in dol for x in eksik):
+        return "dolayli_karisimdan", [v for x in c if found[x] for v in found[x]] + [v for x in eksik for v in dol[x]], eksik
+    return "bilgi_yok", [], [x for x in eksik if x not in dol]
+
+
+KAPSAM = ("Hastalık/zararlı ilacı", "Biyolojik")
 
 
 def main():
@@ -129,8 +209,14 @@ def main():
     for rid, u in sorted(urun.items(), key=lambda x: x[1]["ticari_urun"]):
         c = comps(u["etkili_madde"])
         sev, vals, eksik = bilgi(c)
-        gun = max((v[1] for v in vals), default=None)
-        kat = "x" if any(v[2] == "x" for v in vals) else ("→" if any(v[2] == "→" for v in vals) else ("o" if vals and all(v[2] == "o" for v in vals if v[0] == "Agrobio") and any(v[0] == "Agrobio" for v in vals) else ""))
+        gun = max((v[1] for v in vals if v[1] is not None), default=None)
+        if vals and gun is None:
+            sev = "sadece_talimat_gun_yok"
+        kats = {v[2] for v in vals if v[2]}
+        kat = "x" if "x" in kats else ("→" if "→" in kats else ("o" if "o" in kats else ("uyumlu" if "uyumlu" in kats else "")))
+        yd = yasak_durum(c)
+        if any(d == "yasakli" for d, _ in yd):
+            continue  # ülkede kullanımı sona ermiş madde içeren ürün listeden çıkarılır
         out.append({
             "ruhsat_id": rid,
             "ticari_urun": u["ticari_urun"],
@@ -139,9 +225,11 @@ def main():
             "tur": tur(u["etkili_madde"]),
             "eslesme": sev,
             "bombus_bekleme_gun": (int(gun) if gun is not None and gun == int(gun) else gun),
-            "agrobio_kategori": kat,
-            "kaynaklar": "; ".join(sorted({f"{v[0]}: {v[1]:g} gün" for v in vals})),
+            "kategori": kat,
+            "kaynak": ", ".join(sorted({v[0] for v in vals}, key=ORDER.index)),
+            "kaynak_ayrinti": "; ".join(sorted({(f"{v[0]}: {v[1]:g} gün" if v[1] is not None else f"{v[0]}: gün yok") + (f" ({v[3]})" if v[0] in ("Arastirma", "Agrobio_ES") and v[3] else "") for v in vals})),
             "bilgisi_olmayan_bilesen": ", ".join(eksik),
+            "yasak_durumu": "; ".join(t for _, t in yd),
         })
     keys = list(out[0])
     with open(HERE / "domates_bombus.csv", "w", newline="", encoding="utf-8-sig") as f:
@@ -152,8 +240,10 @@ def main():
     oz = {
         "domates_urun": len(out),
         "eslesme": Counter(o["eslesme"] for o in out),
-        "bilgi_yok_tur": Counter(o["tur"] for o in out if o["eslesme"] == "bilgi_yok"),
-        "bilgi_yok_madde": Counter(m for o in out if o["eslesme"] == "bilgi_yok" and o["tur"] == "Fungisit/İnsektisit/Akarisit/diğer" for m in o["bilgisi_olmayan_bilesen"].split(", ")),
+        "kapsam_ici_urun": sum(1 for o in out if o["tur"] in KAPSAM),
+        "kapsam_ici_eslesme": Counter(o["eslesme"] for o in out if o["tur"] in KAPSAM),
+        "kapsam_disi_tur": Counter(o["tur"] for o in out if o["tur"] not in KAPSAM),
+        "bilgi_yok_madde": Counter(m for o in out if o["eslesme"] == "bilgi_yok" and o["tur"] in KAPSAM for m in o["bilgisi_olmayan_bilesen"].split(", ")),
     }
     json.dump(oz, open(HERE / "domates_bombus_ozet.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(json.dumps(oz, ensure_ascii=False, indent=1))
