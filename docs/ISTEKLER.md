@@ -5,7 +5,9 @@ Aklına geldikçe buraya eklenir. Kod değişikliği onaysız yapılmaz.
 ## 2026-12-12
 1. **İlaç Bilgisi kartı – etiket:** "Hasat arası süre" yazısı değişecek. Anlamı: ilaçlamadan sonra hasat için beklenecek gün.
    Ramazan: "Hasada kadar bekle" iyi değil. Anlamı: ilaçlama yapıldıktan sonra (hasat için) beklenecek gün sayısı. Kısa ve uygun ifade seçilecek.
-   Öneri: "İlaçlama sonrası bekleme: 3 gün" (dar yerde: "İlaç sonrası: 3 gün"). Ramazan seçince kesinleşir.
+   Bakanlık BKÜ'deki resmi terim: **"Son İlaçlama ile Hasat Arası Süre"** → bu kullanılacak.
+   Kartta: "Son ilaçlama ile hasat arası: 7 gün". Web tablosu sütun başlığı (dar): "Son ilaçlama–hasat (gün)".
+   Ekran alt başlığı "Hasat arası süre ve bombus" → "Son ilaçlama–hasat süresi ve bombus". Kaynak satırı "Hasat arası: Bakanlık BKÜ" → "Son ilaçlama–hasat süresi: Bakanlık BKÜ".
 2. **Ziyaret eşikleri:** Gidildi/gidilmedi gün eşiklerini bayi kendisi ayarlayabilsin; haritadaki renkler bu ayara göre olsun.
 3. **Harita rengi:** 7 günü geçen araziler için turuncu ve kırmızı haritada karışıyor → bu seviyeye ayırt edilir başka bir renk (ör. mor) verilecek.
 4. **Ayarlar > Harita renkleri:** Harita renklendirmesini bayi Ayarlar bölümünden kendi istediği gibi ayarlasın:
