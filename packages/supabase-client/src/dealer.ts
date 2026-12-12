@@ -2,7 +2,12 @@
  * Bayi başvurusu, çalışan yönetimi ve yönetici onayı — mobil ve web aynı fonksiyonları kullanır.
  * Yetki sunucudaki fonksiyonlarda (security definer + RLS) denetlenir; burada yalnız çağrılır.
  */
-import { dealerErrorKey, type DealerErrorKey } from '@savran/shared';
+import {
+  dealerErrorKey,
+  DEFAULT_VISIT_SETTINGS,
+  type DealerErrorKey,
+  type VisitSettings,
+} from '@savran/shared';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Database } from './database.types';
 
@@ -195,4 +200,45 @@ export async function getDealerDashboard(
     neverVisited: n('never_visited'),
     staleFields: n('stale_fields'),
   };
+}
+
+/** Harita renkleri (gün sınırları + renkler). Bayi üyeleri okur; yalnız sahip değiştirir (RLS). */
+export async function getVisitSettings(client: Client, dealerId: string): Promise<VisitSettings> {
+  const { data } = await client
+    .from('dealers')
+    .select(
+      'visit_recent_days, visit_warn_days, visit_color_recent, visit_color_warn, visit_color_long, visit_color_never',
+    )
+    .eq('id', dealerId)
+    .maybeSingle();
+  if (!data) return DEFAULT_VISIT_SETTINGS;
+  return {
+    recentDays: data.visit_recent_days,
+    warnDays: data.visit_warn_days,
+    colors: {
+      recent: data.visit_color_recent,
+      warn: data.visit_color_warn,
+      long: data.visit_color_long,
+      never: data.visit_color_never,
+    },
+  };
+}
+
+export function updateVisitSettings(client: Client, dealerId: string, v: VisitSettings) {
+  return run(async () => {
+    const { data, error } = await client
+      .from('dealers')
+      .update({
+        visit_recent_days: v.recentDays,
+        visit_warn_days: v.warnDays,
+        visit_color_recent: v.colors.recent,
+        visit_color_warn: v.colors.warn,
+        visit_color_long: v.colors.long,
+        visit_color_never: v.colors.never,
+      })
+      .eq('id', dealerId)
+      .select('id');
+    if (error) return fail(error);
+    return data.length === 1 ? { ok: true } : { ok: false, error: 'not_owner' };
+  });
 }

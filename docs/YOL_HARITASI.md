@@ -3,27 +3,27 @@
 Fazlar sırayla yapılır. Her faz: plan → onay → branch → kod + test → PR → testler geçince merge → `ILERLEME.md` notu. `[ ]` bekliyor, `[x]` bitti.
 
 ## Toplu düzeltme listesi 4 (Ramazan, 2026-12-09 — not; Ramazan "başla" demeden yapılmaz)
-- [ ] **Ziyaret süzgeci gizli menü gibi** (Ramazan): "Tümü · Hiç gidilmeyen · 7+ gün gidilmedi" tek satıra sığmıyor, "7+ gün gidilmedi" alt satıra düşüyor; gün seçenekleri (3 · 7 · 15 · 30 · Başka) yalnız "7+ gün"e basınca çıkıyor, seçimden sonra gizleniyor → ne olduğu anlaşılmıyor. Süzgeç tek satıra sığmalı (kısa adlar ya da yatay kaydırma) ve gün seçimi görünür, anlaşılır olmalı (ör. "Gidilmeyen: 7 gün ▾" gibi tek düğme ya da her zaman görünen gün seçimi)
+- [x] **Ziyaret süzgeci gizli menü gibi** (2026-12-13: 4 durum, haritayla aynı) (Ramazan): "Tümü · Hiç gidilmeyen · 7+ gün gidilmedi" tek satıra sığmıyor, "7+ gün gidilmedi" alt satıra düşüyor; gün seçenekleri (3 · 7 · 15 · 30 · Başka) yalnız "7+ gün"e basınca çıkıyor, seçimden sonra gizleniyor → ne olduğu anlaşılmıyor. Süzgeç tek satıra sığmalı (kısa adlar ya da yatay kaydırma) ve gün seçimi görünür, anlaşılır olmalı (ör. "Gidilmeyen: 7 gün ▾" gibi tek düğme ya da her zaman görünen gün seçimi)
 - [ ] **Bölmeli seçim satıra sığmayınca** ikinci satıra kayıyor (Ziyaret, Çiftçiler, katalog): tüm ekranlarda kontrol
 - [ ] **Gübre kataloğu / gübre seçimi kategori düğmeleri** eski görünümde kaldı (kalın çerçeveli yuvarlak düğmeler) → yeni bölmeli görünüm
-- [ ] Sitede plan sayfasına "Çiftçiye gönder" / "WhatsApp ile paylaş" (Ramazan'ın kararı bekleniyor; şu an site yalnız görüntüleme)
+- [ ] Sitede plan sayfasına "Çiftçiye gönder" / "WhatsApp ile paylaş" — **Ramazan 2026-12-13: konsun** (sırada)
 
 ## Toplu düzeltme listesi 3 (Ramazan, 2026-12-09 — öneriler, seçim bekliyor)
 Ayrıntı ve kaynaklar: `docs/tasarim/modern-kullanim-onerileri.md`. Ramazan seçer, "başla" deyince toplu yapılır.
-- [ ] **Formül satırı hiçbir yerde gösterilmez (Ramazan kararı, 2026-12-09):** gübrenin altında formül yazmaz — yalnız ad (ör. "Potasyum nitrat", "Kalsiyum nitrat"; adı zaten formül olan "20-20-20" olduğu gibi kalır). Plan ekranı, plan yazma, katalog, web, çiftçi ekranları; WhatsApp metni de kontrol edilecek.
-- [ ] **Hata (Ramazan, 2026-12-09):** plan üst bandındaki Tarih / Alan / Durum sütunları dar ekranda kelime ortasından kırılıyor ("8.12.202 / 6", "Uygulam a + Whats App"). Tarih tek satır sığmalı; durum bantta değil altta etiket olarak gösterilmeli.
-- [ ] **Uygulama simgesi** eskiydi (logo yalnız uygulama içindeydi) — PR #35'te düzeltildi.
-- [ ] Çiftçi tarafı yazı boyutu varsayılanı bayi gibi Normal olacak; isteyen "Yazı boyutu"ndan büyütür (Ramazan, 2026-12-09).
-- [ ] **Görünüm yenileme (araştırma yapıldı, yön seçimi bekliyor):** A sade/aydınlık · B lacivert kimlik · C doğa yeşili. Yeni özellik eklenmeyecek (Ara/WhatsApp kısayolu yok); yalnız görünüm ve kullanım kolaylığı. Görseller sohbette gönderildi.
+- [x] **Formül satırı hiçbir yerde gösterilmez (Ramazan kararı, 2026-12-09):** gübrenin altında formül yazmaz — yalnız ad (ör. "Potasyum nitrat", "Kalsiyum nitrat"; adı zaten formül olan "20-20-20" olduğu gibi kalır). Plan ekranı, plan yazma, katalog, web, çiftçi ekranları; WhatsApp metni de kontrol edilecek.
+- [x] **Hata (Ramazan, 2026-12-09):** plan üst bandındaki Tarih / Alan / Durum sütunları dar ekranda kelime ortasından kırılıyor ("8.12.202 / 6", "Uygulam a + Whats App"). Tarih tek satır sığmalı; durum bantta değil altta etiket olarak gösterilmeli.
+- [x] **Uygulama simgesi** eskiydi (logo yalnız uygulama içindeydi) — PR #35'te düzeltildi.
+- [x] Çiftçi tarafı yazı boyutu varsayılanı bayi gibi Normal olacak; isteyen "Yazı boyutu"ndan büyütür (Ramazan, 2026-12-09).
+- [x] **Görünüm yenileme (araştırma yapıldı, yön seçimi bekliyor):** A sade/aydınlık · B lacivert kimlik · C doğa yeşili. Yeni özellik eklenmeyecek (Ara/WhatsApp kısayolu yok); yalnız görünüm ve kullanım kolaylığı. Görseller sohbette gönderildi.
 - [x] Tarih takvimden seçilir, dokununca liste gelir (Planlar, ekim tarihi, sezon başlangıcı) — PR #33
-- [ ] Bayi gezinme: alt çubuk (Planlar · Çiftçiler · Ziyaret · Harita) + Menü (ikincil işler) — NN/g: gizli menü bulunabilirliği düşürür
+- [x] Bayi gezinme: alt çubuk (Planlar · Çiftçiler · Ziyaret · Harita) + Menü (ikincil işler) — NN/g: gizli menü bulunabilirliği düşürür
 - [ ] Müşteri / arazi / gübre seçimi alttan açılan panelde (arama + liste)
-- [ ] Tek seçimlik filtreler bölmeli düğme (Tümü | Uygulamada | Bağlı değil; kg | L)
-- [ ] Sağ altta sabit "+ Yeni plan" düğmesi
-- [ ] Arama çubuğu: büyüteç + ✕ temizle
-- [ ] İşlem sonucu altta kısa bildirim şeridi (gerekirse "Geri al")
-- [ ] İptal onayı ortada onay penceresi
-- [ ] Aşağı çekip yenile + yüklenirken iskelet kartlar
+- [x] Tek seçimlik filtreler bölmeli düğme (Tümü | Uygulamada | Bağlı değil; kg | L)
+- [x] Sağ altta sabit "+ Yeni plan" düğmesi
+- [x] Arama çubuğu: büyüteç + ✕ temizle
+- [x] İşlem sonucu altta kısa bildirim şeridi (gerekirse "Geri al")
+- [x] İptal onayı ortada onay penceresi
+- [x] Aşağı çekip yenile + yüklenirken iskelet kartlar
 - [ ] Ana düğmelerde simge + yazı
 
 ## Toplu düzeltme listesi 2 (Ramazan'ın telefon denemesi, 2026-12-08 — toplu yapılacak)

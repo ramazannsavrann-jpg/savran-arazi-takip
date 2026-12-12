@@ -1,19 +1,22 @@
 import { tr } from '@savran/i18n';
 import {
+  DEFAULT_VISIT_SETTINGS,
   MAX_ROUTE_STOPS,
   orderStops,
   routeUrl,
-  VISIT_COLORS,
+  VISIT_TONES,
   visitAge,
   visitTone,
+  visitToneRange,
   type MapPoint,
+  type VisitSettings,
   type VisitTone,
 } from '@savran/shared';
-import { listMapFields, type MapField } from '@savran/supabase-client';
+import { getVisitSettings, listMapFields, type MapField } from '@savran/supabase-client';
 import { colors, fontFamily, sizes } from '@savran/theme';
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useMemo, useRef, useState } from 'react';
-import { Linking, StyleSheet, View } from 'react-native';
+import { Linking, Pressable, StyleSheet, View } from 'react-native';
 import { Text } from '@/components/Text';
 import { Notice } from '@/components/form';
 import { MapView } from '@/components/map/MapView';
@@ -42,6 +45,9 @@ export default function MapScreen() {
   const [notice, setNotice] = useState<string | null>(null);
   const cmd = useRef<((c: MapCommand) => void) | null>(null);
   const ready = useRef(false);
+  const [vs, setVs] = useState<VisitSettings>(DEFAULT_VISIT_SETTINGS);
+  // Sarı nokta açık zeminde okunmaz: kartta yazı rengi olarak koyu sarı kullanılır.
+  const toneText = (tone: VisitTone) => (vs.colors[tone] === '#F2B705' ? '#8A6100' : vs.colors[tone]);
 
   const toPoints = useCallback(
     (fields: MapField[]): MapPoint[] =>
@@ -49,14 +55,17 @@ export default function MapScreen() {
         id: f.fieldId,
         lat: f.lat,
         lng: f.lng,
-        color: VISIT_COLORS[visitTone(visitAge(f.lastVisitAt))],
+        color: vs.colors[visitTone(visitAge(f.lastVisitAt), vs)],
         label: `${f.farmerName}, ${f.fieldName}`,
       })),
-    [],
+    [vs],
   );
 
   const load = useCallback(() => {
     if (!dealerId) return;
+    getVisitSettings(getSupabase(), dealerId)
+      .then(setVs)
+      .catch(() => undefined);
     listMapFields(getSupabase(), dealerId)
       .then((d) => {
         setData(d);
@@ -70,6 +79,7 @@ export default function MapScreen() {
     () => [
       { table: 'fields', filter: `dealer_id=eq.${dealerId}` },
       { table: 'visits', filter: `dealer_id=eq.${dealerId}` },
+      { table: 'dealers', filter: `id=eq.${dealerId}` },
     ],
     [dealerId],
   );
@@ -112,22 +122,30 @@ export default function MapScreen() {
     await Linking.openURL(routeUrl(ordered));
   };
 
-  const legend: [VisitTone, string][] = [
-    ['recent', tr.map.legendRecent],
-    ['stale', tr.map.legendStale],
-    ['never', tr.map.legendNever],
-  ];
+  const rangeText = (tone: VisitTone) => {
+    const r = visitToneRange(tone, vs);
+    if (!r) return '';
+    return r[1] === null ? tr.map.rangeUp(r[0]) : tr.map.range(r[0], r[1]);
+  };
 
   return (
     <View style={{ flex: 1, backgroundColor: colors.page }}>
       <TopBand label={membership?.dealerName ?? tr.appName} title={tr.map.title} />
       <View style={s.legend} accessibilityRole="summary">
-        {legend.map(([tone, text]) => (
+        {VISIT_TONES.map((tone) => (
           <View key={tone} style={s.legendItem}>
-            <View style={[s.dot, { backgroundColor: VISIT_COLORS[tone] }]} />
-            <Text style={s.legendText}>{text}</Text>
+            <View style={[s.dot, { backgroundColor: vs.colors[tone] }]} />
+            <Text style={s.legendText}>
+              {tr.map.tones[tone]}
+              {rangeText(tone) ? <Text style={s.legendRange}>{` · ${rangeText(tone)}`}</Text> : null}
+            </Text>
           </View>
         ))}
+        {membership?.role === 'owner' ? (
+          <Pressable accessibilityRole="link" onPress={() => router.push('/map-colors')} style={s.legendEdit}>
+            <Text style={s.legendEditText}>{tr.map.colors.edit}</Text>
+          </Pressable>
+        ) : null}
       </View>
       {failed ? <Notice kind="error">{tr.visits.errors.network}</Notice> : null}
       {mapError ? <Notice kind="error">{tr.map.loadError}</Notice> : null}
@@ -155,7 +173,7 @@ export default function MapScreen() {
                 <Text
                   style={[
                     s.body,
-                    { fontWeight: '800', color: VISIT_COLORS[visitTone(visitAge(open.lastVisitAt))] },
+                    { fontWeight: '800', color: toneText(visitTone(visitAge(open.lastVisitAt), vs)) },
                   ]}
                 >
                   {visitAgeText(visitAge(open.lastVisitAt))}
@@ -218,6 +236,9 @@ const s = StyleSheet.create({
   legendItem: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   dot: { width: 18, height: 18, borderRadius: 9, borderWidth: 2, borderColor: colors.white },
   legendText: { fontFamily, fontSize: 16, fontWeight: '700', color: colors.text },
+  legendRange: { fontFamily, fontSize: 15, fontWeight: '400', color: colors.textSecondary },
+  legendEdit: { minHeight: sizes.minTouch, justifyContent: 'center' },
+  legendEditText: { fontFamily, fontSize: 16, fontWeight: '700', color: colors.blue },
   panel: {
     padding: sizes.screenPadding,
     backgroundColor: colors.card,

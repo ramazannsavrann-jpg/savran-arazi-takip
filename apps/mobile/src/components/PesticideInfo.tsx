@@ -248,6 +248,7 @@ function PesticideCardView({
               </View>
             );
           })}
+          <Text style={s.benefitDisclaimer}>{tb.disclaimer}</Text>
         </View>
       ) : null}
       <View style={s.footer}>
@@ -304,6 +305,7 @@ const s = StyleSheet.create({
   benefitTitle: { fontFamily, fontSize: 17, fontWeight: '800', color: colors.text },
   benefitRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 },
   benefitName: { fontFamily, fontSize: 18, fontWeight: '700', color: colors.text },
+  benefitDisclaimer: { fontFamily, fontSize: 15, color: colors.textSecondary, fontStyle: 'italic' },
   benefitNote: { fontFamily, fontSize: 15, color: colors.noText },
   pill: { borderRadius: 14, paddingHorizontal: 12, paddingVertical: 5 },
   pillText: { fontFamily, fontSize: 16, fontWeight: '800' },

@@ -857,3 +857,63 @@ button.link {
   color: var(--text);
   font-weight: 700;
 }
+
+.legend-range {
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.map-colors {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.map-colors-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+}
+.map-colors-days {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 17px;
+}
+.map-colors-days input {
+  width: 70px;
+  font-size: 18px;
+  font-weight: 800;
+  text-align: center;
+  padding: 8px;
+}
+.map-colors-palette {
+  display: flex;
+  gap: 8px;
+}
+.swatch {
+  width: 32px;
+  height: 32px;
+  min-height: 32px;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  box-shadow: 0 0 0 1px #cbd5e1;
+  padding: 0;
+  cursor: pointer;
+}
+.swatch.on {
+  box-shadow: 0 0 0 3px #0f172a;
+}
+.text-button {
+  background: none;
+  border: none;
+  color: #1769d2;
+  font-weight: 700;
+  font-size: 16px;
+  cursor: pointer;
+  padding: 6px 4px;
+  min-height: 0;
+}

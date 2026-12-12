@@ -55,6 +55,7 @@ export const tr = {
     textSize: 'Yazı boyutu',
     account: 'Hesabım',
     pesticides: 'İlaç Bilgisi',
+    mapColors: 'Harita renkleri',
   },
   farmerTabs: {
     plans: 'Planlarım',
@@ -269,6 +270,9 @@ export const tr = {
       waitBeforeRelease: (days: string) => `Kullanıldıysa salmadan önce ${days} gün bekleyin`,
       legend:
         'Sıkılabilir: yararlıya zararsız · Dikkatli: az zararlı, gerekirse · Sıkılmaz: yararlı salındıysa kullanmayın',
+      /** Ramazan (2026-12-13): kesin konuşma; firmaya yönlendir. */
+      disclaimer:
+        'Bu bilgi yol göstermek içindir, kesin değildir. Uygulamadan önce yararlı böcek firmanızla iletişime geçin.',
     },
     empty: 'Aramanıza uyan ilaç bulunamadı.',
     loadMore: 'Daha fazla göster',
@@ -791,9 +795,38 @@ export const tr = {
     title: 'Harita',
     loading: 'Harita yükleniyor…',
     loadError: 'Harita açılamadı. İnternet bağlantınızı kontrol edin.',
-    legendRecent: 'Son 7 günde gidildi',
-    legendStale: '7 günden fazla',
-    legendNever: 'Hiç gidilmedi',
+    /** 4 durum (Ramazan, 2026-12-13); gün sınırları bayinin ayarından. */
+    tones: {
+      recent: 'Yakın zamanda ziyaret edildi',
+      warn: 'Ziyaret sınırını aştı',
+      long: 'Uzun süredir gidilmedi',
+      never: 'Hiç gidilmedi',
+    },
+    range: (from: number, to: number) => `${from} – ${to} gün`,
+    rangeUp: (from: number) => `${from} gün ve üstü`,
+    colors: {
+      title: 'Harita renkleri',
+      subtitle: 'Araziye kaç gündür gidilmediğine göre',
+      recentDays: 'Yakın zamanda ziyaret edildi: kaç güne kadar?',
+      warnDays: 'Ziyaret sınırını aştı: kaç güne kadar?',
+      hint: 'Sonraki rengin başlangıç günü kendiliğinden ayarlanır. Rengi değiştirmek için renkli noktaya dokunun.',
+      pickColor: (name: string) => `${name}: renk seçin`,
+      colorNames: {
+        '#1769D2': 'Mavi',
+        '#F2B705': 'Sarı',
+        '#D62828': 'Kırmızı',
+        '#2B2B2B': 'Siyah',
+        '#7B3FC4': 'Mor',
+        '#8A5A2B': 'Kahverengi',
+      } as Record<string, string>,
+      save: 'Kaydet',
+      reset: 'Varsayılana dön',
+      saved: 'Harita renkleri kaydedildi.',
+      invalidDays: 'Günleri kontrol edin: ikinci sayı birinciden büyük olmalı (1–365).',
+      sameColor: 'İki durum aynı renkte olamaz.',
+      ownerOnly: 'Harita renklerini bayi sahibi değiştirir.',
+      edit: 'Renkleri ayarla',
+    },
     count: (n: number) => `${n} arazi haritada`,
     withoutLocation: (n: number) => `${n} arazinin konumu yok (arazide "Konumu belirle").`,
     empty: 'Haritada gösterilecek arazi yok. Araziye gidince "Konumu belirle"ye basın.',
@@ -867,6 +900,10 @@ export const tr = {
     search: 'Çiftçi veya arazi adıyla ara',
     searchPlaceholder: 'ör. Ahmet',
     filters: { all: 'Tümü', never: 'Hiç gidilmeyen', stale: (days: number) => `${days}+ gün gidilmedi` },
+    /** Haritayla aynı 4 durum (Ramazan, 2026-12-13); günler Harita renkleri ayarından. */
+    toneFilters: { all: 'Tümü', over: 'Sınırı aşan', long: 'Uzun süredir', never: 'Hiç gidilmeyen' },
+    toneHint: (recent: number, warn: number) =>
+      `Sınırı aşan: ${recent + 1} gün ve üstü · Uzun süredir: ${warn + 1} gün ve üstü (Harita renkleri ayarından)`,
     staleDays: 'Kaç günden uzun?',
     staleDaysHint: 'Gün sayısını seçin ya da yazın.',
     staleDaysOther: 'Başka',
