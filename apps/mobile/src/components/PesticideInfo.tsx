@@ -106,7 +106,7 @@ export function PesticideInfo() {
         autoCorrect={false}
         returnKeyType="search"
       />
-      <Chips>
+      <Chips style={s.cropGrid}>
         {CROPS.map((c) => (
           <Chip
             key={c}
@@ -114,6 +114,7 @@ export function PesticideInfo() {
             icon={c === 'all' ? undefined : <CropIcon crop={c} />}
             on={crop === c}
             onPress={() => setCrop(c)}
+            style={s.cropChip}
           />
         ))}
       </Chips>
@@ -175,6 +176,9 @@ function PesticideCardView({ card, harvestSource }: { card: PesticideCard; harve
 }
 
 const s = StyleSheet.create({
+  // Örnek ekrandaki gibi iki sütun, üç sıra (Ramazan onayladı)
+  cropGrid: { alignSelf: 'stretch' },
+  cropChip: { flexBasis: '48%', flexGrow: 1, justifyContent: 'flex-start' },
   card: {
     backgroundColor: colors.card,
     ...shadow,
