@@ -20,6 +20,10 @@ export const colors = {
   border: '#CBD5E1',
   /** Hafif gri yüzey (ikon kutusu, seçilmemiş bölmeli düğme). */
   muted: '#EEF2F6',
+  /** Bilgi var / uygun: yeşil kutu (İlaç Bilgisi bombus satırı). */
+  okBg: '#ECFDF3',
+  okLine: '#A6E3BF',
+  okText: '#05603A',
   warnBg: '#FFF4E5',
   warnLine: '#F3C38B',
   warnText: '#B54708',

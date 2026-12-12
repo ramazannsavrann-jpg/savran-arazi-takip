@@ -24,7 +24,8 @@ export type IconName =
   | 'search'
   | 'send'
   | 'clock'
-  | 'edit';
+  | 'edit'
+  | 'drop';
 
 const P: Record<IconName, React.ReactNode> = {
   menu: <Path d="M4 7h16M4 12h16M4 17h16" />,
@@ -87,6 +88,7 @@ const P: Record<IconName, React.ReactNode> = {
     </>
   ),
   home: <Path d="M3 10l9-7 9 7v10a1 1 0 01-1 1h-5v-7h-6v7H4a1 1 0 01-1-1z" />,
+  drop: <Path d="M12 3s6.5 6.8 6.5 11.5a6.5 6.5 0 01-13 0C5.5 9.8 12 3 12 3zM9 15.5a3 3 0 003 3" />,
   leaf: (
     <Path d="M11 20a7 7 0 01-1.2-13.9C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10zM2 21c0-3 1.9-5.4 5.1-6" />
   ),
