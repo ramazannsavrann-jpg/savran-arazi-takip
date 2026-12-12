@@ -1,0 +1,38 @@
+name: BKU pilot veri cekme
+
+on:
+  push:
+    branches: [bku-veri]
+    paths:
+      - "tools/bku/pilot.py"
+      - ".github/workflows/bku-pilot.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bku-pilot
+  cancel-in-progress: false
+
+jobs:
+  pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: bku-veri
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests beautifulsoup4 lxml
+      - run: python tools/bku/pilot.py
+      - name: Sonuclari dala kaydet
+        if: always()
+        run: |
+          git config user.name "bku-pilot-bot"
+          git config user.email "bku-pilot-bot@users.noreply.github.com"
+          git add tools/bku/out || true
+          git commit -m "BKU pilot ciktilari [skip ci]" || echo "degisiklik yok"
+          git push origin HEAD:bku-veri
