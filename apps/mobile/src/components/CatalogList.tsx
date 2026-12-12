@@ -9,6 +9,7 @@ import { colors, fontFamily, shadow, sizes } from '@savran/theme';
 import { useCallback, useEffect, useState, type ReactElement } from 'react';
 import { FlatList, Pressable, StyleSheet, View } from 'react-native';
 import { Text } from '@/components/Text';
+import { Chip, Chips } from './Chip';
 import { useLatest } from '@/lib/latest';
 import { getSupabase } from '@/lib/supabase';
 import { Notice, TextField } from './form';
@@ -65,12 +66,19 @@ export function CatalogList({
         onChangeText={setQuery}
         autoCorrect={false}
       />
-      <View style={s.chips}>
-        <Chip label={tr.catalog.all} on={!category} onPress={() => setCategory(undefined)} />
+      {/* Yeni bölmeli görünüm, iki sütun (toplu liste 4: eski kalın çerçeveli düğmeler kalktı) */}
+      <Chips style={{ alignSelf: 'stretch' }}>
+        <Chip label={tr.catalog.all} on={!category} onPress={() => setCategory(undefined)} style={s.half} />
         {PRODUCT_CATEGORIES.map((c) => (
-          <Chip key={c} label={tr.catalog.categories[c]} on={category === c} onPress={() => setCategory(c)} />
+          <Chip
+            key={c}
+            label={tr.catalog.categories[c]}
+            on={category === c}
+            onPress={() => setCategory(c)}
+            style={s.half}
+          />
         ))}
-      </View>
+      </Chips>
       {failed ? <Notice kind="error">{tr.catalog.errors.network}</Notice> : null}
     </View>
   );
@@ -98,19 +106,6 @@ export function CatalogList({
       contentContainerStyle={{ padding: sizes.screenPadding, gap: 10, paddingBottom: 40 }}
       keyboardShouldPersistTaps="handled"
     />
-  );
-}
-
-function Chip({ label, on, onPress }: { label: string; on: boolean; onPress: () => void }) {
-  return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityState={{ selected: on }}
-      onPress={onPress}
-      style={[s.chip, on && s.chipOn]}
-    >
-      <Text style={[s.chipText, on && { color: colors.white }]}>{label}</Text>
-    </Pressable>
   );
 }
 
@@ -157,18 +152,7 @@ export function ProductRow({
 }
 
 const s = StyleSheet.create({
-  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  chip: {
-    minHeight: sizes.minTouch,
-    paddingHorizontal: 14,
-    justifyContent: 'center',
-    borderRadius: 24,
-    borderWidth: sizes.cardBorder,
-    borderColor: colors.border,
-    backgroundColor: colors.card,
-  },
-  chipOn: { backgroundColor: colors.blue, borderColor: colors.blue },
-  chipText: { fontFamily, fontSize: 16, fontWeight: '700', color: colors.navy },
+  half: { flexBasis: '48%', flexGrow: 1 },
   heading: { fontFamily, fontSize: 20, fontWeight: '800', color: colors.text, marginTop: 10 },
   row: {
     backgroundColor: colors.card,

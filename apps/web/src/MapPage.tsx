@@ -280,7 +280,7 @@ function MapColorsForm({
       ))}
       <p className="meta">{t.hint}</p>
       <div className="row">
-        <button type="button" className="big" disabled={busy} onClick={() => void save()}>
+        <button type="button" className="big primary" disabled={busy} onClick={() => void save()}>
           {busy ? tr.common.loading : t.save}
         </button>
         <button

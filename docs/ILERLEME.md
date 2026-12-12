@@ -4,6 +4,12 @@ Her oturum sonunda en üste tarihli not ekle: yapılanlar, kalanlar, açık soru
 
 ---
 
+## 2026-12-13 — Web sitesinden plan gönderme
+
+- **İstek (Ramazan, 2026-12-13):** web plan sayfasına "WhatsApp ile Paylaş" ve "Çiftçiye gönder". Mobil ile aynı kurallar (önce kayıt, sürüm kilitlenir; iptal/eski sürümde düğme yok; yetki sunucuda). WhatsApp Web, tıklamada açılan yeni sekmede (açılır pencere engeline takılmaz).
+- **Katalog / gübre seçimi:** kategori düğmeleri yeni bölmeli görünümde, iki sütun (toplu liste 4).
+- **Canlı veritabanı:** `harita_renkleri` uygulandı (sürüm 20261212220319, dosya adı eşlendi).
+
 ## 2026-12-13 — Harita renkleri (4 durum, bayi ayarı) + yararlı böcek uyarı yazısı
 
 - **İstek (Ramazan):** 4 durum: mavi "Yakın zamanda ziyaret edildi" (0–A gün), sarı "Ziyaret sınırını aştı" (A+1–B), kırmızı "Uzun süredir gidilmedi" (B+1+), siyah "Hiç gidilmedi". Yeşil/turuncu yok (harita zemini yeşil). A ve B'yi bayi sahibi Diğer → Harita renkleri'nden yazar; sonraki rengin başlangıcı kendiliğinden (15 → 16. gün). Renk, noktaya dokununca hazır listeden.

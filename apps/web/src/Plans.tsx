@@ -3,6 +3,7 @@ import { tr } from '@savran/i18n';
 import {
   addDays,
   amountPerDecareParts,
+  buildWhatsAppText,
   formatNumberTr,
   formatTrDate,
   formatTrDateOfTimestamp,
@@ -13,6 +14,8 @@ import {
 import {
   getPlanDetail,
   listPlans,
+  recordWhatsAppShare,
+  sendPlanToFarmer,
   PLAN_LIST_LIMIT,
   type PlanDetail,
   type PlanListItem,
@@ -163,9 +166,14 @@ export function DealerPlans({ dealerId, cancelled = false }: { dealerId: string;
   );
 }
 
-/** Plan detayı (salt okunur, canlı). Telefonda düzenlenince/iptal edilince kendiliğinden yenilenir. */
+/**
+ * Plan detayı (canlı). Telefonda düzenlenince/iptal edilince kendiliğinden yenilenir.
+ * Bayi buradan da "WhatsApp ile Paylaş" ve "Çiftçiye gönder" yapar (Ramazan, 2026-12-13); yetki sunucuda.
+ */
 export function WebPlanDetail({ planId }: { planId: string }) {
   const [plan, setPlan] = useState<PlanDetail | null | undefined>(undefined);
+  const [busy, setBusy] = useState<'send' | 'share' | null>(null);
+  const [message, setMessage] = useState<{ kind: 'error' | 'info'; text: string } | null>(null);
   const load = useCallback(() => {
     getPlanDetail(getSupabase(), planId)
       .then(setPlan)
@@ -195,6 +203,52 @@ export function WebPlanDetail({ planId }: { planId: string }) {
       </>
     );
   const v = plan.version;
+  const canAct = plan.status === 'active' && v.id === plan.versions[0]?.id;
+  const ids = { dealerId: plan.dealerId, planId: plan.id, versionId: v.id };
+
+  const send = async () => {
+    setMessage(null);
+    setBusy('send');
+    const r = await sendPlanToFarmer(getSupabase(), ids);
+    setBusy(null);
+    setMessage(
+      r.ok ? { kind: 'info', text: tr.plan.sentDone } : { kind: 'error', text: tr.plan.errors[r.error] },
+    );
+    load();
+  };
+  /** Önce kayıt (sürüm kilitlenir), sonra WhatsApp Web / uygulaması. Pencere tıklamada açılır (açılır pencere engeli). */
+  const share = async () => {
+    setMessage(null);
+    setBusy('share');
+    const win = window.open('', '_blank');
+    const r = await recordWhatsAppShare(getSupabase(), ids);
+    if (!r.ok) {
+      win?.close();
+      setBusy(null);
+      return setMessage({ kind: 'error', text: tr.plan.errors[r.error] });
+    }
+    const text = buildWhatsAppText(
+      {
+        farmerName: plan.farmerName ?? '',
+        fieldName: plan.fieldName,
+        crop: plan.crop,
+        areaDecare: plan.areaDecare,
+        dealerName: plan.dealerName,
+        versionNo: v.versionNo,
+        note: v.note,
+        stages: plan.stages,
+      },
+      tr.whatsapp,
+      tr.plan.stage,
+    );
+    const url = `https://wa.me/?text=${encodeURIComponent(text)}`;
+    if (win) win.location.href = url;
+    else window.location.href = url;
+    setBusy(null);
+    setMessage({ kind: 'info', text: tr.plan.shareDone });
+    load();
+  };
+
   return (
     <section className="plans" aria-label={tr.plan.title}>
       {back}
@@ -245,6 +299,29 @@ export function WebPlanDetail({ planId }: { planId: string }) {
           <strong>{tr.plan.note}</strong>
           <div>{v.note}</div>
         </div>
+      ) : null}
+      {message ? (
+        <div className={`notice ${message.kind}`} role={message.kind === 'error' ? 'alert' : 'status'}>
+          {message.text}
+        </div>
+      ) : null}
+      {canAct ? (
+        <>
+          <button type="button" className="big primary" disabled={busy !== null} onClick={() => void share()}>
+            {busy === 'share' ? tr.common.loading : tr.plan.shareWhatsApp}
+          </button>
+          {!v.sentAt ? (
+            <button
+              type="button"
+              className="big secondary"
+              disabled={busy !== null}
+              onClick={() => void send()}
+            >
+              {busy === 'send' ? tr.common.loading : tr.plan.sendToFarmer}
+            </button>
+          ) : null}
+          {v.lockedAt ? <p className="meta">{tr.plan.lockedNotice}</p> : null}
+        </>
       ) : null}
       <button type="button" className="big secondary" onClick={() => go('ciftciler', plan.farmerId)}>
         {tr.web.openFarmer}
