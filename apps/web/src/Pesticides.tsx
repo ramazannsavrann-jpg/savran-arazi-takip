@@ -179,6 +179,7 @@ export function PesticidesPage() {
 
 function PesticideRow({ card }: { card: PesticideCard }) {
   const bee = card.cropGroup === 'domates' ? bumblebeeLine(card.bumblebee, t) : null;
+  const beeText = bee ? `${BUMBLEBEE_EMOJI} ${bee.text}` : '';
   return (
     <tr>
       <td className="name">{card.tradeName}</td>
@@ -188,7 +189,7 @@ function PesticideRow({ card }: { card: PesticideCard }) {
         {card.pests.length > 0 ? ` · ${pestSummary(card.pests, t)}` : null}
       </td>
       <td>{harvestLabel(card, t)}</td>
-      <td>{bee ? <span className={bee.tone === 'ok' ? 'bee ok' : 'bee warn'}>{`${BUMBLEBEE_EMOJI} ${bee.text}`}</span> : null}</td>
+      <td>{bee ? <span className={bee.tone === 'ok' ? 'bee ok' : 'bee warn'}>{beeText}</span> : null}</td>
     </tr>
   );
 }
@@ -200,16 +201,18 @@ function PesticideRow({ card }: { card: PesticideCard }) {
 function CropIcon({ crop }: { crop: PesticideCropGroup }) {
   const emoji = PESTICIDE_CROP_EMOJI[crop];
   if (emoji) {
-    return (
-      <span className="crop-icon" aria-hidden="true">
-        {emoji}
-      </span>
-    );
+    return <span className="crop-icon" aria-hidden="true">{emoji}</span>;
   }
   return (
     <svg className="crop-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
       <ellipse cx="12" cy="13" rx="10" ry="5.2" fill="#3F8F3A" transform="rotate(-35 12 13)" />
-      <path d="M6 17.5 C9 15 14 11 18.5 8" stroke="#A7D48B" strokeWidth="1.6" strokeLinecap="round" fill="none" />
+      <path
+        d="M6 17.5 C9 15 14 11 18.5 8"
+        stroke="#A7D48B"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        fill="none"
+      />
       <path d="M18.4 6.2 L21 3.5" stroke="#6B4F2A" strokeWidth="2.2" strokeLinecap="round" />
     </svg>
   );
