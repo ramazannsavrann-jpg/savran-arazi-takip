@@ -295,3 +295,8 @@ Limit dolarsa 07:02'de hatırlatma kurulu (trig_018gAxtoyPcnSvx8YFjf3pv7). Hafta
 - Kod yok.
 - Açık sorular: `KARARLAR.md` → "Açık sorular" (giriş yöntemi, mağaza hesapları, belirsiz katalog kalemleri, birimler, repo görünürlüğü).
 - Sıradaki adım: Tasarım yönü seçilince `TASARIM.md`'ye işle, sonra **Faz 0 — Kurulum** planını Ramazan'a sun, onay al.
+
+## 2026-12-12 — BKÜ veri pilotu (bku-veri dalı, uygulamaya entegre değil)
+- `tools/bku/pilot.py` + `.github/workflows/bku-pilot.yml` eklendi (robots.txt'ye uyar, istekler arası 3 sn, doz/zararlı/ruhsat durumu dışa aktarılmaz, bombus boş).
+- GitHub Actions'tan 12 isteğin 12'si zaman aşımı (40 sn): bku.tarimorman.gov.tr yurt dışı sunuculara cevap vermiyor. Başarılı kayıt: 0.
+- Sıradaki adım: Ramazan'ın bilgisayarında Chrome + Claude eklentisi açıkken pilotu tarayıcıdan (Türkiye IP'si) yapmak. Bombus süreleri için Koppert Türkiye'den kullanım izni istenecek.
