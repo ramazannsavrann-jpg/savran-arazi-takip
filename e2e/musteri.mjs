@@ -72,7 +72,7 @@ async function openMenu(p, item) {
 async function signUp(p, role, name, email) {
   await p.goto(APP);
   await p
-    .getByText(role === 'dealer' ? 'Bayi girişi' : 'Çiftçi girişi')
+    .getByText(role === 'dealer' ? 'Bayi / Danışman girişi' : 'Çiftçi girişi')
     .filter({ visible: true })
     .first()
     .click();
@@ -725,7 +725,11 @@ try {
       .filter({ visible: true })
       .click();
     await emp.goto(`${APP}/dealer/plans`);
-    await emp.getByText('Bayi kaydınız yok').filter({ visible: true }).first().waitFor({ timeout: 15000 });
+    await emp
+      .getByText('Bayi / danışman kaydınız yok')
+      .filter({ visible: true })
+      .first()
+      .waitFor({ timeout: 15000 });
   });
 
   await step(
@@ -737,7 +741,7 @@ try {
       await owner.getByText('Çiftçi girişi').filter({ visible: true }).first().click();
       await owner.goto(`${APP}/farmer/fields`);
       await owner
-        .getByText('Bayinizin sizin için kaydettiği arazi henüz yok.')
+        .getByText('Bayinizin veya danışmanınızın sizin için kaydettiği arazi henüz yok.')
         .filter({ visible: true })
         .first()
         .waitFor({ timeout: 15000 });

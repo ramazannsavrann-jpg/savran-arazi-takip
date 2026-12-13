@@ -25,18 +25,22 @@ const fail = (error: { message?: string } | null) => ({ ok: false as const, erro
 
 export function applyForDealer(
   client: Client,
-  input: { name: string; phone: string; city: string; district: string },
+  input: { name: string; phone: string; city: string; district: string; kind?: DealerKind },
 ) {
   return run<{ dealerId: string }>(async () => {
-    const { data, error } = await client.rpc('apply_for_dealer', {
+    const { data, error } = await client.rpc('apply_for_dealer_kind', {
       p_name: input.name,
       p_phone: input.phone,
       p_city: input.city,
       p_district: input.district,
+      p_kind: input.kind ?? 'dealer',
     });
     return error || !data ? fail(error) : { ok: true, dealerId: data };
   });
 }
+
+/** Bayi / ziraat danışmanı: özellikler aynı, yalnız yazılar farklı (Ramazan, 2026-12-13). */
+export type DealerKind = 'dealer' | 'consultant';
 
 export type DealerInfo = { name: string; phone: string | null; city: string | null; district: string | null };
 

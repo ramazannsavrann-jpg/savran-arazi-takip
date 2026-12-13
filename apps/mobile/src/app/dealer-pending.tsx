@@ -1,7 +1,9 @@
 import { tr } from '@savran/i18n';
 import { isValidPhone } from '@savran/shared';
-import { applyForDealer } from '@savran/supabase-client';
-import { colors } from '@savran/theme';
+import { applyForDealer, type DealerKind } from '@savran/supabase-client';
+import { colors, fontFamily } from '@savran/theme';
+import { Chip, Chips } from '@/components/Chip';
+import { Text } from '@/components/Text';
 import { Redirect } from 'expo-router';
 import { useState } from 'react';
 import { ScrollView, View } from 'react-native';
@@ -58,6 +60,7 @@ export default function DealerPending() {
 }
 
 function ApplyForm({ memberNo, onApplied }: { memberNo?: string; onApplied: () => void }) {
+  const [kind, setKind] = useState<DealerKind>('dealer');
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [city, setCity] = useState('');
@@ -75,7 +78,7 @@ function ApplyForm({ memberNo, onApplied }: { memberNo?: string; onApplied: () =
     setError(null);
     if (next.name || next.phone) return;
     setBusy(true);
-    const r = await applyForDealer(getSupabase(), { name, phone, city, district });
+    const r = await applyForDealer(getSupabase(), { name, phone, city, district, kind });
     setBusy(false);
     if (!r.ok) return setError(dealerErrorText(r.error));
     onApplied();
@@ -86,15 +89,29 @@ function ApplyForm({ memberNo, onApplied }: { memberNo?: string; onApplied: () =
       {memberNo ? <Notice kind="info">{tr.dealerPending.employeeHint(memberNo)}</Notice> : null}
       <Notice kind="info">{tr.dealerPending.applyHint}</Notice>
       {error ? <Notice kind="error">{error}</Notice> : null}
+      <Text style={{ fontFamily, fontSize: 17, fontWeight: '700', color: colors.text }}>
+        {tr.dealer.kindQuestion}
+      </Text>
+      <Chips style={{ alignSelf: 'stretch' }}>
+        {(['dealer', 'consultant'] as const).map((k) => (
+          <Chip
+            key={k}
+            label={tr.dealer.kinds[k]}
+            on={kind === k}
+            onPress={() => setKind(k)}
+            style={{ flexBasis: '48%', flexGrow: 1 }}
+          />
+        ))}
+      </Chips>
       <TextField
-        label={tr.dealer.name}
+        label={kind === 'consultant' ? tr.dealer.consultantName : tr.dealer.name}
         value={name}
         onChangeText={setName}
         error={errs.name}
         autoCapitalize="words"
       />
       <TextField
-        label={tr.dealer.phone}
+        label={kind === 'consultant' ? tr.dealer.consultantPhone : tr.dealer.phone}
         value={phone}
         onChangeText={setPhone}
         error={errs.phone}

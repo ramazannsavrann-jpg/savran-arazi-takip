@@ -4,6 +4,12 @@ Her oturum sonunda en üste tarihli not ekle: yapılanlar, kalanlar, açık soru
 
 ---
 
+## 2026-12-13 — Bayi / Danışman
+
+- **İstek (Ramazan):** ziraat danışmanları da bayi özelliklerini aynen kullanır; ayrı rol yok; ücret bayiyle aynı (şimdilik 2000 TL örnek); başvuruyu şimdilik Ramazan onaylar; mağazaya çıkınca ödeyen herkes girer.
+- **Yapılanlar:** `dealers.kind` (dealer/consultant), `apply_for_dealer_kind(...)`; giriş "Bayi / Danışman girişi"; başvuruda "Bayi misiniz, ziraat danışmanı mı?" (mobil + web), danışmanda "Danışman / büro adı". pgTAP `22_bayi_danisman`.
+- **Canlı:** `kayitsiz_ciftci` (20261213015123) ve `bayi_danisman` (20261213020116) uygulandı, dosya adları eşlendi. Eski `apply_for_dealer` silinmedi (eski APK'lar çalışsın); yeni istemci `apply_for_dealer_kind` çağırır.
+
 ## 2026-12-13 — Kayıtsız çiftçi planı
 
 - **İstek (Ramazan):** planlama ekranında çiftçi seçiminin en üstünde "Kayıtsız çiftçi"; çiftçi/arazi kaydı yok, isim ve ekili ürün isteğe bağlı, WhatsApp ile paylaşılır. Sonradan çiftçiye bağlama YOK (Ramazan: kime ait olduğu bilinmez).
