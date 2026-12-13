@@ -1,5 +1,5 @@
 import { tr } from '@savran/i18n';
-import { formatTrDateOfTimestamp, formatTrTimeOfTimestamp } from '@savran/shared';
+import { formatTrDateOfTimestamp, formatTrTimeOfTimestamp, planFarmerLabel } from '@savran/shared';
 import type { PlanListItem } from '@savran/supabase-client';
 import { colors, fontFamily } from '@savran/theme';
 import { StyleSheet, View } from 'react-native';
@@ -24,7 +24,8 @@ export function PlanRow({
 }) {
   const when = `${showDate ? `${formatTrDateOfTimestamp(plan.activityAt)} ` : ''}${formatTrTimeOfTimestamp(plan.activityAt)}`;
   const place = [plan.fieldName, plan.crop].filter(Boolean).join(' · ');
-  const title = mode === 'farmer' ? place : plan.farmerName;
+  const farmer = planFarmerLabel(plan, tr.plan.guest.label);
+  const title = mode === 'farmer' ? place : farmer;
   let line: string | null = null;
   if (mode === 'dealer') line = plan.authorName ? tr.plan.writtenBy(plan.authorName) : null;
   if (mode === 'cancelled')
@@ -38,7 +39,15 @@ export function PlanRow({
   return (
     <ListCard
       onPress={onPress}
-      lead={mode === 'farmer' ? <Lead icon="leaf" tint={colors.blue} /> : <Lead name={plan.farmerName} />}
+      lead={
+        mode === 'farmer' ? (
+          <Lead icon="leaf" tint={colors.blue} />
+        ) : plan.farmerId ? (
+          <Lead name={plan.farmerName} />
+        ) : (
+          <Lead icon="account" />
+        )
+      }
       title={title ?? ''}
       lines={[mode !== 'farmer' ? place : null, line]}
       right={mode !== 'cancelled' ? <Text style={s.time}>{when}</Text> : null}

@@ -33,10 +33,11 @@ export type PlanListItem = {
   planId: string;
   dealerId: string;
   dealerName: string | null;
-  farmerId: string;
-  farmerName: string;
-  fieldId: string;
-  fieldName: string;
+  /** Kayıtsız çiftçi planında null (çiftçi/arazi kaydı yok); farmerName isteğe bağlı isim. */
+  farmerId: string | null;
+  farmerName: string | null;
+  fieldId: string | null;
+  fieldName: string | null;
   crop: string | null;
   authorName: string | null;
   cancelledAt: string | null;
@@ -127,9 +128,10 @@ export type PlanDetail = {
   id: string;
   dealerId: string;
   dealerName: string | null;
-  farmerId: string;
+  /** Kayıtsız çiftçi planında null; farmerName isteğe bağlı isim (guest_name). */
+  farmerId: string | null;
   farmerName: string | null;
-  fieldId: string;
+  fieldId: string | null;
   fieldName: string | null;
   areaDecare: number | null;
   crop: string | null;
@@ -152,7 +154,7 @@ export async function getPlanDetail(
     client
       .from('fertilization_plans')
       .select(
-        'id, dealer_id, farmer_id, field_id, crop, status, cancelled_at, fields(name, area_decare, farmers(full_name, dealers(name)))',
+        'id, dealer_id, farmer_id, field_id, crop, guest_name, status, cancelled_at, fields(name, area_decare, farmers(full_name, dealers(name)))',
       )
       .eq('id', planId)
       .maybeSingle(),
@@ -180,6 +182,11 @@ export async function getPlanDetail(
     authorName: v.profiles?.full_name ?? null,
   }));
   const version = (versionNo && list.find((v) => v.versionNo === versionNo)) || list[0]!;
+  // Kayıtsız planda arazi yok: bayi adı doğrudan bayiden (WhatsApp metninin sonu için).
+  const guestDealer =
+    p.farmer_id === null
+      ? ((await client.from('dealers').select('name').eq('id', p.dealer_id).maybeSingle()).data?.name ?? null)
+      : null;
 
   const { data: stageRows, error } = await client
     .from('plan_stages')
@@ -193,9 +200,9 @@ export async function getPlanDetail(
   return {
     id: p.id,
     dealerId: p.dealer_id,
-    dealerName: p.fields?.farmers?.dealers?.name ?? null,
+    dealerName: p.fields?.farmers?.dealers?.name ?? guestDealer,
     farmerId: p.farmer_id,
-    farmerName: p.fields?.farmers?.full_name ?? null,
+    farmerName: p.fields?.farmers?.full_name ?? p.guest_name ?? null,
     fieldId: p.field_id,
     fieldName: p.fields?.name ?? null,
     areaDecare: p.fields?.area_decare == null ? null : Number(p.fields.area_decare),
@@ -266,6 +273,39 @@ export function savePlanDraft(
       p_stages: stagesPayload(input.stages),
     } as unknown as Database['public']['Functions']['save_plan_draft']['Args'];
     const { data, error } = await client.rpc('save_plan_draft', args);
+    if (error || !data) return { ok: false, error: planErrorKey(error) };
+    const r = data as { plan_id: string; version_id: string; version_no: number };
+    return { ok: true, planId: r.plan_id, versionId: r.version_id, versionNo: r.version_no };
+  });
+}
+
+/**
+ * Kayıtsız çiftçi planını kaydeder (Ramazan, 2026-12-13). Yeni: planId boş; düzenleme: planId + baseVersionNo.
+ * İsim ve ekili ürün isteğe bağlı. Plan uygulamaya gönderilemez, yalnız WhatsApp ile paylaşılır.
+ */
+export function saveGuestPlanDraft(
+  client: Client,
+  input: {
+    dealerId: string;
+    planId?: string;
+    baseVersionNo?: number;
+    guestName: string;
+    crop: string;
+    note: string;
+    stages: DraftStage[];
+  },
+) {
+  return run<{ planId: string; versionId: string; versionNo: number }>(async () => {
+    const args = {
+      p_dealer_id: input.dealerId,
+      p_plan_id: input.planId ?? null,
+      p_base_version_no: input.baseVersionNo ?? null,
+      p_guest_name: input.guestName,
+      p_crop: input.crop,
+      p_note: input.note,
+      p_stages: stagesPayload(input.stages),
+    } as unknown as Database['public']['Functions']['save_guest_plan_draft']['Args'];
+    const { data, error } = await client.rpc('save_guest_plan_draft', args);
     if (error || !data) return { ok: false, error: planErrorKey(error) };
     const r = data as { plan_id: string; version_id: string; version_no: number };
     return { ok: true, planId: r.plan_id, versionId: r.version_id, versionNo: r.version_no };

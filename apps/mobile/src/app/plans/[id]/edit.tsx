@@ -44,7 +44,7 @@ export default function EditPlan() {
   return (
     <PlanEditor
       dealerId={membership.dealerId}
-      label={plan.farmerName ?? membership.dealerName}
+      label={plan.farmerId ? (plan.farmerName ?? membership.dealerName) : tr.plan.guest.option}
       title={tr.plan.editTitle}
       subtitle={[
         plan.fieldName,
@@ -56,6 +56,7 @@ export default function EditPlan() {
       notice={locked ? tr.plan.editNewVersion : undefined}
       planId={plan.id}
       baseVersionNo={latest.versionNo}
+      guest={plan.farmerId ? undefined : { name: plan.farmerName ?? '', crop: plan.crop ?? '' }}
       initialStages={toDraftStages(plan)}
       initialNote={latest.note ?? ''}
     />

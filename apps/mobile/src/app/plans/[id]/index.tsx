@@ -4,6 +4,7 @@ import {
   formatNumberTr,
   formatTrDateOfTimestamp,
   formatTrTimeOfTimestamp,
+  planFarmerLabel,
   planStatus,
 } from '@savran/shared';
 import {
@@ -186,7 +187,11 @@ export default function PlanDetailScreen() {
         onBack={() =>
           router.canGoBack() ? router.back() : router.replace(asDealer ? '/dealer/plans' : '/farmer/plans')
         }
-        label={asDealer ? (plan.farmerName ?? tr.plan.title) : (plan.dealerName ?? tr.plan.title)}
+        label={
+          asDealer
+            ? planFarmerLabel(plan, tr.plan.guest.label) || tr.plan.title
+            : (plan.dealerName ?? tr.plan.title)
+        }
         title={tr.plan.title}
         subtitle={[plan.fieldName, plan.crop].filter(Boolean).join(' · ')}
         facts={facts}
@@ -247,7 +252,8 @@ export default function PlanDetailScreen() {
               busy={busy === 'share'}
               disabled={busy !== null}
             />
-            {!shown.sentAt ? (
+            {!plan.farmerId ? <Notice kind="info">{tr.plan.guest.notice}</Notice> : null}
+            {!shown.sentAt && plan.farmerId ? (
               <BigButton
                 variant="secondary"
                 title={tr.plan.sendToFarmer}

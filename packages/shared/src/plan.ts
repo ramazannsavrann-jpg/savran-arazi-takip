@@ -116,9 +116,9 @@ export function istanbulDayOf(ts: string): string {
  * Çiftçi Planlarım (Ramazan, 2026-12-09): her arazinin en yeni planı üstte; aynı arazinin daha eski planları
  * "Eski planlar"a ayrılır (silinmez, süre dolmaz). Sıra: en yeni önce (activityAt azalan).
  */
-export function splitLatestPerField<T extends { fieldId: string; activityAt: string }>(
-  plans: readonly T[],
-): { latest: T[]; older: T[] } {
+export function splitLatestPerField<
+  T extends { fieldId: string | null; activityAt: string; planId?: string },
+>(plans: readonly T[]): { latest: T[]; older: T[] } {
   const sorted = [...plans].sort((a, b) =>
     a.activityAt < b.activityAt ? 1 : a.activityAt > b.activityAt ? -1 : 0,
   );
@@ -126,9 +126,11 @@ export function splitLatestPerField<T extends { fieldId: string; activityAt: str
   const latest: T[] = [];
   const older: T[] = [];
   for (const p of sorted) {
-    if (seen.has(p.fieldId)) older.push(p);
+    // Arazisiz (kayıtsız) planın kendi anahtarı olur; çiftçi bunları zaten görmez.
+    const key = p.fieldId ?? `plan:${p.planId ?? p.activityAt}`;
+    if (seen.has(key)) older.push(p);
     else {
-      seen.add(p.fieldId);
+      seen.add(key);
       latest.push(p);
     }
   }
@@ -221,4 +223,14 @@ export function fromEditStages(stages: EditStage[]): { stages: DraftStage[]; inv
     }),
   }));
   return { stages: out, invalidKeys };
+}
+
+/** Listede/başlıkta çiftçi adı: kayıtsız planda "Kayıtsız çiftçi · İsim" (isim isteğe bağlı). */
+export function planFarmerLabel(
+  p: { farmerId: string | null; farmerName: string | null },
+  guestLabel: (name: string | null) => string,
+): string {
+  if (p.farmerId) return p.farmerName ?? '';
+  const n = (p.farmerName ?? '').trim();
+  return guestLabel(n || null);
 }
