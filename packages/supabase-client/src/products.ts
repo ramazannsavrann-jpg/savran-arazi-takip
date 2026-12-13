@@ -59,8 +59,8 @@ function failKey(error: { message?: string; code?: string } | null) {
   return 'unknown' as const;
 }
 
-/** Sık kullanılanlarda en fazla kaç gübre (Ramazan, 2026-12-13: tek satır, yana kaydırılır). */
-export const FREQUENT_PRODUCT_LIMIT = 8;
+/** Sık kullanılanlarda en fazla kaç gübre (Ramazan, 2026-12-13: en fazla 3). */
+export const FREQUENT_PRODUCT_LIMIT = 3;
 /** Dönem: son kaç günde en çok yazılanlar. */
 export const FREQUENT_PRODUCT_DAYS = 30;
 

@@ -7,7 +7,7 @@ Her oturum sonunda en üste tarihli not ekle: yapılanlar, kalanlar, açık soru
 ## 2026-12-13 — Sık kullanılanlar
 
 - **İstek (Ramazan):** gübre seçiminde en çok yazılan gübreler ayrı dursun; küçük olsun; dönemsel: son 30 günde en çok yazılanlar. "yap".
-- **Yapılanlar:** migration `sik_kullanilanlar` (`public.dealer_frequent_products(p_dealer_id, p_days=30, p_limit=8)`, security invoker → RLS), `listFrequentProducts` (supabase-client), mobil `CatalogList` üstünde ince yatay satır (plan yazma ve gübre değiştirme). Karar 65.
+- **Yapılanlar:** migration `sik_kullanilanlar` (canlı 20261213142006; `public.dealer_frequent_products(p_dealer_id, p_days=30, p_limit=3)`, security invoker → RLS), `listFrequentProducts` (supabase-client), mobil `CatalogList` üstünde ince yatay satır (plan yazma ve gübre değiştirme). Karar 65.
 - **Testler:** pgTAP `23_sik_kullanilanlar` (sıralama, plan başına 1, iptal/30 gün dışı sayılmaz, başka bayi göremez, anonim çağıramaz).
 
 ## 2026-12-13 — Gübre Karışımı

@@ -5,7 +5,7 @@
 create or replace function public.dealer_frequent_products(
   p_dealer_id uuid,
   p_days integer default 30,
-  p_limit integer default 8
+  p_limit integer default 3
 )
 returns table (
   id uuid,
@@ -34,7 +34,7 @@ as $$
     and v.created_at >= now() - make_interval(days => least(greatest(coalesce(p_days, 30), 1), 365))
   group by p.id
   order by count(distinct fp.id) desc, max(v.created_at) desc, p.display_name
-  limit least(greatest(coalesce(p_limit, 8), 1), 20);
+  limit least(greatest(coalesce(p_limit, 3), 1), 20);
 $$;
 
 comment on function public.dealer_frequent_products(uuid, integer, integer) is
