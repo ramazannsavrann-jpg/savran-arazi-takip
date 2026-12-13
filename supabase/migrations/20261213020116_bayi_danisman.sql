@@ -8,14 +8,13 @@ comment on column public.dealers.kind is 'dealer = bayi, consultant = ziraat dan
 -- Sahip türü sonradan da düzeltebilir (dealers_update politikası: yalnız sahip veya yönetici).
 grant update (kind) on public.dealers to authenticated;
 
--- Başvuru: türü de alır (varsayılan bayi; eski istemciler 4 parametreyle çağırmaya devam eder).
-drop function public.apply_for_dealer(text, text, text, text);
-create function public.apply_for_dealer(
+-- Başvuru: türü de alır. Eski apply_for_dealer (4 parametre) eski APK'lar için aynen kalır; yeni istemci bunu çağırır.
+create function public.apply_for_dealer_kind(
   p_name text,
   p_phone text,
   p_city text,
   p_district text,
-  p_kind text default 'dealer'
+  p_kind text
 )
 returns uuid
 language plpgsql
@@ -44,7 +43,7 @@ begin
   return v_dealer;
 end;
 $$;
-comment on function public.apply_for_dealer(text, text, text, text, text) is
+comment on function public.apply_for_dealer_kind(text, text, text, text, text) is
   'Bayi / danışman başvurusu: pending açılır, başvuran sahip olur. Yönetici onaylayana kadar veri yazılamaz.';
-revoke execute on function public.apply_for_dealer(text, text, text, text, text) from public, anon;
-grant execute on function public.apply_for_dealer(text, text, text, text, text) to authenticated;
+revoke execute on function public.apply_for_dealer_kind(text, text, text, text, text) from public, anon;
+grant execute on function public.apply_for_dealer_kind(text, text, text, text, text) to authenticated;

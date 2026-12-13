@@ -28,7 +28,7 @@ export function applyForDealer(
   input: { name: string; phone: string; city: string; district: string; kind?: DealerKind },
 ) {
   return run<{ dealerId: string }>(async () => {
-    const { data, error } = await client.rpc('apply_for_dealer', {
+    const { data, error } = await client.rpc('apply_for_dealer_kind', {
       p_name: input.name,
       p_phone: input.phone,
       p_city: input.city,

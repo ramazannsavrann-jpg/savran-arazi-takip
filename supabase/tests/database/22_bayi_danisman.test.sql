@@ -8,7 +8,7 @@ select is((select kind from public.dealers where id = 'da000000-0000-0000-0000-0
 
 -- Bağlı olmayan kullanıcı danışman olarak başvurur
 select tests.as_user('a0000000-0000-0000-0000-000000000003');
-select lives_ok($$select public.apply_for_dealer('Yeşil Danışmanlık', '0555 111 22 33', 'Antalya', 'Kumluca', 'consultant')$$,
+select lives_ok($$select public.apply_for_dealer_kind('Yeşil Danışmanlık', '0555 111 22 33', 'Antalya', 'Kumluca', 'consultant')$$,
   'Danışman başvurusu yapılır');
 reset role;
 select results_eq(

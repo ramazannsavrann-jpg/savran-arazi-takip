@@ -620,7 +620,10 @@ isOneToOne: false
             }[]
                            },
 "apply_for_dealer":
-{ Args: { "p_city": string,"p_district": string,"p_kind"?: string,"p_name": string,"p_phone": string }; Returns: string
+{ Args: { "p_city": string,"p_district": string,"p_name": string,"p_phone": string }; Returns: string
+                           },
+"apply_for_dealer_kind":
+{ Args: { "p_city": string,"p_district": string,"p_kind": string,"p_name": string,"p_phone": string }; Returns: string
                            },
 "check_push_dispatch_secret":
 { Args: { "p_secret": string }; Returns: boolean
