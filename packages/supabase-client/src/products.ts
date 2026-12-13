@@ -59,6 +59,29 @@ function failKey(error: { message?: string; code?: string } | null) {
   return 'unknown' as const;
 }
 
+/** Sık kullanılanlarda en fazla kaç gübre (Ramazan, 2026-12-13: tek satır, yana kaydırılır). */
+export const FREQUENT_PRODUCT_LIMIT = 8;
+/** Dönem: son kaç günde en çok yazılanlar. */
+export const FREQUENT_PRODUCT_DAYS = 30;
+
+/**
+ * Gübre seçiminde "Sık kullanılanlar": bayinin son 30 günde en çok plan yazdığı gübreler (plan başına 1),
+ * en çok yazılan önce. İptal edilen planlar ve pasif ürünler sayılmaz. Yetki RLS'te (security invoker).
+ */
+export async function listFrequentProducts(
+  client: Client,
+  dealerId: string,
+  opts: { days?: number; limit?: number } = {},
+): Promise<Product[]> {
+  const { data, error } = await client.rpc('dealer_frequent_products', {
+    p_dealer_id: dealerId,
+    p_days: opts.days ?? FREQUENT_PRODUCT_DAYS,
+    p_limit: opts.limit ?? FREQUENT_PRODUCT_LIMIT,
+  });
+  if (error) throw error;
+  return (data ?? []).map((r) => toProduct(r));
+}
+
 /**
  * Katalog: merkezi + bayinin ürünleri; kategoriye ve aramaya göre. Sıra: kategori, sıra no, ad.
  * includeInactive: bayi "Ürünlerim"de kaldırdıklarını da görsün diye.

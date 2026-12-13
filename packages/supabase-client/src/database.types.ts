@@ -639,6 +639,11 @@ isOneToOne: false
 "dealer_dashboard":
 { Args: { "p_dealer_id": string,"p_stale_days"?: number }; Returns: Json
                            },
+"dealer_frequent_products":
+{ Args: { "p_days"?: number,"p_dealer_id": string,"p_limit"?: number }; Returns: {
+              "category": string,"dealer_id": string,"default_unit": string,"display_name": string,"formula": string,"id": string,"is_active": boolean,"use_count": number
+            }[]
+                           },
 "istanbul_day_range":
 { Args: { "day": string }; Returns: unknown
                            },
