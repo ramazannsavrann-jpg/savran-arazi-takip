@@ -16,6 +16,7 @@ import { FarmerDetail, FarmerList, FieldDetail, VisitsPage } from './Farmers';
 import { LinkLanding } from './LinkLanding';
 import { useLive } from './live';
 import { MapPage } from './MapPage';
+import { FertilizerMixPage } from './FertilizerMix';
 import { PesticidesPage } from './Pesticides';
 import { DealerPlans, WebPlanDetail } from './Plans';
 import { href, useHashPath } from './route';
@@ -101,6 +102,7 @@ function Home({ session }: { session: Session }) {
       ['harita', tr.web.tabs.map],
       ['iptal', tr.web.tabs.cancelled],
       ['ilac', tr.web.tabs.pesticides],
+      ['karisim', tr.web.tabs.fertMix],
     );
   if (admin) for (const [t, label] of ADMIN_TABS) tabs.push([`yonetim/${t}`, label]);
   const fallback = tabs[0]?.[0] ?? '';
@@ -196,6 +198,7 @@ function DealerSection({
   if (section === 'ziyaret') return <VisitsPage dealerId={dealerId} />;
   if (section === 'harita') return <MapPage dealerId={dealerId} owner={owner} />;
   if (section === 'ilac') return <PesticidesPage />;
+  if (section === 'karisim') return <FertilizerMixPage />;
   if (section === 'iptal')
     return id ? <WebPlanDetail planId={id} /> : <DealerPlans dealerId={dealerId} cancelled />;
   if (section === 'planlar' && id) return <WebPlanDetail planId={id} />;

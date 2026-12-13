@@ -9,10 +9,11 @@ const ICONS: Record<string, IconName> = {
   plans: 'home',
   fields: 'leaf',
   pesticides: 'drop',
+  mix: 'mix',
   profile: 'account',
 };
 
-/** Çiftçi alt menüsü: Planlarım · Arazilerim · İlaç Bilgisi · Profil (simge + yazı). Giriş gerekir. Push: izin + cihaz kaydı. */
+/** Çiftçi alt menüsü: Planlarım · Arazilerim · İlaç Bilgisi · Karışım · Profil (simge + yazı). Giriş gerekir. Push: izin + cihaz kaydı. */
 export default function FarmerLayout() {
   const { session } = useAuth();
   const t = tr.farmerTabs;
@@ -39,6 +40,7 @@ export default function FarmerLayout() {
       <Tabs.Screen name="plans" options={{ title: t.plans }} />
       <Tabs.Screen name="fields" options={{ title: t.fields }} />
       <Tabs.Screen name="pesticides" options={{ title: t.pesticides }} />
+      <Tabs.Screen name="mix" options={{ title: t.fertMix }} />
       <Tabs.Screen name="profile" options={{ title: t.profile }} />
     </Tabs>
   );
