@@ -2,6 +2,15 @@
 
 Fazlar sırayla yapılır. Her faz: plan → onay → branch → kod + test → PR → testler geçince merge → `ILERLEME.md` notu. `[ ]` bekliyor, `[x]` bitti.
 
+## Ramazan'ın istekleri 2026-12-12/13 (hepsi yapıldı — APK android-v28; ayrıntı `ISTEKLER.md`, KARARLAR 57–63)
+- [x] İlaç Bilgisi: "Son ilaçlama ile hasat arası", "Hıyar" (#44)
+- [x] Yararlı böcek bilgisi yalnız biberde + "kesin değildir" uyarısı; canlı veri yüklü (#44, #45)
+- [x] Harita renkleri 4 durum (mavi/sarı/kırmızı/siyah), gün sınırları bayi ayarında; ziyaret süzgeci 2×2 (#45)
+- [x] Web'den plan gönderme (WhatsApp + Çiftçiye gönder), katalog kategori düğmeleri (#46)
+- [x] Kayıtsız çiftçi planı (#47)
+- [x] Bayi / Danışman girişi ve başvuruda tür (#48)
+- [x] Hareketli açılış ekranı (#49)
+
 ## Toplu düzeltme listesi 4 (Ramazan, 2026-12-09 — not; Ramazan "başla" demeden yapılmaz)
 - [x] **Ziyaret süzgeci gizli menü gibi** (2026-12-13: 4 durum, haritayla aynı) (Ramazan): "Tümü · Hiç gidilmeyen · 7+ gün gidilmedi" tek satıra sığmıyor, "7+ gün gidilmedi" alt satıra düşüyor; gün seçenekleri (3 · 7 · 15 · 30 · Başka) yalnız "7+ gün"e basınca çıkıyor, seçimden sonra gizleniyor → ne olduğu anlaşılmıyor. Süzgeç tek satıra sığmalı (kısa adlar ya da yatay kaydırma) ve gün seçimi görünür, anlaşılır olmalı (ör. "Gidilmeyen: 7 gün ▾" gibi tek düğme ya da her zaman görünen gün seçimi)
 - [x] **Bölmeli seçim satıra sığmayınca** (2026-12-13: Ziyaret 2×2, katalog 2 sütun; Çiftçiler 360 px'te sığıyor) ikinci satıra kayıyor (Ziyaret, Çiftçiler, katalog): tüm ekranlarda kontrol
@@ -139,7 +148,7 @@ Ramazan: "Her dediğimi aynı anda yapma, not al, toplu yaparız." Liste birikir
 - [ ] Abonelik kontrolünü açmak — **yalnız Ramazan söyleyince** (en az 2–3 ay kapalı — KARARLAR 50)
 
 ## Faz 16 — Test ve pilot
-- [x] **Müşteri gibi uçtan uca kontrol (Claude — KARARLAR 51):** bütün akışlar sıfırdan (yeni bayi kaydı → başvuru → onay → çalışan → çiftçi/arazi → plan → paylaşım; çiftçi kaydı → bağlantı kodu → Planlarım; yönetici paneli; iki cihaz canlı), ekran görüntülü; kalıcı otomatik test olarak CI'a (`npm run test:e2e`, 37 adım)
+- [x] **Müşteri gibi uçtan uca kontrol (Claude — KARARLAR 51):** bütün akışlar sıfırdan (yeni bayi kaydı → başvuru → onay → çalışan → çiftçi/arazi → plan → paylaşım; çiftçi kaydı → bağlantı kodu → Planlarım; yönetici paneli; iki cihaz canlı), ekran görüntülü; kalıcı otomatik test olarak CI'a (`npm run test:e2e`, 41 adım)
 - [ ] Ramazan'ın telefon kontrolleri (push, GPS, WhatsApp, QR, APK güncellemesi, büyük yazı, iPhone web sürümü)
 - [ ] Eski/küçük ekranlı Android, iOS, büyük yazı boyutu, yaşlı kullanıcı testleri
 - [ ] Çoklu bayi / çoklu çiftçi senaryoları
