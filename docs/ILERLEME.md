@@ -4,6 +4,16 @@ Her oturum sonunda en üste tarihli not ekle: yapılanlar, kalanlar, açık soru
 
 ---
 
+## 2026-12-13 — Oturum sonu / DEVİR (başka hesap buradan devam eder)
+
+- **Bu oturumda birleşenler:** #44 yararlı böcek (biber) + Hıyar + "Son ilaçlama ile hasat arası" · #45 harita renkleri 4 durum + ziyaret süzgeci · #46 web'den plan gönderme · #47 kayıtsız çiftçi planı · #48 Bayi / Danışman · #49 hareketli açılış ekranı. Kararlar: `KARARLAR.md` 57–63; istek listesi: `docs/ISTEKLER.md` (hepsi yapıldı).
+- **Yayında:** APK **android-v28** (https://github.com/ramazannsavrann-jpg/savran-arazi-takip/releases/tag/android-v28). Telefonda "Güncelle" çıkar. Web (Cloudflare Pages) main'den kendiliğinden güncel.
+- **Canlı veritabanı (votuyrcowabiflosbqxn):** uygulanan migration'lar `yararli_bocek` (20261212214809), `harita_renkleri` (20261212220319), `kayitsiz_ciftci` (20261213015123), `bayi_danisman` (20261213020116); repodaki dosya adları canlı sürümlerle aynı. Yararlı böcek verisi yüklü (1.115 / 981).
+- **Testler:** pgTAP 574 geçti, vitest 272, e2e 41/41 (CI dahil).
+- **Çalışma notları:** canlıya migration Supabase MCP `apply_migration` ile uygulanır; canlı kendi sürüm numarasını verir → repodaki dosya o numarayla yeniden adlandırılır. Silme (`drop function`) içeren SQL onay penceresine takılır; Ramazan yokken eklemeli (silmeyen) yol seçildi. Arayüz yazısı değişince `e2e/musteri.mjs` ve `.github/workflows/ci.yml`'deki beklenen yazılar da güncellenmeli (#48'de bu yüzden e2e bir kez kaldı). İlaç/yararlı böcek verisi `bku-veri` dalında (main'e birleşmez, veritabanı oradan okur — `ILAC_BILGISI.md`).
+- **Açık sorun:** yok bilinen. Ramazan'ın telefon kontrolleri (YOL_HARITASI Faz 16) bekliyor.
+- **Sıradaki adım:** Ramazan yeni APK'yı dener, geri bildirimleri `ISTEKLER.md`'ye tarihli eklenir; "yap" deyince toplu yapılır. Kalan kutucuklar: alttan açılan seçim paneli, ana düğmelerde simge + yazı (liste 3), "Son — Tasarım" bölümü, mağaza/iPhone (Ramazan isteyince).
+
 ## 2026-12-13 — Hareketli açılış ekranı
 
 - **Ramazan'ın onayladığı tasarım (2026-12-12, acilis.mp4):** beyaz zemin; mevcut logo parçalara ayrılır: tohum düşer → toprak çizgisi ortadan açılır → devre kökleri aşağı uzar, uçlar açık mavi ışır → gövde yükselir, yapraklar açılır → "Savran Arazi Takip" yazısı. ~2,5 sn; uygulama arkada açılır; hareket azaltma açıksa gösterilmez.
