@@ -5,6 +5,7 @@ import {
   listPendingApplications,
   reviewDealerApplication,
   type DealerApplication,
+  type DealerKind,
 } from '@savran/supabase-client';
 import { useCallback, useEffect, useId, useState, type FormEvent } from 'react';
 import { getSupabase } from './supabase';
@@ -44,6 +45,7 @@ function Input(props: {
 
 /** Bayiye bağlı olmayan kullanıcı: başvuru formu. */
 export function DealerApplyForm({ onApplied }: { onApplied: () => void }) {
+  const [kind, setKind] = useState<DealerKind>('dealer');
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [city, setCity] = useState('');
@@ -62,7 +64,7 @@ export function DealerApplyForm({ onApplied }: { onApplied: () => void }) {
     setError(null);
     if (next.name || next.phone) return;
     setBusy(true);
-    const r = await applyForDealer(getSupabase(), { name, phone, city, district });
+    const r = await applyForDealer(getSupabase(), { name, phone, city, district, kind });
     setBusy(false);
     if (!r.ok) return setError(dealerErrorText(r.error));
     onApplied();
@@ -77,9 +79,31 @@ export function DealerApplyForm({ onApplied }: { onApplied: () => void }) {
           {error}
         </div>
       ) : null}
-      <Input label={tr.dealer.name} value={name} onChange={setName} error={errs.name} />
+      <div role="radiogroup" aria-label={tr.dealer.kindQuestion}>
+        <strong>{tr.dealer.kindQuestion}</strong>
+        <div className="chips">
+          {(['dealer', 'consultant'] as const).map((k) => (
+            <button
+              key={k}
+              type="button"
+              role="radio"
+              aria-checked={kind === k}
+              className={kind === k ? 'chip on' : 'chip'}
+              onClick={() => setKind(k)}
+            >
+              {tr.dealer.kinds[k]}
+            </button>
+          ))}
+        </div>
+      </div>
       <Input
-        label={tr.dealer.phone}
+        label={kind === 'consultant' ? tr.dealer.consultantName : tr.dealer.name}
+        value={name}
+        onChange={setName}
+        error={errs.name}
+      />
+      <Input
+        label={kind === 'consultant' ? tr.dealer.consultantPhone : tr.dealer.phone}
         type="tel"
         value={phone}
         onChange={setPhone}

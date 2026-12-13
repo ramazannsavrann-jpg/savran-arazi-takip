@@ -72,7 +72,7 @@ async function openMenu(p, item) {
 async function signUp(p, role, name, email) {
   await p.goto(APP);
   await p
-    .getByText(role === 'dealer' ? 'Bayi girişi' : 'Çiftçi girişi')
+    .getByText(role === 'dealer' ? 'Bayi / Danışman girişi' : 'Çiftçi girişi')
     .filter({ visible: true })
     .first()
     .click();
