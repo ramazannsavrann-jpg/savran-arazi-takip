@@ -1,5 +1,6 @@
 import { tr } from '@savran/i18n';
 import {
+  listFrequentProducts,
   listProducts,
   PRODUCT_CATEGORIES,
   type Product,
@@ -7,7 +8,7 @@ import {
 } from '@savran/supabase-client';
 import { colors, fontFamily, shadow, sizes } from '@savran/theme';
 import { useCallback, useEffect, useState, type ReactElement } from 'react';
-import { FlatList, Pressable, StyleSheet, View } from 'react-native';
+import { FlatList, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { Text } from '@/components/Text';
 import { Chip, Chips } from './Chip';
 import { useLatest } from '@/lib/latest';
@@ -25,6 +26,7 @@ export function CatalogList({
   header,
   reloadKey = 0,
   selected,
+  frequentDealerId,
 }: {
   onSelect: (p: Product) => void;
   includeInactive?: boolean;
@@ -32,6 +34,8 @@ export function CatalogList({
   reloadKey?: number;
   /** Verilirse çoklu seçim: satırda seçili işareti görünür, dokunmak seçimi değiştirir (plan yazma). */
   selected?: ReadonlySet<string>;
+  /** Verilirse üstte "Sık kullanılanlar": bu bayinin son 30 günde en çok yazdığı gübreler (plan yazma). */
+  frequentDealerId?: string;
 }) {
   const [category, setCategory] = useState<ProductCategory | undefined>(undefined);
   const [query, setQuery] = useState('');
@@ -56,6 +60,20 @@ export function CatalogList({
 
   useEffect(load, [load, reloadKey]);
 
+  // Sık kullanılanlar bir kez yüklenir; gelmezse bölüm görünmez (plan yazmayı engellemez).
+  const [frequent, setFrequent] = useState<Product[]>([]);
+  useEffect(() => {
+    if (!frequentDealerId) return;
+    let alive = true;
+    listFrequentProducts(getSupabase(), frequentDealerId)
+      .then((list) => alive && setFrequent(list))
+      .catch(() => alive && setFrequent([]));
+    return () => {
+      alive = false;
+    };
+  }, [frequentDealerId]);
+  const showFrequent = frequent.length > 0 && !category && debounced.trim() === '';
+
   const top = (
     <View style={{ gap: 14, marginBottom: 4 }}>
       {header}
@@ -66,6 +84,35 @@ export function CatalogList({
         onChangeText={setQuery}
         autoCorrect={false}
       />
+      {showFrequent ? (
+        <View style={s.freq}>
+          <Text style={s.freqTitle}>
+            {tr.plan.frequent}
+            <Text style={s.freqPeriod}>{` · ${tr.plan.frequentPeriod}`}</Text>
+          </Text>
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} keyboardShouldPersistTaps="handled">
+            <View style={s.freqRow}>
+              {frequent.map((p) => {
+                const on = !!selected?.has(p.id);
+                return (
+                  <Pressable
+                    key={p.id}
+                    accessibilityRole={selected ? 'checkbox' : 'button'}
+                    accessibilityState={selected ? { checked: on } : undefined}
+                    accessibilityLabel={p.displayName}
+                    onPress={() => onSelect(p)}
+                    style={({ pressed }) => [s.freqChip, on && s.freqChipOn, pressed && { opacity: 0.8 }]}
+                  >
+                    <Text style={[s.freqText, on && s.freqTextOn]}>
+                      {on ? `✓ ${p.displayName}` : p.displayName}
+                    </Text>
+                  </Pressable>
+                );
+              })}
+            </View>
+          </ScrollView>
+        </View>
+      ) : null}
       {/* Yeni bölmeli görünüm, iki sütun (toplu liste 4: eski kalın çerçeveli düğmeler kalktı) */}
       <Chips style={{ alignSelf: 'stretch' }}>
         <Chip label={tr.catalog.all} on={!category} onPress={() => setCategory(undefined)} style={s.half} />
@@ -152,6 +199,30 @@ export function ProductRow({
 }
 
 const s = StyleSheet.create({
+  freq: {
+    backgroundColor: colors.blueSoft,
+    borderWidth: 1,
+    borderColor: '#9CC3F0',
+    borderRadius: 14,
+    paddingVertical: 8,
+    paddingHorizontal: 10,
+    gap: 6,
+  },
+  freqTitle: { fontFamily, fontSize: 15, fontWeight: '800', color: colors.navy },
+  freqPeriod: { fontFamily, fontSize: 13, fontWeight: '500', color: colors.textSecondary },
+  freqRow: { flexDirection: 'row', gap: 6 },
+  freqChip: {
+    minHeight: 40,
+    paddingHorizontal: 12,
+    borderRadius: 12,
+    borderWidth: 1.5,
+    borderColor: colors.border,
+    backgroundColor: colors.card,
+    justifyContent: 'center',
+  },
+  freqChipOn: { backgroundColor: colors.blue, borderColor: colors.blue },
+  freqText: { fontFamily, fontSize: 15, fontWeight: '700', color: colors.navy },
+  freqTextOn: { color: colors.white },
   half: { flexBasis: '48%', flexGrow: 1 },
   heading: { fontFamily, fontSize: 20, fontWeight: '800', color: colors.text, marginTop: 10 },
   row: {

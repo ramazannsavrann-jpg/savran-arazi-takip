@@ -122,6 +122,7 @@ export function PlanEditor(props: PlanEditorProps) {
           <CatalogList
             onSelect={toggle}
             selected={single ? undefined : new Set(chosen.keys())}
+            frequentDealerId={props.dealerId}
             header={<TextLink title={tr.plan.discard} onPress={close} align="left" />}
           />
         </View>

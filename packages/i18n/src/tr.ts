@@ -120,6 +120,9 @@ export const tr = {
     pickTitle: (n: number) => `${n}. Sulama için gübre seçin`,
     /** Toplu seçim (Ramazan, 2026-12-08): önce gübreler seçilir, miktar sonra satırlara yazılır. */
     pickHint: 'Gübrelere dokunarak seçin. Bitince alttaki düğmeye basın.',
+    /** Ramazan (2026-12-13): son 30 günde en çok yazılanlar, tek ince satır. */
+    frequent: '★ Sık kullanılanlar',
+    frequentPeriod: 'son 30 gün',
     addSelected: (n: number, stage: number) =>
       n === 0 ? 'Önce gübre seçin' : `${n} gübreyi ${stage}. Sulamaya ekle`,
     selected: 'Seçildi',
