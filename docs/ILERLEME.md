@@ -4,6 +4,11 @@ Her oturum sonunda en üste tarihli not ekle: yapılanlar, kalanlar, açık soru
 
 ---
 
+## 2026-12-13 — Hareketli açılış ekranı
+
+- **Ramazan'ın onayladığı tasarım (2026-12-12, acilis.mp4):** beyaz zemin; mevcut logo parçalara ayrılır: tohum düşer → toprak çizgisi ortadan açılır → devre kökleri aşağı uzar, uçlar açık mavi ışır → gövde yükselir, yapraklar açılır → "Savran Arazi Takip" yazısı. ~2,5 sn; uygulama arkada açılır; hareket azaltma açıksa gösterilmez.
+- **Yapılanlar:** `AnimatedSplash.tsx` (RN Animated, ek paket yok), logo parçaları `assets/splash/` (plant/soil/roots). Sistem açılış ekranı düz beyaz (`splash/blank.png`) — **yeni APK ile gelir** (birleştirince APK kendiliğinden derlenir).
+
 ## 2026-12-13 — Bayi / Danışman
 
 - **İstek (Ramazan):** ziraat danışmanları da bayi özelliklerini aynen kullanır; ayrı rol yok; ücret bayiyle aynı (şimdilik 2000 TL örnek); başvuruyu şimdilik Ramazan onaylar; mağazaya çıkınca ödeyen herkes girer.

@@ -3,7 +3,8 @@ import { colors, fontFamily } from '@savran/theme';
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
-import { useEffect } from 'react';
+import { useCallback, useEffect, useState } from 'react';
+import { AnimatedSplash } from '@/components/AnimatedSplash';
 import { UpdatePrompt } from '@/components/UpdatePrompt';
 import { AuthProvider } from '@/lib/auth';
 import { DealerStatusProvider } from '@/lib/dealer-status';
@@ -24,6 +25,10 @@ export default function RootLayout() {
     },
   ]);
 
+  // Hareketli açılış: yazı tipi yüklenince bir kez (soğuk açılış); uygulama arkada açılır.
+  const [intro, setIntro] = useState(true);
+  const endIntro = useCallback(() => setIntro(false), []);
+
   useEffect(() => {
     if (loaded || error) {
       SplashScreen.hideAsync().catch(() => {});
@@ -41,6 +46,7 @@ export default function RootLayout() {
           <StatusBar style="dark" />
           <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.page } }} />
           <UpdatePrompt />
+          {intro ? <AnimatedSplash onDone={endIntro} /> : null}
         </DealerStatusProvider>
       </TextSizeProvider>
     </AuthProvider>
