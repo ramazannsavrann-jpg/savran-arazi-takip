@@ -56,11 +56,13 @@ export const tr = {
     account: 'Hesabım',
     pesticides: 'İlaç Bilgisi',
     mapColors: 'Harita renkleri',
+    fertMix: 'Gübre Karışımı',
   },
   farmerTabs: {
     plans: 'Planlarım',
     fields: 'Arazilerim',
     pesticides: 'İlaç Bilgisi',
+    fertMix: 'Karışım',
     profile: 'Profil',
   },
   plan: {
@@ -295,6 +297,49 @@ export const tr = {
     errors: {
       network: 'İnternet bağlantısı yok gibi görünüyor. Bağlantınızı kontrol edin.',
     },
+  },
+  /** Gübre Karışımı (Ramazan, 2026-12-13): tek bidonda hangi gübre hangisiyle karışmaz. Salt okunur. */
+  fertMix: {
+    title: 'Gübre Karışımı',
+    subtitle: 'Aynı bidona konur mu?',
+    rule: 'Kalsiyumlu gübreler; fosforlu ve sülfatlı gübrelerle aynı bidona konmaz. Çöker, damlatıcıları tıkar. Ayrı bidonda hazırlayın ya da ayrı sulamada verin.',
+    search: 'Gübre ara (ad veya formül)',
+    pick: 'Bir gübreye dokunun',
+    pickHint: 'Seçtiğiniz gübreyle aynı bidona hangilerinin konmayacağını gösteririz.',
+    change: 'Başka gübre seç',
+    selectedTitle: (name: string) => `${name} ile aynı bidona`,
+    groups: {
+      no: 'Koymayın',
+      caution: 'Dikkat',
+      unknown: 'Bilgi yok',
+      ok: 'Karışır',
+    },
+    groupEmpty: 'Yok',
+    reasons: {
+      caPhosphate: 'Kalsiyum fosfat çöker.',
+      caSulfate: 'Alçı (kalsiyum sülfat) çöker.',
+      caMaybeSulfate: 'Kükürtlü türü kalsiyumla karışmaz; etiketine bakın.',
+      mgPhosphate: 'Suyun pH değeri 5’in altında değilse çökebilir. Ayrı bidon daha güvenli.',
+      metalPhosphate: 'Mikro element fosfat olarak çöker. Şelatlı türünü kullanın.',
+      unknown: 'Ürün etiketine bakın.',
+    },
+    categories: {
+      npk: 'NPK (suda çözünen)',
+      single: 'Tek ve iki besinli',
+      micro: 'Mikro elementler',
+      acid: 'Asitler',
+      bio: 'Biyostimülan / organik',
+    },
+    notInCatalog: 'katalogda yok',
+    twoTanks: 'İki bidonunuz varsa',
+    tankA: 'A bidonu',
+    tankB: 'B bidonu',
+    tankBoth: 'İkisine de konabilir',
+    jarTest:
+      'Emin değilseniz önce bir kavanozda deneyin: gübreleri sulamadaki oranda karıştırıp bir gece bekletin. Dipte tortu ya da bulanıklık olursa aynı bidona koymayın.',
+    source:
+      'Kaynak: gübre üreticilerinin ve üniversitelerin karışım tabloları. Bu bilgi yol göstermek içindir.',
+    empty: 'Aramanıza uyan gübre bulunamadı.',
   },
   common: {
     back: 'Geri',
@@ -793,6 +838,7 @@ export const tr = {
       map: 'Harita',
       cancelled: 'İptal Edilenler',
       pesticides: 'İlaç Bilgisi',
+      fertMix: 'Gübre Karışımı',
     },
     farmerFields: (n: number) => `${n} arazi`,
     farmerPlans: 'Gübreleme planlamaları',

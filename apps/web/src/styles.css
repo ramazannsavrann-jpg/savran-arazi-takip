@@ -917,3 +917,89 @@ button.link {
   padding: 6px 4px;
   min-height: 0;
 }
+
+/* Gübre Karışımı (2026-12-13) */
+.fert-mix-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+@media (max-width: 800px) {
+  .fert-mix-layout {
+    grid-template-columns: 1fr;
+  }
+}
+.fert-mix-cat {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.fert-mix-cat .chips {
+  background: transparent;
+  padding: 0;
+}
+.fert-mix-note {
+  font-weight: 400;
+  opacity: 0.75;
+}
+.fert-mix-result h3 {
+  margin: 0 0 12px;
+}
+.fert-mix-group {
+  border: 1px solid #e5e9ef;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #fff;
+  margin-bottom: 12px;
+}
+.fert-mix-head {
+  padding: 10px 14px;
+  font-weight: 800;
+  font-size: 18px;
+}
+.fert-mix-group.no {
+  border-color: #fda29b;
+}
+.fert-mix-group.no .fert-mix-head {
+  background: #fef3f2;
+  color: #b42318;
+}
+.fert-mix-group.caution {
+  border-color: #f3c38b;
+}
+.fert-mix-group.caution .fert-mix-head {
+  background: #fff4e5;
+  color: #b54708;
+}
+.fert-mix-group.unknown .fert-mix-head {
+  background: #eef2f6;
+  color: #475467;
+}
+.fert-mix-group.ok {
+  border-color: #a6e3bf;
+}
+.fert-mix-group.ok .fert-mix-head {
+  background: #ecfdf3;
+  color: #05603a;
+}
+.fert-mix-row {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  width: 100%;
+  padding: 10px 14px;
+  border: 0;
+  border-top: 1px solid #e5e9ef;
+  background: none;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  margin: 0;
+}
+.fert-mix-reason {
+  font-size: 15px;
+  color: #475467;
+}

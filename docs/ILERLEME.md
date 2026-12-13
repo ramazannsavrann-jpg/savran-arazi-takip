@@ -4,6 +4,12 @@ Her oturum sonunda en üste tarihli not ekle: yapılanlar, kalanlar, açık soru
 
 ---
 
+## 2026-12-13 — Gübre Karışımı
+
+- **İstek (Ramazan):** hangi gübre hangisiyle aynı bidona konmaz; İlaç Bilgisi gibi ayrı bölüm, katalogda olmayanlar da olsun; çiftçiler genelde tek bidon kullanıyor; planlama yazmaya eklenmeyecek (sonra düşünülecek).
+- **Yapılanlar:** sabit veri + kurallar `packages/shared/src/fertilizer-mix.ts` (veritabanı yok), mobil `FertilizerMix.tsx` (bayi Diğer → Gübre Karışımı, çiftçi 5. sekme "Karışım"), web `FertilizerMix.tsx` (üst menü). Aynı gerekçeli NPK'lar tek satırda. Kurallar/kaynaklar `docs/GUBRE_KARISIMI.md`, karar 64.
+- **Testler:** vitest `fertilizer-mix.test.ts` (simetri, kalsiyum+fosfat/sülfat, magnezyum+fosfat, mikro sülfat+fosfat, arama, A/B tarafları).
+
 ## 2026-12-13 — Oturum sonu / DEVİR (başka hesap buradan devam eder)
 
 - **Bu oturumda birleşenler:** #44 yararlı böcek (biber) + Hıyar + "Son ilaçlama ile hasat arası" · #45 harita renkleri 4 durum + ziyaret süzgeci · #46 web'den plan gönderme · #47 kayıtsız çiftçi planı · #48 Bayi / Danışman · #49 hareketli açılış ekranı. Kararlar: `KARARLAR.md` 57–63; istek listesi: `docs/ISTEKLER.md` (hepsi yapıldı).

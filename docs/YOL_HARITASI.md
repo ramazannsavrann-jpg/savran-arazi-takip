@@ -4,6 +4,7 @@ Fazlar sırayla yapılır. Her faz: plan → onay → branch → kod + test → 
 
 ## Ramazan'ın istekleri 2026-12-12/13 (hepsi yapıldı — APK android-v28; ayrıntı `ISTEKLER.md`, KARARLAR 57–63)
 - [x] İlaç Bilgisi: "Son ilaçlama ile hasat arası", "Hıyar" (#44)
+- [x] Gübre Karışımı bölümü (bayi, çiftçi, web)
 - [x] Yararlı böcek bilgisi yalnız biberde + "kesin değildir" uyarısı; canlı veri yüklü (#44, #45)
 - [x] Harita renkleri 4 durum (mavi/sarı/kırmızı/siyah), gün sınırları bayi ayarında; ziyaret süzgeci 2×2 (#45)
 - [x] Web'den plan gönderme (WhatsApp + Çiftçiye gönder), katalog kategori düğmeleri (#46)
