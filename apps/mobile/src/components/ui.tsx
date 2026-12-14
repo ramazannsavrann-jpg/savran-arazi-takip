@@ -221,10 +221,10 @@ export const styles = StyleSheet.create({
     paddingLeft: 8,
     paddingRight: 14,
     borderRadius: 12,
-    borderWidth: 1.5,
-    borderColor: colors.border,
-    backgroundColor: colors.card,
-    ...shadow,
+    // Ramazan (2026-12-14): geri düğmesi belli olsun → açık mavi zemin, mavi çerçeve (Kaydet ile karışmasın diye dolu değil).
+    borderWidth: 2,
+    borderColor: colors.blue,
+    backgroundColor: colors.blueSoft,
   },
   backText: { fontFamily, fontSize: 17, fontWeight: '700', color: colors.navy },
   strip: {
