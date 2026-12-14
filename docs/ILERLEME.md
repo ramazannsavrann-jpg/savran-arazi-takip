@@ -4,6 +4,12 @@ Her oturum sonunda en üste tarihli not ekle: yapılanlar, kalanlar, açık soru
 
 ---
 
+## 2026-12-14 — Toplu paket: mavi geri düğmesi, Ayarlar, kişisel sık kullanılanlar, sponsorlu katalog (android-v33)
+
+- **İstek (Ramazan):** fikirler toplandı, "yap" dedi; tek APK. Kararlar 69–71, `docs/SPONSORLU_KATALOG.md`.
+- **Yapılanlar:** geri düğmesi açık mavi; Diğer → **Ayarlar** (Yazı boyutu, Sık kullanılanlar, Harita renkleri yalnız sahip); `frequent-settings` ekranı (gün 7/15/30/60, adet 3/5); sık kullanılanlar kişinin kendi planlarından (`my_frequent_products`); sponsor satırları katalogun üstünde; web Yönetim → **Sponsorlar**. Migration'lar `kisisel_sik_kullanilanlar`, `sponsorlu_katalog`.
+- **Açık:** sponsor ödemesi (uygulama içi abonelik) mağaza yayınından sonra; o zamana kadar Ramazan sponsoru elle açıp kapatır. Firma faturası konusu muhasebeciye sorulacak.
+
 ## 2026-12-14 — Telefon denemesinden düzeltmeler (plan yazmada geri tuşu, seçilenler, Kendim yazayım üstte, silisyum)
 
 - **İstek (Ramazan, APK android-v31 denemesi):** plan ekranında geri → ana ekrana atıyordu; kategori kapanınca seçilen gübre görünmüyordu; "Kendim yazayım" listenin sonunda fark edilmiyordu; miktar ekranında da olsun; silisyum NPK ve saf gübrelere. Karar 68 (+66 güncellendi).

@@ -25,6 +25,7 @@ export type IconName =
   | 'send'
   | 'clock'
   | 'edit'
+  | 'settings'
   | 'drop'
   | 'mix';
 
@@ -108,6 +109,7 @@ const P: Record<IconName, React.ReactNode> = {
       <Path d="M12 7v5l3 2" />
     </>
   ),
+  settings: <Path d="M4 6h9M17 6h3M13 4v4M4 12h3M11 12h9M7 10v4M4 18h11M19 18h1M15 16v4" />,
   edit: <Path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z" />,
 };
 

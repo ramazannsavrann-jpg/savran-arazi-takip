@@ -1,15 +1,20 @@
 import { tr } from '@savran/i18n';
 import {
+  getFrequentSettings,
   groupCatalog,
-  listFrequentProducts,
+  listActiveSponsors,
+  listMyFrequentProducts,
   listProducts,
   type Product,
   type ProductCategory,
+  type Sponsor,
 } from '@savran/supabase-client';
+import { trFold } from '@savran/shared';
 import { colors, fontFamily, shadow, sizes } from '@savran/theme';
 import { useCallback, useEffect, useMemo, useState, type ReactElement } from 'react';
 import { FlatList, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { Text } from '@/components/Text';
+import { useAuth } from '@/lib/auth';
 import { useLatest } from '@/lib/latest';
 import { getSupabase } from '@/lib/supabase';
 import { Notice, TextField } from './form';
@@ -18,6 +23,9 @@ import { BigButton, Body } from './ui';
 type Row =
   | { kind: 'head'; category: ProductCategory; count: number; open: boolean }
   | { kind: 'item'; product: Product };
+
+/** Açık bölüm anahtarı: kategori adı ya da "sponsor:<id>". */
+export type OpenKey = ProductCategory | `sponsor:${string}`;
 
 /**
  * Katalog listesi (KARARLAR 66): kategoriler kapalı gelir, dokununca açılır; üstteki arama bütün
@@ -49,14 +57,14 @@ export function CatalogList({
   /** Açılışta aramada yazılı metin (ör. bayinin az önce yazdığı gübre seçili görünsün). */
   initialQuery?: string;
   /** Verilirse açık kategoriler dışarıdan yönetilir (plan yazmada telefonun geri tuşu kategorileri kapatsın). */
-  openCategories?: ReadonlySet<ProductCategory>;
-  onOpenCategoriesChange?: (open: ReadonlySet<ProductCategory>) => void;
+  openCategories?: ReadonlySet<OpenKey>;
+  onOpenCategoriesChange?: (open: ReadonlySet<OpenKey>) => void;
 }) {
   const [query, setQuery] = useState(initialQuery);
   const [debounced, setDebounced] = useState(initialQuery);
   const [items, setItems] = useState<Product[] | null>(null);
   const [failed, setFailed] = useState(false);
-  const [ownOpen, setOwnOpen] = useState<ReadonlySet<ProductCategory>>(new Set());
+  const [ownOpen, setOwnOpen] = useState<ReadonlySet<OpenKey>>(new Set());
   const open = openCategories ?? ownOpen;
   const setOpen = onOpenCategoriesChange ?? setOwnOpen;
 
@@ -78,18 +86,38 @@ export function CatalogList({
 
   useEffect(load, [load, reloadKey]);
 
-  // Sık kullanılanlar bir kez yüklenir; gelmezse bölüm görünmez (plan yazmayı engellemez).
+  // Sık kullanılanlar (KARARLAR 70): kişinin kendi planlarından, kendi gün/adet ayarıyla; bir kez yüklenir;
+  // gelmezse ya da yeni başlayanda boşsa bölüm görünmez (plan yazmayı engellemez).
+  const { session } = useAuth();
+  const userId = session?.user.id;
   const [frequent, setFrequent] = useState<Product[]>([]);
+  const [frequentDays, setFrequentDays] = useState(30);
   useEffect(() => {
-    if (!frequentDealerId) return;
+    if (!frequentDealerId || !userId) return;
     let alive = true;
-    listFrequentProducts(getSupabase(), frequentDealerId)
+    const supabase = getSupabase();
+    listMyFrequentProducts(supabase, frequentDealerId)
       .then((list) => alive && setFrequent(list))
       .catch(() => alive && setFrequent([]));
+    getFrequentSettings(supabase, userId)
+      .then((st) => alive && setFrequentDays(st.days))
+      .catch(() => undefined);
     return () => {
       alive = false;
     };
-  }, [frequentDealerId]);
+  }, [frequentDealerId, userId]);
+
+  // Sponsorlu katalog (KARARLAR 71): açık sponsor yoksa hiçbir şey görünmez.
+  const [sponsors, setSponsors] = useState<Sponsor[]>([]);
+  useEffect(() => {
+    let alive = true;
+    listActiveSponsors(getSupabase())
+      .then((list) => alive && setSponsors(list))
+      .catch(() => alive && setSponsors([]));
+    return () => {
+      alive = false;
+    };
+  }, [reloadKey]);
 
   const searching = debounced.trim() !== '';
   const showFrequent = frequent.length > 0 && !searching;
@@ -104,12 +132,65 @@ export function CatalogList({
     });
   }, [items, debounced, searching, open]);
 
-  const toggle = (c: ProductCategory) => {
+  const toggle = (c: OpenKey) => {
     const next = new Set(open);
     if (next.has(c)) next.delete(c);
     else next.add(c);
     setOpen(next);
   };
+
+  // Sponsor satırları: katalogun en üstünde, "Sık kullanılanlar"ın üstünde (Ramazan'ın onayladığı çizim).
+  const sponsorBlocks = sponsors.map((sp) => {
+    const all = (items ?? []).filter((p) => p.sponsorId === sp.id);
+    const nameHit = searching && (trFold(sp.name) ?? '').includes(trFold(debounced) ?? '');
+    const shown = searching
+      ? nameHit
+        ? all
+        : groupCatalog(
+            all.map((p) => ({ ...p, category: 'npk' as const })),
+            debounced,
+            () => '',
+          ).flatMap((g) => g.items)
+      : all;
+    if (!shown.length) return null;
+    const key: OpenKey = `sponsor:${sp.id}`;
+    const isOpen = searching || open.has(key);
+    return (
+      <View key={sp.id} style={{ gap: 10 }}>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityState={{ expanded: isOpen }}
+          accessibilityLabel={`${tr.catalog.sponsorProducts(sp.name)}, ${tr.catalog.sponsored}`}
+          onPress={searching ? undefined : () => toggle(key)}
+          style={({ pressed }) => [
+            s.head,
+            s.sponsorHead,
+            isOpen && s.sponsorHeadOpen,
+            pressed && { opacity: 0.85 },
+          ]}
+        >
+          <Text style={s.headText} numberOfLines={2}>
+            {tr.catalog.sponsorProducts(sp.name)}
+          </Text>
+          <View style={s.sponsorTag}>
+            <Text style={s.sponsorTagText}>{tr.catalog.sponsored}</Text>
+          </View>
+          <Text style={s.headCount}>{shown.length}</Text>
+          {searching ? null : <Text style={s.chevron}>{isOpen ? '▾' : '›'}</Text>}
+        </Pressable>
+        {isOpen
+          ? shown.map((p) => (
+              <ProductRow
+                key={p.id}
+                product={p}
+                onPress={() => onSelect(p)}
+                selected={selected ? selected.has(p.id) : undefined}
+              />
+            ))
+          : null}
+      </View>
+    );
+  });
 
   const addOwn = onAddOwn ? (
     <View style={s.addOwn}>
@@ -130,11 +211,12 @@ export function CatalogList({
       />
       {/* Ramazan (2026-12-14): listenin sonunda görülmüyordu → aramanın hemen altında. */}
       {addOwn}
+      {sponsorBlocks}
       {showFrequent ? (
         <View style={s.freq}>
           <Text style={s.freqTitle}>
             {tr.plan.frequent}
-            <Text style={s.freqPeriod}>{` · ${tr.plan.frequentPeriod}`}</Text>
+            <Text style={s.freqPeriod}>{` · ${tr.plan.frequentPeriod(frequentDays)}`}</Text>
           </Text>
           <ScrollView horizontal showsHorizontalScrollIndicator={false} keyboardShouldPersistTaps="handled">
             <View style={s.freqRow}>
@@ -289,6 +371,10 @@ const s = StyleSheet.create({
     width: 18,
     textAlign: 'center',
   },
+  sponsorHead: { backgroundColor: '#FFF8E6', borderColor: '#E3B341', borderWidth: 2 },
+  sponsorHeadOpen: { backgroundColor: '#FFF1CC' },
+  sponsorTag: { backgroundColor: '#B7791F', borderRadius: 6, paddingHorizontal: 6, paddingVertical: 2 },
+  sponsorTagText: { fontFamily, fontSize: 12, fontWeight: '800', color: colors.white },
   addOwn: { gap: 6 },
   addOwnText: { fontFamily, fontSize: 16, color: colors.textSecondary },
   row: {

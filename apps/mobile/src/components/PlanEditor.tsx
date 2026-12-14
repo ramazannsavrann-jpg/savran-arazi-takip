@@ -17,7 +17,6 @@ import {
   saveGuestPlanDraft,
   savePlanDraft,
   type Product,
-  type ProductCategory,
 } from '@savran/supabase-client';
 import { colors, fontFamily, sizes } from '@savran/theme';
 import { router, useNavigation, usePreventRemove } from 'expo-router';
@@ -25,7 +24,7 @@ import { useEffect, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { Text, TextInput } from '@/components/Text';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { CatalogList } from './CatalogList';
+import { CatalogList, type OpenKey } from './CatalogList';
 import { FormScreen, Notice, TextField, TextLink } from './form';
 import { ConfirmDialog } from './Overlay';
 import { ProductForm } from './ProductForm';
@@ -103,7 +102,7 @@ export function PlanEditor(props: PlanEditorProps) {
   const [catalogReload, setCatalogReload] = useState(0);
   /** Bayinin yazdığı gübre listeye dönünce aramada görünsün (seçili). */
   const [catalogQuery, setCatalogQuery] = useState('');
-  const [openCats, setOpenCats] = useState<ReadonlySet<ProductCategory>>(new Set());
+  const [openCats, setOpenCats] = useState<ReadonlySet<OpenKey>>(new Set());
 
   const navigation = useNavigation();
   /** Geri basıldı, plan kaydedilmemiş: "Plan kaydedilmedi" onayı bekleyen gezinme. */
