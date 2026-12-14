@@ -4,6 +4,11 @@ Her oturum sonunda en üste tarihli not ekle: yapılanlar, kalanlar, açık soru
 
 ---
 
+## 2026-12-14 — Gübre Karışımı kataloğa uyduruldu, 19-19-19 (APK yok)
+
+- **İstek (Ramazan):** Karışım sayfasında "katalogda yok" çıkıyordu, başlıklar eskiydi; "değişikliği tüm kapsamlarda yap, çift iş olmasın"; "APK'sını çıkarma". Karar 72, CLAUDE.md §6'ya iki kural.
+- **Yapılanlar:** Karışım başlıkları kataloğla aynı (NPK ve saf gübreler tek başlık), "katalogda yok" kaldırıldı (mobil + web), yoğurt kalsiyum ve kalsiyum-bor karışım tablosuna eklendi; 19-19-19 kataloğa (migration `katalog_19_19_19`, canlı 20261214200649). Birleştirme `[skip ci]` ile: APK basılmadı; web/iPhone bağlantısı güncellendi, Android'deki Karışım yazıları bir sonraki APK'da.
+
 ## 2026-12-14 — Toplu paket: mavi geri düğmesi, Ayarlar, kişisel sık kullanılanlar, sponsorlu katalog (android-v33)
 
 - **İstek (Ramazan):** fikirler toplandı, "yap" dedi; tek APK. Kararlar 69–71, `docs/SPONSORLU_KATALOG.md`.
