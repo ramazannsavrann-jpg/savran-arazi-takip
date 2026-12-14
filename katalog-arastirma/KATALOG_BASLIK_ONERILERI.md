@@ -97,3 +97,33 @@ Kaynaklar: igsas.com.tr ürün sayfaları; Oligro kataloğu (res.cloudinary.com/
 Ramazan: HORMON KATEGORİSİ OLACAK (önceki "hormon olmayacak" yanlış anlaşıldı). Hormon / bitki gelişim düzenleyici kataloğa girecek. Uygulamadaki sitokinin kalemi de bu yüzden sorun değil.
 Tuzak, arı, yararlı böcek yine yok.
 Sıradaki: Ramazan bu araştırmayı uygulamadaki mevcut katalogla karşılaştırıp yol haritasına kendisi karar verecek. Karar gelene kadar yeni iş başlatılmadı.
+
+## Güncelleme 14 Aralık 2026, 17:58
+Ramazan: YARARLI BÖCEK kategorisi olacak (böcekçi bayiyle konuştu, salımda kullanılabilir). YAPRAK GÜBRESİ kategorisi olmayacak.
+Not: uygulamada yararlı böcek şu an sadece ilaç kartlarında var (biber; Orius, Swirskii, Persimilis, Aphidius, Nesidiocoris için "sıkılabilir mi" bilgisi, migration 20261212214809). Katalogda ürün olarak yararlı böcek kategorisi yok.
+
+### İz element kombinasyonları v2 (piyasadaki ürünlerden; bu bölüm öncekinin yerine geçer)
+Damladan verildiği etikette/katalogda yazanlar (D), toprağa/sulamayla verilir yazanlar (T, damla adı geçmiyor):
+Tekli
+- Demir EDDHA (D): Fe EDDHA (Oligro, fertigasyon), Doctoferro, Sequestrene 138
+- Demir EDTA/DTPA: İgsaş EDTA Fe 13, Fe 6 EDTA (Oligro)
+- Demir sülfat sıvı (T): Higro Ferry (Ekolojik Tarım, Antalya)
+- Çinko (D): Higro Zincer (çinko fosfit, damla), İgsaş EDTA Zn 15, Tessenderlo NZn 20 L
+- Mangan (D): Higro 8 Mn (damla 2-2,5 L/da), İgsaş EDTA Mn 13
+- Bor (D): Higro 14 Bor (damla), Higro Borol (bor etanolamin, T)
+- Bakır (T): Higro Cuppers (EDTA), Higro Cufit, Higro Vien, Cu EDTA (Oligro)
+- Molibden tekli: Türkiye'de bulunamadı.
+Kombinasyonlar
+- Kombine iz element Fe-Mn-Zn-Cu-B-Mo (D): ActiMicro (Toros, damla), İgsaş Combi (T), A.P.P Combifer (T), Higro Combi sıvı (T), Combi Bolt/Combi Mix (Oligro)
+- Fe-Mn-Zn-Cu-Mo, bor yok (D): Haifa Micro (fertigasyon)
+- Demir+Mangan+Çinko (D): Higro Fubby (damla)
+- Bakır+Mangan+Çinko (D): A.P.P Orne (damla 3-5 L/da)
+- Demir+Mangan+Çinko+Bakır (T): Higro Combise
+- Çinko+Bor+Molibden (D): Higro Zimobor (damla 250 g/da)
+- Çinko+Bor (T): Higro Zincbor, Bor-Zinc 7-5 (Oligro)
+- Çinko+Mangan (T/belirsiz): İgsaş Mn-Zn sıvı, Mangazin (Oligro)
+- Bor+Demir+Çinko (T): Sekoya BZnFe (Oligro), Miefert
+- Humatlı demir (D): Ferra 15 Humate (Oligro, damla+yaprak); Humatlı çinko: Zinc 15 Humate (Oligro)
+Çıkarılanlar (sadece yaprak etiketli): Mebor 5, Mebor Suplex, Basfoliar ZnMn, Higro Ferforce.
+Uygulamada şu an olanlar: İz element, Şelatlı demir, Çinko, Çinko-Bor, Bor.
+Kaynaklar: Ekolojik Tarım A.Ş. ürün kataloğu (delegations.tim.org.tr PDF), toros.com.tr ActiMicro etiketi, igsas.com.tr, Oligro kataloğu, haifa-group.com Haifa Micro, idefix/cimri listeleri.
