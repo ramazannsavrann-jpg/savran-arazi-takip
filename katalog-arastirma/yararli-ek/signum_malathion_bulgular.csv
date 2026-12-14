@@ -1,0 +1,14 @@
+﻿konu,etkili_madde,tur,mevcut_deger,mevcut_kaynak,kaynaktaki_deger,kaynak,kaynak_turu,not
+Signum,"boscalid %26,7 + pyraclostrobin %6,7 (WG)",etiket,-,-,boscalid 267 g/kg + pyraclostrobin 67 g/kg,BASF Romanya Signum etiketi (2019); Norveç Mattilsynet Signum etiketi 2007.133.14,etiket,Etkili maddeler doğrulandı. Etiketlerde yararlı böcek veya bombus için ayrı ifade yok.
+Signum,boscalid + pyraclostrobin,Amblyseius swirskii,1 zararsız (0 gün),Koppert One (bileşenlerden),-,-,-,Yeni kaynak bulunamadı; mevcut değer duruyor.
+Signum,boscalid + pyraclostrobin,Orius laevigatus,bilgi yok,-,bulunamadı,-,-,Açık kaynakta bulunamadı. Koppert One veya Biobest uygulamasından bakılmalı.
+Signum,boscalid + pyraclostrobin,Phytoseiulus persimilis,bilgi yok,-,bulunamadı,-,-,"Koppert One'da boscalid=1 var, pyraclostrobin yok; karışım bilinmiyor."
+Signum,boscalid + pyraclostrobin,Aphidius colemani,bilgi yok,-,bulunamadı,-,-,Açık kaynakta bulunamadı.
+Signum,boscalid + pyraclostrobin,Nesidiocoris tenuis,bilgi yok,-,IOBC 2 az zararlı (kalıntı ve doğrudan temas),"Perdikis D., Psaroudaki S., Papadoulis G. 2020. Bulletin of Insectology 73(2):181-192","laboratuvar (Sterk 1999: <%30=1, %30-79=2)",Doğrudan Signum 26.7/6.7 WG ile test edildi. Mevcut veride eksik; eklenebilir.
+Signum,boscalid + pyraclostrobin,Iphiseius degenerans (avcı akar),-,-,"IOBC 2 az zararlı (5. gün %30, 10. gün %60 ölüm)",Perdikis vd. 2020,laboratuvar kalıntı,Uygulamadaki türlerden değil; avcı akarlarda tam zararsız olmadığına işaret.
+Signum,boscalid + pyraclostrobin,Bombus,1 gün,Agrobio TR broşürü (SİGNUM adıyla) + Agropol (1 gün),-,-,-,Mevcut değer iki kaynakla uyumlu.
+Malathion,malathion,Bombus,15 gün (x: tozlaşma süresince kullanılmaz),Agrobio ES 15 gün + Agropol 15 gün,-,-,-,"Uygulamanın kullandığı değer (bku-veri dalı, bombus/domates_bombus.csv)."
+Malathion,malathion,Bombus,30 gün,Green Japan + Kagawa Valiliği (Japonya),-,-,-,Proje klasöründeki ayrı bombus_bekleme_sureleri tablosu; Kagawa satırı toz formülasyon.
+Malathion,malathion,Bombus,-,-,3 gün (4 de olabilir),Bayi (Ramazan'a sözlü),sözlü,Yazılı kaynağı bulunamadı.
+Malathion,malathion,Bal arısı (Apis),-,-,"RT25 <24 saat (57 EC); 154 saat ≈ 6,4 gün (%96 ULV)",EPA Residual Time to 25% Bee Mortality (RT25) tablosu,yonca yaprağı kalıntısı,"Bal arısı verisi, bombus değil. EC formülasyonda kalıntı zehirliliği kısa."
+Malathion,malathion,5 yararlı tür (biber),4 zararlı; 56 gün,Agrobio ES,-,-,-,Bayi bilgisi bombus içindi; yararlı böcek değeri ayrı konu.
