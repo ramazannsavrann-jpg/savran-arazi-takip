@@ -33,6 +33,8 @@ export function CatalogList({
   frequentDealerId,
   onAddOwn,
   initialQuery = '',
+  openCategories,
+  onOpenCategoriesChange,
 }: {
   onSelect: (p: Product) => void;
   includeInactive?: boolean;
@@ -46,12 +48,17 @@ export function CatalogList({
   onAddOwn?: (name: string) => void;
   /** Açılışta aramada yazılı metin (ör. bayinin az önce yazdığı gübre seçili görünsün). */
   initialQuery?: string;
+  /** Verilirse açık kategoriler dışarıdan yönetilir (plan yazmada telefonun geri tuşu kategorileri kapatsın). */
+  openCategories?: ReadonlySet<ProductCategory>;
+  onOpenCategoriesChange?: (open: ReadonlySet<ProductCategory>) => void;
 }) {
   const [query, setQuery] = useState(initialQuery);
   const [debounced, setDebounced] = useState(initialQuery);
   const [items, setItems] = useState<Product[] | null>(null);
   const [failed, setFailed] = useState(false);
-  const [open, setOpen] = useState<ReadonlySet<ProductCategory>>(new Set());
+  const [ownOpen, setOwnOpen] = useState<ReadonlySet<ProductCategory>>(new Set());
+  const open = openCategories ?? ownOpen;
+  const setOpen = onOpenCategoriesChange ?? setOwnOpen;
 
   useEffect(() => {
     const t = setTimeout(() => setDebounced(query), 200);
@@ -97,13 +104,12 @@ export function CatalogList({
     });
   }, [items, debounced, searching, open]);
 
-  const toggle = (c: ProductCategory) =>
-    setOpen((cur) => {
-      const next = new Set(cur);
-      if (next.has(c)) next.delete(c);
-      else next.add(c);
-      return next;
-    });
+  const toggle = (c: ProductCategory) => {
+    const next = new Set(open);
+    if (next.has(c)) next.delete(c);
+    else next.add(c);
+    setOpen(next);
+  };
 
   const top = (
     <View style={{ gap: 14, marginBottom: 4 }}>

@@ -17,9 +17,10 @@ import {
   saveGuestPlanDraft,
   savePlanDraft,
   type Product,
+  type ProductCategory,
 } from '@savran/supabase-client';
 import { colors, fontFamily, sizes } from '@savran/theme';
-import { router } from 'expo-router';
+import { router, usePreventRemove } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { Text, TextInput } from '@/components/Text';
@@ -78,6 +79,21 @@ export function PlanEditor(props: PlanEditorProps) {
   const [catalogReload, setCatalogReload] = useState(0);
   /** Bayinin yazdığı gübre listeye dönünce aramada görünsün (seçili). */
   const [catalogQuery, setCatalogQuery] = useState('');
+  const [openCats, setOpenCats] = useState<ReadonlySet<ProductCategory>>(new Set());
+
+  // Telefonun geri tuşu / geri kaydırma (Ramazan, 2026-12-14): plan ekranından çıkmaz, bir adım geri gider:
+  // "Kendim yazayım" formu → gübre listesi; açık kategoriler → kategori listesi; gübre seçimi / gübre ayrıntısı → plan.
+  usePreventRemove(writingOwn !== null || picking !== null || detail !== null, () => {
+    if (writingOwn !== null) return setWritingOwn(null);
+    if (picking) {
+      if (openCats.size) return setOpenCats(new Set());
+      setPicking(null);
+      setChosen(new Map());
+      setCatalogQuery('');
+      return;
+    }
+    setDetail(null);
+  });
   const [invalid, setInvalid] = useState<Set<string>>(new Set());
   const [confirmStage, setConfirmStage] = useState<number | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -102,6 +118,7 @@ export function PlanEditor(props: PlanEditorProps) {
       setPicking(null);
       setChosen(new Map());
       setCatalogQuery('');
+      setOpenCats(new Set());
     };
     const toggle = (p: Product) => {
       if (single) {
@@ -161,6 +178,8 @@ export function PlanEditor(props: PlanEditorProps) {
             reloadKey={catalogReload}
             onAddOwn={setWritingOwn}
             initialQuery={catalogQuery}
+            openCategories={openCats}
+            onOpenCategoriesChange={setOpenCats}
             header={<TextLink title={tr.plan.discard} onPress={close} align="left" danger />}
           />
         </View>
