@@ -94,7 +94,7 @@ export function FarmerForm({ dealerId, initial, farmerId, onSave }: Props) {
         <View style={{ gap: 12 }}>
           <Notice kind="error">{tr.farmers.duplicate(duplicate)}</Notice>
           <BigButton title={tr.farmers.saveAnyway} onPress={() => save(true)} busy={busy} />
-          <BigButton variant="secondary" title={tr.farmers.cancel} onPress={() => setDuplicate(null)} />
+          <BigButton variant="cancel" title={tr.farmers.cancel} onPress={() => setDuplicate(null)} />
         </View>
       ) : (
         <BigButton title={tr.farmers.save} onPress={() => save()} busy={busy} />

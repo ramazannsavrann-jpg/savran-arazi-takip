@@ -174,10 +174,13 @@ export function TextLink({
   title,
   onPress,
   align = 'center',
+  danger = false,
 }: {
   title: string;
   onPress: () => void;
   align?: 'left' | 'center';
+  /** Vazgeç / iptal: kırmızı yazı (Ramazan, 2026-12-14). */
+  danger?: boolean;
 }) {
   return (
     <Pressable
@@ -189,7 +192,7 @@ export function TextLink({
         { alignSelf: align === 'left' ? 'flex-start' : 'center', opacity: pressed ? 0.6 : 1 },
       ]}
     >
-      <Text style={f.linkText}>{title}</Text>
+      <Text style={[f.linkText, danger && { color: colors.danger, fontWeight: '800' }]}>{title}</Text>
     </Pressable>
   );
 }

@@ -100,11 +100,7 @@ export default function DealerEmployees() {
                 <View style={{ gap: 10, marginTop: 8 }}>
                   <Notice kind="error">{tr.dealer.removeConfirm(name)}</Notice>
                   <BigButton title={tr.dealer.removeYes} onPress={() => remove(m)} />
-                  <BigButton
-                    variant="secondary"
-                    title={tr.dealer.cancel}
-                    onPress={() => setConfirming(null)}
-                  />
+                  <BigButton variant="cancel" title={tr.dealer.cancel} onPress={() => setConfirming(null)} />
                 </View>
               ) : (
                 <TextLink title={tr.dealer.remove} onPress={() => setConfirming(m.userId)} align="left" />

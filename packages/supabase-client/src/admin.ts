@@ -4,7 +4,7 @@
  * Yönetici bütün çiftçileri yalnız okur; planlar ve ziyaretler yöneticiye kapalıdır (KARARLAR 43). Yönetici değişiklikleri
  * veritabanı tetikleyicisiyle admin_audit_log'a yazılır.
  */
-import { farmerSearch, parseMemberNoInput } from '@savran/shared';
+import { farmerSearch, parseMemberNoInput, trFold } from '@savran/shared';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Database, Json } from './database.types';
 import type { Product, ProductInput, ProductResult } from './products';
@@ -170,6 +170,7 @@ export async function createCentralProduct(
         defaultUnit: data.default_unit as Product['defaultUnit'],
         isActive: data.is_active,
         own: false,
+        searchText: trFold(`${data.display_name} ${data.formula ?? ''}`) ?? '',
       },
     };
   } catch (e) {

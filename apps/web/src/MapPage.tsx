@@ -294,7 +294,7 @@ function MapColorsForm({
         >
           {t.reset}
         </button>
-        <button type="button" className="big secondary" onClick={onDone}>
+        <button type="button" className="big secondary cancel" onClick={onDone}>
           {tr.common.cancel}
         </button>
       </div>

@@ -4,6 +4,14 @@ Her oturum sonunda en üste tarihli not ekle: yapılanlar, kalanlar, açık soru
 
 ---
 
+## 2026-12-14 — Katalog kategorileri, katalog araması, "Kendim yazayım", kırmızı vazgeç düğmeleri
+
+- **İstek (Ramazan):** başka hesaplarla yapılan katalog araştırması (`katalog-arastirma` dalı) uygulamaya geçirildi; kararlar KARARLAR 66–67.
+- **Yapılanlar:** migration `katalog_kategorileri` (15 kategori + boşsa gizli "Diğer"; eski kalemler taşındı; 30 yeni markasız kalem: yoğurt kalsiyum, iz element kombinasyonları, köklendirici, durdurucu, tutum, asitler, tuzluluk giderici, mikrobiyal, silisyum, fosfit…; merkezi katalog 62 ürün). `groupCatalog` (supabase-client, testli). Mobil `CatalogList`: kapanır kategoriler + tüm katalogda arama; plan yazmada "Kendim yazayım"; telefonun geri tuşu plan yazmada bir adım geri gider (açık kategori → kategori listesi → plan), plandan çıkmaz. Vazgeç/iptal düğmeleri koyu kırmızı ve kalın (mobil + web). Gübre Karışımı'nda Üre ve asitler artık "katalogda".
+- **Testler:** pgTAP 586, vitest 297, giriş/katalog entegrasyon 83, e2e 41/41 (yerelde; yeni adımlar: "Kendim yazayım", katalog araması).
+- **Canlı veritabanı:** `katalog_kategorileri` uygulandı (sürüm 20261214175234, dosya adı eşlendi); merkezi katalog 62 ürün.
+- **Açık:** iz element kombinasyonlarının damladan verildiği her üründe doğrulanmadı (araştırma notu). Sponsorlu katalog yalnız not (yapılmadı).
+
 ## 2026-12-13 — Sık kullanılanlar
 
 - **İstek (Ramazan):** gübre seçiminde en çok yazılan gübreler ayrı dursun; küçük olsun; dönemsel: son 30 günde en çok yazılanlar. "yap".

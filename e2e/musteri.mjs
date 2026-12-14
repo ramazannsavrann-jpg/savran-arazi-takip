@@ -305,7 +305,7 @@ try {
     },
   );
   await step(
-    '2. Sulama: "şeker" → Şeker gübre; miktar boşken Kaydet → kırmızı uyarı; 3 kg; not; Kaydet → Taslak',
+    '2. Sulama: listede olmayan gübre "Kendim yazayım"; "şeker" → Şeker gübre; miktar boşken Kaydet → kırmızı uyarı; 3 kg; not; Kaydet → Taslak',
     emp,
     async () => {
       await v(emp.getByRole('button', { name: 'Sulama ekle' }))
@@ -317,11 +317,22 @@ try {
       await v(emp.getByText(/2\. Sulama için gübre seçin/))
         .first()
         .waitFor({ timeout: 10000 });
+      // Listede olmayan gübre: "Kendim yazayım" → bayi ürünü olur ve seçili gelir (KARARLAR 66).
+      await v(emp.getByLabel('Gübre ara')).fill('Bayi Özel Karışım');
+      await v(emp.getByRole('button', { name: 'Kendim yazayım' })).click();
+      await v(emp.getByLabel(/Ürün adı/)).waitFor({ timeout: 10000 });
+      if ((await v(emp.getByLabel(/Ürün adı/)).inputValue()) !== 'Bayi Özel Karışım')
+        throw new Error('aranan ad forma gelmedi');
+      await v(emp.getByRole('button', { name: /^Kaydet$/ })).click();
+      await v(emp.getByRole('checkbox', { name: /Bayi Özel Karışım/ }))
+        .first()
+        .waitFor({ timeout: 10000 });
       await v(emp.getByLabel('Gübre ara')).fill('şeker');
       await v(emp.getByRole('checkbox', { name: /Şeker gübre/ }))
         .first()
         .click();
-      await v(emp.getByRole('button', { name: '1 gübreyi 2. Sulamaya ekle' })).click();
+      await v(emp.getByRole('button', { name: '2 gübreyi 2. Sulamaya ekle' })).click();
+      await v(emp.getByLabel(/Bayi Özel Karışım: Dekara miktar/)).fill('1');
       await v(emp.getByRole('button', { name: /^Kaydet$/ })).click();
       await v(emp.getByText(/Kırmızı çerçeveli gübrelerin dekara miktarını yazın/))
         .first()
@@ -331,7 +342,7 @@ try {
       await v(emp.getByRole('button', { name: /^Kaydet$/ })).click();
       await v(emp.getByText('Bu plan henüz çiftçiye gönderilmedi.')).first().waitFor({ timeout: 10000 });
       const t = await text(emp);
-      for (const x of ['20-20-20', 'MAP', 'Şeker gübre'])
+      for (const x of ['20-20-20', 'MAP', 'Şeker gübre', 'Bayi Özel Karışım'])
         if (!t.includes(x)) throw new Error(`planda yok: ${x}`);
       if (!/1\s*L/.test(t)) throw new Error('MAP 1 L değil');
     },
@@ -633,7 +644,11 @@ try {
       .filter({ visible: true })
       .first()
       .click();
+    // Kategoriler kapalı gelir (KARARLAR 66): ürün aramayla bulunur; kategori adıyla da aranır.
+    await owner.getByLabel('Gübre ara').filter({ visible: true }).fill('kalsiyum plus');
     await owner.getByText('Sıvı Kalsiyum Plus').filter({ visible: true }).first().waitFor({ timeout: 10000 });
+    await owner.getByLabel('Gübre ara').filter({ visible: true }).fill('durdurucu');
+    await owner.getByText('Durdurucu').filter({ visible: true }).first().waitFor({ timeout: 10000 });
   });
   await step('Diğer → Bayi bilgileri / Abonelik / İptal Edilenler açılır', owner, async () => {
     await owner.goto(`${APP}/dealer-info`);

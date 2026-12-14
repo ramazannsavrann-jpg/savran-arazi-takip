@@ -7,7 +7,29 @@ import type { Database } from './database.types';
 
 type Client = SupabaseClient<Database>;
 
-export const PRODUCT_CATEGORIES = ['npk', 'single_nutrient', 'micro', 'biostimulant', 'other'] as const;
+/**
+ * Katalog kategorileri, ekrandaki sırayla (Ramazan, 2026-12-14; KARARLAR 66). Yalnız damladan verilen ürünler.
+ * 'other' (Diğer ürünler) yalnız bayinin sınıflamadığı ürünler içindir; boşsa ekranda görünmez.
+ * Eski 'single_nutrient' sunucuda 'npk'ya çevrilir (eski APK'lar için), burada yoktur.
+ */
+export const PRODUCT_CATEGORIES = [
+  'npk',
+  'micro',
+  'calcium_boron',
+  'humic',
+  'biostimulant',
+  'rooting',
+  'growth_stopper',
+  'fruit_set',
+  'ph',
+  'acid',
+  'salinity',
+  'microbial',
+  'silicon',
+  'potassium',
+  'phosphorus',
+  'other',
+] as const;
 export type ProductCategory = (typeof PRODUCT_CATEGORIES)[number];
 
 export type Product = {
@@ -20,6 +42,8 @@ export type Product = {
   isActive: boolean;
   /** Bayinin kendi ürünü mü (merkezi değil). */
   own: boolean;
+  /** Arama anahtarı (ad + formül + ikinci adlar, Türkçe karaktersiz). Ekranda gösterilmez. */
+  searchText: string;
 };
 export type ProductInput = {
   category: ProductCategory;
@@ -30,7 +54,7 @@ export type ProductInput = {
 export type ProductResult<T = object> =
   ({ ok: true } & T) | { ok: false; error: 'duplicate' | 'network' | 'not_allowed' | 'unknown' };
 
-const COLUMNS = 'id, dealer_id, category, display_name, formula, default_unit, is_active';
+const COLUMNS = 'id, dealer_id, category, display_name, formula, default_unit, is_active, search_text';
 type Row = {
   id: string;
   dealer_id: string | null;
@@ -39,16 +63,19 @@ type Row = {
   formula: string | null;
   default_unit: string;
   is_active: boolean;
+  search_text?: string | null;
 };
 const toProduct = (r: Row): Product => ({
   id: r.id,
   dealerId: r.dealer_id,
-  category: r.category as ProductCategory,
+  // Eski kayıt 'single_nutrient' gelirse NPK ve saf gübrelerde gösterilir.
+  category: (r.category === 'single_nutrient' ? 'npk' : r.category) as ProductCategory,
   displayName: r.display_name,
   formula: r.formula,
   defaultUnit: r.default_unit as AmountUnit,
   isActive: r.is_active,
   own: r.dealer_id !== null,
+  searchText: r.search_text ?? trFold(`${r.display_name} ${r.formula ?? ''}`) ?? '',
 });
 
 function failKey(error: { message?: string; code?: string } | null) {
@@ -100,6 +127,31 @@ export async function listProducts(
   // Kategori sırası alfabetik değil, katalogdaki sıra (NPK, tek besinli, mikro, biyostimülan, diğer).
   const rank = (c: string) => PRODUCT_CATEGORIES.indexOf(c as ProductCategory);
   return (data ?? []).map(toProduct).sort((a, b) => rank(a.category) - rank(b.category));
+}
+
+export type CatalogGroup = { category: ProductCategory; items: Product[] };
+
+/**
+ * Katalog ekranı (KARARLAR 66): ürünleri kategori sırasıyla gruplar ve tüm katalogda arar.
+ * Arama Türkçe karaktersizdir; her kelime ürünün adı/formülü/ikinci adları ya da kategori adında geçmelidir.
+ * "20" → formülünde 20 geçen NPK'lar; "durdurucu" → Durdurucu kategorisinin bütün ürünleri.
+ * Boş kategori döndürülmez.
+ */
+export function groupCatalog(
+  products: readonly Product[],
+  query: string,
+  categoryLabel: (c: ProductCategory) => string,
+): CatalogGroup[] {
+  const words = (trFold(query) ?? '').split(' ').filter(Boolean);
+  const groups: CatalogGroup[] = [];
+  for (const category of PRODUCT_CATEGORIES) {
+    const label = trFold(categoryLabel(category)) ?? '';
+    const items = products.filter(
+      (p) => p.category === category && words.every((w) => p.searchText.includes(w) || label.includes(w)),
+    );
+    if (items.length) groups.push({ category, items });
+  }
+  return groups;
 }
 
 const clean = (i: ProductInput) => ({

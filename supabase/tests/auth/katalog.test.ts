@@ -57,10 +57,10 @@ describe('Gübre kataloğu', () => {
     [A, B] = await Promise.all([dealer(`A ${run}`), dealer(`B ${run}`)]);
   });
 
-  it('merkezi katalog: 32 ürün, kategori sırasıyla', async () => {
+  it('merkezi katalog: 62 ürün, kategori sırasıyla', async () => {
     const all = await listProducts(A.client);
     const central = all.filter((p) => !p.own);
-    expect(central.length).toBe(32);
+    expect(central.length).toBe(62);
     expect(central[0]?.displayName).toBe('18-18-18');
   });
 
@@ -69,6 +69,8 @@ describe('Gübre kataloğu', () => {
     ['seker', 'Şeker gübre (Amonyum sülfat)'],
     ['12-61-0', 'MAP (Monoamonyum fosfat)'],
     ['humik', 'Humik asit'],
+    ['yogurt', 'Yoğurt kalsiyum'],
+    ['durdurucu', 'Durdurucu'],
   ])('arama "%s" → %s', async (q, name) => {
     expect((await listProducts(A.client, { query: q })).map((p) => p.displayName)).toContain(name);
   });
@@ -81,6 +83,14 @@ describe('Gübre kataloğu', () => {
       'Çinko',
       'Çinko-Bor',
       'Bor',
+      'Mangan',
+      'Bakır',
+      'Demir-Mangan-Çinko',
+      'Çinko-Mangan',
+      'Bakır-Mangan-Çinko',
+      'Çinko-Bor-Molibden',
+      'Bor-Demir-Çinko',
+      'Humatlı demir',
     ]);
   });
 

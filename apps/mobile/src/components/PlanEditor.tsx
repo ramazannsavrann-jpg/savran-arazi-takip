@@ -12,15 +12,22 @@ import {
   type EditItem,
   type EditStage,
 } from '@savran/shared';
-import { saveGuestPlanDraft, savePlanDraft, type Product } from '@savran/supabase-client';
+import {
+  createDealerProduct,
+  saveGuestPlanDraft,
+  savePlanDraft,
+  type Product,
+  type ProductCategory,
+} from '@savran/supabase-client';
 import { colors, fontFamily, sizes } from '@savran/theme';
-import { router } from 'expo-router';
+import { router, usePreventRemove } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { Text, TextInput } from '@/components/Text';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { CatalogList } from './CatalogList';
 import { FormScreen, Notice, TextField, TextLink } from './form';
+import { ProductForm } from './ProductForm';
 import { StageCard } from './PlanView';
 import { BigButton, TopBand } from './ui';
 import { getSupabase } from '@/lib/supabase';
@@ -67,6 +74,26 @@ export function PlanEditor(props: PlanEditorProps) {
   const [picking, setPicking] = useState<Picking | null>(null);
   const [chosen, setChosen] = useState<Map<string, string>>(new Map());
   const [detail, setDetail] = useState<{ stage: number; key: string } | null>(null);
+  /** Listede olmayan gübreyi bayi kendisi yazıyor (KARARLAR 66); değer: aramaya yazdığı metin. */
+  const [writingOwn, setWritingOwn] = useState<string | null>(null);
+  const [catalogReload, setCatalogReload] = useState(0);
+  /** Bayinin yazdığı gübre listeye dönünce aramada görünsün (seçili). */
+  const [catalogQuery, setCatalogQuery] = useState('');
+  const [openCats, setOpenCats] = useState<ReadonlySet<ProductCategory>>(new Set());
+
+  // Telefonun geri tuşu / geri kaydırma (Ramazan, 2026-12-14): plan ekranından çıkmaz, bir adım geri gider:
+  // "Kendim yazayım" formu → gübre listesi; açık kategoriler → kategori listesi; gübre seçimi / gübre ayrıntısı → plan.
+  usePreventRemove(writingOwn !== null || picking !== null || detail !== null, () => {
+    if (writingOwn !== null) return setWritingOwn(null);
+    if (picking) {
+      if (openCats.size) return setOpenCats(new Set());
+      setPicking(null);
+      setChosen(new Map());
+      setCatalogQuery('');
+      return;
+    }
+    setDetail(null);
+  });
   const [invalid, setInvalid] = useState<Set<string>>(new Set());
   const [confirmStage, setConfirmStage] = useState<number | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -90,6 +117,8 @@ export function PlanEditor(props: PlanEditorProps) {
     const close = () => {
       setPicking(null);
       setChosen(new Map());
+      setCatalogQuery('');
+      setOpenCats(new Set());
     };
     const toggle = (p: Product) => {
       if (single) {
@@ -104,6 +133,29 @@ export function PlanEditor(props: PlanEditorProps) {
         return next;
       });
     };
+    if (writingOwn !== null) {
+      return (
+        <FormScreen
+          onBack={() => setWritingOwn(null)}
+          label={props.label}
+          title={tr.catalog.ownTitle}
+          subtitle={tr.catalog.ownHint}
+        >
+          <ProductForm
+            initial={{ category: 'other', displayName: writingOwn, formula: '', defaultUnit: DEFAULT_UNIT }}
+            onSave={async (input) => {
+              const r = await createDealerProduct(getSupabase(), props.dealerId, input);
+              if (!r.ok) return tr.catalog.errors[r.error];
+              setCatalogQuery(r.product.displayName);
+              setWritingOwn(null);
+              setCatalogReload((n) => n + 1);
+              toggle(r.product); // yazılan gübre seçili gelir
+              return null;
+            }}
+          />
+        </FormScreen>
+      );
+    }
     const addChosen = () => {
       const products = [...chosen].map(([id, name]) => ({ id, name }));
       // Ürünün birimi bilinmiyor: her zaman kg gelir, bayi isterse L seçer (KARARLAR 36).
@@ -123,7 +175,12 @@ export function PlanEditor(props: PlanEditorProps) {
             onSelect={toggle}
             selected={single ? undefined : new Set(chosen.keys())}
             frequentDealerId={props.dealerId}
-            header={<TextLink title={tr.plan.discard} onPress={close} align="left" />}
+            reloadKey={catalogReload}
+            onAddOwn={setWritingOwn}
+            initialQuery={catalogQuery}
+            openCategories={openCats}
+            onOpenCategoriesChange={setOpenCats}
+            header={<TextLink title={tr.plan.discard} onPress={close} align="left" danger />}
           />
         </View>
         {single ? null : (
@@ -278,7 +335,12 @@ export function PlanEditor(props: PlanEditorProps) {
                         }}
                         align="left"
                       />
-                      <TextLink title={tr.plan.cancelNo} onPress={() => setConfirmStage(null)} align="left" />
+                      <TextLink
+                        title={tr.plan.cancelNo}
+                        onPress={() => setConfirmStage(null)}
+                        align="left"
+                        danger
+                      />
                     </View>
                   </View>
                 ) : (
@@ -314,7 +376,7 @@ export function PlanEditor(props: PlanEditorProps) {
       />
       {error ? <Notice kind="error">{error}</Notice> : null}
       <BigButton title={tr.plan.save} onPress={save} busy={busy} />
-      <TextLink title={tr.plan.discard} onPress={() => router.back()} />
+      <TextLink title={tr.plan.discard} onPress={() => router.back()} danger />
     </FormScreen>
   );
 }
