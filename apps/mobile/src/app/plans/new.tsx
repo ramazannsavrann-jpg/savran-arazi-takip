@@ -12,7 +12,12 @@ import { getSupabase } from '@/lib/supabase';
 
 /** Yeni gübreleme planı (arazi detayından "Gübreleme planı yaz") veya kayıtsız çiftçi planı (guest=1). */
 export default function NewPlan() {
-  const { fieldId, guest } = useLocalSearchParams<{ fieldId?: string; guest?: string }>();
+  const { fieldId, guest, from } = useLocalSearchParams<{
+    fieldId?: string;
+    guest?: string;
+    from?: string;
+  }>();
+  const fromPicker = from === 'pick';
   const { session, membership } = useMyDealer();
   const [data, setData] = useState<{ field: Field | null; farmer: Farmer | null } | undefined>(undefined);
 
@@ -40,6 +45,7 @@ export default function NewPlan() {
         title={tr.plan.guest.option}
         subtitle={tr.plan.guest.optionHint}
         guest={{ name: '', crop: '' }}
+        fromPicker={fromPicker}
         initialStages={[]}
         initialNote=""
       />
@@ -64,6 +70,7 @@ export default function NewPlan() {
         .filter(Boolean)
         .join(' · ')}
       fieldId={f.id}
+      fromPicker={fromPicker}
       initialStages={[]}
       initialNote=""
     />

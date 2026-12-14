@@ -10,7 +10,7 @@ type Client = SupabaseClient<Database>;
 /**
  * Katalog kategorileri, ekrandaki sırayla (Ramazan, 2026-12-14; KARARLAR 66). Yalnız damladan verilen ürünler.
  * 'other' (Diğer ürünler) yalnız bayinin sınıflamadığı ürünler içindir; boşsa ekranda görünmez.
- * Eski 'single_nutrient' sunucuda 'npk'ya çevrilir (eski APK'lar için), burada yoktur.
+ * Eski 'single_nutrient' ve 'silicon' sunucuda 'npk'ya çevrilir (eski APK'lar için), burada yoktur.
  */
 export const PRODUCT_CATEGORIES = [
   'npk',
@@ -25,12 +25,13 @@ export const PRODUCT_CATEGORIES = [
   'acid',
   'salinity',
   'microbial',
-  'silicon',
   'potassium',
   'phosphorus',
   'other',
 ] as const;
 export type ProductCategory = (typeof PRODUCT_CATEGORIES)[number];
+/** Eskiden ayrı olan, artık NPK ve saf gübrelerde gösterilen kategoriler (silisyum: Ramazan, 2026-12-14). */
+const LEGACY_NPK: ReadonlySet<string> = new Set(['single_nutrient', 'silicon']);
 
 export type Product = {
   id: string;
@@ -68,8 +69,8 @@ type Row = {
 const toProduct = (r: Row): Product => ({
   id: r.id,
   dealerId: r.dealer_id,
-  // Eski kayıt 'single_nutrient' gelirse NPK ve saf gübrelerde gösterilir.
-  category: (r.category === 'single_nutrient' ? 'npk' : r.category) as ProductCategory,
+  // Eski kategoriler ('single_nutrient', 'silicon') NPK ve saf gübrelerde gösterilir.
+  category: (LEGACY_NPK.has(r.category) ? 'npk' : r.category) as ProductCategory,
   displayName: r.display_name,
   formula: r.formula,
   defaultUnit: r.default_unit as AmountUnit,

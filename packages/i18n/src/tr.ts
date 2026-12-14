@@ -120,6 +120,13 @@ export const tr = {
     pickTitle: (n: number) => `${n}. Sulama için gübre seçin`,
     /** Toplu seçim (Ramazan, 2026-12-08): önce gübreler seçilir, miktar sonra satırlara yazılır. */
     pickHint: 'Gübrelere dokunarak seçin. Bitince alttaki düğmeye basın.',
+    chosenTitle: 'Seçtikleriniz (çıkarmak için dokunun)',
+    chosenRemove: (name: string) => `${name} seçimini kaldır`,
+    writeOwnInStage: 'Listede yoksa kendim yazayım',
+    leaveTitle: 'Plan kaydedilmedi',
+    leaveText: 'Çıkarsanız yazdıklarınız silinir.',
+    leaveYes: 'Kaydetmeden çık',
+    leaveNo: 'Yazmaya devam et',
     /** Ramazan (2026-12-13): son 30 günde en çok yazılanlar, tek ince satır. */
     frequent: '★ Sık kullanılanlar',
     frequentPeriod: 'son 30 gün',
@@ -596,7 +603,6 @@ export const tr = {
       acid: 'Asitler',
       salinity: 'Tuzluluk giderici',
       microbial: 'Mikrobiyal gübre',
-      silicon: 'Silisyum',
       potassium: 'Sıvı potasyum',
       phosphorus: 'Fosfor ve fosfit',
       other: 'Diğer ürünler',
