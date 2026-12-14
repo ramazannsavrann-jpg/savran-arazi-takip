@@ -34,7 +34,7 @@ export function ConfirmDialog({
           </Text>
           {text ? <Text style={s.text}>{text}</Text> : null}
           <BigButton title={confirm} onPress={onConfirm} busy={busy} style={{ backgroundColor: '#B42318' }} />
-          <BigButton variant="secondary" title={cancel} onPress={onCancel} disabled={busy} />
+          <BigButton variant="cancel" title={cancel} onPress={onCancel} disabled={busy} />
         </View>
       </View>
     </Modal>

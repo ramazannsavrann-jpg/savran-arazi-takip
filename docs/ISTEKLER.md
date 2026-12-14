@@ -35,5 +35,12 @@ Aklına geldikçe buraya eklenir. Kod değişikliği onaysız yapılmaz.
 12. Bayi / Danışman girişi (KARARLAR 62).
 13. Hareketli açılış ekranı (KARARLAR 63).
 
+## 2026-12-14 (yapıldı)
+14. Katalog kategorileri, kapanır kategoriler + arama, plan yazarken "Kendim yazayım" (KARARLAR 66).
+15. Vazgeç / iptal düğmeleri koyu kırmızı ve kalın (KARARLAR 67).
+
+## Not (yapılmayacak, Ramazan "başla" deyince)
+- **Sponsorlu firma kataloğu:** gübreleme planı kataloğunun en üstünde bir kez "Ekin Tarım ürünleri · Sponsorlu" gibi satır (en fazla 2–3 sponsor, ilaç tarafında reklam yok, genel katalog markasız kalır). Firma uygulama içinden aylık abonelikle öder (Google Play / App Store); Ramazan yalnız firmayı sponsor işaretler, tarih seçmez. Mağaza ek süreleri kapalı, 1 gün ek süreyi sunucu uygular (ör. 5'inde ödeme alınamazsa 6'sında kalır, 7'sinde kalkar); ödeme gelince kendiliğinden döner; sponsor işaretli kaldıkça "Sponsor ödemesi" ekranı firmada görünür. Abonelik firmanın uygulama hesabına bağlanır; önce Android (Apple hesabı yok); fiyat başına ayrı abonelik ürünü; sponsor ürünleri tescilli gübre olmalı.
+
 ## Bekleyen istek
 Şu an yok.

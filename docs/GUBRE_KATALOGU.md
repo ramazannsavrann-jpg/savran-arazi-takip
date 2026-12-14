@@ -1,62 +1,30 @@
-# Merkezi gübre kataloğu — ilk liste
+# Merkezi gübre kataloğu
 
-Yönetici panelinden düzenlenebilir başlangıç verisi (seed). Formüller N-P₂O₅-K₂O sırasıdır. Bayi kendi ürünlerini ayrıca ekler.
+Güncel hali: **2026-12-14, KARARLAR 66** (migration `katalog_kategorileri`). Yalnız **damla sulamada verilen** ürünler; katalog **markasız** (genel ad). Yönetici panelinden düzenlenebilir. Formüller N-P₂O₅-K₂O sırasıdır. Bayi listede olmayan ürünü kendisi ekler ("Kendim yazayım" / Diğer → Gübre kataloğu). Araştırma ve kaynaklar: `katalog-arastirma` dalı.
 
-## 1. NPK – suda çözünen (birim: kg)
+Ekranda kategoriler kapalı gelir, dokununca açılır. Arama bütün katalogda yapılır: ad, ikinci ad (arama adı), formül ve kategori adı; Türkçe karaktersiz.
 
-| Görünen ad | Not |
-|---|---|
-| 18-18-18 | |
-| 20-20-20 | |
-| 20-10-20 | |
-| 17-7-21 | Piyasa karşılığı doğrulanacak |
-| 16-8-24 | |
-| 15-30-15 | |
-| 30-10-10 | |
-| 10-40-10 | |
-| 10-52-10 | |
-| 12-0-40 | Piyasa karşılığı doğrulanacak |
-| 15-15-15 | Ramazan'ın talebiyle eklendi |
-
-## 2. Tek ve iki besinli suda çözünenler (birim: kg)
-
-| Görünen ad | Formül | Not |
+| # | Kategori (kod) | Kalemler |
 |---|---|---|
-| MAP (Monoamonyum fosfat) | 12-61-0 | eklendi |
-| MKP (Monopotasyum fosfat) | 0-52-34 | eklendi |
-| Potasyum nitrat | 13-0-46 | eklendi |
-| Potasyum sülfat | 0-0-51 | listedeki 0-0-51 |
-| Kalsiyum nitrat | 15,5-0-0 + CaO | eklendi |
-| Magnezyum nitrat | | |
-| Magnezyum sülfat | | |
-| Şeker gübre (Amonyum sülfat) | 21-0-0 + S | Çiftçi "şeker gübre" diye bilir (Ramazan teyit etti). Ekranda bu adla gösterilir, aramada "amonyum sülfat" ile de bulunur. |
+| 1 | NPK ve saf gübreler (`npk`) | 18-18-18, 20-20-20, 20-10-20, 17-7-21, 16-8-24, 15-30-15, 30-10-10, 10-40-10, 10-52-10, 12-0-40, 15-15-15, 15-5-30 · MAP (12-61-0), MKP (0-52-34), Potasyum nitrat, Potasyum sülfat, Kalsiyum nitrat, Magnezyum nitrat, Magnezyum sülfat, Şeker gübre (Amonyum sülfat), Üre, Sıvı NPK (kova / jel) |
+| 2 | İz elementler (`micro`) | İz element (kombine), Şelatlı demir, Çinko, Çinko-Bor, Bor, Mangan, Bakır, Demir-Mangan-Çinko, Çinko-Mangan, Bakır-Mangan-Çinko, Çinko-Bor-Molibden, Bor-Demir-Çinko, Humatlı demir |
+| 3 | Kalsiyum ve bor (`calcium_boron`) | Kalsiyum (sıvı), Yoğurt kalsiyum, Kalsiyum-Bor |
+| 4 | Hümik-fülvik asit (`humic`) | Humik asit, Fulvik asit, Humik-fulvik asit, Potasyum humat |
+| 5 | Amino asit ve deniz yosunu (`biostimulant`) | Amino asit, Amino asit (hayvansal), Amino asit (bitkisel), Deniz yosunu |
+| 6 | Köklendirici (`rooting`) | Köklendirici (sıvı), Köklendirici (toz) |
+| 7 | Durdurucu (`growth_stopper`) | Durdurucu |
+| 8 | Tutum (`fruit_set`) | Çiçek-meyve tutumu, Sitokinin |
+| 9 | pH düzenleyici (`ph`) | pH düzenleyici |
+| 10 | Asitler (`acid`) | Karboksilik asit, Fosforik asit, Nitrik asit, Sülfürik asit |
+| 11 | Tuzluluk giderici (`salinity`) | Tuzluluk giderici |
+| 12 | Mikrobiyal gübre (`microbial`) | Mikrobiyal gübre |
+| 13 | Silisyum (`silicon`) | Silisyum |
+| 14 | Sıvı potasyum (`potassium`) | Sıvı potasyum |
+| 15 | Fosfor ve fosfit (`phosphorus`) | Fosfor, Fosfit |
+| — | Diğer ürünler (`other`) | Yalnız bayinin sınıflamadığı ürünler; boşsa görünmez |
 
-## 3. Mikro elementler (birim: kg veya L)
-
-- İz element
-- Şelatlı demir
-- Çinko
-- Çinko-Bor
-- **Bor**
-
-## 4. Biyostimülan / organik (birim: L veya kg)
-
-- Humik asit
-- Fulvik asit
-- Amino asit
-- Deniz yosunu
-
-## 5. Listedeki haliyle kalan kalemler
-
-Ramazan kararı (2026-12-07): bu kalemler şimdilik listedeki adıyla kalır; kullanıcı testlerinde istek gelirse değiştirilir. Seed verisinde "Diğer ürünler" kategorisinde, varsayılan birim kg olarak eklenir.
-
-| Kalem | Soru |
-|---|---|
-| Potasyum | Hangi ürün? (sıvı potasyum? potasyum sülfat?) |
-| Fosfor | Hangi ürün? (fosforik asit? sıvı fosfor?) |
-| Kalsiyum | Kalsiyum nitrattan ayrı sıvı kalsiyum mu? |
-| Sitokinin | Bitki büyüme düzenleyicisi; gübre kataloğunda kalmalı mı, mevzuat kontrolü |
+Magnezyum iz element değil, ikincil besin elementidir → NPK ve saf gübreler. Kataloğa alınmayanlar: katı organik (damladan verilmez), kükürt, yaprak gübreleri, kova gübre kategorisi (ürünler içeriğine göre dağıtıldı), yararlı böcek (müşteri isterse).
 
 ## Veri modeli notu
 
-Her ürün: `category`, `display_name`, `aliases[]` (arama için), `formula` (isteğe bağlı), `default_unit`, `is_active`. Plan kalemleri ürünü kopyalar (snapshot).
+Her ürün: `category`, `display_name`, `aliases[]` (arama için), `formula` (isteğe bağlı), `default_unit`, `is_active`. Plan kalemleri ürünü kopyalar (snapshot); katalog değişse de eski plan değişmez. Eski APK'ların gönderebileceği `single_nutrient` sunucuda `npk`'ya çevrilir.

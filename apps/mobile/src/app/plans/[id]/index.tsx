@@ -269,7 +269,7 @@ export default function PlanDetailScreen() {
               title={tr.plan.edit}
               onPress={() => router.push({ pathname: '/plans/[id]/edit', params: { id: plan.id } })}
             />
-            <TextLink title={tr.plan.cancelPlan} onPress={() => setConfirmCancel(true)} align="left" />
+            <TextLink title={tr.plan.cancelPlan} onPress={() => setConfirmCancel(true)} align="left" danger />
             <ConfirmDialog
               visible={confirmCancel}
               title={tr.plan.cancelPlan}

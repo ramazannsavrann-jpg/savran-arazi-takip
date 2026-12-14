@@ -113,7 +113,8 @@ export function TopBand({
 type ButtonProps = Omit<PressableProps, 'children'> & {
   title: string;
   hint?: string;
-  variant?: 'primary' | 'secondary';
+  /** cancel: Vazgeç / iptal — beyaz zemin, kırmızı çerçeve ve yazı (Ramazan, 2026-12-14). */
+  variant?: 'primary' | 'secondary' | 'cancel';
   icon?: ReactNode;
   /** true iken buton pasif ve "Yükleniyor…" yazar (çift dokunmayı önler). */
   busy?: boolean;
@@ -142,6 +143,7 @@ export function BigButton({
         styles.button,
         !hint && !icon && { justifyContent: 'center' },
         primary ? styles.buttonPrimary : styles.buttonSecondary,
+        variant === 'cancel' && { borderColor: colors.danger, borderWidth: 2 },
         (state.pressed || busy) && { opacity: 0.75 },
         typeof style === 'function' ? style(state) : style,
       ]}
@@ -152,7 +154,8 @@ export function BigButton({
         <Text
           style={[
             styles.buttonText,
-            { color: primary ? colors.white : colors.navy },
+            { color: primary ? colors.white : variant === 'cancel' ? colors.danger : colors.navy },
+            variant === 'cancel' && { fontWeight: '800' },
             !hint && !icon && { textAlign: 'center' },
           ]}
         >

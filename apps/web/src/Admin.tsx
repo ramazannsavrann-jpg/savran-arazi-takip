@@ -204,7 +204,7 @@ function DealersAdmin() {
                 >
                   {tr.admin.dealers.confirmYes}
                 </button>
-                <button type="button" className="big secondary" onClick={() => setConfirmId(null)}>
+                <button type="button" className="big secondary cancel" onClick={() => setConfirmId(null)}>
                   {tr.admin.dealers.confirmNo}
                 </button>
               </div>
@@ -503,7 +503,7 @@ function CentralCatalog() {
         <button type="submit" className="big primary" disabled={busy}>
           {busy ? tr.common.loading : tr.catalog.save}
         </button>
-        <button type="button" className="big secondary" onClick={() => setDraft(null)}>
+        <button type="button" className="big secondary cancel" onClick={() => setDraft(null)}>
           {tr.admin.dealers.confirmNo}
         </button>
       </form>
@@ -739,7 +739,7 @@ function SubscriptionsAdmin({ dealerId }: { dealerId: string }) {
                 >
                   {t.confirmYes}
                 </button>
-                <button type="button" className="big secondary" onClick={() => setConfirmOn(false)}>
+                <button type="button" className="big secondary cancel" onClick={() => setConfirmOn(false)}>
                   {t.confirmNo}
                 </button>
               </div>
@@ -957,7 +957,7 @@ function SubscriptionEditor({
                 <button type="button" className="big danger" onClick={() => void remove(p.id)}>
                   {t.removeYes}
                 </button>
-                <button type="button" className="big secondary" onClick={() => setConfirmId(null)}>
+                <button type="button" className="big secondary cancel" onClick={() => setConfirmId(null)}>
                   {t.confirmNo}
                 </button>
               </div>

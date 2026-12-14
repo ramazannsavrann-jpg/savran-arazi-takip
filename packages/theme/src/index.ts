@@ -31,6 +31,8 @@ export const colors = {
   noBg: '#FEF3F2',
   noLine: '#FDA29B',
   noText: '#B42318',
+  /** Vazgeç / iptal düğmeleri: koyu kırmızı, kalın yazı (Ramazan, 2026-12-14). */
+  danger: '#9A1B12',
   /** Çok sulama uyarısı: koyu turuncu zemin, beyaz yazı (Ramazan, 2026-12-09). */
   alert: '#C2410C',
 } as const;

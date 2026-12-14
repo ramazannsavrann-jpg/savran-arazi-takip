@@ -168,7 +168,7 @@ export const FERT_MIX_ITEMS: readonly FertMixItem[] = [
     s: true,
   },
   { id: 'amonyum-nitrat', name: 'Amonyum nitrat', aliases: ['33-0-0'], category: 'single', inCatalog: false },
-  { id: 'ure', name: 'Üre', aliases: ['46-0-0'], category: 'single', inCatalog: false },
+  { id: 'ure', name: 'Üre', aliases: ['46-0-0'], category: 'single', inCatalog: true },
   // Mikro elementler
   {
     id: 'demir-selat',
@@ -225,16 +225,16 @@ export const FERT_MIX_ITEMS: readonly FertMixItem[] = [
     name: 'Fosforik asit',
     aliases: ['fosfor'],
     category: 'acid',
-    inCatalog: false,
+    inCatalog: true,
     p: true,
   },
-  { id: 'nitrik-asit', name: 'Nitrik asit', category: 'acid', inCatalog: false },
+  { id: 'nitrik-asit', name: 'Nitrik asit', category: 'acid', inCatalog: true },
   {
     id: 'sulfurik-asit',
     name: 'Sülfürik asit',
     aliases: ['kükürt asidi'],
     category: 'acid',
-    inCatalog: false,
+    inCatalog: true,
     s: true,
   },
   // Biyostimülan / organik

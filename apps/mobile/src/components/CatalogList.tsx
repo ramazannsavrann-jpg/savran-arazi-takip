@@ -1,24 +1,28 @@
 import { tr } from '@savran/i18n';
 import {
+  groupCatalog,
   listFrequentProducts,
   listProducts,
-  PRODUCT_CATEGORIES,
   type Product,
   type ProductCategory,
 } from '@savran/supabase-client';
 import { colors, fontFamily, shadow, sizes } from '@savran/theme';
-import { useCallback, useEffect, useState, type ReactElement } from 'react';
+import { useCallback, useEffect, useMemo, useState, type ReactElement } from 'react';
 import { FlatList, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { Text } from '@/components/Text';
-import { Chip, Chips } from './Chip';
 import { useLatest } from '@/lib/latest';
 import { getSupabase } from '@/lib/supabase';
 import { Notice, TextField } from './form';
-import { Body } from './ui';
+import { BigButton, Body } from './ui';
+
+type Row =
+  | { kind: 'head'; category: ProductCategory; count: number; open: boolean }
+  | { kind: 'item'; product: Product };
 
 /**
- * Katalog listesi: kategori düğmeleri + arama + ürünler (merkezi + bayi). Gübreleme planında ürün
- * seçimi (Faz 7) de bunu kullanır: onSelect verilirse satıra dokununca ürün döner.
+ * Katalog listesi (KARARLAR 66): kategoriler kapalı gelir, dokununca açılır; üstteki arama bütün
+ * katalogda arar ("20" → formülünde 20 geçen NPK'lar, "durdurucu" → Durdurucu kategorisi).
+ * Gübreleme planında ürün seçimi de bunu kullanır: onSelect verilirse satıra dokununca ürün döner.
  */
 export function CatalogList({
   onSelect,
@@ -27,6 +31,8 @@ export function CatalogList({
   reloadKey = 0,
   selected,
   frequentDealerId,
+  onAddOwn,
+  initialQuery = '',
 }: {
   onSelect: (p: Product) => void;
   includeInactive?: boolean;
@@ -36,27 +42,32 @@ export function CatalogList({
   selected?: ReadonlySet<string>;
   /** Verilirse üstte "Sık kullanılanlar": bu bayinin son 30 günde en çok yazdığı gübreler (plan yazma). */
   frequentDealerId?: string;
+  /** Verilirse listenin sonunda "Listede yoksa kendiniz yazın" (yazılan arama metniyle çağrılır). */
+  onAddOwn?: (name: string) => void;
+  /** Açılışta aramada yazılı metin (ör. bayinin az önce yazdığı gübre seçili görünsün). */
+  initialQuery?: string;
 }) {
-  const [category, setCategory] = useState<ProductCategory | undefined>(undefined);
-  const [query, setQuery] = useState('');
-  const [debounced, setDebounced] = useState('');
+  const [query, setQuery] = useState(initialQuery);
+  const [debounced, setDebounced] = useState(initialQuery);
   const [items, setItems] = useState<Product[] | null>(null);
   const [failed, setFailed] = useState(false);
+  const [open, setOpen] = useState<ReadonlySet<ProductCategory>>(new Set());
 
   useEffect(() => {
-    const t = setTimeout(() => setDebounced(query), 250);
+    const t = setTimeout(() => setDebounced(query), 200);
     return () => clearTimeout(t);
   }, [query]);
 
+  // Katalog bir kez yüklenir (birkaç yüz ürün); arama telefonda yapılır, kategori adında da arar.
   const latest = useLatest();
   const load = useCallback(() => {
-    latest(listProducts(getSupabase(), { category, query: debounced, includeInactive }))
+    latest(listProducts(getSupabase(), { includeInactive }))
       .then((list) => {
         setItems(list);
         setFailed(false);
       })
       .catch(() => setFailed(true));
-  }, [category, debounced, includeInactive, latest]);
+  }, [includeInactive, latest]);
 
   useEffect(load, [load, reloadKey]);
 
@@ -72,7 +83,27 @@ export function CatalogList({
       alive = false;
     };
   }, [frequentDealerId]);
-  const showFrequent = frequent.length > 0 && !category && debounced.trim() === '';
+
+  const searching = debounced.trim() !== '';
+  const showFrequent = frequent.length > 0 && !searching;
+
+  const rows = useMemo<Row[]>(() => {
+    const groups = groupCatalog(items ?? [], debounced, (c) => tr.catalog.categories[c]);
+    return groups.flatMap((g) => {
+      // Aramada bulunan kategoriler açık gelir; aramasızken yalnız bayinin açtıkları.
+      const isOpen = searching || open.has(g.category);
+      const head: Row = { kind: 'head', category: g.category, count: g.items.length, open: isOpen };
+      return isOpen ? [head, ...g.items.map((product): Row => ({ kind: 'item', product }))] : [head];
+    });
+  }, [items, debounced, searching, open]);
+
+  const toggle = (c: ProductCategory) =>
+    setOpen((cur) => {
+      const next = new Set(cur);
+      if (next.has(c)) next.delete(c);
+      else next.add(c);
+      return next;
+    });
 
   const top = (
     <View style={{ gap: 14, marginBottom: 4 }}>
@@ -113,43 +144,44 @@ export function CatalogList({
           </ScrollView>
         </View>
       ) : null}
-      {/* Yeni bölmeli görünüm, iki sütun (toplu liste 4: eski kalın çerçeveli düğmeler kalktı) */}
-      <Chips style={{ alignSelf: 'stretch' }}>
-        <Chip label={tr.catalog.all} on={!category} onPress={() => setCategory(undefined)} style={s.half} />
-        {PRODUCT_CATEGORIES.map((c) => (
-          <Chip
-            key={c}
-            label={tr.catalog.categories[c]}
-            on={category === c}
-            onPress={() => setCategory(c)}
-            style={s.half}
-          />
-        ))}
-      </Chips>
       {failed ? <Notice kind="error">{tr.catalog.errors.network}</Notice> : null}
     </View>
   );
 
+  const addOwn = onAddOwn ? (
+    <View style={s.addOwn}>
+      <Text style={s.addOwnText}>{tr.catalog.notListed}</Text>
+      <BigButton variant="secondary" title={tr.catalog.writeOwn} onPress={() => onAddOwn(query.trim())} />
+    </View>
+  ) : null;
+
   return (
     <FlatList
-      data={items ?? []}
-      keyExtractor={(p) => p.id}
+      data={rows}
+      keyExtractor={(r) => (r.kind === 'head' ? `h:${r.category}` : r.product.id)}
       ListHeaderComponent={top}
       ListEmptyComponent={items ? <Body>{tr.catalog.empty}</Body> : undefined}
-      renderItem={({ item, index }) => {
-        const prev = items?.[index - 1];
-        const showHeading = !category && (!prev || prev.category !== item.category);
-        return (
-          <View style={{ gap: 10 }}>
-            {showHeading ? <Text style={s.heading}>{tr.catalog.categories[item.category]}</Text> : null}
-            <ProductRow
-              product={item}
-              onPress={() => onSelect(item)}
-              selected={selected ? selected.has(item.id) : undefined}
-            />
-          </View>
-        );
-      }}
+      ListFooterComponent={items && addOwn ? addOwn : undefined}
+      renderItem={({ item }) =>
+        item.kind === 'head' ? (
+          <Pressable
+            accessibilityRole="button"
+            accessibilityState={{ expanded: item.open }}
+            onPress={searching ? undefined : () => toggle(item.category)}
+            style={({ pressed }) => [s.head, item.open && s.headOpen, pressed && { opacity: 0.85 }]}
+          >
+            <Text style={s.headText}>{tr.catalog.categories[item.category]}</Text>
+            <Text style={s.headCount}>{item.count}</Text>
+            {searching ? null : <Text style={s.chevron}>{item.open ? '▾' : '›'}</Text>}
+          </Pressable>
+        ) : (
+          <ProductRow
+            product={item.product}
+            onPress={() => onSelect(item.product)}
+            selected={selected ? selected.has(item.product.id) : undefined}
+          />
+        )
+      }
       contentContainerStyle={{ padding: sizes.screenPadding, gap: 10, paddingBottom: 40 }}
       keyboardShouldPersistTaps="handled"
     />
@@ -223,8 +255,30 @@ const s = StyleSheet.create({
   freqChipOn: { backgroundColor: colors.blue, borderColor: colors.blue },
   freqText: { fontFamily, fontSize: 15, fontWeight: '700', color: colors.navy },
   freqTextOn: { color: colors.white },
-  half: { flexBasis: '48%', flexGrow: 1 },
-  heading: { fontFamily, fontSize: 20, fontWeight: '800', color: colors.text, marginTop: 10 },
+  head: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+    minHeight: 60,
+    paddingHorizontal: 16,
+    borderRadius: sizes.radius,
+    borderWidth: 1,
+    borderColor: colors.border,
+    backgroundColor: colors.card,
+  },
+  headOpen: { backgroundColor: colors.blueSoft, borderColor: '#9CC3F0' },
+  headText: { flex: 1, fontFamily, fontSize: 19, fontWeight: '800', color: colors.navy },
+  headCount: { fontFamily, fontSize: 15, fontWeight: '600', color: colors.textSecondary },
+  chevron: {
+    fontFamily,
+    fontSize: 24,
+    fontWeight: '700',
+    color: colors.navy,
+    width: 18,
+    textAlign: 'center',
+  },
+  addOwn: { marginTop: 16, gap: 8 },
+  addOwnText: { fontFamily, fontSize: 16, color: colors.textSecondary },
   row: {
     backgroundColor: colors.card,
     ...shadow,

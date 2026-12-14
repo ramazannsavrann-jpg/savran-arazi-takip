@@ -65,7 +65,7 @@ export function DatePick({
                   onPick(isoOf(iosDate));
                 }}
               />
-              <BigButton variant="secondary" title={tr.common.cancel} onPress={() => setIosOpen(false)} />
+              <BigButton variant="cancel" title={tr.common.cancel} onPress={() => setIosOpen(false)} />
             </View>
           </View>
         </Modal>

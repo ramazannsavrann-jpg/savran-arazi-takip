@@ -399,6 +399,16 @@ a.plan-row:focus-visible {
   opacity: 0.75;
   border-style: dashed;
 }
+/* Vazgeç / iptal düğmeleri kırmızı (Ramazan, 2026-12-14). */
+button.secondary.cancel {
+  color: #9a1b12;
+  border-color: #9a1b12;
+  font-weight: 800;
+}
+button.link.cancel {
+  color: #9a1b12;
+  font-weight: 800;
+}
 button.danger {
   background: #b42318;
   color: #fff;
