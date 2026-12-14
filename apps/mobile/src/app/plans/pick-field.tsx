@@ -1,7 +1,7 @@
 import { tr } from '@savran/i18n';
 import { listFarmers, listFieldsByFarmer, type Farmer, type Field } from '@savran/supabase-client';
 import { colors, fontFamily, shadow, sizes } from '@savran/theme';
-import { Redirect, router } from 'expo-router';
+import { Redirect, router, usePreventRemove } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { FlatList, Pressable, StyleSheet, View } from 'react-native';
 import { Text } from '@/components/Text';
@@ -43,19 +43,31 @@ export default function NewPlanPicker() {
       .catch(() => setFailed(true));
   }, [dealerId, debounced, latest]);
 
-  const openPlan = (fieldId: string) => router.replace({ pathname: '/plans/new', params: { fieldId } });
+  // push (replace değil): plan ekranında geri basınca bu seçime dönülür (Ramazan, 2026-12-14).
+  const openPlan = (fieldId: string) =>
+    router.push({ pathname: '/plans/new', params: { fieldId, from: 'pick' } });
 
   const chooseFarmer = async (f: Farmer) => {
     setFarmer(f);
     setFields(null);
     try {
       const list = await listFieldsByFarmer(getSupabase(), f.id);
-      if (list.length === 1) return openPlan(list[0]!.id);
+      if (list.length === 1) {
+        // Tek arazi: doğrudan plan; geri basınca "Hangi müşteri?" gelsin (boş "Hangi arazi?" değil).
+        setFarmer(null);
+        return openPlan(list[0]!.id);
+      }
       setFields(list);
     } catch {
       setFailed(true);
     }
   };
+
+  // Telefonun geri tuşu: "Hangi arazi?" → "Hangi müşteri?" (Planlar'a atmaz; Ramazan, 2026-12-14).
+  usePreventRemove(!!farmer, () => {
+    setFarmer(null);
+    setFields(null);
+  });
 
   if (session === undefined || membership === undefined) return null;
   if (!session || !membership) return <Redirect href="/" />;
@@ -82,7 +94,7 @@ export default function NewPlanPicker() {
                 <Body>{tr.fields.empty}</Body>
                 <BigButton
                   title={tr.fields.add}
-                  onPress={() => router.replace({ pathname: '/fields/new', params: { farmerId: farmer.id } })}
+                  onPress={() => router.push({ pathname: '/fields/new', params: { farmerId: farmer.id } })}
                 />
               </View>
             ) : undefined
@@ -119,7 +131,7 @@ export default function NewPlanPicker() {
             <Pressable
               accessibilityRole="button"
               accessibilityHint={tr.plan.guest.optionHint}
-              onPress={() => router.replace({ pathname: '/plans/new', params: { guest: '1' } })}
+              onPress={() => router.push({ pathname: '/plans/new', params: { guest: '1', from: 'pick' } })}
               style={({ pressed }) => [s.guest, pressed && { opacity: 0.8 }]}
             >
               <Text style={s.guestTitle}>{tr.plan.guest.option}</Text>

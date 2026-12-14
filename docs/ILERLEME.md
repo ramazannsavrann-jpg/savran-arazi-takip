@@ -4,6 +4,11 @@ Her oturum sonunda en üste tarihli not ekle: yapılanlar, kalanlar, açık soru
 
 ---
 
+## 2026-12-14 — Telefon denemesinden düzeltmeler (plan yazmada geri tuşu, seçilenler, Kendim yazayım üstte, silisyum)
+
+- **İstek (Ramazan, APK android-v31 denemesi):** plan ekranında geri → ana ekrana atıyordu; kategori kapanınca seçilen gübre görünmüyordu; "Kendim yazayım" listenin sonunda fark edilmiyordu; miktar ekranında da olsun; silisyum NPK ve saf gübrelere. Karar 68 (+66 güncellendi).
+- **Yapılanlar:** `pick-field` plan ekranını `push` ile açar (`from=pick`), "Hangi arazi?"de geri → müşteri seçimi; PlanEditor: kaydedilmemiş planda "Plan kaydedilmedi" onayı, kayıttan sonra seçim ekranı yığından çıkar; "Seçtikleriniz" kutusu; "Kendim yazayım" arama altında + sulama kartında. Migration `silisyum_npk`.
+
 ## 2026-12-14 — Katalog kategorileri, katalog araması, "Kendim yazayım", kırmızı vazgeç düğmeleri
 
 - **İstek (Ramazan):** başka hesaplarla yapılan katalog araştırması (`katalog-arastirma` dalı) uygulamaya geçirildi; kararlar KARARLAR 66–67.

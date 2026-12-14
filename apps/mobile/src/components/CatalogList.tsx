@@ -111,8 +111,15 @@ export function CatalogList({
     setOpen(next);
   };
 
+  const addOwn = onAddOwn ? (
+    <View style={s.addOwn}>
+      <Text style={s.addOwnText}>{tr.catalog.notListed}</Text>
+      <BigButton variant="secondary" title={tr.catalog.writeOwn} onPress={() => onAddOwn(query.trim())} />
+    </View>
+  ) : null;
+
   const top = (
-    <View style={{ gap: 14, marginBottom: 4 }}>
+    <View style={{ gap: 8, marginBottom: 2 }}>
       {header}
       <TextField
         label={tr.catalog.search}
@@ -121,6 +128,8 @@ export function CatalogList({
         onChangeText={setQuery}
         autoCorrect={false}
       />
+      {/* Ramazan (2026-12-14): listenin sonunda görülmüyordu → aramanın hemen altında. */}
+      {addOwn}
       {showFrequent ? (
         <View style={s.freq}>
           <Text style={s.freqTitle}>
@@ -154,20 +163,12 @@ export function CatalogList({
     </View>
   );
 
-  const addOwn = onAddOwn ? (
-    <View style={s.addOwn}>
-      <Text style={s.addOwnText}>{tr.catalog.notListed}</Text>
-      <BigButton variant="secondary" title={tr.catalog.writeOwn} onPress={() => onAddOwn(query.trim())} />
-    </View>
-  ) : null;
-
   return (
     <FlatList
       data={rows}
       keyExtractor={(r) => (r.kind === 'head' ? `h:${r.category}` : r.product.id)}
       ListHeaderComponent={top}
       ListEmptyComponent={items ? <Body>{tr.catalog.empty}</Body> : undefined}
-      ListFooterComponent={items && addOwn ? addOwn : undefined}
       renderItem={({ item }) =>
         item.kind === 'head' ? (
           <Pressable
@@ -188,7 +189,12 @@ export function CatalogList({
           />
         )
       }
-      contentContainerStyle={{ padding: sizes.screenPadding, gap: 10, paddingBottom: 40 }}
+      contentContainerStyle={{
+        paddingHorizontal: sizes.screenPadding,
+        paddingTop: 4,
+        gap: 10,
+        paddingBottom: 40,
+      }}
       keyboardShouldPersistTaps="handled"
     />
   );
@@ -283,7 +289,7 @@ const s = StyleSheet.create({
     width: 18,
     textAlign: 'center',
   },
-  addOwn: { marginTop: 16, gap: 8 },
+  addOwn: { gap: 6 },
   addOwnText: { fontFamily, fontSize: 16, color: colors.textSecondary },
   row: {
     backgroundColor: colors.card,

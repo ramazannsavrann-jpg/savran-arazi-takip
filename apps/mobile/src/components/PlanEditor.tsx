@@ -20,13 +20,14 @@ import {
   type ProductCategory,
 } from '@savran/supabase-client';
 import { colors, fontFamily, sizes } from '@savran/theme';
-import { router, usePreventRemove } from 'expo-router';
-import { useState } from 'react';
+import { router, useNavigation, usePreventRemove } from 'expo-router';
+import { useEffect, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { Text, TextInput } from '@/components/Text';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { CatalogList } from './CatalogList';
 import { FormScreen, Notice, TextField, TextLink } from './form';
+import { ConfirmDialog } from './Overlay';
 import { ProductForm } from './ProductForm';
 import { StageCard } from './PlanView';
 import { BigButton, TopBand } from './ui';
@@ -48,14 +49,30 @@ export type PlanEditorProps = {
   baseVersionNo?: number;
   /** Kayıtsız çiftçi planı: isim ve ekili ürün isteğe bağlı (Ramazan, 2026-12-13). */
   guest?: { name: string; crop: string };
+  /**
+   * "Yeni plan" → müşteri/arazi seçiminden açıldı: kaydedince seçim ekranı yığından çıkar,
+   * plan detayından geri basınca Planlar'a dönülür (seçim ekranına değil).
+   */
+  fromPicker?: boolean;
 };
+
+/** Planın karşılaştırma özeti: boş sulamalar ve satır anahtarları sayılmaz. */
+function planSnapshot(stages: EditStage[], note: string) {
+  const items = stages
+    .filter((st) => st.items.length > 0)
+    .map((st) => st.items.map((it) => [it.productId, it.productName, it.doseText, it.unit, it.brand]));
+  return JSON.stringify([items, note.trim()]);
+}
 
 /** Satır anahtarı (yalnız ekranda; sunucuya gitmez). */
 let keySeq = 0;
 const newKey = () => `i${++keySeq}`;
 
-/** Seçim ekranı: çoklu (sulamaya ekle) ya da tek (bir satırın gübresini değiştir). */
-type Picking = { stage: number; replaceKey?: string };
+/**
+ * Seçim ekranı: çoklu (sulamaya ekle) ya da tek (bir satırın gübresini değiştir).
+ * own: sulama kartındaki "Listede yoksa kendim yazayım" — yazılan gübre doğrudan sulamaya eklenir.
+ */
+type Picking = { stage: number; replaceKey?: string; own?: boolean };
 
 /**
  * Gübreleme planı yazma/düzenleme (Ramazan, 2026-12-08 sadeleştirmesi):
@@ -69,6 +86,13 @@ export function PlanEditor(props: PlanEditorProps) {
     return initial.length ? initial : [{ items: [] }];
   });
   const [note, setNote] = useState(props.initialNote);
+  /** Kaydedilmemiş değişiklik var mı (geri basınca sormak için): açılıştaki haliyle karşılaştırılır. */
+  const [initialSnapshot] = useState(() =>
+    planSnapshot(
+      toEditStages(props.initialStages, newKey, (d) => formatNumberTr(d, 3)),
+      props.initialNote,
+    ),
+  );
   const [guestName, setGuestName] = useState(props.guest?.name ?? '');
   const [guestCrop, setGuestCrop] = useState(props.guest?.crop ?? '');
   const [picking, setPicking] = useState<Picking | null>(null);
@@ -81,19 +105,52 @@ export function PlanEditor(props: PlanEditorProps) {
   const [catalogQuery, setCatalogQuery] = useState('');
   const [openCats, setOpenCats] = useState<ReadonlySet<ProductCategory>>(new Set());
 
-  // Telefonun geri tuşu / geri kaydırma (Ramazan, 2026-12-14): plan ekranından çıkmaz, bir adım geri gider:
-  // "Kendim yazayım" formu → gübre listesi; açık kategoriler → kategori listesi; gübre seçimi / gübre ayrıntısı → plan.
-  usePreventRemove(writingOwn !== null || picking !== null || detail !== null, () => {
-    if (writingOwn !== null) return setWritingOwn(null);
-    if (picking) {
-      if (openCats.size) return setOpenCats(new Set());
-      setPicking(null);
-      setChosen(new Map());
-      setCatalogQuery('');
-      return;
-    }
-    setDetail(null);
-  });
+  const navigation = useNavigation();
+  /** Geri basıldı, plan kaydedilmemiş: "Plan kaydedilmedi" onayı bekleyen gezinme. */
+  const [pendingLeave, setPendingLeave] = useState<{ type: string } | null>(null);
+  /** Çıkışa izin verildi (kaydedildi ya da bayi "kaydetmeden çık" dedi). */
+  const [leaveOk, setLeaveOk] = useState(false);
+  const [savedPlanId, setSavedPlanId] = useState<string | null>(null);
+  useEffect(() => {
+    if (!savedPlanId || !leaveOk) return;
+    // Seçim ekranından gelindiyse o ekran da yığından çıkar; plan detayında geri → Planlar.
+    if (props.fromPicker && router.canDismiss()) router.dismiss();
+    router.replace({ pathname: '/plans/[id]', params: { id: savedPlanId, saved: '1' } });
+  }, [savedPlanId, leaveOk, props.fromPicker]);
+  const dirty =
+    planSnapshot(stages, note) !== initialSnapshot ||
+    guestName !== (props.guest?.name ?? '') ||
+    guestCrop !== (props.guest?.crop ?? '');
+
+  // Telefonun geri tuşu / geri kaydırma (Ramazan, 2026-12-14): bir adım geri gider, plandan habersiz çıkmaz:
+  // "Kendim yazayım" formu → gübre listesi; açık kategoriler → kategori listesi; gübre seçimi / ayrıntı → plan;
+  // plan ekranı → bir önceki ekran (müşteri/arazi seçimi). Kaydedilmemiş plan varsa önce sorulur.
+  usePreventRemove(
+    !leaveOk && (writingOwn !== null || picking !== null || detail !== null || dirty),
+    ({ data }) => {
+      if (writingOwn !== null) {
+        setWritingOwn(null);
+        if (picking?.own) closePicking();
+        return;
+      }
+      if (picking) {
+        if (openCats.size) return setOpenCats(new Set());
+        return closePicking();
+      }
+      if (detail) return setDetail(null);
+      setPendingLeave(data.action);
+    },
+  );
+  useEffect(() => {
+    if (leaveOk && pendingLeave) navigation.dispatch(pendingLeave as never);
+  }, [leaveOk, pendingLeave, navigation]);
+  function closePicking() {
+    setPicking(null);
+    setChosen(new Map());
+    setCatalogQuery('');
+    setOpenCats(new Set());
+    setWritingOwn(null);
+  }
   const [invalid, setInvalid] = useState<Set<string>>(new Set());
   const [confirmStage, setConfirmStage] = useState<number | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -114,12 +171,7 @@ export function PlanEditor(props: PlanEditorProps) {
   // --- 1) Katalogdan seçim ----------------------------------------------------------------------
   if (picking) {
     const single = picking.replaceKey !== undefined;
-    const close = () => {
-      setPicking(null);
-      setChosen(new Map());
-      setCatalogQuery('');
-      setOpenCats(new Set());
-    };
+    const close = closePicking;
     const toggle = (p: Product) => {
       if (single) {
         updateItem(picking.stage, picking.replaceKey!, { productId: p.id, productName: p.displayName });
@@ -136,7 +188,7 @@ export function PlanEditor(props: PlanEditorProps) {
     if (writingOwn !== null) {
       return (
         <FormScreen
-          onBack={() => setWritingOwn(null)}
+          onBack={() => (picking.own ? close() : setWritingOwn(null))}
           label={props.label}
           title={tr.catalog.ownTitle}
           subtitle={tr.catalog.ownHint}
@@ -146,6 +198,21 @@ export function PlanEditor(props: PlanEditorProps) {
             onSave={async (input) => {
               const r = await createDealerProduct(getSupabase(), props.dealerId, input);
               if (!r.ok) return tr.catalog.errors[r.error];
+              if (picking.own) {
+                // Sulama kartından: yazılan gübre doğrudan bu sulamaya eklenir, plan ekranına dönülür.
+                setStages((all) =>
+                  addProductsToStage(
+                    all,
+                    picking.stage,
+                    [{ id: r.product.id, name: r.product.displayName }],
+                    newKey,
+                    DEFAULT_UNIT,
+                  ),
+                );
+                setError(null);
+                close();
+                return null;
+              }
               setCatalogQuery(r.product.displayName);
               setWritingOwn(null);
               setCatalogReload((n) => n + 1);
@@ -168,7 +235,7 @@ export function PlanEditor(props: PlanEditorProps) {
         <TopBand
           label={props.label}
           title={tr.plan.pickTitle(picking.stage + 1)}
-          subtitle={single ? undefined : tr.plan.pickHint}
+          // Ramazan (2026-12-14): üstte boşluk fazlaydı → açıklama satırı yok (alttaki düğme yeterli).
         />
         <View style={{ flex: 1 }}>
           <CatalogList
@@ -180,7 +247,36 @@ export function PlanEditor(props: PlanEditorProps) {
             initialQuery={catalogQuery}
             openCategories={openCats}
             onOpenCategoriesChange={setOpenCats}
-            header={<TextLink title={tr.plan.discard} onPress={close} align="left" danger />}
+            header={
+              <View style={{ gap: 6, marginTop: -8 }}>
+                <TextLink title={tr.plan.discard} onPress={close} align="left" danger />
+                {/* Ramazan (2026-12-14): kategori kapanınca seçtiği gübre görünmüyordu → seçilenler hep üstte. */}
+                {!single && chosen.size > 0 ? (
+                  <View style={s.chosen}>
+                    <Text style={s.chosenTitle}>{tr.plan.chosenTitle}</Text>
+                    <View style={s.chosenRow}>
+                      {[...chosen].map(([id, name]) => (
+                        <Pressable
+                          key={id}
+                          accessibilityRole="button"
+                          accessibilityLabel={tr.plan.chosenRemove(name)}
+                          onPress={() =>
+                            setChosen((m) => {
+                              const next = new Map(m);
+                              next.delete(id);
+                              return next;
+                            })
+                          }
+                          style={({ pressed }) => [s.chosenChip, pressed && { opacity: 0.8 }]}
+                        >
+                          <Text style={s.chosenChipText}>{`✓ ${name}  ✕`}</Text>
+                        </Pressable>
+                      ))}
+                    </View>
+                  </View>
+                ) : null}
+              </View>
+            }
           />
         </View>
         {single ? null : (
@@ -260,7 +356,8 @@ export function PlanEditor(props: PlanEditorProps) {
         });
     setBusy(false);
     if (!r.ok) return setError(tr.plan.errors[r.error]);
-    router.replace({ pathname: '/plans/[id]', params: { id: r.planId, saved: '1' } });
+    setSavedPlanId(r.planId);
+    setLeaveOk(true);
   };
 
   return (
@@ -322,6 +419,15 @@ export function PlanEditor(props: PlanEditorProps) {
                 title={tr.plan.addItem}
                 onPress={() => setPicking({ stage: si })}
               />
+              {/* Ramazan (2026-12-14): miktar yazılan ekranda da "Kendim yazayım". */}
+              <TextLink
+                title={tr.plan.writeOwnInStage}
+                onPress={() => {
+                  setPicking({ stage: si, own: true });
+                  setWritingOwn('');
+                }}
+                align="left"
+              />
               {stages.length > 1 ? (
                 confirmStage === si && st.items.length > 0 ? (
                   <View style={{ gap: 8 }}>
@@ -377,6 +483,15 @@ export function PlanEditor(props: PlanEditorProps) {
       {error ? <Notice kind="error">{error}</Notice> : null}
       <BigButton title={tr.plan.save} onPress={save} busy={busy} />
       <TextLink title={tr.plan.discard} onPress={() => router.back()} danger />
+      <ConfirmDialog
+        visible={!!pendingLeave && !leaveOk}
+        title={tr.plan.leaveTitle}
+        text={tr.plan.leaveText}
+        confirm={tr.plan.leaveYes}
+        cancel={tr.plan.leaveNo}
+        onConfirm={() => setLeaveOk(true)}
+        onCancel={() => setPendingLeave(null)}
+      />
     </FormScreen>
   );
 }
@@ -444,6 +559,24 @@ function ItemRow({
 }
 
 const s = StyleSheet.create({
+  chosen: {
+    backgroundColor: colors.blueSoft,
+    borderWidth: 1,
+    borderColor: '#9CC3F0',
+    borderRadius: 14,
+    padding: 10,
+    gap: 8,
+  },
+  chosenTitle: { fontFamily, fontSize: 15, fontWeight: '800', color: colors.navy },
+  chosenRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  chosenChip: {
+    minHeight: 44,
+    paddingHorizontal: 12,
+    borderRadius: 12,
+    backgroundColor: colors.blue,
+    justifyContent: 'center',
+  },
+  chosenChipText: { fontFamily, fontSize: 16, fontWeight: '700', color: colors.white },
   productBox: {
     backgroundColor: colors.card,
     borderWidth: sizes.cardBorder,
