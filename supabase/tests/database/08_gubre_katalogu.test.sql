@@ -2,12 +2,12 @@
 begin;
 select * from no_plan();
 
-select is((select count(*)::int from public.products where dealer_id is null), 62, 'Merkezi katalogda 62 ürün (KARARLAR 66)');
+select is((select count(*)::int from public.products where dealer_id is null), 63, 'Merkezi katalogda 63 ürün (KARARLAR 66, 72)');
 select is(
   (select array_agg(category || ':' || n order by category) from (
     select category, count(*) n from public.products where dealer_id is null group by category) x),
   array['acid:4', 'biostimulant:4', 'calcium_boron:3', 'fruit_set:2', 'growth_stopper:1', 'humic:4',
-    'micro:13', 'microbial:1', 'npk:23', 'ph:1', 'phosphorus:2', 'potassium:1', 'rooting:2', 'salinity:1'],
+    'micro:13', 'microbial:1', 'npk:24', 'ph:1', 'phosphorus:2', 'potassium:1', 'rooting:2', 'salinity:1'],
   'Kategori dağılımı GUBRE_KATALOGU.md ile aynı');
 select ok(not exists (select 1 from public.products where category in ('single_nutrient', 'other') and dealer_id is null),
   'Merkezi katalogda eski "Tek besinli" / "Diğer" kategorisi kalmadı');

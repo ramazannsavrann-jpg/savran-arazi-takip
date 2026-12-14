@@ -15,6 +15,16 @@ import { trFold } from './search';
 
 export const FERT_MIX_CATEGORIES = ['npk', 'single', 'micro', 'acid', 'bio'] as const;
 export type FertMixCategory = (typeof FERT_MIX_CATEGORIES)[number];
+/**
+ * Ekrandaki başlıklar gübre kataloğuyla aynı (KARARLAR 72): NPK formülleri ile saf gübreler tek başlıkta
+ * ("NPK ve saf gübreler"). Kategoriler kurallar için ayrı kalır (NPK formülleri tek satırda toplanır).
+ */
+export const FERT_MIX_SECTIONS: readonly (readonly FertMixCategory[])[] = [
+  ['npk', 'single'],
+  ['micro'],
+  ['acid'],
+  ['bio'],
+];
 
 export type FertMixItem = {
   id: string;
@@ -60,7 +70,7 @@ export const FERT_MIX_ITEMS: readonly FertMixItem[] = [
   npk('10-52-10', true),
   npk('15-15-15', true),
   npk('13-40-13', false),
-  npk('19-19-19', false),
+  npk('19-19-19', true),
   npk('12-12-36', false),
   {
     id: 'npk-12-0-40',
@@ -75,6 +85,23 @@ export const FERT_MIX_ITEMS: readonly FertMixItem[] = [
     id: 'kalsiyum-nitrat',
     name: 'Kalsiyum nitrat',
     aliases: ['15,5-0-0', 'cao'],
+    category: 'single',
+    inCatalog: true,
+    ca: true,
+  },
+  // Kataloğa 2026-12-14'te giren kalsiyumlu ürünler (KARARLAR 66/72): kalsiyum kuralı aynen geçerli.
+  {
+    id: 'yogurt-kalsiyum',
+    name: 'Yoğurt kalsiyum',
+    aliases: ['yoğurt', 'jel kalsiyum'],
+    category: 'single',
+    inCatalog: true,
+    ca: true,
+  },
+  {
+    id: 'kalsiyum-bor',
+    name: 'Kalsiyum-Bor',
+    aliases: ['kalsiyum bor'],
     category: 'single',
     inCatalog: true,
     ca: true,

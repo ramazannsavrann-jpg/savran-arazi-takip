@@ -1,6 +1,6 @@
 import { tr } from '@savran/i18n';
 import {
-  FERT_MIX_CATEGORIES,
+  FERT_MIX_SECTIONS,
   FERT_MIX_ITEMS,
   fertMixGroups,
   fertMixRows,
@@ -73,9 +73,7 @@ export function FertilizerMix() {
                   onPress={() => item && choose(item)}
                   style={({ pressed }) => [s.rowBox, pressed && { opacity: 0.7 }]}
                 >
-                  <Text style={s.rowName}>
-                    {item ? item.name : `${t.categories.npk}: ${names.join(', ')}`}
-                  </Text>
+                  <Text style={s.rowName}>{item ? item.name : `${t.npkGroup}: ${names.join(', ')}`}</Text>
                   {reason && lv !== 'ok' ? (
                     <Text style={[s.reason, { color: TONE[lv].fg }]}>{t.reasons[reason]}</Text>
                   ) : null}
@@ -99,8 +97,9 @@ export function FertilizerMix() {
             <Text style={s.hint}>{t.pickHint}</Text>
           </View>
           {found.length === 0 ? <Body>{t.empty}</Body> : null}
-          {FERT_MIX_CATEGORIES.map((c) => {
-            const list = found.filter((i) => i.category === c);
+          {FERT_MIX_SECTIONS.map((sec) => {
+            const c = sec[0]!;
+            const list = found.filter((i) => sec.includes(i.category));
             if (list.length === 0) return null;
             return (
               <View key={c} style={{ gap: 8 }}>
@@ -115,7 +114,6 @@ export function FertilizerMix() {
                       style={({ pressed }) => [s.tile, pressed && { opacity: 0.7 }]}
                     >
                       <Text style={s.tileText}>{i.name}</Text>
-                      {!i.inCatalog ? <Text style={s.tileNote}>{t.notInCatalog}</Text> : null}
                     </Pressable>
                   ))}
                 </View>
@@ -143,7 +141,7 @@ function TwoTanks() {
       <Text style={s.tankLabel}>{t.tankA}</Text>
       <Text style={s.tankList}>{a.join(', ')}</Text>
       <Text style={s.tankLabel}>{t.tankB}</Text>
-      <Text style={s.tankList}>{[t.categories.npk, ...b].join(', ')}</Text>
+      <Text style={s.tankList}>{[t.npkGroup, ...b].join(', ')}</Text>
       <Text style={s.tankLabel}>{t.tankBoth}</Text>
       <Text style={s.tankList}>{both.join(', ')}</Text>
     </View>
@@ -166,7 +164,6 @@ const s = StyleSheet.create({
     justifyContent: 'center',
   },
   tileText: { fontFamily, fontSize: 17, fontWeight: '700', color: colors.text },
-  tileNote: { fontFamily, fontSize: 13, color: colors.textSecondary },
   selected: { backgroundColor: colors.card, ...shadow, borderRadius: sizes.radius, padding: 16, gap: 10 },
   selectedTitle: { fontFamily, fontSize: 22, fontWeight: '800', color: colors.text },
   change: {

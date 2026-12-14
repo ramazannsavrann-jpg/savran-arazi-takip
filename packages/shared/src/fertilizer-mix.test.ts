@@ -2,6 +2,7 @@ import { tr } from '@savran/i18n';
 import { describe, expect, it } from 'vitest';
 import {
   FERT_MIX_CATEGORIES,
+  FERT_MIX_SECTIONS,
   FERT_MIX_ITEMS,
   fertMixCompat,
   fertMixGroups,
@@ -27,6 +28,9 @@ describe('Gübre Karışımı verisi', () => {
 
   it('her neden ve kategori için arayüz metni var', () => {
     for (const c of FERT_MIX_CATEGORIES) expect(tr.fertMix.categories[c]).toBeTruthy();
+    // Ekrandaki başlıklar bütün kategorileri kapsar; NPK ve saf gübreler tek başlık (KARARLAR 72).
+    expect([...FERT_MIX_SECTIONS.flat()].sort()).toEqual([...FERT_MIX_CATEGORIES].sort());
+    expect(tr.fertMix.categories.npk).toBe(tr.catalog.categories.npk);
     for (const a of FERT_MIX_ITEMS)
       for (const b of FERT_MIX_ITEMS) {
         const r = fertMixCompat(a, b);
