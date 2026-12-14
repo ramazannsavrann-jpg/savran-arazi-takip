@@ -291,3 +291,72 @@ export async function listAllFarmers(
     linked: ((f.farmer_links as unknown as unknown[] | null) ?? []).length > 0,
   }));
 }
+
+// ---------------------------------------------------------------------------
+// Sponsorlu katalog (KARARLAR 71): yalnız yönetici. Yetki sunucuda (RLS: private.is_admin()).
+// ---------------------------------------------------------------------------
+
+export type AdminSponsor = {
+  id: string;
+  name: string;
+  isActive: boolean;
+  products: { id: string; name: string; isActive: boolean }[];
+};
+
+/** Bütün sponsorlar (açık + kapalı) ve ürünleri. */
+export async function listSponsorsAdmin(client: Client): Promise<AdminSponsor[]> {
+  const [sp, pr] = await Promise.all([
+    client.from('sponsors').select('id, name, is_active').order('sort_order').order('name'),
+    client
+      .from('products')
+      .select('id, display_name, is_active, sponsor_id, sort_order')
+      .not('sponsor_id', 'is', null)
+      .order('sort_order')
+      .order('display_name'),
+  ]);
+  if (sp.error) throw sp.error;
+  if (pr.error) throw pr.error;
+  return (sp.data ?? []).map((s) => ({
+    id: s.id,
+    name: s.name,
+    isActive: s.is_active,
+    products: (pr.data ?? [])
+      .filter((p) => p.sponsor_id === s.id)
+      .map((p) => ({ id: p.id, name: p.display_name, isActive: p.is_active })),
+  }));
+}
+
+export async function createSponsor(client: Client, name: string): Promise<ProductResult> {
+  const { error } = await client.from('sponsors').insert({ name: name.trim().replace(/\s+/g, ' ') });
+  return error ? { ok: false, error: productFail(error) } : { ok: true };
+}
+
+export async function updateSponsor(
+  client: Client,
+  id: string,
+  patch: { name?: string; isActive?: boolean },
+): Promise<ProductResult> {
+  const row: Database['public']['Tables']['sponsors']['Update'] = {};
+  if (patch.name !== undefined) row.name = patch.name.trim().replace(/\s+/g, ' ');
+  if (patch.isActive !== undefined) row.is_active = patch.isActive;
+  const { data, error } = await client.from('sponsors').update(row).eq('id', id).select('id');
+  if (error) return { ok: false, error: productFail(error) };
+  return data.length === 1 ? { ok: true } : { ok: false, error: 'not_allowed' };
+}
+
+/** Sponsor ürünü ekler (merkezi, kategori 'sponsor'). Kaldırmak için updateCentralProduct(isActive: false). */
+export async function createSponsorProduct(
+  client: Client,
+  sponsorId: string,
+  name: string,
+): Promise<ProductResult> {
+  const { error } = await client.from('products').insert({
+    dealer_id: null,
+    sponsor_id: sponsorId,
+    category: 'sponsor',
+    display_name: name.trim().replace(/\s+/g, ' '),
+    default_unit: 'kg',
+    sort_order: 0,
+  });
+  return error ? { ok: false, error: productFail(error) } : { ok: true };
+}

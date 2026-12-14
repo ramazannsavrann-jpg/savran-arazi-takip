@@ -24,6 +24,11 @@ import {
   setSubscriptionsEnforced,
   type SubscriptionPeriod,
   createCentralProduct,
+  createSponsor,
+  createSponsorProduct,
+  listSponsorsAdmin,
+  updateSponsor,
+  type AdminSponsor,
   findMemberByNo,
   ADMIN_FARMER_LIMIT,
   listAllDealers,
@@ -61,7 +66,8 @@ function Message({ msg }: { msg: Msg }) {
   );
 }
 
-export type AdminTab = 'basvurular' | 'bayiler' | 'ciftciler' | 'abonelik' | 'uye' | 'katalog' | 'kayitlar';
+export type AdminTab =
+  'basvurular' | 'bayiler' | 'ciftciler' | 'abonelik' | 'uye' | 'katalog' | 'sponsorlar' | 'kayitlar';
 export const ADMIN_TABS: [AdminTab, string][] = [
   ['basvurular', tr.admin.tabs.applications],
   ['bayiler', tr.admin.tabs.dealers],
@@ -69,6 +75,7 @@ export const ADMIN_TABS: [AdminTab, string][] = [
   ['abonelik', tr.admin.tabs.subscriptions],
   ['uye', tr.admin.tabs.member],
   ['katalog', tr.admin.tabs.catalog],
+  ['sponsorlar', tr.admin.tabs.sponsors],
   ['kayitlar', tr.admin.tabs.audit],
 ];
 
@@ -79,6 +86,7 @@ export function AdminPanel({ tab, id = '' }: { tab: AdminTab; id?: string }) {
   if (tab === 'abonelik') return <SubscriptionsAdmin dealerId={id} />;
   if (tab === 'uye') return <MemberSearch />;
   if (tab === 'katalog') return <CentralCatalog />;
+  if (tab === 'sponsorlar') return <SponsorsAdmin />;
   if (tab === 'kayitlar') return <AuditLog />;
   return <AdminApplications />;
 }
@@ -409,7 +417,7 @@ function CentralCatalog() {
 
   const load = useCallback(() => {
     listProducts(getSupabase(), { category: category ?? undefined, query: q, includeInactive: true })
-      .then((list) => setProducts(list.filter((p) => !p.own)))
+      .then((list) => setProducts(list.filter((p) => !p.own && !p.sponsorId)))
       .catch(() => setMsg({ kind: 'error', text: tr.admin.errors.network }));
   }, [category, q]);
   useEffect(load, [load]);
@@ -592,6 +600,136 @@ function CentralCatalog() {
 // ---------------------------------------------------------------------------
 // Erişim kayıtları
 // ---------------------------------------------------------------------------
+
+// ---------------------------------------------------------------------------
+// Sponsorlu katalog (KARARLAR 71)
+// ---------------------------------------------------------------------------
+
+function SponsorsAdmin() {
+  const t = tr.admin.sponsors;
+  const [list, setList] = useState<AdminSponsor[] | null>(null);
+  const [name, setName] = useState('');
+  const [productName, setProductName] = useState<Record<string, string>>({});
+  const [msg, setMsg] = useState<Msg>(null);
+  const [busy, setBusy] = useState(false);
+
+  const load = useCallback(() => {
+    listSponsorsAdmin(getSupabase())
+      .then(setList)
+      .catch(() => setMsg({ kind: 'error', text: tr.admin.errors.network }));
+  }, []);
+  useEffect(load, [load]);
+  useLive('yonetim-sponsor', [{ table: 'sponsors' }, { table: 'products' }], load);
+
+  const run = async (p: Promise<{ ok: boolean; error?: string }>, ok: string) => {
+    setBusy(true);
+    setMsg(null);
+    const r = await p;
+    setBusy(false);
+    if (!r.ok) {
+      setMsg({
+        kind: 'error',
+        text: r.error === 'duplicate' ? t.duplicate : adminError(r.error ?? 'unknown'),
+      });
+      return false;
+    }
+    setMsg({ kind: 'info', text: ok });
+    load();
+    return true;
+  };
+
+  const addSponsor = async (e: FormEvent) => {
+    e.preventDefault();
+    if (!name.trim()) return setMsg({ kind: 'error', text: t.nameRequired });
+    if (await run(createSponsor(getSupabase(), name), t.added)) setName('');
+  };
+
+  return (
+    <section className="plans" aria-label={t.title}>
+      <h2>{t.title}</h2>
+      <div className="notice info">{t.hint}</div>
+      <Message msg={msg} />
+      <form onSubmit={addSponsor} className="stack" noValidate>
+        <label className="field">
+          {t.name}
+          <input value={name} placeholder={t.namePlaceholder} onChange={(e) => setName(e.target.value)} />
+        </label>
+        <button type="submit" className="big primary" disabled={busy}>
+          {t.add}
+        </button>
+      </form>
+      {list === null ? <p>{tr.common.loading}</p> : null}
+      {list?.length === 0 ? <p>{t.empty}</p> : null}
+      {list?.map((sp) => (
+        <div key={sp.id} className="card stack">
+          <span className="plan-top">
+            <strong>{tr.catalog.sponsorProducts(sp.name)}</strong>
+            <span className={sp.isActive ? 'status active' : 'status suspended'}>
+              {sp.isActive ? t.on : t.off}
+            </span>
+          </span>
+          <button
+            type="button"
+            className={sp.isActive ? 'big secondary cancel' : 'big primary'}
+            disabled={busy}
+            onClick={() =>
+              void run(
+                updateSponsor(getSupabase(), sp.id, { isActive: !sp.isActive }),
+                sp.isActive ? t.turnedOff : t.turnedOn,
+              )
+            }
+          >
+            {sp.isActive ? t.turnOff : t.turnOn}
+          </button>
+          <ul className="stack">
+            {sp.products.length === 0 ? <li className="meta">{t.noProducts}</li> : null}
+            {sp.products.map((p) => (
+              <li key={p.id} className={p.isActive ? 'plan-top' : 'plan-top inactive'}>
+                <span>{p.name}</span>
+                <button
+                  type="button"
+                  className={p.isActive ? 'link cancel' : 'link'}
+                  disabled={busy}
+                  onClick={() =>
+                    void run(
+                      updateCentralProduct(getSupabase(), p.id, { isActive: !p.isActive }),
+                      p.isActive ? tr.catalog.removed : tr.catalog.restored,
+                    )
+                  }
+                >
+                  {p.isActive ? tr.catalog.remove : tr.catalog.restore}
+                </button>
+              </li>
+            ))}
+          </ul>
+          <form
+            className="stack"
+            noValidate
+            onSubmit={async (e) => {
+              e.preventDefault();
+              const n = (productName[sp.id] ?? '').trim();
+              if (!n) return setMsg({ kind: 'error', text: tr.catalog.validation.nameRequired });
+              if (await run(createSponsorProduct(getSupabase(), sp.id, n), tr.catalog.saved))
+                setProductName((m) => ({ ...m, [sp.id]: '' }));
+            }}
+          >
+            <label className="field">
+              {t.productName}
+              <input
+                value={productName[sp.id] ?? ''}
+                placeholder={t.productPlaceholder}
+                onChange={(e) => setProductName((m) => ({ ...m, [sp.id]: e.target.value }))}
+              />
+            </label>
+            <button type="submit" className="big secondary" disabled={busy}>
+              {t.addProduct}
+            </button>
+          </form>
+        </div>
+      ))}
+    </section>
+  );
+}
 
 export function auditText(e: Pick<AuditEntry, 'action' | 'targetTable' | 'details'>): string {
   const k = classifyAudit(e);

@@ -45,6 +45,8 @@ export type Product = {
   own: boolean;
   /** Arama anahtarı (ad + formül + ikinci adlar, Türkçe karaktersiz). Ekranda gösterilmez. */
   searchText: string;
+  /** Sponsor firmanın ürünü ise firma kimliği (KARARLAR 71); kategorisi 'sponsor'. */
+  sponsorId?: string | null;
 };
 export type ProductInput = {
   category: ProductCategory;
@@ -55,7 +57,8 @@ export type ProductInput = {
 export type ProductResult<T = object> =
   ({ ok: true } & T) | { ok: false; error: 'duplicate' | 'network' | 'not_allowed' | 'unknown' };
 
-const COLUMNS = 'id, dealer_id, category, display_name, formula, default_unit, is_active, search_text';
+const COLUMNS =
+  'id, dealer_id, category, display_name, formula, default_unit, is_active, search_text, sponsor_id';
 type Row = {
   id: string;
   dealer_id: string | null;
@@ -65,6 +68,7 @@ type Row = {
   default_unit: string;
   is_active: boolean;
   search_text?: string | null;
+  sponsor_id?: string | null;
 };
 const toProduct = (r: Row): Product => ({
   id: r.id,
@@ -77,6 +81,7 @@ const toProduct = (r: Row): Product => ({
   isActive: r.is_active,
   own: r.dealer_id !== null,
   searchText: r.search_text ?? trFold(`${r.display_name} ${r.formula ?? ''}`) ?? '',
+  sponsorId: r.sponsor_id ?? null,
 });
 
 function failKey(error: { message?: string; code?: string } | null) {
@@ -85,6 +90,63 @@ function failKey(error: { message?: string; code?: string } | null) {
   if (error.code === '42501') return 'not_allowed' as const;
   if (/network|failed to fetch|fetch failed/i.test(error.message ?? '')) return 'network' as const;
   return 'unknown' as const;
+}
+
+/** Kişisel sık kullanılanlar ayarı (KARARLAR 70): gün ve adet seçenekleri; varsayılan 30 gün, 3 gübre. */
+export const FREQUENT_DAY_OPTIONS = [7, 15, 30, 60] as const;
+export const FREQUENT_LIMIT_OPTIONS = [3, 5] as const;
+export type FrequentSettings = { days: number; limit: number };
+
+export async function getFrequentSettings(client: Client, userId: string): Promise<FrequentSettings> {
+  const { data, error } = await client
+    .from('profiles')
+    .select('frequent_days, frequent_limit')
+    .eq('id', userId)
+    .maybeSingle();
+  if (error) throw error;
+  return { days: data?.frequent_days ?? 30, limit: data?.frequent_limit ?? 3 };
+}
+
+export async function setFrequentSettings(
+  client: Client,
+  userId: string,
+  s: FrequentSettings,
+): Promise<{ ok: true } | { ok: false; error: 'network' | 'unknown' }> {
+  const { error } = await client
+    .from('profiles')
+    .update({ frequent_days: s.days, frequent_limit: s.limit })
+    .eq('id', userId);
+  if (!error) return { ok: true };
+  return { ok: false, error: /network|fetch/i.test(error.message ?? '') ? 'network' : 'unknown' };
+}
+
+/**
+ * Kişiye özel "Sık kullanılanlar" (KARARLAR 70): oturumdaki kişinin kendi yazdığı planlardaki en çok gübreler;
+ * gün ve adet kişinin ayarından. Yeni başlayanda boş döner.
+ */
+export async function listMyFrequentProducts(client: Client, dealerId: string): Promise<Product[]> {
+  const { data, error } = await client.rpc('my_frequent_products', { p_dealer_id: dealerId });
+  if (error) throw error;
+  return (data ?? []).map((r) => toProduct(r));
+}
+
+export type Sponsor = { id: string; name: string; isActive: boolean; sortOrder: number };
+
+/** Katalogun üstündeki sponsor firmalar (KARARLAR 71): yalnız açık olanlar, sırayla. */
+export async function listActiveSponsors(client: Client): Promise<Sponsor[]> {
+  const { data, error } = await client
+    .from('sponsors')
+    .select('id, name, is_active, sort_order')
+    .eq('is_active', true)
+    .order('sort_order')
+    .order('name');
+  if (error) throw error;
+  return (data ?? []).map((s) => ({
+    id: s.id,
+    name: s.name,
+    isActive: s.is_active,
+    sortOrder: s.sort_order,
+  }));
 }
 
 /** Sık kullanılanlarda en fazla kaç gübre (Ramazan, 2026-12-13: en fazla 3). */

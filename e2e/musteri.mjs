@@ -386,27 +386,34 @@ try {
         .click();
     },
   );
-  await step('Diğer: Yazı boyutu → "Büyük" yazıları büyütür, "Normal" geri alır', owner, async () => {
-    await owner.goto(`${APP}/dealer/plans`);
-    await openMenu(owner, 'Yazı boyutu');
-    const sample = v(owner.getByText(/^Örnek: 1\. Sulama/)).first();
-    await sample.waitFor({ timeout: 10000 });
-    const size = async () =>
-      parseFloat(await sample.evaluate((e) => e.ownerDocument.defaultView.getComputedStyle(e).fontSize));
-    const before = await size();
-    await v(owner.getByRole('radio', { name: 'Büyük' }))
-      .first()
-      .click();
-    await owner.waitForTimeout(300);
-    const after = await size();
-    if (!(after > before)) throw new Error(`yazı büyümedi: ${before} → ${after}`);
-    await v(owner.getByRole('radio', { name: 'Normal' }))
-      .first()
-      .click();
-    await v(owner.getByRole('button', { name: 'Geri', exact: true }))
-      .first()
-      .click();
-  });
+  await step(
+    'Diğer → Ayarlar: Yazı boyutu → "Büyük" yazıları büyütür, "Normal" geri alır',
+    owner,
+    async () => {
+      await owner.goto(`${APP}/dealer/plans`);
+      await openMenu(owner, 'Ayarlar');
+      // Ayarlar'da sahip Harita renklerini de görür (KARARLAR 70).
+      await owner.getByText('Harita renkleri').filter({ visible: true }).first().waitFor({ timeout: 10000 });
+      await owner.getByText('Yazı boyutu').filter({ visible: true }).first().click();
+      const sample = v(owner.getByText(/^Örnek: 1\. Sulama/)).first();
+      await sample.waitFor({ timeout: 10000 });
+      const size = async () =>
+        parseFloat(await sample.evaluate((e) => e.ownerDocument.defaultView.getComputedStyle(e).fontSize));
+      const before = await size();
+      await v(owner.getByRole('radio', { name: 'Büyük' }))
+        .first()
+        .click();
+      await owner.waitForTimeout(300);
+      const after = await size();
+      if (!(after > before)) throw new Error(`yazı büyümedi: ${before} → ${after}`);
+      await v(owner.getByRole('radio', { name: 'Normal' }))
+        .first()
+        .click();
+      await v(owner.getByRole('button', { name: 'Geri', exact: true }))
+        .first()
+        .click();
+    },
+  );
 
   // ------------------------------------------------------------------ 6. Çiftçi hesabı + bağlantı kodu
   const farmer = await phone();
@@ -723,6 +730,42 @@ try {
       await admin.getByLabel('Üye numarası').filter({ visible: true }).fill(empNo.replace(/^ST0*/, ''));
       await admin.getByRole('button', { name: 'Ara' }).filter({ visible: true }).click();
       await admin.getByText('Ayşe Çalışan').filter({ visible: true }).first().waitFor({ timeout: 10000 });
+    },
+  );
+  await step(
+    'Yönetici: Sponsorlar → firma + ürün ekler, açar → bayinin kataloğunda en üstte "Sponsorlu"',
+    admin,
+    async () => {
+      await admin.goto(`${WEB}/#/yonetim/sponsorlar`);
+      await admin.getByLabel('Firma adı').filter({ visible: true }).fill('Örnek Tarım');
+      await admin.getByRole('button', { name: 'Sponsor firma ekle' }).filter({ visible: true }).click();
+      await admin.getByText('Sponsor: KAPALI').filter({ visible: true }).first().waitFor({ timeout: 10000 });
+      await admin.getByLabel('Ürün adı').filter({ visible: true }).first().fill('Örnek Jel');
+      await admin.getByRole('button', { name: 'Ürün ekle' }).filter({ visible: true }).first().click();
+      await admin.getByText('Örnek Jel').filter({ visible: true }).first().waitFor({ timeout: 10000 });
+      // Kapalıyken bayi görmez.
+      await owner.goto(`${APP}/catalog`);
+      await owner
+        .getByText('NPK ve saf gübreler')
+        .filter({ visible: true })
+        .first()
+        .waitFor({ timeout: 15000 });
+      if (await owner.getByText('Örnek Tarım ürünleri').filter({ visible: true }).count())
+        throw new Error('kapalı sponsor görünüyor');
+      await admin
+        .getByRole('button', { name: /Sponsoru aç/ })
+        .filter({ visible: true })
+        .first()
+        .click();
+      await admin.getByText('Sponsor: AÇIK').filter({ visible: true }).first().waitFor({ timeout: 10000 });
+      await owner.reload();
+      await owner
+        .getByText('Örnek Tarım ürünleri')
+        .filter({ visible: true })
+        .first()
+        .click({ timeout: 15000 });
+      await owner.getByText('Örnek Jel').filter({ visible: true }).first().waitFor({ timeout: 10000 });
+      await owner.getByText('Sponsorlu').filter({ visible: true }).first().waitFor();
     },
   );
   await step('Yönetici bayileri görür ama gübreleme planlarını göremez (sunucu)', null, async () => {

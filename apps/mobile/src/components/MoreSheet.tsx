@@ -26,9 +26,9 @@ export function MoreSheet({ visible, onClose }: { visible: boolean; onClose: () 
     { icon: 'mix', label: m.fertMix, href: '/fertilizer-mix' },
     { icon: 'team', label: m.employees, href: '/dealer-employees', ownerOnly: true },
     { icon: 'shop', label: m.dealerInfo, href: '/dealer-info', ownerOnly: true },
-    { icon: 'map', label: m.mapColors, href: '/map-colors', ownerOnly: true },
     { icon: 'card', label: m.subscription, href: '/dealer-subscription' },
-    { icon: 'text', label: m.textSize, href: '/text-size' },
+    // Ramazan (2026-12-14): Yazı boyutu ve Harita renkleri tek "Ayarlar" altında (KARARLAR 70).
+    { icon: 'settings', label: m.settings, href: '/settings' },
     { icon: 'account', label: m.account, href: '/dealer/more', tab: true },
   ];
   const go = (t: Tile) => {

@@ -53,6 +53,7 @@ export const tr = {
     dealerInfo: 'Bayi bilgileri',
     subscription: 'Abonelik',
     textSize: 'Yazı boyutu',
+    settings: 'Ayarlar',
     account: 'Hesabım',
     pesticides: 'İlaç Bilgisi',
     mapColors: 'Harita renkleri',
@@ -129,7 +130,7 @@ export const tr = {
     leaveNo: 'Yazmaya devam et',
     /** Ramazan (2026-12-13): son 30 günde en çok yazılanlar, tek ince satır. */
     frequent: '★ Sık kullanılanlar',
-    frequentPeriod: 'son 30 gün',
+    frequentPeriod: (days: number) => `son ${days} gün`,
     addSelected: (n: number, stage: number) =>
       n === 0 ? 'Önce gübre seçin' : `${n} gübreyi ${stage}. Sulamaya ekle`,
     selected: 'Seçildi',
@@ -230,6 +231,28 @@ export const tr = {
       network: 'İnternet bağlantısı yok gibi görünüyor. Bağlantınızı kontrol edin.',
       unknown: 'Bir sorun oluştu. Lütfen tekrar deneyin.',
     },
+  },
+  /** Diğer → Ayarlar (Ramazan, 2026-12-14; KARARLAR 70). */
+  settings: {
+    title: 'Ayarlar',
+    textSize: 'Yazı boyutu',
+    textSizeHint: 'Bu telefonda saklanır',
+    frequent: 'Sık kullanılanlar',
+    frequentHint: (days: number, limit: number) => `Son ${days} gün · ${limit} gübre`,
+    mapColors: 'Harita renkleri',
+    mapColorsHint: 'Bütün bayi için geçerli (yalnız bayi sahibi)',
+  },
+  frequentSettings: {
+    title: 'Sık kullanılanlar',
+    intro:
+      'Gübre seçerken en üstte, sizin yazdığınız planlarda en çok kullandığınız gübreler görünür. Her çalışan kendi ayarını yapar.',
+    days: 'Son kaç güne bakılsın?',
+    dayOption: (d: number) => `${d} gün`,
+    limit: 'Kaç gübre görünsün?',
+    limitOption: (n: number) => `${n} gübre`,
+    saved: 'Kaydedildi.',
+    reset: 'Varsayılana dön (30 gün, 3 gübre)',
+    error: 'Kaydedilemedi. İnternet bağlantınızı kontrol edin.',
   },
   textSize: {
     title: 'Yazı boyutu',
@@ -590,6 +613,8 @@ export const tr = {
     searchPlaceholder: 'ör. 20, kalsiyum, durdurucu',
     all: 'Tümü',
     /** KARARLAR 66 (2026-12-14): yalnız damladan verilen ürünler; "hormon" ve "biyostimülan" yazılmaz. */
+    sponsored: 'Sponsorlu',
+    sponsorProducts: (name: string) => `${name} ürünleri`,
     categories: {
       npk: 'NPK ve saf gübreler',
       micro: 'İz elementler',
@@ -670,6 +695,7 @@ export const tr = {
       farmers: 'Çiftçiler',
       member: 'Üye no arama',
       catalog: 'Katalog',
+      sponsors: 'Sponsorlar',
       subscriptions: 'Abonelik',
       audit: 'Erişim kayıtları',
     },
@@ -743,6 +769,28 @@ export const tr = {
       edit: 'Düzenle',
       saved: 'Ürün kaydedildi.',
       duplicate: 'Merkezi katalogda bu adla bir ürün zaten var.',
+    },
+    /** Sponsorlu katalog (KARARLAR 71). Ödeme şimdilik uygulamada alınmaz; anahtar elle açılıp kapatılır. */
+    sponsors: {
+      title: 'Sponsorlar',
+      hint: 'Sponsor açıkken firmanın ürünleri, gübre seçiminde katalogun en üstünde "Sponsorlu" etiketiyle görünür; kapalıyken hiç görünmez. Ödeme şimdilik uygulamada alınmaz: ödemeyi aldıktan sonra açın, ödeme durunca kapatın. Mağaza yayınından sonra aylık abonelikle kendiliğinden olacak.',
+      name: 'Firma adı',
+      namePlaceholder: 'ör. Örnek Tarım',
+      nameRequired: 'Firma adını yazın.',
+      add: 'Sponsor firma ekle',
+      added: 'Firma eklendi. Ürünlerini yazıp sponsoru açın.',
+      duplicate: 'Bu adla bir firma zaten var.',
+      empty: 'Henüz sponsor firma yok.',
+      on: 'Sponsor: AÇIK',
+      off: 'Sponsor: KAPALI',
+      turnOn: 'Sponsoru aç (katalogda görünsün)',
+      turnOff: 'Sponsoru kapat',
+      turnedOn: 'Sponsor açıldı: ürünleri katalogda görünüyor.',
+      turnedOff: 'Sponsor kapatıldı: katalogda görünmüyor.',
+      noProducts: 'Bu firmanın ürünü yok.',
+      productName: 'Ürün adı',
+      productPlaceholder: 'ör. Örnek Jel',
+      addProduct: 'Ürün ekle',
     },
     subscriptions: {
       title: 'Abonelik',

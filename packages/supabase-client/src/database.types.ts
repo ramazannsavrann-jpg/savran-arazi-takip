@@ -495,14 +495,14 @@ isOneToOne: true
                   ]
                 },"products": {
                   Row: {
-                    "aliases": (string)[],"category": string,"created_at": string,"created_by": string | null,"dealer_id": string | null,"default_unit": string,"display_name": string,"formula": string | null,"id": string,"is_active": boolean,"search_text": string | null,"sort_order": number,"updated_at": string
+                    "aliases": (string)[],"category": string,"created_at": string,"created_by": string | null,"dealer_id": string | null,"default_unit": string,"display_name": string,"formula": string | null,"id": string,"is_active": boolean,"search_text": string | null,"sort_order": number,"sponsor_id": string | null,"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "aliases"?: (string)[],"category": string,"created_at"?: string,"created_by"?: string | null,"dealer_id"?: string | null,"default_unit"?: string,"display_name": string,"formula"?: string | null,"id"?: string,"is_active"?: boolean,"search_text"?: string | null,"sort_order"?: number,"updated_at"?: string
+                    "aliases"?: (string)[],"category": string,"created_at"?: string,"created_by"?: string | null,"dealer_id"?: string | null,"default_unit"?: string,"display_name": string,"formula"?: string | null,"id"?: string,"is_active"?: boolean,"search_text"?: string | null,"sort_order"?: number,"sponsor_id"?: string | null,"updated_at"?: string
                   }
                   Update: {
-                    "aliases"?: (string)[],"category"?: string,"created_at"?: string,"created_by"?: string | null,"dealer_id"?: string | null,"default_unit"?: string,"display_name"?: string,"formula"?: string | null,"id"?: string,"is_active"?: boolean,"search_text"?: string | null,"sort_order"?: number,"updated_at"?: string
+                    "aliases"?: (string)[],"category"?: string,"created_at"?: string,"created_by"?: string | null,"dealer_id"?: string | null,"default_unit"?: string,"display_name"?: string,"formula"?: string | null,"id"?: string,"is_active"?: boolean,"search_text"?: string | null,"sort_order"?: number,"sponsor_id"?: string | null,"updated_at"?: string
                   }
                   Relationships: [
                     {
@@ -517,18 +517,24 @@ isOneToOne: false
 isOneToOne: false
       referencedRelation: "dealers"
       referencedColumns: ["id"]
+    },{
+      foreignKeyName: "products_sponsor_id_fkey"
+      columns: ["sponsor_id"]
+isOneToOne: false
+      referencedRelation: "sponsors"
+      referencedColumns: ["id"]
     }
                   ]
                 },"profiles": {
                   Row: {
-                    "created_at": string,"full_name": string | null,"id": string,"member_no": string,"phone": string | null,"updated_at": string
+                    "created_at": string,"frequent_days": number,"frequent_limit": number,"full_name": string | null,"id": string,"member_no": string,"phone": string | null,"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "created_at"?: string,"full_name"?: string | null,"id": string,"member_no"?: string,"phone"?: string | null,"updated_at"?: string
+                    "created_at"?: string,"frequent_days"?: number,"frequent_limit"?: number,"full_name"?: string | null,"id": string,"member_no"?: string,"phone"?: string | null,"updated_at"?: string
                   }
                   Update: {
-                    "created_at"?: string,"full_name"?: string | null,"id"?: string,"member_no"?: string,"phone"?: string | null,"updated_at"?: string
+                    "created_at"?: string,"frequent_days"?: number,"frequent_limit"?: number,"full_name"?: string | null,"id"?: string,"member_no"?: string,"phone"?: string | null,"updated_at"?: string
                   }
                   Relationships: [
                     
@@ -577,6 +583,26 @@ isOneToOne: false
 isOneToOne: false
       referencedRelation: "fields"
       referencedColumns: ["id","dealer_id"]
+    }
+                  ]
+                },"sponsors": {
+                  Row: {
+                    "created_at": string,"created_by": string | null,"id": string,"is_active": boolean,"name": string,"sort_order": number,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"created_by"?: string | null,"id"?: string,"is_active"?: boolean,"name": string,"sort_order"?: number,"updated_at"?: string
+                  }
+                  Update: {
+                    "created_at"?: string,"created_by"?: string | null,"id"?: string,"is_active"?: boolean,"name"?: string,"sort_order"?: number,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "sponsors_created_by_fkey"
+      columns: ["created_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
     }
                   ]
                 },"visits": {
@@ -662,6 +688,11 @@ isOneToOne: false
                            },
 "my_dealer_subscription":
 { Args: { "p_dealer_id": string }; Returns: Json
+                           },
+"my_frequent_products":
+{ Args: { "p_dealer_id": string }; Returns: {
+              "category": string,"dealer_id": string,"default_unit": string,"display_name": string,"formula": string,"id": string,"is_active": boolean,"use_count": number
+            }[]
                            },
 "pesticide_pests":
 { Args: { "p_crop_group"?: string }; Returns: string[]
