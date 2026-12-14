@@ -12,3 +12,13 @@ Malathion,malathion,Bombus,30 gün,Green Japan + Kagawa Valiliği (Japonya),-,-,
 Malathion,malathion,Bombus,-,-,3 gün (4 de olabilir),Bayi (Ramazan'a sözlü),sözlü,Yazılı kaynağı bulunamadı.
 Malathion,malathion,Bal arısı (Apis),-,-,"RT25 <24 saat (57 EC); 154 saat ≈ 6,4 gün (%96 ULV)",EPA Residual Time to 25% Bee Mortality (RT25) tablosu,yonca yaprağı kalıntısı,"Bal arısı verisi, bombus değil. EC formülasyonda kalıntı zehirliliği kısa."
 Malathion,malathion,5 yararlı tür (biber),4 zararlı; 56 gün,Agrobio ES,-,-,-,Bayi bilgisi bombus içindi; yararlı böcek değeri ayrı konu.
+Signum,Signum (pyraclostrobin + boscalid),Bombus,1 gün (Agrobio TR + Agropol),-,"kovanı KAPAT (cover), kalıcılık 0 gün","Koppert One (Yan Etkiler, 2026-12-14 okundu)",tedarikçi veri tabanı,Koppert'te iki Signum kaydı var; biri bu.
+Signum,Signum (boscalid + pyraclostrobin),Nesidiocoris tenuis,bilgi yok,-,2 (nimf),"Koppert One (Yan Etkiler, 2026-12-14 okundu)",tedarikçi veri tabanı,Perdikis 2020 (IOBC 2) ile uyumlu.
+Signum,Signum,Orius / Swirskii / Persimilis / Aphidius,-,-,Koppert'te değer YOK,"Koppert One (Yan Etkiler, 2026-12-14 okundu)",tedarikçi veri tabanı,İki Signum kaydında da bu türler boş.
+Signum,Cantus (boscalid tek),Bombus / Swirskii / Persimilis,-,-,"bombus: işlem gerekmez; Swirskii 1, Persimilis 1, kalıcılık 0","Koppert One (Yan Etkiler, 2026-12-14 okundu)",tedarikçi veri tabanı,"Orius, Aphidius, Nesidiocoris boş."
+Signum,Cabrio (pyraclostrobin tek),Bombus / Swirskii,-,-,"bombus: kovanı KAPAT, 0 gün; Swirskii 1, kalıcılık 0","Koppert One (Yan Etkiler, 2026-12-14 okundu)",tedarikçi veri tabanı,"Orius, Persimilis, Aphidius, Nesidiocoris boş."
+Malathion,Fyfanon (malathion),Bombus,"15 gün (Agrobio ES x, Agropol)",-,"UYUMSUZ (incompatible), kalıcılık 14 gün","Koppert One (Yan Etkiler, 2026-12-14 okundu)",tedarikçi veri tabanı,Bayinin 3-4 gününü desteklemiyor.
+Malathion,Fyfanon (malathion),Orius laevigatus,"4 zararlı, 56 gün",Agrobio ES,4 (nimf ve ergin),"Koppert One (Yan Etkiler, 2026-12-14 okundu)",tedarikçi veri tabanı,Kalıcılık boş.
+Malathion,Fyfanon (malathion),Amblyseius swirskii,"4 zararlı, 56 gün",Agrobio ES,3 (popülasyon),"Koppert One (Yan Etkiler, 2026-12-14 okundu)",tedarikçi veri tabanı,
+Malathion,Fyfanon (malathion),Phytoseiulus persimilis,"4 zararlı, 56 gün",Agrobio ES,"2 (yumurta, nimf, ergin), kalıcılık 1-2 hafta","Koppert One (Yan Etkiler, 2026-12-14 okundu)",tedarikçi veri tabanı,Koppert Agrobio'dan hafif.
+Malathion,Fyfanon (malathion),Aphidius colemani,"4 zararlı, 56 gün",Agrobio ES,"4 (ergin, mumya), kalıcılık 8-12 hafta","Koppert One (Yan Etkiler, 2026-12-14 okundu)",tedarikçi veri tabanı,
