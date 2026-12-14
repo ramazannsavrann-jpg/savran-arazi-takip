@@ -1,0 +1,101 @@
+﻿etkili_madde,eslesme_anahtari,kimyasal_grup,irac_frac,uygulama_sekilleri,en_kisa_gun,en_uzun_gun,en_uzun_acik_uclu,uyumsuz_diyen_kaynak_var,kaynak_sayisi,kaynaklar,celiski,celiski_aciklama,satir_sayisi
+Abamectin,abamectin,Avermektin,IRAC 6,"damla sulama, püskürtme",2,14,hayır,hayır,2,"AR, KG",EVET,püskürtme: AR 2; KG 7-14,3
+Acephate,acephate,Organofosfat,IRAC 1B,"püskürtme, toprak/granül",10,30,hayır,hayır,2,"GJ, KG",hayır,,3
+Acetamiprid,acetamiprid,Neonikotinoit,IRAC 4A,"püskürtme, sisleme/duman, toprak/granül",1,3,hayır,hayır,4,"AR, GJ, KG, NS",hayır,,6
+Acrinathrin,acrinathrin,Piretroit,IRAC 3A,püskürtme,3,3,hayır,hayır,2,"GJ, KG",hayır,,2
+Acynonapyr,acynonapyr,Akarisit,IRAC 33,püskürtme,0,0,hayır,hayır,1,NS,hayır,,1
+Azoxystrobin,azoxystrobin,Strobilurin,FRAC 11,püskürtme,0,1,hayır,hayır,2,"AR, GJ",hayır,,2
+Bacillus subtilis,bacillus-subtilis,Mikrobiyal,FRAC BM02,püskürtme,0,0,hayır,hayır,1,AR,hayır,,1
+Bacillus thuringiensis,bacillus-thuringiensis,Mikrobiyal (Bt),IRAC 11A,püskürtme,0,1,hayır,hayır,2,"AR, GJ",hayır,,2
+Bacillus thuringiensis subsp. aizawai,bacillus-thuringiensis-subsp-aizawai,Mikrobiyal (Bt),IRAC 11A,püskürtme,0,0,hayır,hayır,1,JKI2,hayır,,1
+Beauveria bassiana,beauveria-bassiana,Entomopatojen fungus,IRAC UNF,püskürtme,1,1,hayır,hayır,1,GJ,hayır,,1
+Benomyl,benomyl,Benzimidazol,FRAC 1,püskürtme,0,0,hayır,hayır,1,GJ,hayır,,1
+Bifenthrin,bifenthrin,Piretroit,IRAC 3A,püskürtme,30,30,hayır,hayır,1,GJ,hayır,,1
+Bitertanol,bitertanol,Triazol (DMI),FRAC 3,püskürtme,0,0,hayır,hayır,1,GJ,hayır,,1
+Buprofezin,buprofezin,Tiyadiazin (KBİ),IRAC 16,püskürtme,1,1,hayır,hayır,1,GJ,hayır,,1
+Captan,captan,Ftalimit,FRAC M04,püskürtme,0,0,hayır,hayır,1,GJ,hayır,,1
+Carbendazim,carbendazim,Benzimidazol,FRAC 1,püskürtme,2,2,hayır,hayır,1,AR,hayır,,1
+Chinomethionat,chinomethionat,Kinoksalin,FRAC M10,püskürtme,3,5,hayır,hayır,2,"GJ, KG",hayır,,2
+Chlorantraniliprole,chlorantraniliprole,Diamid,IRAC 28,püskürtme,0,0,hayır,hayır,1,AR,hayır,,1
+Chlorfenapyr,chlorfenapyr,Pirol,IRAC 13,püskürtme,9,36,hayır,evet,4,"AR, GJ, KG, NS",EVET,püskürtme: AR 36; GJ 9; KG 9; NS 9,4
+Chlorfluazuron,chlorfluazuron,Benzoilüre (KBİ),IRAC 15,püskürtme,2,4,hayır,hayır,2,"GJ, KG",EVET,püskürtme: GJ 2; KG 4,2
+Chloropicrin,chloropicrin,Toprak fumigantı,—,toprak/granül,28,28,hayır,hayır,1,KG,hayır,,1
+Chlorothalonil,chlorothalonil,Kloronitril,FRAC M05,püskürtme,0,0,hayır,hayır,2,"AR, GJ",hayır,,2
+Chlorpyrifos,chlorpyrifos,Organofosfat,IRAC 1B,püskürtme,,,hayır,evet,1,AR,hayır,,1
+Clothianidin,clothianidin,Neonikotinoit,IRAC 4A,"püskürtme, toprak/granül",15,21,evet,hayır,2,"GJ, KG",hayır,,4
+Copper hydroxide,copper-hydroxide,Bakır,FRAC M01,püskürtme,2,2,hayır,hayır,1,AR,hayır,,1
+Copper sulphate,copper-sulphate,Bakır,FRAC M01,püskürtme,0,0,hayır,hayır,1,AR,hayır,,1
+Cyantraniliprole,cyantraniliprole,Diamid,IRAC 28,püskürtme,1,1,hayır,hayır,1,NS,hayır,,1
+Cyhalothrin,cyhalothrin,Piretroit,IRAC 3A,püskürtme,4,4,hayır,hayır,1,GJ,hayır,,1
+Cypermethrin,cypermethrin,Piretroit,IRAC 3A,püskürtme,20,20,evet,hayır,2,"GJ, KG",hayır,,2
+Cyromazine,cyromazine,Triazin (KBİ),IRAC 17,püskürtme,1,1,hayır,hayır,1,GJ,hayır,,1
+Dazomet,dazomet,Toprak fumigantı,—,toprak/granül,21,21,hayır,hayır,1,KG,hayır,,1
+Deltamethrin,deltamethrin,Piretroit,IRAC 3A,püskürtme,2,2,hayır,hayır,1,AR,hayır,,1
+Diazinon,diazinon,Organofosfat,IRAC 1B,"püskürtme, toprak/granül",15,30,hayır,hayır,1,GJ,hayır,,2
+Dichlofluanid,dichlofluanid,Sülfamit,FRAC M06,püskürtme,0,0,hayır,hayır,1,GJ,hayır,,1
+Dichlorvos,dichlorvos,Organofosfat,IRAC 1B,püskürtme,7,7,evet,hayır,1,GJ,hayır,,1
+Diethofencarb + Thiophanate-methyl,diethofencarb-+-thiophanate-methyl,Karbamat + Benzimidazol,FRAC 10 + 1,püskürtme,0,1,hayır,hayır,2,"GJ, NS",hayır,,2
+Dimethoate,dimethoate,Organofosfat,IRAC 1B,püskürtme,20,20,hayır,hayır,1,GJ,hayır,,1
+Dinocap,dinocap,Dinitrofenil,FRAC 29,püskürtme,1,1,hayır,hayır,1,GJ,hayır,,1
+Dinotefuran,dinotefuran,Neonikotinoit,IRAC 4A,"püskürtme, toprak/granül",10,14,evet,hayır,2,"GJ, KG",hayır,,3
+Emamectin benzoate,emamectin-benzoate,Avermektin,IRAC 6,püskürtme,1,2,hayır,hayır,3,"AR, GJ, KG",hayır,,3
+Etofenprox,etofenprox,Piretroit (eter),IRAC 3A,püskürtme,20,30,evet,hayır,2,"GJ, KG",hayır,,2
+Fenarimol,fenarimol,Pirimidin (DMI),FRAC 3,püskürtme,0,0,hayır,hayır,2,"AR, GJ",hayır,,2
+Fenbutatin oxide,fenbutatin-oxide,Organokalay akarisit,IRAC 12B,püskürtme,1,1,hayır,hayır,1,GJ,hayır,,1
+Fenitrothion,fenitrothion,Organofosfat,IRAC 1B,püskürtme,20,20,hayır,hayır,1,GJ,hayır,,1
+Fenpropathrin,fenpropathrin,Piretroit,IRAC 3A,sisleme/duman,14,14,evet,hayır,1,GJ,hayır,,1
+Fenpyroximate,fenpyroximate,METI akarisit,IRAC 21A,püskürtme,1,2,hayır,hayır,2,"AR, GJ",hayır,,2
+Flubendiamide,flubendiamide,Diamid,IRAC 28,püskürtme,0,1,hayır,hayır,2,"AR, NS",hayır,,2
+Fludioxonil,fludioxonil,Fenilpirol,FRAC 12,püskürtme,0,0,hayır,hayır,1,GJ,hayır,,1
+Flufenoxuron,flufenoxuron,Benzoilüre (KBİ),IRAC 15,püskürtme,2,2,hayır,hayır,2,"GJ, KG",hayır,,2
+Folpet + Fosetyl-aluminium,folpet-+-fosetyl-aluminium,Ftalimit + Fosfonat,FRAC M04 + P07,püskürtme,2,2,hayır,hayır,1,AR,hayır,,1
+Formetanate,formetanate,Karbamat,IRAC 1A,püskürtme,4,4,hayır,hayır,1,AR,hayır,,1
+Fosetyl-aluminium,fosetyl-aluminium,Fosfonat,FRAC P07,püskürtme,2,2,hayır,hayır,2,"AR, GJ",hayır,,2
+Fosthiazate,fosthiazate,Organofosfat (nematisit),IRAC 1B,toprak/granül,1,1,hayır,hayır,1,GJ,hayır,,1
+Hexythiazox,hexythiazox,Akarisit (büyüme),IRAC 10A,püskürtme,1,1,hayır,hayır,2,"GJ, NS",hayır,,2
+Imidacloprid,imidacloprid,Neonikotinoit,IRAC 4A,"damla sulama, püskürtme, toprak/granül",30,35,evet,evet,3,"AR, GJ, KG",hayır,,6
+Iminoctadine,iminoctadine,Guanidin,FRAC M07,püskürtme,0,0,hayır,hayır,1,GJ,hayır,,1
+Indoxacarb,indoxacarb,Oksadiazin,IRAC 22A,püskürtme,3,6,hayır,hayır,2,"GJ, TR",EVET,püskürtme: GJ 6; TR 3,2
+Iprodione,iprodione,Dikarboksimit,FRAC 2,püskürtme,0,0,hayır,hayır,2,"AR, GJ",hayır,,2
+Isoxathion,isoxathion,Organofosfat,IRAC 1B,püskürtme,14,14,hayır,hayır,2,"GJ, KG",hayır,,2
+Kasugamycin,kasugamycin,Antibiyotik,FRAC 24,püskürtme,0,0,hayır,hayır,1,GJ,hayır,,1
+Lambda-cyhalothrin,lambda-cyhalothrin,Piretroit,IRAC 3A,püskürtme,15,15,hayır,evet,1,AR,hayır,,1
+Lecanicillium muscarium,lecanicillium-muscarium,Entomopatojen fungus,IRAC UNF,püskürtme,0,0,hayır,hayır,1,GJ,hayır,,1
+Lufenuron,lufenuron,Benzoilüre (KBİ),IRAC 15,püskürtme,0,0,hayır,hayır,1,GJ,hayır,,1
+Malathion,malathion,Organofosfat,IRAC 1B,püskürtme,30,30,hayır,hayır,2,"GJ, KG",hayır,,2
+Mancozeb,mancozeb,Ditiyokarbamat,FRAC M03,püskürtme,0,0,hayır,hayır,1,GJ,hayır,,1
+Mancozeb + Metalaxyl,mancozeb-+-metalaxyl,Ditiyokarbamat + Fenilamit,FRAC M03 + 4,püskürtme,0,0,hayır,hayır,2,"AR, GJ",hayır,,2
+Maneb,maneb,Ditiyokarbamat,FRAC M03,püskürtme,0,0,hayır,hayır,1,GJ,hayır,,1
+Mepanipyrim,mepanipyrim,Anilinopirimidin,FRAC 9,püskürtme,0,0,hayır,hayır,2,"GJ, NS",hayır,,2
+Methidathion,methidathion,Organofosfat,IRAC 1B,püskürtme,30,30,hayır,hayır,1,GJ,hayır,,1
+Naled,naled,Organofosfat,IRAC 1B,püskürtme,4,4,hayır,hayır,1,GJ,hayır,,1
+Nitenpyram,nitenpyram,Neonikotinoit,IRAC 4A,"püskürtme, toprak/granül",10,30,evet,hayır,2,"GJ, KG",EVET,toprak/granül: GJ 20; KG 30+,4
+Oxamyl,oxamyl,Karbamat,IRAC 1A,toprak/granül,14,14,hayır,hayır,2,"GJ, KG",hayır,,2
+Permethrin,permethrin,Piretroit,IRAC 3A,püskürtme,20,20,evet,hayır,2,"GJ, KG",hayır,,2
+Pirimiphos-methyl,pirimiphos-methyl,Organofosfat,IRAC 1B,püskürtme,14,14,hayır,hayır,1,GJ,hayır,,1
+Polyoxin,polyoxin,Polioksin,FRAC 19,püskürtme,0,0,hayır,hayır,1,GJ,hayır,,1
+Potassium hydrogen carbonate,potassium-hydrogen-carbonate,İnorganik,FRAC NC,püskürtme,0,0,hayır,hayır,1,GJ,hayır,,1
+Procymidone,procymidone,Dikarboksimit,FRAC 2,püskürtme,0,0,hayır,hayır,1,GJ,hayır,,1
+Propamocarb,propamocarb,Karbamat (fungisit),FRAC 28,püskürtme,0,0,hayır,hayır,1,AR,hayır,,1
+Propineb,propineb,Ditiyokarbamat,FRAC M03,püskürtme,1,1,hayır,hayır,1,GJ,hayır,,1
+Pymetrozine,pymetrozine,Piridin azometin,IRAC 9B,"damla sulama, püskürtme",0,0,hayır,hayır,2,"AR, GJ",hayır,,3
+Pyrethrins,pyrethrins,Doğal piretrin,IRAC 3A,püskürtme,2,2,hayır,hayır,1,GJ,hayır,,1
+Pyridaben,pyridaben,METI akarisit,IRAC 21A,püskürtme,1,4,hayır,hayır,2,"AR, GJ",hayır,,2
+Pyrifluquinazon,pyrifluquinazon,Piridin azometin türevi,IRAC 9B,püskürtme,3,7,hayır,hayır,1,KG,hayır,,1
+Pyriproxyfen,pyriproxyfen,Juvenil hormon analoğu,IRAC 7C,püskürtme,0,0,hayır,hayır,2,"AR, GJ",hayır,,2
+Spinetoram,spinetoram,Spinosin,IRAC 5,püskürtme,1,3,hayır,hayır,2,"JKI, KG",hayır,,2
+Spinosad,spinosad,Spinosin,IRAC 5,"damla sulama, püskürtme",1,7,hayır,hayır,3,"AR, GJ, KG",hayır,,4
+Spirotetramat,spirotetramat,Tetronik/tetramik asit,IRAC 23,püskürtme,45,45,evet,hayır,1,KG,hayır,,1
+Sulphur,sulphur,İnorganik,FRAC M02,püskürtme,0,0,hayır,hayır,1,GJ,hayır,,1
+Sulprofos,sulprofos,Organofosfat,IRAC 1B,püskürtme,7,10,hayır,hayır,1,GJ,hayır,,1
+Tau-fluvalinate,tau-fluvalinate,Piretroit,IRAC 3A,"püskürtme, sisleme/duman",2,5,hayır,hayır,2,"GJ, NS",hayır,,2
+Tebufenpyrad,tebufenpyrad,METI akarisit,IRAC 21A,püskürtme,1,1,hayır,hayır,2,"GJ, NS",hayır,,2
+Teflubenzuron,teflubenzuron,Benzoilüre (KBİ),IRAC 15,püskürtme,1,14,hayır,evet,2,"AR, GJ",EVET,"püskürtme: AR 14; GJ 1 | bir kaynak 'uyumsuz' diyor, diğeri kısa süre veriyor",2
+Thiacloprid,thiacloprid,Neonikotinoit,IRAC 4A,püskürtme,1,1,hayır,hayır,1,GJ,hayır,,1
+Thiamethoxam,thiamethoxam,Neonikotinoit,IRAC 4A,"damla sulama, püskürtme, toprak/granül",15,42,hayır,evet,3,"AR, GJ, KG",EVET,püskürtme: AR 15; GJ 42; KG 42,6
+Thiophanate-methyl,thiophanate-methyl,Benzimidazol,FRAC 1,püskürtme,0,0,hayır,hayır,2,"GJ, NS",hayır,,2
+Tolfenpyrad,tolfenpyrad,METI,IRAC 21A,püskürtme,5,5,evet,hayır,1,GJ,hayır,,1
+Tralomethrin,tralomethrin,Piretroit,IRAC 3A,püskürtme,2,2,hayır,hayır,1,GJ,hayır,,1
+Triadimefon,triadimefon,Triazol (DMI),FRAC 3,püskürtme,0,0,hayır,hayır,2,"AR, GJ",hayır,,2
+Triflumizole,triflumizole,İmidazol (DMI),FRAC 3,püskürtme,1,1,hayır,hayır,2,"GJ, NS",hayır,,2
+Triforine,triforine,Piperazin (DMI),FRAC 3,püskürtme,0,0,hayır,hayır,1,GJ,hayır,,1

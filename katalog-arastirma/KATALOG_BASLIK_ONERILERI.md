@@ -127,3 +127,6 @@ Kombinasyonlar
 Çıkarılanlar (sadece yaprak etiketli): Mebor 5, Mebor Suplex, Basfoliar ZnMn, Higro Ferforce.
 Uygulamada şu an olanlar: İz element, Şelatlı demir, Çinko, Çinko-Bor, Bor.
 Kaynaklar: Ekolojik Tarım A.Ş. ürün kataloğu (delegations.tim.org.tr PDF), toros.com.tr ActiMicro etiketi, igsas.com.tr, Oligro kataloğu, haifa-group.com Haifa Micro, idefix/cimri listeleri.
+
+## Karar (2026-12-14, 18:45 TR)
+Ramazan: Gibbest ve Cultar kataloğa EKLENMEYECEK (hormon kategorisi kalsa da bu iki ürün yok). Saf gübreler ve damla gübreleri (suda çözünen toz NPK) TEK kategoride tutulacak.

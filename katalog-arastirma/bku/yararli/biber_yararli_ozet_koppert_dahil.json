@@ -1,0 +1,32 @@
+{
+ "urun_bitki": 1115,
+ "en_az_bir_bilgili": 981,
+ "dagilim": {
+  "Amblyseius swirskii | az zararlı": 133,
+  "Amblyseius swirskii | bilgi yok": 190,
+  "Amblyseius swirskii | orta zararlı": 64,
+  "Amblyseius swirskii | zararlı": 266,
+  "Amblyseius swirskii | zararsız": 464,
+  "Aphidius colemani | az zararlı": 136,
+  "Aphidius colemani | bilgi yok": 256,
+  "Aphidius colemani | orta zararlı": 163,
+  "Aphidius colemani | zararlı": 136,
+  "Aphidius colemani | zararsız": 426,
+  "Nesidiocoris tenuis | az zararlı": 223,
+  "Nesidiocoris tenuis | bilgi yok": 350,
+  "Nesidiocoris tenuis | orta zararlı": 1,
+  "Nesidiocoris tenuis | zararlı": 168,
+  "Nesidiocoris tenuis | zararsız": 375,
+  "Orius laevigatus | az zararlı": 237,
+  "Orius laevigatus | bilgi yok": 201,
+  "Orius laevigatus | orta zararlı": 12,
+  "Orius laevigatus | zararlı": 283,
+  "Orius laevigatus | zararsız": 384,
+  "Phytoseiulus persimilis | az zararlı": 99,
+  "Phytoseiulus persimilis | bilgi yok": 161,
+  "Phytoseiulus persimilis | orta zararlı": 191,
+  "Phytoseiulus persimilis | zararlı": 162,
+  "Phytoseiulus persimilis | zararsız": 504
+ },
+ "eksik_madde_sayisi": 57
+}
