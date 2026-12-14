@@ -1,6 +1,6 @@
 import { tr } from '@savran/i18n';
 import {
-  FERT_MIX_CATEGORIES,
+  FERT_MIX_SECTIONS,
   FERT_MIX_ITEMS,
   fertMixGroups,
   fertMixRows,
@@ -45,8 +45,9 @@ export function FertilizerMixPage() {
           </label>
           <p className="hint">{t.pickHint}</p>
           {found.length === 0 ? <p>{t.empty}</p> : null}
-          {FERT_MIX_CATEGORIES.map((c) => {
-            const list = found.filter((i) => i.category === c);
+          {FERT_MIX_SECTIONS.map((sec) => {
+            const c = sec[0]!;
+            const list = found.filter((i) => sec.includes(i.category));
             if (list.length === 0) return null;
             return (
               <div key={c} className="fert-mix-cat">
@@ -59,10 +60,8 @@ export function FertilizerMixPage() {
                       className={selected?.id === i.id ? 'chip on' : 'chip'}
                       aria-pressed={selected?.id === i.id}
                       onClick={() => setSelected(i)}
-                      title={i.inCatalog ? undefined : t.notInCatalog}
                     >
                       {i.name}
-                      {i.inCatalog ? null : <small className="fert-mix-note"> · {t.notInCatalog}</small>}
                     </button>
                   ))}
                 </div>
@@ -86,7 +85,7 @@ export function FertilizerMixPage() {
                       disabled={!item}
                       onClick={() => item && setSelected(item)}
                     >
-                      <strong>{item ? item.name : `${t.categories.npk}: ${names.join(', ')}`}</strong>
+                      <strong>{item ? item.name : `${t.npkGroup}: ${names.join(', ')}`}</strong>
                       {reason && lv !== 'ok' ? (
                         <span className="fert-mix-reason">{t.reasons[reason]}</span>
                       ) : null}
@@ -102,7 +101,7 @@ export function FertilizerMixPage() {
                 <strong>{t.tankA}:</strong> {side('A').join(', ')}
               </p>
               <p>
-                <strong>{t.tankB}:</strong> {[t.categories.npk, ...side('B')].join(', ')}
+                <strong>{t.tankB}:</strong> {[t.npkGroup, ...side('B')].join(', ')}
               </p>
               <p>
                 <strong>{t.tankBoth}:</strong> {side('both').join(', ')}

@@ -57,10 +57,10 @@ describe('Gübre kataloğu', () => {
     [A, B] = await Promise.all([dealer(`A ${run}`), dealer(`B ${run}`)]);
   });
 
-  it('merkezi katalog: 62 ürün, kategori sırasıyla', async () => {
+  it('merkezi katalog: 63 ürün, kategori sırasıyla', async () => {
     const all = await listProducts(A.client);
     const central = all.filter((p) => !p.own);
-    expect(central.length).toBe(62);
+    expect(central.length).toBe(63);
     expect(central[0]?.displayName).toBe('18-18-18');
   });
 

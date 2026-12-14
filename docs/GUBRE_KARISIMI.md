@@ -21,7 +21,7 @@ damlatıcıları tıkar. Seyreltik sulama hattında buluşmaları sorun değildi
 
 Kalsiyumlu: kalsiyum nitrat, KAN, sıvı kalsiyum. Magnezyumlu: magnezyum nitrat, magnezyum sülfat.
 İki bidon: A = kalsiyumlular, magnezyum nitrat, şelatlı demir; B = fosfatlılar ve sülfatlılar; ikisine de: potasyum nitrat, üre, amonyum nitrat, potasyum klorür, nitrik asit, şelatlı mikro elementler, bor.
-Katalogda olmayanlar da tabloda ("katalogda yok" notuyla): KAN, DAP, üre fosfat, potasyum klorür, amonyum nitrat, üre, demir/çinko/mangan/bakır sülfat, fosforik/nitrik/sülfürik asit, 13-40-13, 19-19-19, 12-12-36.
+Katalogda olmayan yaygın gübreler de tabloda (KAN, DAP, üre fosfat, potasyum klorür, amonyum nitrat, demir/çinko/mangan/bakır sülfat, 13-40-13, 12-12-36). 2026-12-14'ten beri ekranda "katalogda yok" notu yazılmaz; başlıklar gübre kataloğuyla aynıdır (NPK ve saf gübreler, İz elementler, Asitler, Hümik-fülvik/amino asit/deniz yosunu). 19-19-19 kataloğa eklendi (KARARLAR 72).
 
 ## Kaynaklar (uygulamada firma adı yazılmaz: "gübre üreticilerinin ve üniversitelerin karışım tabloları")
 - Haifa: tank karışım uyumu ve iki tank sistemi — https://www.haifa-group.com/he/node/4026 , https://www.haifa-group.com/how-prepare-fertilizer-solutions-two-tank-system

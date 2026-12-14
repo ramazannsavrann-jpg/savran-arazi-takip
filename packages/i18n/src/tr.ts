@@ -356,14 +356,16 @@ export const tr = {
       metalPhosphate: 'Mikro element fosfat olarak çöker. Şelatlı türünü kullanın.',
       unknown: 'Ürün etiketine bakın.',
     },
+    /** Başlıklar gübre kataloğuyla aynı (KARARLAR 72). */
     categories: {
-      npk: 'NPK (suda çözünen)',
-      single: 'Tek ve iki besinli',
-      micro: 'Mikro elementler',
+      npk: 'NPK ve saf gübreler',
+      single: 'NPK ve saf gübreler',
+      micro: 'İz elementler',
       acid: 'Asitler',
-      bio: 'Biyostimülan / organik',
+      bio: 'Hümik-fülvik, amino asit ve deniz yosunu',
     },
-    notInCatalog: 'katalogda yok',
+    /** Aynı gerekçeli NPK formülleri tek satırda yazılırken baştaki kısa ad. */
+    npkGroup: 'NPK',
     twoTanks: 'İki bidonunuz varsa',
     tankA: 'A bidonu',
     tankB: 'B bidonu',

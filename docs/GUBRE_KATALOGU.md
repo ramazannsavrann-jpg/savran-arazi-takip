@@ -6,7 +6,7 @@ Ekranda kategoriler kapalı gelir, dokununca açılır. Arama bütün katalogda 
 
 | # | Kategori (kod) | Kalemler |
 |---|---|---|
-| 1 | NPK ve saf gübreler (`npk`) | 18-18-18, 20-20-20, 20-10-20, 17-7-21, 16-8-24, 15-30-15, 30-10-10, 10-40-10, 10-52-10, 12-0-40, 15-15-15, 15-5-30 · MAP (12-61-0), MKP (0-52-34), Potasyum nitrat, Potasyum sülfat, Kalsiyum nitrat, Magnezyum nitrat, Magnezyum sülfat, Şeker gübre (Amonyum sülfat), Üre, Sıvı NPK (kova / jel), Silisyum |
+| 1 | NPK ve saf gübreler (`npk`) | 18-18-18, 19-19-19, 20-20-20, 20-10-20, 17-7-21, 16-8-24, 15-30-15, 30-10-10, 10-40-10, 10-52-10, 12-0-40, 15-15-15, 15-5-30 · MAP (12-61-0), MKP (0-52-34), Potasyum nitrat, Potasyum sülfat, Kalsiyum nitrat, Magnezyum nitrat, Magnezyum sülfat, Şeker gübre (Amonyum sülfat), Üre, Sıvı NPK (kova / jel), Silisyum |
 | 2 | İz elementler (`micro`) | İz element (kombine), Şelatlı demir, Çinko, Çinko-Bor, Bor, Mangan, Bakır, Demir-Mangan-Çinko, Çinko-Mangan, Bakır-Mangan-Çinko, Çinko-Bor-Molibden, Bor-Demir-Çinko, Humatlı demir |
 | 3 | Kalsiyum ve bor (`calcium_boron`) | Kalsiyum (sıvı), Yoğurt kalsiyum, Kalsiyum-Bor |
 | 4 | Hümik-fülvik asit (`humic`) | Humik asit, Fulvik asit, Humik-fulvik asit, Potasyum humat |
