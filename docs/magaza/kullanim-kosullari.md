@@ -4,7 +4,7 @@
 
 ## 1. Taraflar ve kapsam
 
-Bu koşullar, [DOLDURULACAK: unvan] ("biz") tarafından sunulan Savran Arazi Takip mobil uygulaması ve arazi.aisaasavran.com web sitesinin ("Uygulama") kullanımını düzenler. Uygulamayı kullanan bayi, ziraat danışmanı, bayi çalışanı ve çiftçiler ("Kullanıcı") bu koşulları kabul etmiş sayılır.
+Bu koşullar, Ramazan Savran (gerçek kişi; Savran Arazi Takip kurucusu) ("biz") tarafından sunulan Savran Arazi Takip mobil uygulaması ve arazi.aisaasavran.com web sitesinin ("Uygulama") kullanımını düzenler. Uygulamayı kullanan bayi, ziraat danışmanı, bayi çalışanı ve çiftçiler ("Kullanıcı") bu koşulları kabul etmiş sayılır.
 
 ## 2. Hizmet
 
@@ -31,7 +31,7 @@ Uygulamayı hukuka aykırı amaçla, başkasının verisine yetkisiz erişmeye �
 - Bayi, uygulamaya kendi müşterileri (çiftçiler) hakkında girdiği kişisel veriler bakımından **KVKK'ya göre veri sorumlusudur**; biz bu verileri yalnız bayi adına, hizmeti sunmak için işleriz (**veri işleyen**).
 - Bayi, çiftçilerini KVKK m.10'a göre aydınlatmakla ve verileri hukuka uygun toplamakla yükümlüdür (hazır şablon: uygulamada "Çiftçilerinize bilgilendirme" metni).
 - Biz bayinin verilerini başka bayilerle paylaşmayız, kendi amacımız için kullanmayız, satmayız; uygun teknik ve idari güvenlik önlemlerini alırız; veri ihlali öğrenirsek gecikmeden bayiye bildiririz; alt işleyenlerimiz (Supabase, Resend, Expo, Google, Apple, Cloudflare, OpenFreeMap) gizlilik politikasında listelenmiştir.
-- Bayi hesabı kapatılınca bayinin verileri [DOLDURULACAK: süre] içinde silinir; bayi isterse öncesinde dışa aktarım talep edebilir.
+- Bayi hesabı silinince bayinin verileri hemen silinir, yedeklerden en geç 7 gün içinde kalkar; bayi isterse öncesinde dışa aktarım talep edebilir.
 
 ## 7. Sorumluluğun sınırı
 
@@ -47,4 +47,4 @@ Türkiye Cumhuriyeti hukuku uygulanır. Tüketici sıfatıyla kullanan çiftçil
 
 ## 10. İletişim
 
-[DOLDURULACAK: unvan, adres, e-posta]
+Ramazan Savran (gerçek kişi; Savran Arazi Takip kurucusu) · Kumluca / Antalya [DOLDURULACAK: mahalle, sokak, kapı no — yazılı başvuru için açık adres gerekir] · kvkk@aisaasavran.com
