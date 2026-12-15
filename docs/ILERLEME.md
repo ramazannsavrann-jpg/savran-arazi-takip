@@ -4,6 +4,13 @@ Her oturum sonunda en üste tarihli not ekle: yapılanlar, kalanlar, açık soru
 
 ---
 
+## 2026-12-15 — Mağaza ve KVKK hazırlığı (yalnız belge, kod yok)
+
+- **İstek (Ramazan):** Gizlilik, hesap silme, KVKK metinlerini App Store ve Google Play için hazırla, kaydet.
+- **Yapılan:** `docs/magaza/` — README (zorunlu işler listesi, veri envanteri, kaynaklar), gizlilik politikası, KVKK aydınlatma metni, kullanım koşulları, bayi→çiftçi aydınlatma şablonu, hesap silme tasarımı + web silme sayfası metni, Play Veri güvenliği cevapları, App Store App Privacy cevapları + inceleme notları. `[DOLDURULACAK]` yerler bilinmiyor (veri sorumlusu unvanı, adres, iletişim e-postası, saklama süreleri) — uydurulmadı.
+- **Mağazadan önce yapılması zorunlu (kapsam değişikliği, Ramazan onayı gerekir):** uygulama içi + web hesap silme; Play sürümünde uygulama içi APK güncellemesini (`REQUEST_INSTALL_PACKAGES`) kapatma; iPhone'da Google girişi varken Apple ile giriş (veya Google'ı iPhone'da kaldırma); gizlilik/KVKK sayfalarını web'de yayınlama; iOS konum izni yazısını "Konumu belirle"ye göre düzeltme; Play kapalı test (12 kişi / 14 gün).
+- **Avukata sorulacak:** KVKK m.9 yurt dışı aktarım (Supabase, Resend, Expo/Google/Apple, Cloudflare) — standart sözleşme + 5 iş günü bildirim; metinlerin son hâli.
+
 ## 2026-12-15 — Müşteri gözüyle inceleme + çalışan daveti (android-v34)
 
 - **İstek (Ramazan):** Uygulamayı baştan sona müşteri gibi incele; sonra iki bayili çiftçi, bayiler arası görünürlük, kayıtsız çiftçi ve çalışan ekleme senaryolarını incele; bulunanları ve çalışan davetini yap, tek APK.
