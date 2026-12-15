@@ -32,7 +32,6 @@ Bu repoda çalışan her Claude oturumu (farklı hesap/sohbet olabilir) bu dosya
 
 ## 4. Kapsam dışı (şimdilik dokunma, eksik diye ekleme)
 
-- Hesap silme, KVKK veri saklama/silme süreçleri, bayi kapatma veri temizliği.
 - Çevrimdışı çalışma, senkronizasyon, çevrimdışı önbellek/kuyruk.
 
 ## 5. Teknik kurallar

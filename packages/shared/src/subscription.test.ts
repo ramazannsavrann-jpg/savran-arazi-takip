@@ -10,6 +10,8 @@ import {
   subscriptionEndDate,
   subscriptionView,
   type SubscriptionStatus,
+  UNLIMITED_FREE_DAYS,
+  isUnlimitedFree,
 } from './subscription';
 
 const base: SubscriptionStatus = {
@@ -88,9 +90,19 @@ describe('biçimlendirme', () => {
     expect(parseDateTr('2027-01-07')).toBeNull();
   });
   it('tutar', () => {
+    expect(formatTry(1000)).toBe('1.000 TL');
     expect(formatTry(2000)).toBe('2.000 TL');
     expect(formatTry(21000)).toBe('21.000 TL');
     expect(formatTry(1250.5)).toBe('1.250,50 TL');
     expect(formatTry(0)).toBe('0 TL');
+  });
+});
+
+describe('süresiz ücretsiz (KARARLAR 79)', () => {
+  it('10 yıllık ücretsiz dönem süresiz sayılır; 1 yıllık ve ücretli sayılmaz', () => {
+    const end = subscriptionEndDate('free', '2026-12-15', UNLIMITED_FREE_DAYS);
+    expect(isUnlimitedFree('free', daysBetween('2026-12-15', end))).toBe(true);
+    expect(isUnlimitedFree('free', 364)).toBe(false);
+    expect(isUnlimitedFree('yearly', 3000)).toBe(false);
   });
 });

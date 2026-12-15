@@ -8,7 +8,8 @@ import { StyleSheet, View } from 'react-native';
 import { Text } from '@/components/Text';
 import { useAuth, useMyDealer } from '@/lib/auth';
 import { dealerErrorText } from '@/lib/messages';
-import { Notice } from './form';
+import { Notice, TextLink } from './form';
+import { LegalLinks } from './LegalLinks';
 import { getSupabase } from '@/lib/supabase';
 import { BigButton } from './ui';
 
@@ -67,6 +68,10 @@ export function AccountPanel({ dealerRole = false }: { dealerRole?: boolean }) {
           router.replace('/');
         }}
       />
+      <LegalLinks />
+      {session ? (
+        <TextLink danger title={tr.deleteAccount.title} onPress={() => router.push('/delete-account')} />
+      ) : null}
     </View>
   );
 }

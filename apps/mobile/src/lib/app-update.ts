@@ -11,6 +11,7 @@ import { Platform } from 'react-native';
  */
 export async function checkForUpdate(): Promise<AvailableUpdate | null> {
   if (Platform.OS !== 'android' || __DEV__) return null;
+  if (process.env.EXPO_PUBLIC_STORE === 'play') return null; // Google Play kendisi günceller (KARARLAR 75)
   const installed = Number(Application.nativeBuildVersion);
   if (!Number.isFinite(installed) || installed <= 0) return null;
   try {

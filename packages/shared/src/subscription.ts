@@ -7,6 +7,15 @@
 export const SUBSCRIPTION_KINDS = ['monthly', 'yearly', 'free'] as const;
 export type SubscriptionKind = (typeof SUBSCRIPTION_KINDS)[number];
 
+/** Aylık bayi aboneliği (Ramazan, 2026-12-15: "şimdilik 1.000 TL"; KARARLAR 78). Yıllık fiyat henüz yok. */
+export const MONTHLY_PRICE_TRY = 1000;
+
+/** "Süresiz" ücretsiz (Ramazan, 2026-12-15; KARARLAR 79): 10 yıllık ücretsiz dönem; ekranda tarih yerine "süresiz" yazılır. */
+export const UNLIMITED_FREE_DAYS = 3650;
+export function isUnlimitedFree(kind: SubscriptionKind | null, startToEndOrLeftDays: number): boolean {
+  return kind === 'free' && startToEndOrLeftDays > 5 * 365;
+}
+
 /** Bitişe bu kadar gün (veya daha az) kalınca bayiye uyarı gösterilir. */
 export const SUBSCRIPTION_WARN_DAYS = 7;
 

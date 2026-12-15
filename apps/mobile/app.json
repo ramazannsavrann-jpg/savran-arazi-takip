@@ -49,7 +49,7 @@
       [
         "expo-location",
         {
-          "locationWhenInUsePermission": "Arazinin yerini kaydetmek için, yalnızca \"Konumu işaretle\"ye bastığınızda konumunuz alınır.",
+          "locationWhenInUsePermission": "Arazinin yerini kaydetmek için, konumunuz yalnızca \"Konumu belirle\"ye bastığınızda alınır.",
           "isIosBackgroundLocationEnabled": false,
           "isAndroidBackgroundLocationEnabled": false,
           "isAndroidForegroundServiceEnabled": false

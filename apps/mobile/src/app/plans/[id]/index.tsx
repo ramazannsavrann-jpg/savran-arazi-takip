@@ -323,8 +323,8 @@ export default function PlanDetailScreen() {
                     asDealer ? tr.plan.status[planStatus(ver)] : tr.plan.status.sent,
                   )}
                 </Text>
-                {asDealer && ver.authorName ? (
-                  <Text style={s.meta}>{tr.plan.writtenBy(ver.authorName)}</Text>
+                {asDealer ? (
+                  <Text style={s.meta}>{tr.plan.writtenBy(ver.authorName ?? tr.plan.deletedUser)}</Text>
                 ) : null}
               </Pressable>
             ))}

@@ -4,6 +4,11 @@
  * açık; içinde Google API anahtarı var): EAS'ta "GOOGLE_SERVICES_JSON" dosya değişkeni olarak saklanır ve
  * derleme sırasında dosya yolu bu değişkenle gelir. Yerelde/CI'da değişken yoksa push'suz derlenir.
  */
+// Google Play paketi (EXPO_PUBLIC_STORE=play; eas.json "production"): Play'den dağıtılan uygulama kendini Play dışında
+// güncelleyemez → APK kurma izni çıkarılır, uygulama içi güncelleme kapanır (app-update.ts). GitHub APK'sı değişmez.
+const PLAY = process.env.EXPO_PUBLIC_STORE === 'play';
+const INSTALL = 'android.permission.REQUEST_INSTALL_PACKAGES';
+
 module.exports = ({ config }) => ({
   ...config,
   // Web sürümü sitenin alt yolunda yayınlanırken (arazi.aisaasavran.com/uygulama — iPhone testi) taban yol.
@@ -12,6 +17,12 @@ module.exports = ({ config }) => ({
     : {}),
   android: {
     ...config.android,
+    ...(PLAY
+      ? {
+          permissions: config.android.permissions.filter((p) => p !== INSTALL),
+          blockedPermissions: [...config.android.blockedPermissions, INSTALL],
+        }
+      : {}),
     ...(process.env.GOOGLE_SERVICES_JSON ? { googleServicesFile: process.env.GOOGLE_SERVICES_JSON } : {}),
   },
 });

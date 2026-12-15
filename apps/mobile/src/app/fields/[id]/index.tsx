@@ -120,7 +120,9 @@ export default function FieldDetail() {
         <View style={s.card}>
           <Text style={s.heading}>{tr.visits.lastVisit}</Text>
           <Text style={[s.age, isVisitStale(age) && { color: '#B42318' }]}>{visitAgeText(age)}</Text>
-          {visits[0]?.visitorName ? <Text style={s.meta}>{tr.visits.by(visits[0].visitorName)}</Text> : null}
+          {visits[0] ? (
+            <Text style={s.meta}>{tr.visits.by(visits[0].visitorName ?? tr.plan.deletedUser)}</Text>
+          ) : null}
         </View>
 
         <View style={s.card}>
@@ -183,7 +185,7 @@ export default function FieldDetail() {
                     formatTrTimeOfTimestamp(v.visitedAt),
                   )}
                 </Text>
-                {v.visitorName ? <Text style={s.meta}>{tr.visits.by(v.visitorName)}</Text> : null}
+                <Text style={s.meta}>{tr.visits.by(v.visitorName ?? tr.plan.deletedUser)}</Text>
                 {v.note ? <Text style={s.meta}>{v.note}</Text> : null}
               </View>
             ))}

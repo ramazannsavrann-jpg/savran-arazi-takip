@@ -1,9 +1,7 @@
 # Kişisel Verilerin Korunması Hakkında Aydınlatma Metni
 
 *6698 sayılı Kişisel Verilerin Korunması Kanunu ("KVKK") m.10 ve Aydınlatma Yükümlülüğünün Yerine Getirilmesinde Uyulacak Usul ve Esaslar Hakkında Tebliğ uyarınca hazırlanmıştır.*
-*Son güncelleme: [DOLDURULACAK]*
-
-> Taslak notu: Bu metin **yalnız aydınlatma** içindir; açık rıza istemez. KVKK Kurulu'nun 2026/347 sayılı İlke Kararı, aydınlatma metni ile açık rıza metninin ayrı düzenlenmesi gerektiğini hatırlatıyor. Aşağıdaki işlemelerin hiçbiri açık rızaya dayanmıyor; bu nedenle ayrı bir açık rıza metni önerilmedi. Avukat kontrolünde değişebilir.
+*Son güncelleme: 15.12.2026*
 
 ## 1. Veri sorumlusu
 
@@ -32,10 +30,10 @@ Veriler uygulamaya ve web sitesine sizin veya bayinizin girdiği bilgilerle, tel
 ## 4. Kimlere aktarılır
 
 - **Bayi ve çalışanları / çiftçi:** Uygulamanın işleyişi gereği, ilgili kullanıcıların yetkisi kadar (ör. çiftçi bayisinin gönderdiği planı görür; bayi kendi çalışan listesini görür).
-- **Hizmet sağlayıcılar (veri işleyenler):** Supabase (veritabanı ve kimlik doğrulama; sunucular Almanya/Frankfurt), Resend (e-posta gönderimi), Expo, Google (Firebase Cloud Messaging) ve Apple (APNs) (bildirim iletimi), Cloudflare (web barındırma), OpenFreeMap ve unpkg (harita karoları ve harita kütüphanesi).
+- **Hizmet sağlayıcılar (veri işleyenler):** Supabase (veritabanı ve kimlik doğrulama; sunucular Almanya/Frankfurt), Resend (e-posta gönderimi), Expo, Google (Firebase Cloud Messaging) ve Apple (APNs) (bildirim iletimi), Cloudflare (web barındırma), OpenFreeMap ve unpkg (harita karoları ve harita kütüphanesi), GitHub (Google Play dışından kurulan Android uygulamasının indirilmesi).
 - **Yetkili kamu kurum ve kuruluşları:** Kanunen zorunlu hâllerde.
 
-**Yurt dışına aktarım:** Uygulamanın çalışması için kullandığımız bazı hizmet sağlayıcıların sunucuları veya şirket merkezleri Türkiye dışındadır. Kişisel verileriniz, KVKK'nın 9. maddesine ve Kişisel Verilerin Yurt Dışına Aktarılmasına İlişkin Usul ve Esaslar Hakkında Yönetmelik'e uygun olarak, yalnız aşağıdaki amaçlar için gerekli olduğu kadar aktarılır:
+**Yurt dışına aktarım:** Uygulamanın çalışması için kullandığımız bazı hizmet sağlayıcıların sunucuları veya şirket merkezleri Türkiye dışındadır. Kişisel verileriniz yalnız aşağıdaki amaçlar için gerekli olduğu kadar aktarılır:
 
 | Alıcı (veri işleyen) | Ülke | Aktarılan veri | Amaç |
 |---|---|---|---|
@@ -44,15 +42,17 @@ Veriler uygulamaya ve web sitesine sizin veya bayinizin girdiği bilgilerle, tel
 | Expo, Google (Firebase Cloud Messaging), Apple (APNs) | ABD | Bildirim cihaz jetonu, bildirim başlığı ve metni | Bildirimlerin telefonunuza iletilmesi |
 | Cloudflare | ABD ve küresel sunucular | IP adresi, web sitesi trafiği | Web sitesinin barındırılması ve korunması |
 | Google (yalnız "Google ile giriş" seçilirse) | ABD | Ad, e-posta | Kimlik doğrulama |
+| OpenFreeMap, unpkg | Yurt dışı | IP adresi | Harita görüntülerinin ve kütüphanesinin indirilmesi |
+| GitHub (yalnız Android uygulamasını Google Play dışından kuranlar) | ABD | IP adresi | Uygulama dosyasının indirilmesi |
 
-Aktarımlarda Kanun'un 9. maddesinde sayılan uygun güvencelerden **Kişisel Verileri Koruma Kurulu'nca ilan edilen standart sözleşme** kullanılır ve sözleşme imzalandıktan sonra **5 iş günü içinde Kurum'a bildirilir**; Kurul'un yeterlilik kararı bulunan ülkeler için ayrıca güvence gerekmez. Standart sözleşmenin kurulamadığı istisnai ve arızi durumlarda Kanun'un 9/6. maddesindeki hâllere (ör. sizinle aramızdaki sözleşmenin ifası için aktarımın zorunlu olması) dayanılabilir.
+Bu aktarımlar olmadan hesabınızı açmamız, uygulamayı size sunmamız ve bildirim göndermemiz mümkün değildir. Kişisel Verileri Koruma Kurulu'nun standart sözleşmeleri hizmet sağlayıcılarla imzalandığında bu bölüm güncellenecektir. Aktarımlarla ilgili sorularınızı kvkk@aisaasavran.com adresine yazabilirsiniz.
 
 ## 5. Saklama süresi
 
 - Hesap verileri hesap açık olduğu sürece saklanır.
-- **Uygulamadan veya web sayfasından hesap silme:** hesap ve kişisel veriler **hemen** silinir; yedeklerdeki kopyalar en geç **7 gün** içinde kendiliğinden silinir.
+- **Uygulamadan veya web sayfasından hesap silme:** hesap ve kişisel veriler **hemen** silinir; varsa yedeklerdeki kopyalar en geç **7 gün** içinde kendiliğinden silinir.
 - **KVKK m.13 kapsamında e-postayla yapılan silme ve diğer başvurular:** talebin niteliğine göre en kısa sürede, en geç **30 gün** içinde sonuçlandırılır.
-- Güvenlik kayıtları 1 yıl saklanır; süresi dolanlar en geç 6 ayda bir yapılan periyodik imhada silinir.
+- Güvenlik ve yönetici işlem kayıtları en çok 1 yıl saklanır; süresi dolanlar yeni kayıt geldikçe kendiliğinden, en geç 6 ayda bir silinir.
 - Finans/abonelik kayıtları vergi mevzuatındaki süre (10 yıl) kadar saklanır.
 
 ## 6. Haklarınız (KVKK m.11)

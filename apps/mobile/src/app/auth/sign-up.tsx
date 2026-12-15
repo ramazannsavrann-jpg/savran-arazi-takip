@@ -12,7 +12,8 @@ import {
   TextField,
   TextLink,
 } from '@/components/form';
-import { BigButton } from '@/components/ui';
+import { LegalLinks } from '@/components/LegalLinks';
+import { BigButton, Body } from '@/components/ui';
 import { useAuth } from '@/lib/auth';
 import { signInWithGoogle } from '@/lib/google';
 import { errorText } from '@/lib/messages';
@@ -91,6 +92,8 @@ export default function SignUp() {
         busy={googleBusy}
         disabled={busy}
       />
+      <Body>{tr.legal.signUp}</Body>
+      <LegalLinks />
       <TextLink title={tr.auth.haveAccount} onPress={() => router.replace('/auth/sign-in')} />
     </FormScreen>
   );

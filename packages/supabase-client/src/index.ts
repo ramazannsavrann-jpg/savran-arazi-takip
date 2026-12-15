@@ -14,3 +14,5 @@ export * from './linking';
 export * from './admin';
 export * from './subscription';
 export * from './pesticides';
+export * from './reports';
+export * from './account';

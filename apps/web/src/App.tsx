@@ -18,6 +18,8 @@ import { useLive } from './live';
 import { MapPage } from './MapPage';
 import { FertilizerMixPage } from './FertilizerMix';
 import { PesticidesPage } from './Pesticides';
+import { DeleteAccountPage, LegalFooter } from './DeleteAccount';
+import { ReportsPage } from './Reports';
 import { DealerPlans, WebPlanDetail } from './Plans';
 import { href, useHashPath } from './route';
 import { getSupabase } from './supabase';
@@ -45,7 +47,18 @@ function MainApp() {
     return () => data.subscription.unsubscribe();
   }, []);
 
+  const deleting = window.location.pathname.replace(/\/+$/, '') === '/hesap-sil';
+  const [signIn, setSignIn] = useState(false);
+
   if (session === undefined) return null;
+  if (deleting && (session || !signIn))
+    return (
+      <DeleteAccountPage
+        signedIn={!!session}
+        onSignIn={() => setSignIn(true)}
+        onDeleted={() => setSignIn(false)}
+      />
+    );
   if (!session) return <AuthScreens />;
   return <Home session={session} />;
 }
@@ -100,6 +113,7 @@ function Home({ session }: { session: Session }) {
       ['ciftciler', tr.web.tabs.farmers],
       ['ziyaret', tr.web.tabs.visits],
       ['harita', tr.web.tabs.map],
+      ['raporlar', tr.web.tabs.reports],
       ['iptal', tr.web.tabs.cancelled],
       ['ilac', tr.web.tabs.pesticides],
       ['karisim', tr.web.tabs.fertMix],
@@ -161,6 +175,7 @@ function Home({ session }: { session: Session }) {
         {dealerView && section !== 'yonetim' ? (
           <DealerSection
             dealerId={dealer.dealerId}
+            dealerName={dealer.dealerName}
             owner={dealer.role === 'owner'}
             section={section}
             id={known ? p1 : ''}
@@ -176,6 +191,7 @@ function Home({ session }: { session: Session }) {
         <button type="button" className="big secondary" onClick={() => signOut(getSupabase())}>
           {tr.auth.signOut}
         </button>
+        <LegalFooter />
       </div>
     </main>
   );
@@ -184,11 +200,13 @@ function Home({ session }: { session: Session }) {
 /** Bayi web görünümü: adres (#/…) hangi ekranın açılacağını belirler; sayfa yenilenince aynı ekran gelir. */
 function DealerSection({
   dealerId,
+  dealerName,
   owner,
   section,
   id,
 }: {
   dealerId: string;
+  dealerName: string;
   owner: boolean;
   section: string;
   id: string;
@@ -198,6 +216,7 @@ function DealerSection({
   if (section === 'araziler' && id) return <FieldDetail dealerId={dealerId} fieldId={id} />;
   if (section === 'ziyaret') return <VisitsPage dealerId={dealerId} />;
   if (section === 'harita') return <MapPage dealerId={dealerId} owner={owner} />;
+  if (section === 'raporlar') return <ReportsPage dealerId={dealerId} dealerName={dealerName} />;
   if (section === 'ilac') return <PesticidesPage />;
   if (section === 'karisim') return <FertilizerMixPage />;
   if (section === 'iptal')

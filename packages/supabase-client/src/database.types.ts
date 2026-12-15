@@ -669,7 +669,10 @@ isOneToOne: false
             [_ in never]: never
           }
           Functions: {
-            "add_dealer_employee":
+            "account_deletion_info":
+{ Args: Record<PropertyKey, never>; Returns: Json
+                           },
+"add_dealer_employee":
 { Args: { "p_dealer_id": string,"p_member_no": string }; Returns: Json
                            },
 "admin_dealer_subscriptions":
@@ -709,6 +712,12 @@ isOneToOne: false
 { Args: { "p_dealer_id": string }; Returns: {
               "created_at": string,"expires_at": string,"id": string,"member_no": string
             }[]
+                           },
+"dealer_report":
+{ Args: { "p_dealer_id": string,"p_from": string,"p_to": string }; Returns: Json
+                           },
+"delete_my_account":
+{ Args: { "p_confirm_name"?: string }; Returns: undefined
                            },
 "istanbul_day_range":
 { Args: { "day": string }; Returns: unknown

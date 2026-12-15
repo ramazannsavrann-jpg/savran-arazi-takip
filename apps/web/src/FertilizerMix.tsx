@@ -1,6 +1,6 @@
 import { tr } from '@savran/i18n';
 import {
-  FERT_MIX_SECTIONS,
+  fertMixPickList,
   FERT_MIX_ITEMS,
   fertMixGroups,
   fertMixRows,
@@ -22,6 +22,7 @@ export function FertilizerMixPage() {
   const [query, setQuery] = useState('');
   const [selected, setSelected] = useState<FertMixItem | null>(null);
   const found = useMemo(() => searchFertMix(query), [query]);
+  const picks = fertMixPickList(found, query.trim() !== '');
   const groups = useMemo(() => (selected ? fertMixGroups(selected) : null), [selected]);
   const side = (s: string) =>
     FERT_MIX_ITEMS.filter((i) => fertMixSide(i) === s && !(s === 'B' && i.category === 'npk')).map(
@@ -45,13 +46,13 @@ export function FertilizerMixPage() {
           </label>
           <p className="hint">{t.pickHint}</p>
           {found.length === 0 ? <p>{t.empty}</p> : null}
-          {FERT_MIX_SECTIONS.map((sec) => {
-            const c = sec[0]!;
-            const list = found.filter((i) => sec.includes(i.category));
-            if (list.length === 0) return null;
+          {[
+            ...picks.sections.map((x) => ({ c: x.category, list: x.items })),
+            ...(picks.singles.length ? [{ c: null, list: picks.singles }] : []),
+          ].map(({ c, list }) => {
             return (
-              <div key={c} className="fert-mix-cat">
-                <span className="pesticide-crops-label">{t.categories[c]}</span>
+              <div key={c ?? 'tekliler'} className="fert-mix-cat">
+                {c ? <span className="pesticide-crops-label">{t.categories[c]}</span> : null}
                 <div className="chips">
                   {list.map((i) => (
                     <button

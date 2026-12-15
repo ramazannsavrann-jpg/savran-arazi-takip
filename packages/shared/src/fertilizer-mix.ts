@@ -327,6 +327,28 @@ export function fertMixSide(item: FertMixItem): FertMixSide {
 }
 
 /** Ad, formül veya halk arasındaki adla arama (Türkçe karaktersiz). */
+/**
+ * Seçim listesi: 2+ ürünlü bölümler başlıkla, tek ürünlüler en altta başlıksız ve alfabetik (KARARLAR 77, katalogla aynı).
+ * headed=false (arama) iken hepsi başlıklı kalır.
+ */
+export function fertMixPickList(
+  found: readonly FertMixItem[],
+  searching: boolean,
+): { sections: { category: FertMixItem['category']; items: FertMixItem[] }[]; singles: FertMixItem[] } {
+  const all = FERT_MIX_SECTIONS.map((sec) => ({
+    category: sec[0]!,
+    items: found.filter((i) => sec.includes(i.category)),
+  })).filter((s) => s.items.length > 0);
+  if (searching) return { sections: all, singles: [] };
+  return {
+    sections: all.filter((s) => s.items.length > 1),
+    singles: all
+      .filter((s) => s.items.length === 1)
+      .flatMap((s) => s.items)
+      .sort((a, b) => a.name.localeCompare(b.name, 'tr')),
+  };
+}
+
 export function searchFertMix(query: string, items: readonly FertMixItem[] = FERT_MIX_ITEMS): FertMixItem[] {
   const q = trFold(query);
   if (!q) return [...items];

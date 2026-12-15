@@ -59,6 +59,7 @@ export const tr = {
     subscription: 'Abonelik',
     textSize: 'Yazı boyutu',
     settings: 'Ayarlar',
+    reports: 'Raporlar',
     account: 'Hesabım',
     pesticides: 'İlaç Bilgisi',
     mapColors: 'Harita renkleri',
@@ -193,6 +194,8 @@ export const tr = {
     statusLabel: 'Durum',
     farmer: 'Çiftçi',
     writtenBy: (name: string) => `Yazan: ${name}`,
+    /** Yazan kişi hesabını sildiyse (KARARLAR 75). */
+    deletedUser: 'Silinmiş kullanıcı',
     notFound: 'Plan bulunamadı.',
     list: {
       today: 'Bugün',
@@ -713,6 +716,7 @@ export const tr = {
       days <= 0 ? 'Aboneliğiniz bugün bitiyor.' : `Aboneliğinizin bitmesine ${days} gün kaldı.`,
     notEnforced: 'Şu an abonelik gerekmiyor. Bütün özellikler açık.',
     active: (kind: string, date: string) => `${kind} abonelik: ${date} tarihine kadar`,
+    unlimited: 'Ücretsiz abonelik: süresiz',
     daysLeft: (days: number) => (days <= 0 ? 'Bugün son gün.' : `${days} gün kaldı.`),
     expired: 'Aboneliğiniz bitti. Kayıtlarınızı görebilirsiniz, yeni kayıt yapılamaz.',
     lastEnded: (date: string) => `Son abonelik ${date} tarihinde bitti.`,
@@ -855,6 +859,9 @@ export const tr = {
       count: (n: number) => `${n} bayi`,
       empty: 'Onaylı bayi yok.',
       active: (kind: string, date: string, days: number) => `${kind} · ${date} tarihine kadar (${days} gün)`,
+      unlimited: 'Ücretsiz · süresiz',
+      makeFree: 'Süresiz ücretsiz yap',
+      freeChoices: { month: '30 gün', year: '1 yıl', unlimited: 'Süresiz' },
       none: 'Abonelik yok',
       ended: (date: string) => `Abonelik yok · son bitiş ${date}`,
       next: (date: string) => `Sonraki dönem ${date} tarihinde başlıyor`,
@@ -901,6 +908,8 @@ export const tr = {
           `Abonelik eklendi: ${kind}, ${from} – ${to}`,
         subscription_removed: (kind: string, from: string, to: string) =>
           `Abonelik silindi: ${kind}, ${from} – ${to}`,
+        account_deleted: (kind: string) =>
+          `Hesap silindi: ${kind === 'owner' ? 'bayi sahibi (bayinin kayıtlarıyla birlikte)' : kind === 'employee' ? 'çalışan' : 'çiftçi / bayisiz kullanıcı'}`,
         subscriptions_on: 'Abonelik kontrolü açıldı',
         subscriptions_off: 'Abonelik kontrolü kapatıldı',
         other: (action: string, table: string) =>
@@ -959,6 +968,7 @@ export const tr = {
       cancelled: 'İptal Edilenler',
       pesticides: 'İlaç Bilgisi',
       fertMix: 'Gübre Karışımı',
+      reports: 'Raporlar',
     },
     farmerFields: (n: number) => `${n} arazi`,
     farmerPlans: 'Gübreleme planlamaları',
@@ -1105,6 +1115,85 @@ export const tr = {
     errors: {
       network: 'Bağlantı yok. İnternetinizi kontrol edip tekrar deneyin.',
     },
+  },
+  /** Raporlar (KARARLAR 76): sade sayı + liste; toplam gübre miktarı yazılmaz. */
+  reports: {
+    title: 'Raporlar',
+    periods: { today: 'Bugün', week: 'Bu hafta', month: 'Bu ay', range: 'Tarih aralığı' },
+    from: 'Başlangıç',
+    to: 'Bitiş',
+    everyone: 'Hepsi',
+    who: 'Kim',
+    visits: 'Ziyaretler',
+    visitedFarmers: 'Gidilen çiftçi',
+    visitedFields: 'Gidilen arazi',
+    unvisited: 'Gidilmeyen arazi',
+    /** Kişi seçiliyken. */
+    unvisitedHint: (name: string) => `${name} bu tarihlerde bu arazilere gitmedi.`,
+    plans: 'Gübreleme planları',
+    written: 'Yazılan',
+    sent: 'Çiftçiye gönderilen',
+    cancelled: 'İptal edilen',
+    plansTitle: (kind: string) => `${kind} planlar`,
+    byPerson: 'Planı yazanlar',
+    planCount: (n: number) => `${n} plan`,
+    products: 'En çok yazılan gübreler',
+    inPlans: (n: number) => `${n} planda`,
+    showAll: (n: number) => `Tümünü gör (${n})`,
+    crops: 'Ekili ürünler',
+    cropsHint: 'Kayıtlı bütün araziler; seçilen kişiye göre değişmez.',
+    /** Alanı yazılmamış arazilerde dekar gösterilmez. */
+    cropLine: (fields: number, area: string) =>
+      area === '0' ? `${fields} arazi` : `${fields} arazi · ${area} dekar`,
+    noCrop: 'Ürün yazılmamış',
+    never: 'Hiç gidilmedi',
+    lastVisit: (date: string) => `Son ziyaret: ${date}`,
+    guest: 'Kayıtsız çiftçi',
+    none: 'Bu tarihlerde kayıt yok.',
+    share: 'WhatsApp ile paylaş',
+    rangeInvalid: 'Bitiş tarihi başlangıçtan önce olamaz; en çok 1 yıl seçilebilir.',
+    failed: 'Rapor yüklenemedi. İnternetinizi kontrol edip yeniden deneyin.',
+  },
+  /** Hesap silme (KARARLAR 75). */
+  deleteAccount: {
+    title: 'Hesabımı sil',
+    farmer:
+      'Hesabınız ve uygulamadaki bağlantılarınız kalıcı olarak silinir. Bayinizin sizin için tuttuğu kayıtlar (araziler, gübreleme planları) bayinizin defterinde kalır; silinmesini bayinizden isteyebilirsiniz.',
+    employee: (dealer: string) =>
+      `Hesabınız kalıcı olarak silinir ve ${dealer} bayisinden ayrılırsınız. Yazdığınız planlar bayide "Silinmiş kullanıcı" adıyla kalır.`,
+    owner: (dealer: string) =>
+      `Hesabınızla birlikte ${dealer} bayisinin BÜTÜN kayıtları (çiftçiler, araziler, gübreleme planları, ziyaretler) kalıcı olarak silinir. Çalışanlarınızın ve çiftçilerinizin hesapları silinmez.`,
+    admin: 'Yönetici hesabı buradan silinemez.',
+    irreversible: 'Bu işlem geri alınamaz.',
+    confirmLabel: (dealer: string) => `Onaylamak için bayi adını yazın: ${dealer}`,
+    yes: 'Evet, hesabımı kalıcı olarak sil',
+    done: 'Hesabınız silindi.',
+    close: 'Tamam',
+    errors: {
+      confirm_name_mismatch: 'Yazdığınız ad bayi adıyla aynı değil. Hesabınız silinmedi.',
+      admin_cannot_delete: 'Yönetici hesabı buradan silinemez.',
+      network: 'İnternet bağlantısı yok gibi görünüyor. Hesabınız silinmedi; yeniden deneyin.',
+      unknown: 'Bir sorun oluştu. Hesabınız silinmedi; yeniden deneyin.',
+    },
+    /** arazi.aisaasavran.com/hesap-sil */
+    webTitle: 'Hesap ve veri silme',
+    webIntro:
+      'Savran Arazi Takip hesabınızı ve hesabınıza bağlı kişisel verilerinizi bu sayfadan silebilirsiniz. Uygulamayı yeniden yüklemeniz gerekmez.',
+    webDeleted:
+      'Silinenler: ad soyad, e-posta, telefon, üye numarası, bildirim ayarları ve bayilerle olan bağlantılarınız. Bayi sahibiyseniz bayinizin bütün kayıtları da silinir.',
+    webKept:
+      'Kalanlar: bayinizin sizin için tuttuğu kayıtlar bayinizde kalır; silinmesini bayinizden isteyebilirsiniz. Yasal olarak saklanması gereken ödeme kayıtları mevzuattaki süre kadar saklanır.',
+    webWhen: 'Hesabınız hemen silinir. Varsa yedeklerdeki kopyalar en geç 7 gün içinde kalkar.',
+    webSignIn: 'Giriş yap ve devam et',
+    webForgot:
+      'Şifrenizi bilmiyorsanız giriş ekranındaki "Şifremi unuttum" ile e-postanıza kod isteyebilirsiniz. Sorularınız için: kvkk@aisaasavran.com',
+  },
+  /** Bilgi sayfaları (web). */
+  legal: {
+    privacy: 'Gizlilik politikası',
+    kvkk: 'KVKK aydınlatma metni',
+    terms: 'Kullanım koşulları',
+    signUp: 'Hesap açarak kullanım koşullarını kabul etmiş olursunuz.',
   },
   /** Uygulama içi güncelleme (Android APK, KARARLAR 46). */
   update: {

@@ -47,7 +47,7 @@ export function useDealerSummary(dealerId: string | undefined) {
       .then(([dashboard, today, staleDays]) => {
         const counts = new Map<string, number>();
         for (const p of today) {
-          const n = p.authorName ?? '—';
+          const n = p.authorName ?? tr.plan.deletedUser;
           counts.set(n, (counts.get(n) ?? 0) + 1);
         }
         const authors = [...counts].map(([name, count]) => ({ name, count }));
