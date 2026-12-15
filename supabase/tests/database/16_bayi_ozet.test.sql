@@ -28,6 +28,12 @@ select tests.as_user('a0000000-0000-0000-0000-000000000002');
 select is((select (j->>'drafts')::int from public.dealer_dashboard('da000000-0000-0000-0000-00000000000a') j), 0,
   'İptal edilen taslak sayılmaz');
 reset role;
+update public.fertilization_plans set status = 'cancelled', cancelled_at = now()
+  where id = '7a000000-0000-0000-0000-00000000000a';
+select tests.as_user('a0000000-0000-0000-0000-000000000002');
+select is((select (j->>'sent_today')::int from public.dealer_dashboard('da000000-0000-0000-0000-00000000000a') j), 0,
+  'İptal edilen gönderilmiş plan "Bugün gönderilen"de sayılmaz (KARARLAR 74)');
+reset role;
 
 -- Başka bayi A'nın sayılarını göremez (RLS: hepsi 0)
 select tests.as_user('b0000000-0000-0000-0000-000000000001');

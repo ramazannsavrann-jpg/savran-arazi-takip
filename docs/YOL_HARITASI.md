@@ -150,10 +150,11 @@ Ramazan: "Her dediğimi aynı anda yapma, not al, toplu yaparız." Liste birikir
 - [ ] Abonelik kontrolünü açmak — **yalnız Ramazan söyleyince** (en az 2–3 ay kapalı — KARARLAR 50)
 
 ## Faz 16 — Test ve pilot
-- [x] **Müşteri gibi uçtan uca kontrol (Claude — KARARLAR 51):** bütün akışlar sıfırdan (yeni bayi kaydı → başvuru → onay → çalışan → çiftçi/arazi → plan → paylaşım; çiftçi kaydı → bağlantı kodu → Planlarım; yönetici paneli; iki cihaz canlı), ekran görüntülü; kalıcı otomatik test olarak CI'a (`npm run test:e2e`, 41 adım)
+- [x] **Müşteri gibi uçtan uca kontrol (Claude — KARARLAR 51):** bütün akışlar sıfırdan (yeni bayi kaydı → başvuru → onay → çalışan → çiftçi/arazi → plan → paylaşım; çiftçi kaydı → bağlantı kodu → Planlarım; yönetici paneli; iki cihaz canlı), ekran görüntülü; kalıcı otomatik test olarak CI'a (`npm run test:e2e`, 42 adım)
 - [ ] Ramazan'ın telefon kontrolleri (push, GPS, WhatsApp, QR, APK güncellemesi, büyük yazı, iPhone web sürümü)
 - [ ] Eski/küçük ekranlı Android, iOS, büyük yazı boyutu, yaşlı kullanıcı testleri
-- [ ] Çoklu bayi / çoklu çiftçi senaryoları
+- [x] Çoklu bayi / çoklu çiftçi senaryoları (2026-12-15: iki bayili çiftçi, bayiler arası görünürlük, kayıtsız çiftçi, bayi değiştiren çalışan — sızıntı yok; çalışan daveti eklendi, KARARLAR 73)
+- [x] **Müşteri gözüyle kullanılabilirlik incelemesi** (2026-12-15, KARARLAR 74)
 - [x] **Android APK** — GitHub'da derlenir, Release olarak yayınlanır (KARARLAR 44/46)
 - [x] Uygulama içi güncelleme: açılışta "Yeni sürüm hazır — Güncelle" (KARARLAR 46)
 - [x] Push için Firebase (FCM) bağlantısı — Ramazan'ın Google hesabıyla

@@ -7,6 +7,11 @@ import { randomUUID } from 'node:crypto';
 import { createClient } from '@supabase/supabase-js';
 import {
   addDealerEmployee,
+  cancelInvitation,
+  leaveDealer,
+  listMyInvitations,
+  listPendingInvitations,
+  respondInvitation,
   applyForDealer,
   createSupabase,
   getDealerInfo,
@@ -126,13 +131,22 @@ describe('Bayi başvurusu → onay → çalışan', () => {
     expect((await getMyDealerMemberships(owner.client, owner.id))[0]?.dealerStatus).toBe('active');
   });
 
-  it('sahip çalışanı üye numarasıyla ekler; liste sahip + çalışan', async () => {
+  it('sahip üye numarasıyla davet eder; ad onaydan önce görünmez; çalışan "Onayla" deyince eklenir', async () => {
     expect(await addDealerEmployee(owner.client, dealerId, 'ST999999')).toEqual({
       ok: false,
       error: 'member_not_found',
     });
     const r = await addDealerEmployee(owner.client, dealerId, ` ${worker.memberNo.toLowerCase()} `);
-    expect(r).toEqual({ ok: true, fullName: 'Çalışan Kişi', memberNo: worker.memberNo });
+    expect(r).toEqual({ ok: true, memberNo: worker.memberNo });
+    expect((await listDealerMembers(owner.client, dealerId)).map((m) => m.role)).toEqual(['owner']);
+    expect((await listPendingInvitations(owner.client, dealerId)).map((p) => p.memberNo)).toEqual([
+      worker.memberNo,
+    ]);
+    expect(await getMyDealerMemberships(worker.client, worker.id)).toEqual([]);
+    const mine = await listMyInvitations(worker.client);
+    expect(mine.map((m) => m.dealerName)).toEqual([`Öz Tarım ${run}`]);
+    expect(await respondInvitation(worker.client, mine[0]!.id, true)).toEqual({ ok: true, accepted: true });
+    expect(await listPendingInvitations(owner.client, dealerId)).toEqual([]);
     expect((await listDealerMembers(owner.client, dealerId)).map((m) => [m.fullName, m.role])).toEqual([
       ['Sahip Kişi', 'owner'],
       ['Çalışan Kişi', 'employee'],
@@ -167,5 +181,19 @@ describe('Bayi başvurusu → onay → çalışan', () => {
     expect(await getMyDealerMemberships(worker.client, worker.id)).toEqual([]);
     expect(await getDealerInfo(worker.client, dealerId)).toBeNull();
     expect((await listDealerMembers(owner.client, dealerId)).length).toBe(1);
+  });
+
+  it('daveti geri alma ve bayiden kendi ayrılma', async () => {
+    expect((await addDealerEmployee(owner.client, dealerId, worker.memberNo)).ok).toBe(true);
+    const [p] = await listPendingInvitations(owner.client, dealerId);
+    expect(await cancelInvitation(owner.client, p!.id)).toEqual({ ok: true });
+    expect(await listMyInvitations(worker.client)).toEqual([]);
+    expect((await addDealerEmployee(owner.client, dealerId, worker.memberNo)).ok).toBe(true);
+    const [inv] = await listMyInvitations(worker.client);
+    expect((await respondInvitation(worker.client, inv!.id, true)).ok).toBe(true);
+    expect(await leaveDealer(owner.client)).toEqual({ ok: false, error: 'cannot_remove_owner' });
+    expect(await leaveDealer(worker.client)).toEqual({ ok: true });
+    expect(await getMyDealerMemberships(worker.client, worker.id)).toEqual([]);
+    expect(await getDealerInfo(worker.client, dealerId)).toBeNull();
   });
 });

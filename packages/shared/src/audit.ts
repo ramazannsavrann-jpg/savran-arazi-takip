@@ -12,6 +12,11 @@ export type AuditKind =
   | { kind: 'product_removed'; name: string }
   | { kind: 'product_restored'; name: string }
   | { kind: 'product_updated'; name: string }
+  | { kind: 'sponsor_added'; name: string }
+  | { kind: 'sponsor_on'; name: string }
+  | { kind: 'sponsor_off'; name: string }
+  | { kind: 'sponsor_updated'; name: string }
+  | { kind: 'sponsor_removed'; name: string }
   | { kind: 'subscription_added'; plan: string; from: string; to: string }
   | { kind: 'subscription_removed'; plan: string; from: string; to: string }
   | { kind: 'subscriptions_on' }
@@ -57,6 +62,16 @@ export function classifyAudit(entry: { action: string; targetTable: string; deta
     return entry.action === 'insert'
       ? { kind: 'subscription_added', ...period }
       : { kind: 'subscription_removed', ...period };
+  }
+  // Sponsorlar "sponsors: insert" diye İngilizce görünüyordu (müşteri gözüyle inceleme, 2026-12-15; KARARLAR 74).
+  if (entry.targetTable === 'sponsors') {
+    if (entry.action === 'insert') return { kind: 'sponsor_added', name };
+    if (entry.action === 'delete') return { kind: 'sponsor_removed', name };
+    const was = oldRow?.is_active;
+    const is = newRow?.is_active;
+    if (was === false && is === true) return { kind: 'sponsor_on', name };
+    if (was === true && is === false) return { kind: 'sponsor_off', name };
+    return { kind: 'sponsor_updated', name };
   }
   if (entry.targetTable === 'app_settings' && entry.action === 'update') {
     const was = oldRow?.subscriptions_enforced;

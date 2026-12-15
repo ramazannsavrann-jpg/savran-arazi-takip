@@ -15,7 +15,7 @@ export default function More() {
     <View style={{ flex: 1, backgroundColor: colors.page }}>
       <TopBand label={membership?.dealerName ?? tr.appName} title={tr.menu.account} />
       <ScrollView contentContainerStyle={{ padding: 20, gap: 18 }}>
-        <AccountPanel />
+        <AccountPanel dealerRole />
       </ScrollView>
     </View>
   );

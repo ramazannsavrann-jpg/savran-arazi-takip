@@ -81,3 +81,29 @@ describe('erişim kaydı sınıflandırma', () => {
     expect(classifyAudit(setting(true, false)).kind).toBe('subscriptions_off');
   });
 });
+
+describe('sponsor kayıtları (KARARLAR 74)', () => {
+  it('ekle / aç / kapat Türkçe türlere çevrilir', () => {
+    expect(
+      classifyAudit({
+        action: 'insert',
+        targetTable: 'sponsors',
+        details: { new: { name: 'Örnek', is_active: false } },
+      }),
+    ).toEqual({ kind: 'sponsor_added', name: 'Örnek' });
+    expect(
+      classifyAudit({
+        action: 'update',
+        targetTable: 'sponsors',
+        details: { old: { name: 'Örnek', is_active: false }, new: { name: 'Örnek', is_active: true } },
+      }),
+    ).toEqual({ kind: 'sponsor_on', name: 'Örnek' });
+    expect(
+      classifyAudit({
+        action: 'update',
+        targetTable: 'sponsors',
+        details: { old: { name: 'Örnek', is_active: true }, new: { name: 'Örnek', is_active: false } },
+      }),
+    ).toEqual({ kind: 'sponsor_off', name: 'Örnek' });
+  });
+});

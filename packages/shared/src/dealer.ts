@@ -17,6 +17,10 @@ export const DEALER_ERROR_KEYS = [
   'already_employee',
   'employee_not_found',
   'cannot_remove_owner',
+  'already_invited',
+  'too_many_pending',
+  'too_many_attempts',
+  'invitation_not_found',
   'network',
   'unknown',
 ] as const;
@@ -32,6 +36,18 @@ export function dealerErrorKey(
     return 'network';
   }
   return 'unknown';
+}
+
+/**
+ * Türk telefonunu okunur biçime çevirir: "05325556677", "+90 532 555 66 77", "5325556677" → "0532 555 66 77".
+ * Tanınmayan biçim olduğu gibi (kırpılmış) kalır. (Müşteri gözüyle inceleme, 2026-12-15; KARARLAR 74.)
+ */
+export function formatPhoneTr(input: string): string {
+  let d = input.replace(/\D/g, '');
+  if (d.length === 12 && d.startsWith('90')) d = d.slice(2);
+  if (d.length === 10 && !d.startsWith('0')) d = '0' + d;
+  if (d.length !== 11 || !d.startsWith('0')) return input.trim();
+  return `${d.slice(0, 4)} ${d.slice(4, 7)} ${d.slice(7, 9)} ${d.slice(9)}`;
 }
 
 /** Telefon: rakamlar; Türkiye için en az 10 hane (0555… veya 555…). */

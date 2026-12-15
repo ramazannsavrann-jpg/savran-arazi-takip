@@ -2,9 +2,12 @@ import { tr } from '@savran/i18n';
 import { normalizeMemberNo } from '@savran/shared';
 import {
   addDealerEmployee,
+  cancelInvitation,
   listDealerMembers,
+  listPendingInvitations,
   removeDealerEmployee,
   type DealerMember,
+  type PendingInvitation,
 } from '@savran/supabase-client';
 import { colors, fontFamily, shadow, sizes } from '@savran/theme';
 import { Redirect, router } from 'expo-router';
@@ -18,11 +21,15 @@ import { useLiveTable } from '@/lib/live';
 import { dealerErrorText } from '@/lib/messages';
 import { getSupabase } from '@/lib/supabase';
 
-/** Sahip: çalışan listesi, üye numarasıyla ekle, çıkar (onaylı). Liste canlı güncellenir. */
+/**
+ * Sahip: çalışan listesi, üye numarasıyla DAVET (kişi uygulamada onaylar; KARARLAR 73), onay bekleyenler +
+ * "Daveti geri al", çıkar (onaylı). Liste canlı güncellenir.
+ */
 export default function DealerEmployees() {
   const { session, membership } = useMyDealer();
   const dealerId = membership?.dealerId;
   const [members, setMembers] = useState<DealerMember[] | null>(null);
+  const [pending, setPending] = useState<PendingInvitation[]>([]);
   const [memberNo, setMemberNo] = useState('');
   const [fieldError, setFieldError] = useState<string | null>(null);
   const [message, setMessage] = useState<{ kind: 'error' | 'info'; text: string } | null>(null);
@@ -34,11 +41,16 @@ export default function DealerEmployees() {
     listDealerMembers(getSupabase(), dealerId)
       .then(setMembers)
       .catch(() => setMessage({ kind: 'error', text: tr.dealer.errors.network }));
+    listPendingInvitations(getSupabase(), dealerId)
+      .then(setPending)
+      .catch(() => setPending([]));
   }, [dealerId]);
 
   useEffect(load, [load]);
   // Başka cihazda (ör. web) yapılan ekleme/çıkarma da anında görünür.
   useLiveTable(dealerId && `calisanlar-${dealerId}`, 'dealer_members', `dealer_id=eq.${dealerId}`, load);
+  // Çalışan daveti onaylayınca / reddedince liste kendiliğinden güncellenir.
+  useLiveTable(dealerId && `davetler-${dealerId}`, 'dealer_invitations', `dealer_id=eq.${dealerId}`, load);
 
   if (session === undefined || membership === undefined) return null;
   if (!session) return <Redirect href="/auth/sign-in" />;
@@ -54,7 +66,7 @@ export default function DealerEmployees() {
     setBusy(false);
     if (!r.ok) return setMessage({ kind: 'error', text: dealerErrorText(r.error) });
     setMemberNo('');
-    setMessage({ kind: 'info', text: tr.dealer.added(r.fullName || r.memberNo) });
+    setMessage({ kind: 'info', text: tr.dealer.invited(r.memberNo) });
     load();
   };
 
@@ -64,6 +76,13 @@ export default function DealerEmployees() {
     const r = await removeDealerEmployee(getSupabase(), dealerId, m.userId);
     if (!r.ok) return setMessage({ kind: 'error', text: dealerErrorText(r.error) });
     setMessage({ kind: 'info', text: tr.dealer.removed(m.fullName || tr.dealer.noName) });
+    load();
+  };
+
+  const cancel = async (p: PendingInvitation) => {
+    const r = await cancelInvitation(getSupabase(), p.id);
+    if (!r.ok) return setMessage({ kind: 'error', text: dealerErrorText(r.error) });
+    setMessage({ kind: 'info', text: tr.dealer.inviteCancelled });
     load();
   };
 
@@ -86,6 +105,18 @@ export default function DealerEmployees() {
         onSubmitEditing={add}
       />
       <BigButton title={tr.dealer.addEmployee} onPress={add} busy={busy} />
+      {pending.length > 0 ? (
+        <View style={{ gap: 10 }}>
+          <Text style={s.section}>{tr.dealer.pendingTitle}</Text>
+          <Text style={s.meta}>{tr.dealer.pendingHint}</Text>
+          {pending.map((p) => (
+            <View key={p.id} style={s.card}>
+              <Text style={s.name}>{tr.dealer.pendingRow(p.memberNo)}</Text>
+              <TextLink title={tr.dealer.cancelInvite} onPress={() => cancel(p)} align="left" danger />
+            </View>
+          ))}
+        </View>
+      ) : null}
       {(members ?? []).map((m) => {
         const name = m.fullName || tr.dealer.noName;
         return (
@@ -123,4 +154,5 @@ const s = StyleSheet.create({
   },
   name: { fontFamily, fontSize: 19, fontWeight: '700', color: colors.text },
   meta: { fontFamily, fontSize: 16, color: colors.textSecondary },
+  section: { fontFamily, fontSize: 18, fontWeight: '700', color: colors.text },
 });
