@@ -44,6 +44,10 @@ Aklına geldikçe buraya eklenir. Kod değişikliği onaysız yapılmaz.
 17. Diğer → Ayarlar + kişiye özel sık kullanılanlar (KARARLAR 70).
 18. Sponsorlu firma kataloğu, aşama 1 (KARARLAR 71, `SPONSORLU_KATALOG.md`). Aşama 2 (uygulama içi abonelik) mağaza yayınından sonra.
 
+## 2026-12-15 (yapıldı, toplu paket — android-v34)
+19. Çalışan daveti: Onayla / Reddet, Daveti geri al, 7 gün, iki sınır, Bayiden ayrıl, "yöneticinize iletin" yazısı (KARARLAR 73).
+20. Müşteri gözüyle inceleme raporundaki 15 madde (KARARLAR 74).
+
 ## Çalışma düzeni (Ramazan, 2026-12-14)
 Her küçük fikir için APK basılmaz: fikirler bu dosyada toplanır, Ramazan "yap" deyince hepsi birlikte yapılır, tek APK.
 

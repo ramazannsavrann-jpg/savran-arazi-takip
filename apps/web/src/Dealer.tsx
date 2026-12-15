@@ -6,8 +6,12 @@ import {
   reviewDealerApplication,
   type DealerApplication,
   type DealerKind,
+  listMyInvitations,
+  respondInvitation,
+  type MyInvitation,
 } from '@savran/supabase-client';
 import { useCallback, useEffect, useId, useState, type FormEvent } from 'react';
+import { useLive } from './live';
 import { getSupabase } from './supabase';
 
 type ErrorKey = keyof typeof tr.dealer.errors;
@@ -73,7 +77,6 @@ export function DealerApplyForm({ onApplied }: { onApplied: () => void }) {
   return (
     <form onSubmit={submit} noValidate style={{ display: 'contents' }}>
       <h2 style={{ margin: 0, fontSize: 22 }}>{tr.dealerPending.applyTitle}</h2>
-      <div className="notice info">{tr.dealerPending.applyHint}</div>
       {error ? (
         <div className="notice error" role="alert">
           {error}
@@ -195,5 +198,57 @@ export function AdminApplications() {
         </div>
       ))}
     </section>
+  );
+}
+
+/** Çalışan daveti (KARARLAR 73): "X sizi çalışan olarak eklemek istiyor" → Onayla / Reddet. Davet yoksa boş. */
+export function InvitationCards({ userId, onAccepted }: { userId: string; onAccepted: () => void }) {
+  const [items, setItems] = useState<MyInvitation[]>([]);
+  const [busy, setBusy] = useState<string | null>(null);
+  const [message, setMessage] = useState<{ kind: 'error' | 'info'; text: string } | null>(null);
+  const load = useCallback(() => {
+    listMyInvitations(getSupabase()).then(setItems);
+  }, []);
+  useEffect(load, [load]);
+  useLive(`web-davet-${userId}`, [{ table: 'dealer_invitations', filter: `user_id=eq.${userId}` }], load);
+  const respond = async (inv: MyInvitation, accept: boolean) => {
+    setBusy(inv.id);
+    setMessage(null);
+    const r = await respondInvitation(getSupabase(), inv.id, accept);
+    setBusy(null);
+    load();
+    if (!r.ok) return setMessage({ kind: 'error', text: dealerErrorText(r.error) });
+    setMessage({ kind: 'info', text: accept ? tr.invite.accepted(inv.dealerName) : tr.invite.rejected });
+    if (accept) onAccepted();
+  };
+  if (items.length === 0 && !message) return null;
+  return (
+    <>
+      {message ? <div className={`notice ${message.kind}`}>{message.text}</div> : null}
+      {items.map((inv) => (
+        <div key={inv.id} className="card" style={{ borderLeft: '5px solid #1769D2' }}>
+          <h2 style={{ margin: '0 0 6px', fontSize: 21 }}>{tr.invite.title(inv.dealerName)}</h2>
+          <p className="meta" style={{ margin: '0 0 12px' }}>
+            {tr.invite.body}
+          </p>
+          <button
+            type="button"
+            className="big primary"
+            disabled={busy === inv.id}
+            onClick={() => respond(inv, true)}
+          >
+            {tr.invite.accept}
+          </button>
+          <button
+            type="button"
+            className="big secondary cancel"
+            disabled={busy === inv.id}
+            onClick={() => respond(inv, false)}
+          >
+            {tr.invite.reject}
+          </button>
+        </div>
+      ))}
+    </>
   );
 }

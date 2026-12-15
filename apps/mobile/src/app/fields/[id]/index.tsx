@@ -138,6 +138,13 @@ export default function FieldDetail() {
           <InfoLine label={tr.fields.location} value={hasLocation ? tr.fields.locationSet : null} />
           {!hasLocation ? <Text style={s.meta}>{tr.fields.noLocation}</Text> : null}
           {field.notes ? <Text style={s.meta}>{field.notes}</Text> : null}
+          {/* Konum düğmesi ikincil ve bu kutunun içinde: iki eşit mavi düğme kararsız bırakıyordu (KARARLAR 74). */}
+          <BigButton
+            variant="secondary"
+            title={tr.fields.setLocation}
+            hint={tr.fields.setLocationHint}
+            onPress={() => router.push({ pathname: '/fields/[id]/locate', params: { id: field.id } })}
+          />
           <BigButton
             variant="secondary"
             title={tr.fields.editTitle}
@@ -146,16 +153,11 @@ export default function FieldDetail() {
         </View>
         {hasLocation ? (
           <BigButton
+            variant="secondary"
             title={tr.fields.directions}
             onPress={() => openDirections(field.latitude!, field.longitude!)}
           />
         ) : null}
-        <BigButton
-          variant={hasLocation ? 'secondary' : 'primary'}
-          title={tr.fields.setLocation}
-          hint={tr.fields.setLocationHint}
-          onPress={() => router.push({ pathname: '/fields/[id]/locate', params: { id: field.id } })}
-        />
 
         <Text style={s.section}>{tr.plan.fieldPlans}</Text>
         {plans.length === 0 ? <Text style={s.meta}>{tr.plan.fieldPlansEmpty}</Text> : null}

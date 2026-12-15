@@ -528,6 +528,8 @@ function ItemRow({
           <Text style={s.removeText}>{tr.plan.removeShort}</Text>
         </Pressable>
       </View>
+      {/* Kutu boş durur; soluk "2,5" yazılmış sanılıyordu (müşteri gözüyle inceleme, 2026-12-15). */}
+      <Text style={s.doseLabel}>{tr.plan.dosePerDecare}</Text>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
         <TextInput
           accessibilityLabel={`${item.productName}: ${tr.plan.dose}`}
@@ -552,12 +554,15 @@ function ItemRow({
           </Pressable>
         ))}
       </View>
+      {item.doseText.trim() === '' ? <Text style={s.doseExample}>{tr.plan.doseExample}</Text> : null}
       <TextLink title={tr.plan.itemDetails} onPress={onDetails} align="left" />
     </View>
   );
 }
 
 const s = StyleSheet.create({
+  doseLabel: { fontFamily, fontSize: 15, fontWeight: '700', color: colors.textSecondary, marginBottom: -4 },
+  doseExample: { fontFamily, fontSize: 14, color: colors.textSecondary, marginTop: -4 },
   chosen: {
     backgroundColor: colors.blueSoft,
     borderWidth: 1,

@@ -18,17 +18,20 @@ export function PlanRow({
   onPress,
 }: {
   plan: PlanListItem;
-  mode: 'dealer' | 'cancelled' | 'farmer';
+  mode: 'dealer' | 'cancelled' | 'farmer' | 'farmer_cancelled';
   showDate: boolean;
   onPress: () => void;
 }) {
   const when = `${showDate ? `${formatTrDateOfTimestamp(plan.activityAt)} ` : ''}${formatTrTimeOfTimestamp(plan.activityAt)}`;
   const place = [plan.fieldName, plan.crop].filter(Boolean).join(' · ');
   const farmer = planFarmerLabel(plan, tr.plan.guest.label);
-  const title = mode === 'farmer' ? place : farmer;
+  // Çiftçinin İptal Edilenler'inde başlık bayi adı: kendi adı bir şey söylemiyordu, iki bayili çiftçi hangi
+  // bayinin iptal ettiğini göremiyordu (müşteri gözüyle inceleme, 2026-12-15; KARARLAR 74).
+  const farmerCancelled = mode === 'farmer_cancelled';
+  const title = mode === 'farmer' ? place : farmerCancelled ? (plan.dealerName ?? place) : farmer;
   let line: string | null = null;
   if (mode === 'dealer') line = plan.authorName ? tr.plan.writtenBy(plan.authorName) : null;
-  if (mode === 'cancelled')
+  if (mode === 'cancelled' || farmerCancelled)
     line = tr.plan.cancelledList.line(
       formatTrDateOfTimestamp(plan.activityAt),
       formatTrTimeOfTimestamp(plan.activityAt),
@@ -40,7 +43,7 @@ export function PlanRow({
     <ListCard
       onPress={onPress}
       lead={
-        mode === 'farmer' ? (
+        mode === 'farmer' || farmerCancelled ? (
           <Lead icon="leaf" tint={colors.blue} />
         ) : plan.farmerId ? (
           <Lead name={plan.farmerName} />
@@ -50,7 +53,7 @@ export function PlanRow({
       }
       title={title ?? ''}
       lines={[mode !== 'farmer' ? place : null, line]}
-      right={mode !== 'cancelled' ? <Text style={s.time}>{when}</Text> : null}
+      right={mode !== 'cancelled' && !farmerCancelled ? <Text style={s.time}>{when}</Text> : null}
       footer={
         <View style={{ flexDirection: 'row', gap: 8, flexWrap: 'wrap', alignItems: 'center', marginTop: 4 }}>
           {mode === 'farmer' ? (
@@ -59,10 +62,8 @@ export function PlanRow({
             ) : null
           ) : (
             <>
-              <StatusPill flags={plan} cancelled={mode === 'cancelled'} />
-              {plan.versionNo > 1 && mode !== 'cancelled' ? (
-                <Text style={s.meta}>{tr.plan.updated}</Text>
-              ) : null}
+              <StatusPill flags={plan} cancelled={mode === 'cancelled' || farmerCancelled} />
+              {plan.versionNo > 1 && mode === 'dealer' ? <Text style={s.meta}>{tr.plan.updated}</Text> : null}
             </>
           )}
         </View>

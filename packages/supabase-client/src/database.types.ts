@@ -57,6 +57,38 @@ isOneToOne: false
                   Relationships: [
                     
                   ]
+                },"dealer_invitations": {
+                  Row: {
+                    "created_at": string,"dealer_id": string,"expires_at": string,"id": string,"invited_by": string,"responded_at": string | null,"status": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"dealer_id": string,"expires_at"?: string,"id"?: string,"invited_by": string,"responded_at"?: string | null,"status"?: string,"user_id": string
+                  }
+                  Update: {
+                    "created_at"?: string,"dealer_id"?: string,"expires_at"?: string,"id"?: string,"invited_by"?: string,"responded_at"?: string | null,"status"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "dealer_invitations_dealer_id_fkey"
+      columns: ["dealer_id"]
+isOneToOne: false
+      referencedRelation: "dealers"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "dealer_invitations_invited_by_fkey"
+      columns: ["invited_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "dealer_invitations_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"dealer_members": {
                   Row: {
                     "added_by": string | null,"created_at": string,"dealer_id": string,"is_active": boolean,"removed_at": string | null,"role": string,"user_id": string
@@ -651,6 +683,9 @@ isOneToOne: false
 "apply_for_dealer_kind":
 { Args: { "p_city": string,"p_district": string,"p_kind": string,"p_name": string,"p_phone": string }; Returns: string
                            },
+"cancel_dealer_invitation":
+{ Args: { "p_invitation_id": string }; Returns: undefined
+                           },
 "check_push_dispatch_secret":
 { Args: { "p_secret": string }; Returns: boolean
                            },
@@ -670,11 +705,19 @@ isOneToOne: false
               "category": string,"dealer_id": string,"default_unit": string,"display_name": string,"formula": string,"id": string,"is_active": boolean,"use_count": number
             }[]
                            },
+"dealer_pending_invitations":
+{ Args: { "p_dealer_id": string }; Returns: {
+              "created_at": string,"expires_at": string,"id": string,"member_no": string
+            }[]
+                           },
 "istanbul_day_range":
 { Args: { "day": string }; Returns: unknown
                            },
 "istanbul_today":
 { Args: Record<PropertyKey, never>; Returns: string
+                           },
+"leave_dealer":
+{ Args: Record<PropertyKey, never>; Returns: undefined
                            },
 "list_field_visits":
 { Args: { "p_dealer_id": string,"p_farmer_id"?: string,"p_filter"?: string,"p_limit"?: number,"p_query"?: string,"p_stale_days"?: number }; Returns: {
@@ -684,6 +727,11 @@ isOneToOne: false
 "list_plans":
 { Args: { "p_as_farmer"?: boolean,"p_cancelled"?: boolean,"p_day"?: string,"p_dealer_id"?: string,"p_field_id"?: string,"p_limit"?: number,"p_query"?: string }; Returns: {
               "activity_at": string,"author_name": string,"cancelled_at": string,"cancelled_by_name": string,"crop": string,"dealer_id": string,"dealer_name": string,"farmer_id": string,"farmer_name": string,"field_id": string,"field_name": string,"locked_at": string,"plan_created_at": string,"plan_id": string,"sent_at": string,"version_created_at": string,"version_id": string,"version_no": number,"whatsapp_shared_at": string
+            }[]
+                           },
+"my_dealer_invitations":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "created_at": string,"dealer_id": string,"dealer_kind": string,"dealer_name": string,"id": string
             }[]
                            },
 "my_dealer_subscription":
@@ -705,6 +753,9 @@ isOneToOne: false
                            },
 "remove_dealer_employee":
 { Args: { "p_dealer_id": string,"p_user_id": string }; Returns: undefined
+                           },
+"respond_dealer_invitation":
+{ Args: { "p_accept": boolean,"p_invitation_id": string }; Returns: Json
                            },
 "review_dealer_application":
 { Args: { "p_approve": boolean,"p_dealer_id": string }; Returns: string

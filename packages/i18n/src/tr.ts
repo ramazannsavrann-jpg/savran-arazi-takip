@@ -24,6 +24,11 @@ export const tr = {
   dashboard: {
     plansToday: 'Bugün yazılan',
     sentToday: 'Bugün gönderilen',
+    firstSteps: {
+      title: 'Başlamak için 3 adım',
+      steps: ['Çiftçinizi ekleyin', 'Çiftçinin arazisini ekleyin', 'Araziye gübreleme planı yazın'],
+      start: 'Çiftçi ekle',
+    },
     drafts: 'Bekleyen',
     farmers: 'Çiftçi',
     linked: 'Uygulamada',
@@ -105,7 +110,7 @@ export const tr = {
     },
     pickField: 'Hangi arazi?',
     pickFieldHint: 'Gübreleme planı yazılacak araziye dokunun.',
-    writeHint: 'Sulama sulama gübre ve dekara miktar',
+    writeHint: 'Her sulamaya gübre ve dekar başına miktar',
     fieldPlans: 'Gübreleme planları',
     fieldPlansEmpty: 'Bu araziye henüz plan yazılmadı.',
     newTitle: 'Yeni gübreleme planı',
@@ -139,7 +144,9 @@ export const tr = {
     removeShort: 'Çıkar',
     itemTitle: 'Gübre ayrıntısı',
     dose: 'Dekara miktar',
-    dosePlaceholder: '2,5',
+    dosePlaceholder: '',
+    doseExample: 'ör. 2,5',
+    dosePerDecare: 'Dekar başına miktar',
     unit: 'Birim',
     brand: 'Marka',
     optional: 'İsteğe bağlı',
@@ -155,6 +162,10 @@ export const tr = {
     saved: 'Plan kaydedildi.',
     sendToFarmer: 'Çiftçiye gönder',
     sendHint: "Çiftçi uygulamada Planlarım'da görür",
+    notLinkedNotice:
+      'Bu çiftçi uygulamaya bağlı değil. Planı WhatsApp ile paylaşın ya da çiftçiye bağlantı kodu verin; bağlanınca "Çiftçiye gönder" çıkar.',
+    giveLinkCode: 'Çiftçiye bağlantı kodu ver',
+    giveLinkCodeHint: 'Çiftçi sayfası açılır, kodu oradan verirsiniz',
     sendAgainHint: 'Bu plan zaten gönderildi.',
     sentDone: 'Plan çiftçiye gönderildi.',
     draftNotice: 'Bu plan henüz çiftçiye gönderilmedi.',
@@ -193,7 +204,8 @@ export const tr = {
       show: 'Göster',
       search: 'Çiftçi adıyla ara',
       searchPlaceholder: 'ör. Ahmet',
-      emptyDay: (day: string) => `${day} günü yazılan plan yok.`,
+      emptyDay: (day: string) =>
+        day === 'Bugün' || day === 'Dün' ? `${day} yazılan plan yok.` : `${day} tarihinde yazılan plan yok.`,
       noResult: (q: string) => `"${q}" adlı çiftçiye yazılmış plan yok.`,
       dayTitle: (label: string, n: number) => `${label} · ${n} plan`,
       searchTitle: (n: number) => `${n} plan bulundu`,
@@ -202,7 +214,10 @@ export const tr = {
     },
     cancelledList: {
       empty: 'İptal edilen plan yok.',
-      emptyDay: (day: string) => `${day} günü iptal edilen plan yok.`,
+      emptyDay: (day: string) =>
+        day === 'Bugün' || day === 'Dün'
+          ? `${day} iptal edilen plan yok.`
+          : `${day} tarihinde iptal edilen plan yok.`,
       line: (date: string, time: string, by: string | null) =>
         by ? `İptal: ${date} ${time} · ${by}` : `İptal: ${date} ${time}`,
       all: 'Tümü',
@@ -449,10 +464,10 @@ export const tr = {
     },
   },
   dealerPending: {
-    title: 'Bayi / danışman kaydınız yok',
-    body: 'Bu hesap henüz bir bayiye veya danışmana bağlı değil.',
+    title: 'Bayinizi kaydedin',
+    body: 'Kendi bayiniz veya danışmanlık büronuz varsa aşağıdan başvurun.',
     employeeHint: (memberNo: string) =>
-      `Bir bayide çalışıyorsanız, üye numaranızı bayi sahibine söyleyin: ${memberNo}`,
+      `Bir bayide çalışıyorsanız bu üye numarasını bayinizin yöneticisine iletin: ${memberNo}. Sizi eklediğinde burada "Onayla" düğmesi çıkar.`,
     applyTitle: 'Bayi / danışman başvurusu',
     applyHint: 'Kendi bayiniz veya danışmanlık büronuz için başvuru yapın. Onaylanınca menüler açılır.',
     retry: 'Tekrar kontrol et',
@@ -460,6 +475,15 @@ export const tr = {
     reviewBody: (name: string) => `"${name}" başvurunuz alındı. Onaylanınca menüler açılacak.`,
     suspendedTitle: 'Bayi hesabı askıda',
     suspendedBody: 'Bayi hesabınız askıya alındı. Bilgilerinizi görebilirsiniz ama yeni kayıt yapamazsınız.',
+  },
+  /** Çalışan daveti (KARARLAR 73). */
+  invite: {
+    title: (dealer: string) => `${dealer} sizi çalışan olarak eklemek istiyor`,
+    body: 'Onaylarsanız bu bayinin çiftçilerini ve planlarını görür, plan yazabilirsiniz.',
+    accept: 'Onayla',
+    reject: 'Reddet',
+    accepted: (dealer: string) => `${dealer} bayisine çalışan olarak katıldınız.`,
+    rejected: 'Davet reddedildi.',
   },
   dealer: {
     /** Bayi / Danışman (Ramazan, 2026-12-13): özellikler aynı, yalnız yazılar. */
@@ -477,11 +501,24 @@ export const tr = {
     save: 'Kaydet',
     saved: 'Bilgiler kaydedildi.',
     employees: 'Çalışanlar',
-    employeesHint: 'Çalışan önce uygulamaya kayıt olur, sonra üye numarasını size söyler.',
+    employeesHint:
+      'Çalışan önce uygulamaya kayıt olur, üye numarasını size iletir. Siz numarayı yazınca çalışanın telefonunda "Onayla" çıkar.',
     addEmployee: 'Çalışan ekle',
     memberNo: 'Çalışanın üye numarası',
     memberNoPlaceholder: 'ST000012',
     added: (name: string) => `${name} çalışan olarak eklendi.`,
+    invited: (memberNo: string) =>
+      `${memberNo} numaralı kişiye davet gönderildi. Uygulamayı açıp "Onayla"ya basınca çalışanınız olur.`,
+    pendingTitle: 'Onay bekleyenler',
+    pendingRow: (memberNo: string) => `${memberNo} · Onay bekliyor`,
+    pendingHint: 'Çalışanınız uygulamayı açınca daveti görecek. Davet 7 gün geçerli.',
+    cancelInvite: 'Daveti geri al',
+    inviteCancelled: 'Davet geri alındı.',
+    leave: 'Bayiden ayrıl',
+    leaveConfirm: (dealer: string) =>
+      `${dealer} bayisinden ayrılmak istiyor musunuz? Bu bayinin bilgilerini artık göremezsiniz.`,
+    leaveYes: 'Evet, ayrıl',
+    left: 'Bayiden ayrıldınız.',
     owner: 'Sahip',
     employee: 'Çalışan',
     remove: 'Çıkar',
@@ -512,6 +549,10 @@ export const tr = {
       already_employee: 'Bu kişi zaten çalışanınız.',
       employee_not_found: 'Çalışan bulunamadı.',
       cannot_remove_owner: 'Bayi sahibi çıkarılamaz.',
+      already_invited: 'Bu kişiye zaten davet gönderdiniz. Onaylamasını bekleyin.',
+      too_many_pending: 'Onay bekleyen 5 davetiniz var. Önce onlar onaylansın ya da birini geri alın.',
+      too_many_attempts: 'Çok fazla yanlış numara denendi. 15 dakika sonra tekrar deneyin.',
+      invitation_not_found: 'Bu davet artık geçerli değil.',
       network: 'İnternet bağlantısı yok gibi görünüyor. Bağlantınızı kontrol edin.',
       unknown: 'Bir sorun oluştu. Lütfen tekrar deneyin.',
     },
@@ -851,13 +892,19 @@ export const tr = {
         product_removed: (n: string) => `Katalog: ürün kaldırıldı — ${n}`,
         product_restored: (n: string) => `Katalog: ürün geri alındı — ${n}`,
         product_updated: (n: string) => `Katalog: ürün düzenlendi — ${n}`,
+        sponsor_added: (n: string) => `Sponsor eklendi: ${n}`,
+        sponsor_on: (n: string) => `Sponsor açıldı: ${n}`,
+        sponsor_off: (n: string) => `Sponsor kapatıldı: ${n}`,
+        sponsor_updated: (n: string) => `Sponsor düzenlendi: ${n}`,
+        sponsor_removed: (n: string) => `Sponsor silindi: ${n}`,
         subscription_added: (kind: string, from: string, to: string) =>
           `Abonelik eklendi: ${kind}, ${from} – ${to}`,
         subscription_removed: (kind: string, from: string, to: string) =>
           `Abonelik silindi: ${kind}, ${from} – ${to}`,
         subscriptions_on: 'Abonelik kontrolü açıldı',
         subscriptions_off: 'Abonelik kontrolü kapatıldı',
-        other: (action: string, table: string) => `${table}: ${action}`,
+        other: (action: string, table: string) =>
+          `${table}: ${action === 'insert' ? 'eklendi' : action === 'update' ? 'değişti' : action === 'delete' ? 'silindi' : action}`,
       },
     },
     errors: {
@@ -1037,7 +1084,7 @@ export const tr = {
     /** Haritayla aynı 4 durum (Ramazan, 2026-12-13); günler Harita renkleri ayarından. */
     toneFilters: { all: 'Tümü', over: 'Sınırı aşan', long: 'Uzun süredir', never: 'Hiç gidilmeyen' },
     toneHint: (recent: number, warn: number) =>
-      `Sınırı aşan: ${recent + 1} gün ve üstü · Uzun süredir: ${warn + 1} gün ve üstü (Harita renkleri ayarından)`,
+      `Sınırı aşan: ${recent + 1} gün ve üstü · Uzun süredir: ${warn + 1} gün ve üstü (günleri bayi sahibi Ayarlar'dan değiştirir)`,
     staleDays: 'Kaç günden uzun?',
     staleDaysHint: 'Gün sayısını seçin ya da yazın.',
     staleDaysOther: 'Başka',

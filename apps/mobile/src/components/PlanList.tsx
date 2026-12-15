@@ -166,8 +166,19 @@ export function PlanList({
   const data = split ? (mode === 'farmer' ? split.latest : split.older) : (plans ?? []);
   const foot = typeof footer === 'function' ? footer(split?.older.length ?? 0) : footer;
   // Çiftçi Planlarım (KARARLAR 56): en yeni plan büyük kartta, diğer arazilerin planları altında.
-  const hero = mode === 'farmer' ? data[0] : undefined;
-  const rest = hero ? data.slice(1) : data;
+  // İki ya da daha çok bayisi olan çiftçi: planlar bayiye göre gruplanır, her bayinin adı kalın başlık
+  // (aynı arazi adlı iki bayinin planı karışıyordu — müşteri gözüyle inceleme, 2026-12-15; KARARLAR 74).
+  const dealerCount = mode === 'farmer' ? new Set(data.map((p) => p.dealerId)).size : 0;
+  const grouped = dealerCount > 1;
+  const sorted = grouped
+    ? [...data].sort(
+        (a, b) =>
+          (a.dealerName ?? '').localeCompare(b.dealerName ?? '', 'tr') ||
+          b.activityAt.localeCompare(a.activityAt),
+      )
+    : data;
+  const hero = mode === 'farmer' && !grouped ? data[0] : undefined;
+  const rest = hero ? data.slice(1) : sorted;
   const open = (id: string) => router.push({ pathname: '/plans/[id]', params: { id } });
 
   return (
@@ -196,14 +207,25 @@ export function PlanList({
       }
       ListFooterComponent={foot}
       ListEmptyComponent={plans && !hero ? <EmptyState icon="plan" text={empty} /> : undefined}
-      renderItem={({ item }) => (
-        <PlanRow
-          plan={item}
-          mode={farmer ? (cancelled ? 'cancelled' : 'farmer') : cancelled ? 'cancelled' : 'dealer'}
-          showDate={!!debounced || day === null || farmer}
-          onPress={() => open(item.planId)}
-        />
-      )}
+      renderItem={({ item, index }) => {
+        const row = (
+          <PlanRow
+            plan={item}
+            mode={farmer ? (cancelled ? 'farmer_cancelled' : 'farmer') : cancelled ? 'cancelled' : 'dealer'}
+            showDate={!!debounced || day === null || farmer}
+            onPress={() => open(item.planId)}
+          />
+        );
+        if (!grouped || (index > 0 && rest[index - 1]?.dealerId === item.dealerId)) return row;
+        return (
+          <View style={{ gap: 10 }}>
+            <Text style={s.dealerHead} accessibilityRole="header">
+              {item.dealerName ?? ''}
+            </Text>
+            {row}
+          </View>
+        );
+      }}
       contentContainerStyle={{ padding: sizes.screenPadding, gap: 12, paddingBottom: 40 }}
       keyboardShouldPersistTaps="handled"
     />
@@ -225,5 +247,6 @@ const s = StyleSheet.create({
   heroTitle: { fontFamily, fontSize: 22, fontWeight: '800', color: colors.text },
   heroMeta: { fontFamily, fontSize: 15, color: colors.textSecondary, marginBottom: 6 },
   heroUpdated: { fontFamily, fontSize: 14, fontWeight: '800', color: colors.blue },
+  dealerHead: { fontFamily, fontSize: 20, fontWeight: '800', color: colors.text, marginTop: 8 },
   section: { fontFamily, fontSize: 15, fontWeight: '700', color: colors.textSecondary, marginTop: 6 },
 });

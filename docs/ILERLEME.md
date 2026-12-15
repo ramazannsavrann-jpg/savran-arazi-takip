@@ -4,6 +4,15 @@ Her oturum sonunda en üste tarihli not ekle: yapılanlar, kalanlar, açık soru
 
 ---
 
+## 2026-12-15 — Müşteri gözüyle inceleme + çalışan daveti (android-v34)
+
+- **İstek (Ramazan):** Uygulamayı baştan sona müşteri gibi incele; sonra iki bayili çiftçi, bayiler arası görünürlük, kayıtsız çiftçi ve çalışan ekleme senaryolarını incele; bulunanları ve çalışan davetini yap, tek APK.
+- **İnceleme:** Rapor claude.ai'de "Arazi Takip kullanılabilirlik incelemesi" (15 madde + iki bayili çiftçi görünürlük tablosu). Bayiler arası veri sızıntısı **bulunmadı** (plan, taslak, çiftçi, arazi, kayıtsız plan, çalışan, bayi sahibi + çiftçi aynı kişi: hepsi ayrı). Bulunan açık: sahip sıralı üye numaralarıyla rastgele kişiyi onaysız çalışan yapabiliyor, adını görüyordu → davet sistemi.
+- **Yapılanlar:** KARARLAR 73 (çalışan daveti; migration `calisan_daveti`) ve 74 (raporun 15 maddesi; migration `bugun_gonderilen_iptalsiz`). Mobil, web sitesi ve iPhone bağlantısı birlikte. Testler: pgTAP 643, vitest 304, entegrasyon 84, realtime 3, e2e 42/42 (e2e'de çalışan adımı artık "Onayla"ya basıyor).
+- **Not:** Yerelde expo/vite sunucusu `EXPO_PUBLIC_SUPABASE_URL` / `VITE_PUBLIC_SUPABASE_URL` yerel adreslerle başlatılmalı (yoksa "Supabase URL eksik"). Bu oturumda inceleme betikleri commit edilmedi.
+- **Kalan / açık:** Web sitesinde çalışana "Bayiden ayrıl" yok (yalnız mobil Hesabım). Push yalnız telefonda bildirim izni ve token varsa gider (çalışan çoğunlukla bayi rolünde, token kaydı çiftçi rolünde yapılıyor; davet kartı asıl yol).
+- **Sıradaki adım:** Ramazan yeni APK'yı denesin; bekleyen istek yok.
+
 ## 2026-12-14 — Gübre Karışımı kataloğa uyduruldu, 19-19-19 (APK yok)
 
 - **İstek (Ramazan):** Karışım sayfasında "katalogda yok" çıkıyordu, başlıklar eskiydi; "değişikliği tüm kapsamlarda yap, çift iş olmasın"; "APK'sını çıkarma". Karar 72, CLAUDE.md §6'ya iki kural.

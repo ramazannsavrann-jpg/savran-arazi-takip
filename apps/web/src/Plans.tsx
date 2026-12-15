@@ -20,6 +20,7 @@ import {
   PLAN_LIST_LIMIT,
   type PlanDetail,
   type PlanListItem,
+  getFarmerLink,
 } from '@savran/supabase-client';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useDebounced, useLive } from './live';
@@ -175,6 +176,15 @@ export function WebPlanDetail({ planId }: { planId: string }) {
   const [plan, setPlan] = useState<PlanDetail | null | undefined>(undefined);
   const [busy, setBusy] = useState<'send' | 'share' | null>(null);
   const [message, setMessage] = useState<{ kind: 'error' | 'info'; text: string } | null>(null);
+  // Bağlı olmayan çiftçiye "Çiftçiye gönder" gösterilmez (KARARLAR 74).
+  const [linked, setLinked] = useState<boolean | undefined>(undefined);
+  const linkFarmerId = plan?.farmerId ?? null;
+  useEffect(() => {
+    if (!linkFarmerId) return;
+    getFarmerLink(getSupabase(), linkFarmerId)
+      .then((l) => setLinked(!!l))
+      .catch(() => setLinked(true));
+  }, [linkFarmerId]);
   const load = useCallback(() => {
     getPlanDetail(getSupabase(), planId)
       .then(setPlan)
@@ -311,7 +321,15 @@ export function WebPlanDetail({ planId }: { planId: string }) {
           <button type="button" className="big primary" disabled={busy !== null} onClick={() => void share()}>
             {busy === 'share' ? tr.common.loading : tr.plan.shareWhatsApp}
           </button>
-          {!v.sentAt && plan.farmerId ? (
+          {!v.sentAt && plan.farmerId && linked === false ? (
+            <>
+              <div className="notice info">{tr.plan.notLinkedNotice}</div>
+              <button type="button" className="big secondary" onClick={() => go('ciftciler', plan.farmerId!)}>
+                {tr.plan.giveLinkCode}
+              </button>
+            </>
+          ) : null}
+          {!v.sentAt && plan.farmerId && linked === true ? (
             <button
               type="button"
               className="big secondary"

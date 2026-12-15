@@ -145,6 +145,8 @@ export function BigButton({
         primary ? styles.buttonPrimary : styles.buttonSecondary,
         variant === 'cancel' && { borderColor: colors.danger, borderWidth: 2 },
         (state.pressed || busy) && { opacity: 0.75 },
+        // Pasif düğme gri: "Önce gübre seçin" basılabilir sanılıyordu (müşteri gözüyle inceleme, 2026-12-15).
+        disabled && !busy && primary && { backgroundColor: '#C9D1DB', shadowOpacity: 0, elevation: 0 },
         typeof style === 'function' ? style(state) : style,
       ]}
       {...rest}
@@ -155,6 +157,7 @@ export function BigButton({
           style={[
             styles.buttonText,
             { color: primary ? colors.white : variant === 'cancel' ? colors.danger : colors.navy },
+            disabled && !busy && primary && { color: '#4A5563' },
             variant === 'cancel' && { fontWeight: '800' },
             !hint && !icon && { textAlign: 'center' },
           ]}

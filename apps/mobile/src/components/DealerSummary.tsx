@@ -11,6 +11,7 @@ import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useState, type ReactNode } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { Text } from '@/components/Text';
+import { BigButton } from '@/components/ui';
 import { useLiveTables } from '@/lib/live';
 import { getSupabase } from '@/lib/supabase';
 
@@ -80,6 +81,8 @@ const open = (kind: string, name?: string) =>
 export function DealerSummaryTop({ data }: { data: Summary | null }) {
   const t = tr.dashboard;
   const d = data?.dashboard;
+  // Hiç çiftçi yokken sıfır sayaçlar yerine ilk adımlar (müşteri gözüyle inceleme, 2026-12-15; KARARLAR 74).
+  if (d && d.farmers === 0) return <FirstSteps />;
   return (
     <View style={{ gap: 12 }}>
       <View style={s.row}>
@@ -111,6 +114,7 @@ export function DealerSummaryTop({ data }: { data: Summary | null }) {
 export function DealerSummaryBottom({ data }: { data: Summary | null }) {
   const t = tr.dashboard;
   const d = data?.dashboard;
+  if (d && d.farmers === 0) return null;
   return (
     <View style={[s.row, { marginTop: 16 }]}>
       <Stat value={d?.farmers} label={t.farmers} onPress={() => router.push('/dealer/farmers')} />
@@ -125,6 +129,26 @@ export function DealerSummaryBottom({ data }: { data: Summary | null }) {
         warn={!!d && d.staleFields + d.neverVisited > 0}
         onPress={() => router.push({ pathname: '/dealer/visits', params: { filter: 'over' } })}
       />
+    </View>
+  );
+}
+
+function FirstSteps() {
+  const t = tr.dashboard.firstSteps;
+  return (
+    <View style={[s.card, { gap: 14, padding: 18 }]}>
+      <Text style={s.cardTitle} accessibilityRole="header">
+        {t.title}
+      </Text>
+      {t.steps.map((step, i) => (
+        <View key={step} style={{ flexDirection: 'row', gap: 12, alignItems: 'center' }}>
+          <View style={[s.stepNo, i === 0 && { backgroundColor: colors.blue }]}>
+            <Text style={[s.stepNoText, i === 0 && { color: colors.white }]}>{i + 1}</Text>
+          </View>
+          <Text style={[s.lineName, { flex: 1 }]}>{step}</Text>
+        </View>
+      ))}
+      <BigButton title={t.start} onPress={() => router.push('/farmers/new')} />
     </View>
   );
 }
@@ -166,6 +190,15 @@ function Stat({
 }
 
 const s = StyleSheet.create({
+  stepNo: {
+    width: 36,
+    height: 36,
+    borderRadius: 18,
+    backgroundColor: colors.blueSoft,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  stepNoText: { fontFamily, fontSize: 18, fontWeight: '800', color: colors.blue },
   row: { flexDirection: 'row', gap: 8 },
   stat: {
     flex: 1,

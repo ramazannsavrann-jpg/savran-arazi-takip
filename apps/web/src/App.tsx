@@ -11,7 +11,7 @@ import {
 import { useCallback, useEffect, useState } from 'react';
 import { AuthScreens } from './Auth';
 import { ADMIN_TABS, AdminPanel, type AdminTab } from './Admin';
-import { DealerApplyForm } from './Dealer';
+import { DealerApplyForm, InvitationCards } from './Dealer';
 import { FarmerDetail, FarmerList, FieldDetail, VisitsPage } from './Farmers';
 import { LinkLanding } from './LinkLanding';
 import { useLive } from './live';
@@ -140,6 +140,7 @@ function Home({ session }: { session: Session }) {
         {data === undefined ? <p>{tr.common.loading}</p> : null}
         {data && !admin && !dealer ? (
           <>
+            <InvitationCards userId={userId} onAccepted={reload} />
             {data.profile ? (
               <div className="notice info">{tr.dealerPending.employeeHint(data.profile.memberNo)}</div>
             ) : null}

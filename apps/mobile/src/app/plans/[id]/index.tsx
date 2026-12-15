@@ -9,6 +9,7 @@ import {
 } from '@savran/shared';
 import {
   cancelPlan,
+  getFarmerLink,
   getPlanDetail,
   recordWhatsAppShare,
   sendPlanToFarmer,
@@ -16,7 +17,7 @@ import {
 } from '@savran/supabase-client';
 import { colors, fontFamily, shadow, sizes } from '@savran/theme';
 import { Redirect, router, useFocusEffect, useLocalSearchParams } from 'expo-router';
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { Text } from '@/components/Text';
 import { Notice, TextLink } from '@/components/form';
@@ -45,6 +46,16 @@ export default function PlanDetailScreen() {
   );
   const [busy, setBusy] = useState<'send' | 'share' | 'cancel' | null>(null);
   const [confirmCancel, setConfirmCancel] = useState(false);
+  // Çiftçi uygulamaya bağlı mı? Bağlı değilse "Çiftçiye gönder" yerine bağlantı kodu yönlendirmesi
+  // (bağlı olmayana "gönderildi" deniyordu — müşteri gözüyle inceleme, 2026-12-15; KARARLAR 74).
+  const [linked, setLinked] = useState<boolean | undefined>(undefined);
+  const farmerIdForLink = plan?.farmerId ?? null;
+  useEffect(() => {
+    if (!farmerIdForLink || role !== 'dealer') return;
+    getFarmerLink(getSupabase(), farmerIdForLink)
+      .then((l) => setLinked(!!l))
+      .catch(() => setLinked(true));
+  }, [farmerIdForLink, role]);
   const hideToast = useCallback(() => setMessage((m) => (m?.kind === 'info' ? null : m)), []);
 
   const latest = useLatest();
@@ -253,7 +264,18 @@ export default function PlanDetailScreen() {
               disabled={busy !== null}
             />
             {!plan.farmerId ? <Notice kind="info">{tr.plan.guest.notice}</Notice> : null}
-            {!shown.sentAt && plan.farmerId ? (
+            {!shown.sentAt && plan.farmerId && linked === false ? (
+              <>
+                <Notice kind="info">{tr.plan.notLinkedNotice}</Notice>
+                <BigButton
+                  variant="secondary"
+                  title={tr.plan.giveLinkCode}
+                  hint={tr.plan.giveLinkCodeHint}
+                  onPress={() => router.push({ pathname: '/farmers/[id]', params: { id: plan.farmerId! } })}
+                />
+              </>
+            ) : null}
+            {!shown.sentAt && plan.farmerId && linked === true ? (
               <BigButton
                 variant="secondary"
                 title={tr.plan.sendToFarmer}

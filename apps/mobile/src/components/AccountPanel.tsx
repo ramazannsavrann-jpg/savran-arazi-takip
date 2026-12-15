@@ -1,17 +1,35 @@
 import { tr } from '@savran/i18n';
-import { signOut } from '@savran/supabase-client';
+import { leaveDealer, signOut } from '@savran/supabase-client';
 import { unregisterPush } from '@/lib/push';
 import { colors, fontFamily, shadow, sizes } from '@savran/theme';
 import { router } from 'expo-router';
+import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { Text } from '@/components/Text';
-import { useAuth } from '@/lib/auth';
+import { useAuth, useMyDealer } from '@/lib/auth';
+import { dealerErrorText } from '@/lib/messages';
+import { Notice } from './form';
 import { getSupabase } from '@/lib/supabase';
 import { BigButton } from './ui';
 
-/** Diğer / Profil altında: giriş yapan kişi, üye no, "Rol değiştir", "Çıkış yap". */
-export function AccountPanel() {
+/**
+ * Diğer / Profil altında: giriş yapan kişi, üye no, "Rol değiştir", "Çıkış yap".
+ * Bayi rolündeki çalışana "Bayiden ayrıl" (onaylı; sahipte görünmez — KARARLAR 73).
+ */
+export function AccountPanel({ dealerRole = false }: { dealerRole?: boolean }) {
   const { session, profile, forgetRole } = useAuth();
+  const { membership, reload } = useMyDealer();
+  const [confirmLeave, setConfirmLeave] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const canLeave = dealerRole && membership?.role === 'employee';
+  const leave = async () => {
+    setError(null);
+    const r = await leaveDealer(getSupabase());
+    if (!r.ok) return setError(dealerErrorText(r.error));
+    setConfirmLeave(false);
+    reload();
+    router.replace('/');
+  };
   const name = profile?.fullName || session?.user.email || '';
   return (
     <View style={{ gap: 16 }}>
@@ -20,6 +38,18 @@ export function AccountPanel() {
         {profile ? <Text style={s.meta}>{tr.auth.memberNo(profile.memberNo)}</Text> : null}
         {session?.user.email && profile?.fullName ? <Text style={s.meta}>{session.user.email}</Text> : null}
       </View>
+      {error ? <Notice kind="error">{error}</Notice> : null}
+      {canLeave && membership ? (
+        confirmLeave ? (
+          <View style={{ gap: 10 }}>
+            <Notice kind="error">{tr.dealer.leaveConfirm(membership.dealerName)}</Notice>
+            <BigButton title={tr.dealer.leaveYes} onPress={leave} />
+            <BigButton variant="cancel" title={tr.dealer.cancel} onPress={() => setConfirmLeave(false)} />
+          </View>
+        ) : (
+          <BigButton variant="cancel" title={tr.dealer.leave} onPress={() => setConfirmLeave(true)} />
+        )
+      ) : null}
       <BigButton
         variant="secondary"
         title={tr.roleSelect.changeRole}

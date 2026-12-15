@@ -1,7 +1,7 @@
 /**
  * Çiftçi kayıtları (bayi) — mobil ve web aynı fonksiyonları kullanır. RLS: yalnız kendi bayisi.
  */
-import { farmerSearch, phoneKey } from '@savran/shared';
+import { farmerSearch, formatPhoneTr, phoneKey } from '@savran/shared';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Database } from './database.types';
 
@@ -25,7 +25,7 @@ type Row = { id: string; full_name: string; phone: string; village: string | nul
 const toFarmer = (r: Row): Farmer => ({
   id: r.id,
   fullName: r.full_name,
-  phone: r.phone,
+  phone: formatPhoneTr(r.phone),
   village: r.village,
   district: r.district,
 });
@@ -75,7 +75,7 @@ export async function findFarmersByPhone(
 
 const clean = (input: FarmerInput) => ({
   full_name: input.fullName.trim().replace(/\s+/g, ' '),
-  phone: input.phone.trim(),
+  phone: formatPhoneTr(input.phone),
   village: input.village.trim() || null,
   district: input.district.trim() || null,
 });

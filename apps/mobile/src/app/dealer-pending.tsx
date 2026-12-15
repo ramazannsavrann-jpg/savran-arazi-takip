@@ -8,6 +8,7 @@ import { Redirect } from 'expo-router';
 import { useState } from 'react';
 import { ScrollView, View } from 'react-native';
 import { AccountPanel } from '@/components/AccountPanel';
+import { InvitationCards } from '@/components/InvitationCards';
 import { FormScreen, Notice, TextField } from '@/components/form';
 import { BigButton, TopBand } from '@/components/ui';
 import { useAuth, useMyDealer } from '@/lib/auth';
@@ -86,8 +87,8 @@ function ApplyForm({ memberNo, onApplied }: { memberNo?: string; onApplied: () =
 
   return (
     <FormScreen title={tr.dealerPending.title} subtitle={tr.dealerPending.body}>
+      <InvitationCards onAccepted={onApplied} />
       {memberNo ? <Notice kind="info">{tr.dealerPending.employeeHint(memberNo)}</Notice> : null}
-      <Notice kind="info">{tr.dealerPending.applyHint}</Notice>
       {error ? <Notice kind="error">{error}</Notice> : null}
       <Text style={{ fontFamily, fontSize: 17, fontWeight: '700', color: colors.text }}>
         {tr.dealer.kindQuestion}

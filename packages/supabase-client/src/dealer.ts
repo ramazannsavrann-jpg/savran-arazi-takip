@@ -97,15 +97,73 @@ export async function listDealerMembers(client: Client, dealerId: string): Promi
     );
 }
 
+/** Sahip: üye numarasıyla çalışan DAVETİ (KARARLAR 73). Kişi onaylayınca çalışan olur; ad onaydan önce gelmez. */
 export function addDealerEmployee(client: Client, dealerId: string, memberNo: string) {
-  return run<{ fullName: string | null; memberNo: string }>(async () => {
+  return run<{ memberNo: string }>(async () => {
     const { data, error } = await client.rpc('add_dealer_employee', {
       p_dealer_id: dealerId,
       p_member_no: memberNo,
     });
     if (error || !data) return fail(error);
-    const r = data as { full_name: string | null; member_no: string };
-    return { ok: true, fullName: r.full_name, memberNo: r.member_no };
+    const r = data as { ok: boolean; error?: string; member_no?: string };
+    if (!r.ok) return fail({ message: r.error });
+    return { ok: true, memberNo: r.member_no ?? memberNo };
+  });
+}
+
+export type PendingInvitation = { id: string; memberNo: string; createdAt: string; expiresAt: string };
+
+/** Sahip: onay bekleyen davetler (yalnız üye no). */
+export async function listPendingInvitations(client: Client, dealerId: string): Promise<PendingInvitation[]> {
+  const { data, error } = await client.rpc('dealer_pending_invitations', { p_dealer_id: dealerId });
+  if (error) throw error;
+  return (data ?? []).map((r) => ({
+    id: r.id,
+    memberNo: r.member_no,
+    createdAt: r.created_at,
+    expiresAt: r.expires_at,
+  }));
+}
+
+/** Sahip: daveti geri al. */
+export function cancelInvitation(client: Client, invitationId: string) {
+  return run(async () => {
+    const { error } = await client.rpc('cancel_dealer_invitation', { p_invitation_id: invitationId });
+    return error ? fail(error) : { ok: true };
+  });
+}
+
+export type MyInvitation = { id: string; dealerId: string; dealerName: string; createdAt: string };
+
+/** Davet edilen kişi: bekleyen davetlerim. */
+export async function listMyInvitations(client: Client): Promise<MyInvitation[]> {
+  const { data, error } = await client.rpc('my_dealer_invitations');
+  if (error) return [];
+  return (data ?? []).map((r) => ({
+    id: r.id,
+    dealerId: r.dealer_id,
+    dealerName: r.dealer_name,
+    createdAt: r.created_at,
+  }));
+}
+
+/** Davet edilen kişi: Onayla / Reddet. */
+export function respondInvitation(client: Client, invitationId: string, accept: boolean) {
+  return run<{ accepted: boolean }>(async () => {
+    const { data, error } = await client.rpc('respond_dealer_invitation', {
+      p_invitation_id: invitationId,
+      p_accept: accept,
+    });
+    if (error || !data) return fail(error);
+    return { ok: true, accepted: (data as { accepted: boolean }).accepted };
+  });
+}
+
+/** Çalışan: bayiden ayrıl. */
+export function leaveDealer(client: Client) {
+  return run(async () => {
+    const { error } = await client.rpc('leave_dealer');
+    return error ? fail(error) : { ok: true };
   });
 }
 
