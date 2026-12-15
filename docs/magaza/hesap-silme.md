@@ -7,6 +7,15 @@
 - **Apple:** Hesap oluşturulabilen uygulama, hesabın uygulama içinden silinmesini başlatma imkânı vermeli. Seçenek kolay bulunmalı (genelde hesap ayarlarında). Yalnız "dondurma / pasif yapma" yeterli değil. Kişiyi telefon etmeye veya e-posta atmaya yönlendirmek, yalnız sıkı düzenlenen sektörlerde (bankacılık vb.) kabul ediliyor — bizim için uygulama içinde tam silme gerekir.
 - **Google Play:** (1) Uygulama içinden hesap ve ilişkili verinin silinmesi, (2) uygulamayı yeniden kurmadan kullanılabilecek **web bağlantısı** — bu bağlantı Play Console'daki Veri güvenliği formuna yazılır ve mağaza sayfasında görünür. Hesap silinince ilişkili kullanıcı verisi de silinmeli.
 
+## Süreler
+
+| Yol | Ne zaman silinir |
+|---|---|
+| Uygulamada "Hesabımı sil" veya web `/hesap-sil` | **Hemen** (aynı anda) |
+| Yedeklerdeki kopyalar | En geç **7 gün** (Supabase Pro günlük yedek, 7 gün saklama; ücretsiz planda yedek yok) |
+| KVKK m.13 e-posta başvurusu (kvkk@aisaasavran.com) | En geç **30 gün** (Kanun ve Silme Yönetmeliği m.12) |
+| Süresi dolan kayıtların resen silinmesi (güvenlik kayıtları vb.) | En geç **6 ayda bir** periyodik imha |
+
 ## Kim silinince ne olur (öneri — Ramazan onaylayacak)
 
 | Hesap türü | Silinen | Kalan (neden) |
@@ -52,7 +61,7 @@ Sayfa metni (taslak):
 > **Kalanlar:** Bayinizin sizin için tuttuğu kayıtlar bayinizin sorumluluğundadır ve bayinizde kalır — silinmesini bayinizden isteyebilirsiniz. Yasal olarak saklamamız gereken fatura/abonelik kayıtları mevzuattaki süre kadar saklanır.
 > **Ne zaman:** Hesabınız hemen silinir; yedeklerdeki kopyalar en geç [7] gün içinde kendiliğinden kalkar.
 >
-> Sorunuz için: [DOLDURULACAK: e-posta]
+> Sorunuz için: kvkk@aisaasavran.com
 
 ## Testler (yapılırken)
 

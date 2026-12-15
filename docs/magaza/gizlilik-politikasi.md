@@ -7,7 +7,7 @@ Bu politika, **Savran Arazi Takip** mobil uygulaması ve **arazi.aisaasavran.com
 ## 1. Biz kimiz
 
 Uygulamanın sahibi ve kullanıcı hesaplarına ilişkin verilerin **veri sorumlusu**:
-[DOLDURULACAK: tam ad / unvan], [DOLDURULACAK: adres], e-posta: [DOLDURULACAK: örn. kvkk@aisaasavran.com].
+Ramazan Savran (gerçek kişi; Savran Arazi Takip kurucusu), Kumluca / Antalya [DOLDURULACAK: mahalle, sokak, kapı no — yazılı başvuru için açık adres gerekir], e-posta: kvkk@aisaasavran.com.
 
 Uygulama gübre bayileri ve ziraat danışmanları ("Bayi") ile onların çiftçileri için bir iş aracıdır. **Bayinin uygulamaya girdiği çiftçi, arazi ve plan bilgileri bakımından veri sorumlusu Bayi'dir; biz bu verileri Bayi adına, onun talimatıyla işleriz (veri işleyen).**
 
@@ -60,12 +60,15 @@ Verilerinizi **satmıyoruz**, reklam için kullanmıyoruz ve reklamcılarla payl
 
 Bu hizmet sağlayıcıların bir kısmı Türkiye dışındadır; aktarım KVKK'nın 9. maddesine uygun şekilde yapılır (bkz. KVKK Aydınlatma Metni).
 
-## 5. Ne kadar süre saklıyoruz
+## 5. Ne kadar süre saklıyoruz ve ne zaman sileriz
+
+- **Hesabınızı uygulamadan veya web sayfasından silerseniz:** hesabınız ve kişisel verileriniz **hemen** silinir; yedeklerdeki kopyalar en geç **7 gün** içinde kendiliğinden kalkar.
+- **E-postayla silme / KVKK başvurusu yaparsanız:** talebiniz en geç **30 gün** içinde sonuçlandırılır.
 
 - Hesap bilgileri: hesabınız açık olduğu sürece. Hesabınızı silerseniz [hesap silme kurallarına](hesap-silme.md) göre silinir.
 - Bayinin çiftçi, arazi ve plan kayıtları: bayi hesabı açık olduğu sürece; bayi silerse silinir.
-- Güvenlik kayıtları: [DOLDURULACAK: öneri 1 yıl].
-- Silinen veriler yedeklerden en geç [DOLDURULACAK: Pro planda 7 gün] içinde kalkar.
+- Güvenlik kayıtları: 1 yıl.
+- Silinen veriler yedeklerden en geç 7 gün içinde kalkar (yedekler 7 gün saklanır).
 - Yasal saklama zorunluluğu olan kayıtlar (ör. fatura) ilgili mevzuattaki süre kadar saklanır.
 
 ## 6. Güvenlik
@@ -74,7 +77,7 @@ Uygulama ile sunucular arasındaki tüm bağlantılar şifrelidir (HTTPS). Verit
 
 ## 7. Haklarınız
 
-KVKK m.11 kapsamındaki haklarınızı (bilgi isteme, düzeltme, silme, itiraz vb.) [DOLDURULACAK: e-posta] adresine yazarak kullanabilirsiniz. Başvurunuz en geç 30 gün içinde ücretsiz cevaplanır.
+KVKK m.11 kapsamındaki haklarınızı (bilgi isteme, düzeltme, silme, itiraz vb.) kvkk@aisaasavran.com adresine yazarak kullanabilirsiniz. Başvurunuz en geç 30 gün içinde ücretsiz sonuçlandırılır.
 
 - **Hesabınızı silmek için:** Uygulamada **Hesabım → Hesabımı sil**, ya da **arazi.aisaasavran.com/hesap-sil** sayfası.
 - Bayinizin sizin hakkınızda girdiği bilgiler (çiftçi kaydı, araziler, planlar) için öncelikle **bayinize** başvurun; bize yazarsanız talebinizi bayinize iletir ve yardımcı oluruz.
@@ -89,4 +92,4 @@ Bu politikayı güncellediğimizde yeni tarihi bu sayfaya yazarız; önemli değ
 
 ## 10. İletişim
 
-[DOLDURULACAK: tam ad / unvan] · [DOLDURULACAK: adres] · [DOLDURULACAK: e-posta]
+Ramazan Savran (gerçek kişi; Savran Arazi Takip kurucusu) · Kumluca / Antalya [DOLDURULACAK: mahalle, sokak, kapı no — yazılı başvuru için açık adres gerekir] · kvkk@aisaasavran.com

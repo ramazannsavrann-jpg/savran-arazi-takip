@@ -7,8 +7,8 @@
 
 ## 1. Veri sorumlusu
 
-[DOLDURULACAK: ad soyad / unvan] ("Savran Arazi Takip")
-Adres: [DOLDURULACAK] · E-posta: [DOLDURULACAK] · [varsa MERSİS / vergi no]
+Ramazan Savran (gerçek kişi; Savran Arazi Takip kurucusu) ("Savran Arazi Takip")
+Adres: Kumluca / Antalya [DOLDURULACAK: mahalle, sokak, kapı no — yazılı başvuru için açık adres gerekir] · E-posta: kvkk@aisaasavran.com
 
 **Önemli ayrım:** Bayi ve danışmanların ("Bayi") uygulamaya kendi müşterileri hakkında girdiği bilgiler (çiftçi adı-telefonu, arazi, konum, gübreleme planı, ziyaret) bakımından **veri sorumlusu ilgili Bayi'dir**; Savran Arazi Takip bu verileri Bayi adına ve onun talimatıyla işleyen **veri işleyendir**. Bu metin, Savran Arazi Takip'in kendi veri sorumlusu olduğu işlemeleri (kullanıcı hesapları vb.) anlatır.
 
@@ -35,16 +35,30 @@ Veriler uygulamaya ve web sitesine sizin veya bayinizin girdiği bilgilerle, tel
 - **Hizmet sağlayıcılar (veri işleyenler):** Supabase (veritabanı ve kimlik doğrulama; sunucular Almanya/Frankfurt), Resend (e-posta gönderimi), Expo, Google (Firebase Cloud Messaging) ve Apple (APNs) (bildirim iletimi), Cloudflare (web barındırma), OpenFreeMap ve unpkg (harita karoları ve harita kütüphanesi).
 - **Yetkili kamu kurum ve kuruluşları:** Kanunen zorunlu hâllerde.
 
-**Yurt dışına aktarım:** Yukarıdaki hizmet sağlayıcıların sunucuları ve/veya şirket merkezleri Türkiye dışındadır (Almanya, ABD ve diğer ülkeler). Aktarım, KVKK m.9 uyarınca [DOLDURULACAK: avukatla belirlenecek dayanak — ör. Kurul'un ilan ettiği standart sözleşmenin imzalanması ve 5 iş günü içinde Kurum'a bildirilmesi] ile yapılır.
+**Yurt dışına aktarım:** Uygulamanın çalışması için kullandığımız bazı hizmet sağlayıcıların sunucuları veya şirket merkezleri Türkiye dışındadır. Kişisel verileriniz, KVKK'nın 9. maddesine ve Kişisel Verilerin Yurt Dışına Aktarılmasına İlişkin Usul ve Esaslar Hakkında Yönetmelik'e uygun olarak, yalnız aşağıdaki amaçlar için gerekli olduğu kadar aktarılır:
+
+| Alıcı (veri işleyen) | Ülke | Aktarılan veri | Amaç |
+|---|---|---|---|
+| Supabase (Amazon Web Services altyapısı) | Almanya (Frankfurt); şirket ABD/Singapur | Uygulamadaki bütün hesap ve kullanım verileri | Veritabanı, kullanıcı girişi |
+| Resend | ABD | Ad, e-posta adresi | Doğrulama ve şifre e-postalarının gönderilmesi |
+| Expo, Google (Firebase Cloud Messaging), Apple (APNs) | ABD | Bildirim cihaz jetonu, bildirim başlığı ve metni | Bildirimlerin telefonunuza iletilmesi |
+| Cloudflare | ABD ve küresel sunucular | IP adresi, web sitesi trafiği | Web sitesinin barındırılması ve korunması |
+| Google (yalnız "Google ile giriş" seçilirse) | ABD | Ad, e-posta | Kimlik doğrulama |
+
+Aktarımlarda Kanun'un 9. maddesinde sayılan uygun güvencelerden **Kişisel Verileri Koruma Kurulu'nca ilan edilen standart sözleşme** kullanılır ve sözleşme imzalandıktan sonra **5 iş günü içinde Kurum'a bildirilir**; Kurul'un yeterlilik kararı bulunan ülkeler için ayrıca güvence gerekmez. Standart sözleşmenin kurulamadığı istisnai ve arızi durumlarda Kanun'un 9/6. maddesindeki hâllere (ör. sizinle aramızdaki sözleşmenin ifası için aktarımın zorunlu olması) dayanılabilir.
 
 ## 5. Saklama süresi
 
-[DOLDURULACAK — öneri:] Hesap verileri hesap açık olduğu sürece; hesap silinince 30 gün içinde silinir/anonimleştirilir. Güvenlik kayıtları 1 yıl. Finans kayıtları vergi mevzuatındaki süre (10 yıl). Yedeklerdeki kopyalar yedek saklama süresi (Pro planda 7 gün) sonunda kendiliğinden silinir.
+- Hesap verileri hesap açık olduğu sürece saklanır.
+- **Uygulamadan veya web sayfasından hesap silme:** hesap ve kişisel veriler **hemen** silinir; yedeklerdeki kopyalar en geç **7 gün** içinde kendiliğinden silinir.
+- **KVKK m.13 kapsamında e-postayla yapılan silme ve diğer başvurular:** talebin niteliğine göre en kısa sürede, en geç **30 gün** içinde sonuçlandırılır.
+- Güvenlik kayıtları 1 yıl saklanır; süresi dolanlar en geç 6 ayda bir yapılan periyodik imhada silinir.
+- Finans/abonelik kayıtları vergi mevzuatındaki süre (10 yıl) kadar saklanır.
 
 ## 6. Haklarınız (KVKK m.11)
 
 Kişisel verinizin işlenip işlenmediğini öğrenme; işlenmişse bilgi talep etme; işlenme amacını ve amaca uygun kullanılıp kullanılmadığını öğrenme; yurt içinde/yurt dışında aktarıldığı üçüncü kişileri bilme; eksik veya yanlış işlenmişse düzeltilmesini isteme; KVKK m.7 çerçevesinde silinmesini veya yok edilmesini isteme; düzeltme/silme işlemlerinin aktarılan üçüncü kişilere bildirilmesini isteme; münhasıran otomatik sistemlerle analiz edilmesi nedeniyle aleyhinize bir sonuç çıkmasına itiraz etme; kanuna aykırı işleme nedeniyle zarara uğramanız hâlinde zararın giderilmesini talep etme.
 
-**Başvuru:** [DOLDURULACAK: e-posta] adresine, kimliğinizi doğrulayacak bilgilerle (ad soyad, uygulamadaki e-posta adresiniz, talebiniz) yazabilirsiniz. Başvurular en geç **30 gün** içinde ücretsiz sonuçlandırılır (işlem ayrıca bir maliyet gerektirirse Kurul'un belirlediği tarife uygulanabilir).
+**Başvuru:** kvkk@aisaasavran.com adresine (uygulamada kayıtlı e-posta adresinizden), kimliğinizi doğrulayacak bilgilerle (ad soyad, uygulamadaki e-posta adresiniz, talebiniz) yazabilirsiniz. Başvurular en geç **30 gün** içinde ücretsiz sonuçlandırılır (işlem ayrıca bir maliyet gerektirirse Kurul'un belirlediği tarife uygulanabilir).
 
 Bayinizin sizin hakkınızda girdiği bilgiler için veri sorumlusu bayinizdir; talebinizi bayinize iletebilir ya da bize yazabilirsiniz — biz bayinize ileteriz.

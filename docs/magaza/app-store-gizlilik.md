@@ -56,4 +56,4 @@ Zorunlu — bkz. [hesap-silme.md](hesap-silme.md). İnceleme notunda yerini yaz�
 - **Kategori:** Business (iş) — ikincil: Productivity.
 - **Uygulama içi satın alma:** Şu an yok. Bayi aboneliği uygulama içinde satılırsa Apple uygulama içi satın alma zorunlu (3.1.1); dijital olmayan hizmet/kurumsal satış istisnaları için bkz. SPONSORLU_KATALOG.md (3.1.3(g) notu).
 - **Destek URL'si:** [DOLDURULACAK: örn. https://arazi.aisaasavran.com/destek]
-- **Telif hakkı:** © [yıl] [DOLDURULACAK: unvan]
+- **Telif hakkı:** © 2026 Ramazan Savran
