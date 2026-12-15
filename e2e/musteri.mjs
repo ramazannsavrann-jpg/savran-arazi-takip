@@ -206,6 +206,12 @@ try {
   });
   await step('Çalışan çiftçi ekler → sahibin listesinde yenilemeden çıkar', owner, async () => {
     await openMenu(emp, 'Çiftçiler');
+    // Planlar ekranındaki "Başlamak için 3 adım" kartında da "Çiftçi ekle" var: önce Çiftçiler ekranı açılsın.
+    await emp
+      .getByText(/Henüz çiftçi yok/)
+      .filter({ visible: true })
+      .first()
+      .waitFor({ timeout: 15000 });
     await emp.getByText('Çiftçi ekle', { exact: true }).filter({ visible: true }).last().click();
     await emp
       .getByLabel(/Ad soyad/)
