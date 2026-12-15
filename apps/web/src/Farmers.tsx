@@ -330,7 +330,7 @@ export function FieldDetail({ dealerId, fieldId }: { dealerId: string; fieldId: 
               formatTrTimeOfTimestamp(v.visitedAt),
             )}
           </div>
-          {v.visitorName ? <div className="meta">{tr.visits.by(v.visitorName)}</div> : null}
+          <div className="meta">{tr.visits.by(v.visitorName ?? tr.plan.deletedUser)}</div>
         </div>
       ))}
       {seasons.length > 0 ? (

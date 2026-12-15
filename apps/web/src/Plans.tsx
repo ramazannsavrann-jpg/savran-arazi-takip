@@ -48,7 +48,7 @@ export function PlanRow({
         </span>
       </span>
       <span>{[showFarmer ? p.fieldName : null, p.crop].filter(Boolean).join(' · ')}</span>
-      {p.authorName ? <span className="meta">{tr.plan.writtenBy(p.authorName)}</span> : null}
+      <span className="meta">{tr.plan.writtenBy(p.authorName ?? tr.plan.deletedUser)}</span>
       <span className="meta">
         {cancelled
           ? tr.plan.cancelledList.line(

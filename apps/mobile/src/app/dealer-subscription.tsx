@@ -1,5 +1,5 @@
 import { tr } from '@savran/i18n';
-import { formatDateTr, formatTry, subscriptionView } from '@savran/shared';
+import { daysBetween, formatDateTr, formatTry, isUnlimitedFree, subscriptionView } from '@savran/shared';
 import { listSubscriptionPeriods, type SubscriptionPeriod } from '@savran/supabase-client';
 import { colors, fontFamily, shadow, sizes } from '@savran/theme';
 import { Redirect, router } from 'expo-router';
@@ -35,6 +35,7 @@ export default function DealerSubscriptionScreen() {
 
   const t = tr.subscription;
   const view = subscription ? subscriptionView(subscription) : null;
+  const unlimited = view?.state === 'active' && isUnlimitedFree(view.kind, view.daysLeft);
 
   return (
     <FormScreen
@@ -44,8 +45,12 @@ export default function DealerSubscriptionScreen() {
     >
       {view?.state === 'active' ? (
         <View style={s.card} accessible>
-          <Text style={s.big}>{t.active(t.kinds[view.kind], formatDateTr(view.endsOn))}</Text>
-          {subscription?.enforced ? <Text style={s.meta}>{t.daysLeft(view.daysLeft)}</Text> : null}
+          <Text style={s.big}>
+            {unlimited ? t.unlimited : t.active(t.kinds[view.kind], formatDateTr(view.endsOn))}
+          </Text>
+          {subscription?.enforced && !unlimited ? (
+            <Text style={s.meta}>{t.daysLeft(view.daysLeft)}</Text>
+          ) : null}
         </View>
       ) : null}
       {view?.state === 'expired' ? (
@@ -68,7 +73,11 @@ export default function DealerSubscriptionScreen() {
           {(periods ?? []).map((p) => (
             <View key={p.id} style={s.card}>
               <Text style={s.name}>{t.kinds[p.kind]}</Text>
-              <Text style={s.meta}>{t.period(formatDateTr(p.startsOn), formatDateTr(p.endsOn))}</Text>
+              <Text style={s.meta}>
+                {isUnlimitedFree(p.kind, daysBetween(p.startsOn, p.endsOn))
+                  ? formatDateTr(p.startsOn)
+                  : t.period(formatDateTr(p.startsOn), formatDateTr(p.endsOn))}
+              </Text>
               {p.amountTry !== null ? <Text style={s.meta}>{t.amount(formatTry(p.amountTry))}</Text> : null}
             </View>
           ))}

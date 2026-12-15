@@ -1,7 +1,13 @@
 import { tr } from '@savran/i18n';
 import { trFold } from '@savran/shared';
 import { describe, expect, it } from 'vitest';
-import { groupCatalog, PRODUCT_CATEGORIES, type Product, type ProductCategory } from './products';
+import {
+  groupCatalog,
+  splitSingles,
+  PRODUCT_CATEGORIES,
+  type Product,
+  type ProductCategory,
+} from './products';
 
 const p = (
   category: ProductCategory,
@@ -70,6 +76,16 @@ describe('groupCatalog (KARARLAR 66)', () => {
   it('birden çok kelime: hepsi geçmeli', () => {
     expect(names('amino hayvansal')).toEqual(['Amino asit (hayvansal)']);
     expect(names('amino bitkisel')).toEqual([]);
+  });
+
+  it('tek ürünlü kategori başlıksız, altta alfabetik; ikinci ürünle kategori geri gelir (KARARLAR 77)', () => {
+    const r = splitSingles(groupCatalog(all, '', label));
+    expect(r.groups.map((g) => g.category)).toEqual(['npk', 'calcium_boron']);
+    expect(r.singles.map((i) => i.displayName)).toEqual(['Amino asit (hayvansal)', 'Durdurucu']);
+    const more = [...all, p('growth_stopper', 'Bayinin durdurucusu')];
+    expect(splitSingles(groupCatalog(more, '', label)).groups.map((g) => g.category)).toContain(
+      'growth_stopper',
+    );
   });
 
   it('her kategorinin Türkçe adı var', () => {

@@ -8,7 +8,7 @@ Play Console → Policy → App content → **Data safety**. Cevaplar 2026-12-15
 |---|---|---|
 | Uygulama gerekli kullanıcı veri türlerinden herhangi birini topluyor veya paylaşıyor mu? | **Evet** | |
 | Toplanan tüm kullanıcı verileri aktarım sırasında şifreleniyor mu? | **Evet** | Tüm bağlantılar HTTPS |
-| Kullanıcıların verilerinin silinmesini isteyebileceği bir yol sunuyor musunuz? | **Evet** | Uygulama içi + web: `https://arazi.aisaasavran.com/hesap-sil` (**önce yapılmalı**, bkz. hesap-silme.md) |
+| Kullanıcıların verilerinin silinmesini isteyebileceği bir yol sunuyor musunuz? | **Evet** | Uygulama içi + web: `https://arazi.aisaasavran.com/hesap-sil` (yapıldı) |
 | Hesap oluşturma | Kullanıcı adı/e-posta + şifre; Google ile giriş (OAuth) | |
 | Hesap silme web bağlantısı | `https://arazi.aisaasavran.com/hesap-sil` | |
 
@@ -32,11 +32,11 @@ Play Console → Policy → App content → **Data safety**. Cevaplar 2026-12-15
 
 ## Diğer Play Console beyanları
 
-- **Hassas izin beyanı:** `REQUEST_INSTALL_PACKAGES` Play sürümünden **kaldırılmalı** (izin verilen kullanım değil; Play'den dağıtılan uygulama kendini Play dışında güncelleyemez). Kaldırılmazsa beyan formu ister ve büyük ihtimalle reddedilir.
+- **Hassas izin beyanı:** `REQUEST_INSTALL_PACKAGES` Play sürümünden **kaldırıldı** (KARARLAR 75) (izin verilen kullanım değil; Play'den dağıtılan uygulama kendini Play dışında güncelleyemez). Kaldırılmazsa beyan formu ister ve büyük ihtimalle reddedilir.
 - **Konum izni:** Yalnız ön plan (`ACCESS_FINE_LOCATION`, `ACCESS_COARSE_LOCATION`); arka plan konumu engelli (`blockedPermissions`). Arka plan konum beyanı gerekmez.
 - **Hedef kitle ve içerik:** 18+ / tarım işletmeleri; çocuklara yönelik değil. İçerik derecelendirme anketi: şiddet, kumar vb. yok.
 - **Reklam:** Uygulamada reklam yok.
 - **Hükümet uygulaması mı:** Hayır.
 - **Finansal özellikler:** Yok (abonelik ödemesi şu an uygulama dışında; uygulama içi satın alma eklenirse Play Faturalandırma zorunlu — bkz. SPONSORLU_KATALOG.md).
-- **Gizlilik politikası URL:** `https://arazi.aisaasavran.com/gizlilik` (yayınlanmalı).
+- **Gizlilik politikası URL:** `https://arazi.aisaasavran.com/gizlilik` (yayında).
 - **Kapalı test:** Kişisel hesap 13.11.2023 sonrası açıldıysa üretimden önce 12+ test kullanıcısı, 14 gün kesintisiz kapalı test.

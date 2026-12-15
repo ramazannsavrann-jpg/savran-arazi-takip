@@ -20,6 +20,7 @@ export function MoreSheet({ visible, onClose }: { visible: boolean; onClose: () 
   const m = tr.menu;
   const tiles: Tile[] = [
     { icon: 'map', label: m.map, href: '/dealer/map', tab: true },
+    { icon: 'report', label: m.reports, href: '/reports' },
     { icon: 'ban', label: m.cancelled, href: '/plans/cancelled' },
     { icon: 'book', label: m.catalog, href: '/catalog' },
     { icon: 'drop', label: m.pesticides, href: '/pesticides' },
@@ -104,7 +105,8 @@ const s = StyleSheet.create({
   },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
   tile: {
-    width: '31.5%',
+    // 390 px genişlikte de üç sütun kalsın (31,5 + boşluklar taşıyor, iki sütuna düşüyordu).
+    width: '31%',
     minHeight: 104,
     borderRadius: 18,
     backgroundColor: colors.page,

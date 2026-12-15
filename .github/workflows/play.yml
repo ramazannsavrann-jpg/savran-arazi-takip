@@ -1,0 +1,75 @@
+# Google Play paketi (.aab; KARARLAR 75): eas.json "production" profili. APK'dan farkı: APK kurma izni ve uygulama içi
+# güncelleme yok (Play kendisi günceller). Aynı imza anahtarı Play'e "yükleme anahtarı" olur. Elle başlatılır
+# (Actions → "Google Play paketi"); çıktı "play-vNN" ön sürümünde durur, telefonlara güncelleme olarak gitmez.
+name: Google Play paketi
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - .github/workflows/play.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: play-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  aab:
+    name: AAB derle ve denetle
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      ORG_GRADLE_PROJECT_reactNativeArchitectures: armeabi-v7a,arm64-v8a
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - run: npm ci
+      - uses: expo/expo-github-action@v8
+        with:
+          # "latest" kırılabiliyor: 28.4.0 çıktığında yerel derleme eklentisi henüz yoktu (2026-12-15).
+          eas-version: 28.3.1
+          token: ${{ secrets.EXPO_TOKEN }}
+      - name: AAB derle (yerel EAS, uzak imza anahtarı)
+        working-directory: apps/mobile
+        run: |
+          eas env:pull --environment preview --path .env.local --non-interactive
+          set -a; . ./.env.local; set +a
+          test -s "$GOOGLE_SERVICES_JSON" || { echo "google-services.json gelmedi"; exit 1; }
+          export EXPO_PUBLIC_STORE=play
+          eas build --platform android --profile production --local --non-interactive --output "$GITHUB_WORKSPACE/savran-arazi-takip.aab"
+      - name: Paket denetimi
+        id: v
+        run: |
+          curl -fsSL -o bundletool.jar https://github.com/google/bundletool/releases/download/1.18.1/bundletool-all-1.18.1.jar
+          java -jar bundletool.jar dump manifest --bundle savran-arazi-takip.aab > manifest.xml
+          grep -oE 'uses-permission[^>]*android:name="[^"]+"' manifest.xml | sort -u
+          grep -q 'package="com.aisaasavran.arazitakip"' manifest.xml || { echo "Paket adı yanlış"; exit 1; }
+          ! grep -q REQUEST_INSTALL_PACKAGES manifest.xml || { echo "Play paketinde APK kurma izni var"; exit 1; }
+          ! grep -q ACCESS_BACKGROUND_LOCATION manifest.xml || { echo "Arka plan konum izni var"; exit 1; }
+          ! grep -qE 'SYSTEM_ALERT_WINDOW|EXTERNAL_STORAGE' manifest.xml || { echo "Kullanılmayan izin var"; exit 1; }
+          SDK=$(grep -oP 'targetSdkVersion="\K[0-9]+' manifest.xml)
+          CODE=$(grep -oP 'versionCode="\K[0-9]+' manifest.xml)
+          NAME=$(grep -oP 'versionName="\K[^"]+' manifest.xml)
+          echo "targetSdk=$SDK versionCode=$CODE versionName=$NAME"
+          TAG="play-v$CODE"
+          if [ "${{ github.event_name }}" = "pull_request" ]; then TAG="$TAG-pr${{ github.event.number }}"; fi
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "code=$CODE" >> "$GITHUB_OUTPUT"
+      - name: Ön sürüm olarak yayınla
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${{ steps.v.outputs.tag }}" savran-arazi-takip.aab --prerelease \
+            --target "${{ github.event.pull_request.head.sha || github.sha }}" \
+            --title "Google Play paketi (${{ steps.v.outputs.code }})" \
+            --notes "Play Console'a yüklenecek .aab. Telefona doğrudan kurulmaz."

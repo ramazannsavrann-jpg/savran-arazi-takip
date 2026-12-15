@@ -1,6 +1,6 @@
 # Kullanım Koşulları — Savran Arazi Takip
 
-*Son güncelleme: [DOLDURULACAK]* · Taslak — avukat kontrolünden geçmeli.
+*Son güncelleme: 15.12.2026*
 
 ## 1. Taraflar ve kapsam
 
@@ -24,26 +24,29 @@ Uygulamayı hukuka aykırı amaçla, başkasının verisine yetkisiz erişmeye �
 
 ## 5. Ücretlendirme
 
-[DOLDURULACAK: bayi aboneliği koşulları, deneme süresi, ödeme ve iade kuralları. Uygulama içi satın alma eklenirse mağaza kuralları geçerli olur — bkz. docs/SPONSORLU_KATALOG.md.] Çiftçi kullanımı ücretsizdir.
+- Çiftçi kullanımı ücretsizdir.
+- Bayi aboneliği **aylık 1.000 TL**'dir.
+- Deneme döneminde bayilerden ücret alınmaz. Ücretli döneme geçmeden önce bayiye haber verilir; bayi onaylamadan ücret alınmaz.
+- Fiyat değişirse bu sayfada yazılır; değişiklik ödenmiş dönemi etkilemez.
 
 ## 6. Bayinin girdiği veriler — veri işleme ilişkisi
 
 - Bayi, uygulamaya kendi müşterileri (çiftçiler) hakkında girdiği kişisel veriler bakımından **KVKK'ya göre veri sorumlusudur**; biz bu verileri yalnız bayi adına, hizmeti sunmak için işleriz (**veri işleyen**).
-- Bayi, çiftçilerini KVKK m.10'a göre aydınlatmakla ve verileri hukuka uygun toplamakla yükümlüdür (hazır şablon: uygulamada "Çiftçilerinize bilgilendirme" metni).
-- Biz bayinin verilerini başka bayilerle paylaşmayız, kendi amacımız için kullanmayız, satmayız; uygun teknik ve idari güvenlik önlemlerini alırız; veri ihlali öğrenirsek gecikmeden bayiye bildiririz; alt işleyenlerimiz (Supabase, Resend, Expo, Google, Apple, Cloudflare, OpenFreeMap) gizlilik politikasında listelenmiştir.
-- Bayi hesabı silinince bayinin verileri hemen silinir, yedeklerden en geç 7 gün içinde kalkar; bayi isterse öncesinde dışa aktarım talep edebilir.
+- Bayi, çiftçilerini KVKK m.10'a göre aydınlatmakla ve verileri hukuka uygun toplamakla yükümlüdür (hazır şablonu kvkk@aisaasavran.com adresinden isteyebilir).
+- Biz bayinin verilerini başka bayilerle paylaşmayız, kendi amacımız için kullanmayız, satmayız; uygun teknik ve idari güvenlik önlemlerini alırız; veri ihlali öğrenirsek gecikmeden bayiye bildiririz; alt işleyenlerimiz (Supabase, Resend, Expo, Google, Apple, Cloudflare, OpenFreeMap, unpkg, GitHub) gizlilik politikasında listelenmiştir.
+- Bayi hesabı silinince bayinin verileri hemen silinir, varsa yedeklerden en geç 7 gün içinde kalkar. Bayi, silmeden önce kayıtlarının bir kopyasını kvkk@aisaasavran.com adresinden isteyebilir.
 
 ## 7. Sorumluluğun sınırı
 
-Uygulama "olduğu gibi" sunulur. Kesintisiz ve hatasız çalışacağını garanti etmeyiz; makul özeni gösteririz. Kullanıcının girdiği bilgilerin doğruluğundan ve gübreleme kararlarının sonuçlarından sorumlu değiliz. [DOLDURULACAK: avukatla sorumluluk sınırı ifadesi]
+Uygulama "olduğu gibi" sunulur. Kesintisiz ve hatasız çalışacağını garanti etmeyiz; makul özeni gösteririz. Kullanıcının girdiği bilgilerin doğruluğundan ve gübreleme kararlarının sonuçlarından sorumlu değiliz. Kanunen sınırlandırılamayan sorumluluklar saklıdır.
 
 ## 8. Değişiklik ve fesih
 
-Koşulları güncelleyebiliriz; önemli değişiklikleri uygulama içinde duyururuz. Hesabınızı silerek sözleşmeyi her zaman sona erdirebilirsiniz.
+Koşulları güncelleyebiliriz; güncel hâli her zaman bu sayfadadır. Hesabınızı silerek sözleşmeyi her zaman sona erdirebilirsiniz.
 
 ## 9. Uygulanacak hukuk
 
-Türkiye Cumhuriyeti hukuku uygulanır. Tüketici sıfatıyla kullanan çiftçiler için tüketici mevzuatından doğan haklar saklıdır. [DOLDURULACAK: yetkili mahkeme / icra daireleri]
+Türkiye Cumhuriyeti hukuku uygulanır. Tüketici sıfatıyla kullanan çiftçiler için tüketici mevzuatından doğan haklar saklıdır.
 
 ## 10. İletişim
 

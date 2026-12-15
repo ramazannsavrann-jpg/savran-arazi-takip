@@ -614,6 +614,40 @@ try {
   );
 
   // ------------------------------------------------------------------ 11. İptal
+  await step('Diğer → Raporlar: sayılar, ayrıntı listesi, geri, kişi süzgeci', owner, async () => {
+    await owner.goto(`${APP}/dealer/plans`);
+    await openMenu(owner, 'Raporlar');
+    await owner.getByText('Gidilen çiftçi').filter({ visible: true }).first().waitFor({ timeout: 15000 });
+    await owner.waitForTimeout(4000); // açılış animasyonu ve panel kapanması (yalnız ekran görüntüsü için)
+    await owner.screenshot({ path: `${OUT}/rapor.png` });
+    const written = owner.getByRole('button', { name: /^Yazılan: [1-9]/ }).filter({ visible: true });
+    await written.first().click();
+    await owner
+      .getByText(/^Yazan: /)
+      .filter({ visible: true })
+      .first()
+      .waitFor({ timeout: 10000 });
+    await owner.screenshot({ path: `${OUT}/rapor-ayrinti.png` });
+    await owner.getByRole('button', { name: 'Geri' }).filter({ visible: true }).last().click();
+    await owner
+      .getByRole('button', { name: /^Domates: 1 arazi · 5,5 dekar/ })
+      .filter({ visible: true })
+      .first()
+      .click();
+    await owner
+      .getByText(/^Son ziyaret: /)
+      .filter({ visible: true })
+      .first()
+      .waitFor({ timeout: 10000 });
+    await owner.getByRole('button', { name: 'Geri' }).filter({ visible: true }).last().click();
+    await owner
+      .getByRole('button', { name: /^WhatsApp ile paylaş/ })
+      .filter({ visible: true })
+      .scrollIntoViewIfNeeded();
+    await owner.screenshot({ path: `${OUT}/rapor-alt.png` });
+    if (!(await text(owner)).includes('Domates')) throw new Error('ekili ürünler raporda yok');
+  });
+
   await step(
     "Planı iptal et (onaylı) → Planlar listesinden kalkar, İptal Edilenler'de görünür",
     owner,
@@ -720,6 +754,16 @@ try {
     },
   );
 
+  await step('Web: Raporlar sekmesi → sayılar, satır açılır', webDealer, async () => {
+    await webDealer.goto(`${WEB}/#/raporlar`);
+    await webDealer.getByText('Gidilen çiftçi').waitFor({ timeout: 15000 });
+    await webDealer.locator('summary', { hasText: 'Gidilen arazi' }).click();
+    await webDealer
+      .getByText(/^Ziyaret eden: /)
+      .filter({ visible: true })
+      .first()
+      .waitFor({ timeout: 10000 });
+  });
   await step(
     'Web: çiftçi sayfasında "Bağlantı kodu oluştur" → 4 rakam + QR + WhatsApp bağlantısı',
     webDealer,
@@ -755,6 +799,22 @@ try {
       await admin.getByLabel('Üye numarası').filter({ visible: true }).fill(empNo.replace(/^ST0*/, ''));
       await admin.getByRole('button', { name: 'Ara' }).filter({ visible: true }).click();
       await admin.getByText('Ayşe Çalışan').filter({ visible: true }).first().waitFor({ timeout: 10000 });
+    },
+  );
+  await step(
+    'Yönetici: "Süresiz ücretsiz yap" → bayi telefonunda "Ücretsiz abonelik: süresiz"',
+    admin,
+    async () => {
+      await admin.goto(`${WEB}/#/yonetim/abonelik`);
+      await admin.getByRole('button', { name: 'Süresiz ücretsiz yap' }).first().click({ timeout: 15000 });
+      await admin.getByText('Ücretsiz · süresiz').first().waitFor({ timeout: 10000 });
+      await owner.goto(`${APP}/dealer-subscription`);
+      await owner
+        .getByText('Ücretsiz abonelik: süresiz')
+        .filter({ visible: true })
+        .first()
+        .waitFor({ timeout: 15000 });
+      await admin.screenshot({ path: `${OUT}/ucretsiz.png` });
     },
   );
   await step(
@@ -838,6 +898,66 @@ try {
       .first()
       .waitFor({ timeout: 10000 });
   });
+
+  // ------------------------------------------------------------------ 18. Hesap silme (KARARLAR 75)
+  await step('Çiftçi Profil → "Hesabımı sil" → hesap gider, bayinin kaydı kalır', farmer, async () => {
+    const before = sql('select count(*) from public.farmers');
+    await farmer.getByText('Çiftçi girişi').filter({ visible: true }).first().click();
+    await farmer.goto(`${APP}/farmer/profile`);
+    await farmer.getByText('Hesabımı sil').filter({ visible: true }).first().click();
+    await farmer
+      .getByText(/bayinizin defterinde kalır/)
+      .filter({ visible: true })
+      .first()
+      .waitFor({ timeout: 15000 });
+    await farmer.waitForTimeout(4000); // açılış animasyonu
+    await farmer.screenshot({ path: `${OUT}/hesap-sil-ciftci.png` });
+    await farmer.getByText('Evet, hesabımı kalıcı olarak sil').filter({ visible: true }).first().click();
+    await farmer
+      .getByText('Hesabınız silindi.')
+      .filter({ visible: true })
+      .first()
+      .waitFor({ timeout: 15000 });
+    if (sql('select count(*) from public.farmer_links') !== '0') throw new Error('bağlantı durdu');
+    if (sql('select count(*) from public.farmers') !== before)
+      throw new Error('bayinin çiftçi kaydı silindi');
+    await farmer.getByText('Tamam', { exact: true }).filter({ visible: true }).first().click();
+    await farmer.getByText('Nasıl giriş yapmak istiyorsunuz?').filter({ visible: true }).first().waitFor();
+  });
+
+  await step(
+    'Bayi sahibi siteden /hesap-sil: yanlış ad reddedilir, doğru adla bayi tamamen silinir',
+    null,
+    async () => {
+      const dealer = sql(
+        "select d.name from public.dealers d join public.dealer_members m on m.dealer_id = d.id where m.role = 'owner' limit 1",
+      );
+      const email = sql(
+        "select u.email from auth.users u join public.dealer_members m on m.user_id = u.id where m.role = 'owner' limit 1",
+      );
+      const site = await phone();
+      await site.goto(`${WEB}/hesap-sil`);
+      await site.getByText('Uygulamayı yeniden yüklemeniz gerekmez').waitFor({ timeout: 15000 });
+      await site.screenshot({ path: `${OUT}/hesap-sil-web.png`, fullPage: true });
+      await site.getByRole('button', { name: 'Giriş yap ve devam et' }).click();
+      await site.getByLabel('E-posta').first().fill(email);
+      await site.getByLabel('Şifreniz').first().fill(PW);
+      await site.getByRole('button', { name: 'Giriş yap', exact: true }).click();
+      const box = site.getByLabel(/Onaylamak için bayi adını yazın/);
+      await box.waitFor({ timeout: 15000 });
+      await box.fill('Başka Bayi');
+      await site.getByRole('button', { name: /Evet, hesabımı/ }).click();
+      await site.getByText(/bayi adıyla aynı değil/).waitFor({ timeout: 10000 });
+      if (sql('select count(*) from public.dealers') === '0') throw new Error('yanlış adla silindi');
+      await box.fill(dealer);
+      await site.getByRole('button', { name: /Evet, hesabımı/ }).click();
+      await site.getByText('Hesabınız silindi.').waitFor({ timeout: 15000 });
+      const left =
+        sql(`select (select count(*) from public.dealers where name = '${dealer.replaceAll("'", "''")}')
+      + (select count(*) from public.farmers) + (select count(*) from public.fertilization_plans) + (select count(*) from auth.users where email = '${email}')`);
+      if (left !== '0') throw new Error(`silinmeyen kayıt: ${left}`);
+    },
+  );
 } catch {
   // İlk hatada durulur; sonuç listesinde ve ekran görüntüsünde (…-HATA.png) görünür.
 } finally {

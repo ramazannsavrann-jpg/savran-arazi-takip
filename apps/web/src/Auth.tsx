@@ -10,6 +10,7 @@ import {
   verifySignUpCode,
 } from '@savran/supabase-client';
 import { useId, useState, type FormEvent, type InputHTMLAttributes, type ReactNode } from 'react';
+import { LegalFooter } from './DeleteAccount';
 import { IntroBottom } from './Intro';
 import { getSupabase } from './supabase';
 
@@ -79,6 +80,7 @@ function Shell({
       <div className="wrap">
         {children}
         {intro}
+        <LegalFooter />
       </div>
     </main>
   );
@@ -280,6 +282,7 @@ function SignUp({ go }: { go: Go }) {
         {tr.auth.googleSignUp}
       </button>
       <p className="field-hint">{tr.auth.googleSignUpHint}</p>
+      <p className="field-hint">{tr.legal.signUp}</p>
       <button type="button" className="link" onClick={() => go({ name: 'signIn' })}>
         {tr.auth.haveAccount}
       </button>

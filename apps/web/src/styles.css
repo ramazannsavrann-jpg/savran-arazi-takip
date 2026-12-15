@@ -1009,3 +1009,38 @@ button.link {
   font-size: 15px;
   color: #475467;
 }
+
+/* Raporlar (KARARLAR 76) */
+.report-group h3 {
+  margin: 0 0 6px;
+}
+.report-line {
+  border-top: 1px solid #e4e9f0;
+}
+.report-line summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  cursor: pointer;
+}
+.report-line summary strong {
+  text-align: right;
+}
+.report-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 4px 0 14px;
+}
+.legal-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  padding: 12px 0 4px;
+}
+.legal-links a {
+  color: inherit;
+  padding: 6px 0;
+}

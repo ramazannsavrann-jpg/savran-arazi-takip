@@ -51,7 +51,7 @@ Aklına geldikçe buraya eklenir. Kod değişikliği onaysız yapılmaz.
 ## Çalışma düzeni (Ramazan, 2026-12-14)
 Her küçük fikir için APK basılmaz: fikirler bu dosyada toplanır, Ramazan "yap" deyince hepsi birlikte yapılır, tek APK.
 
-## Bekleyen istek
+## 2026-12-15 (yapıldı, Google Play paketiyle birlikte)
 21. **Tek ürünlü kategoriler başlıksız, en altta (Ramazan, 2026-12-15 — "Öneri A" seçildi):**
     Kategoride tek ürün varsa (bugün: Durdurucu, pH düzenleyici, Tuzluluk giderici, Mikrobiyal gübre, Sıvı potasyum)
     kategori başlığı gösterilmez; ürün açılır kategorilerin **altında**, doğrudan kutucukla seçilen düz satır olarak durur (1 dokunuş).
@@ -76,3 +76,9 @@ Her küçük fikir için APK basılmaz: fikirler bu dosyada toplanır, Ramazan "
       (çiftçi · arazi · tarih · yazan; dokununca plan); ekili ürün → o ürünün arazileri.
     - **WhatsApp ile paylaş:** raporun metin özeti.
     - İptal edilen planlar "İptal edilen" sayısı dışında hiçbir sayıya ve listeye girmez.
+
+23. Google Play hazırlığı, hesap silme, bilgi sayfaları, aylık fiyat 1.000 TL (KARARLAR 75, 78).
+
+## Bekleyen istek
+
+Yok.

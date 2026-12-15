@@ -5,6 +5,7 @@ import {
   listActiveSponsors,
   listMyFrequentProducts,
   listProducts,
+  splitSingles,
   type Product,
   type ProductCategory,
   type Sponsor,
@@ -123,13 +124,18 @@ export function CatalogList({
   const showFrequent = frequent.length > 0 && !searching;
 
   const rows = useMemo<Row[]>(() => {
-    const groups = groupCatalog(items ?? [], debounced, (c) => tr.catalog.categories[c]);
-    return groups.flatMap((g) => {
-      // Aramada bulunan kategoriler açık gelir; aramasızken yalnız bayinin açtıkları.
-      const isOpen = searching || open.has(g.category);
-      const head: Row = { kind: 'head', category: g.category, count: g.items.length, open: isOpen };
-      return isOpen ? [head, ...g.items.map((product): Row => ({ kind: 'item', product }))] : [head];
-    });
+    const all = groupCatalog(items ?? [], debounced, (c) => tr.catalog.categories[c]);
+    // Aramasızken tek ürünlü kategorinin başlığı yok; ürünü en altta doğrudan seçilir (KARARLAR 77).
+    const { groups, singles } = searching ? { groups: all, singles: [] } : splitSingles(all);
+    const rest = singles.map((product): Row => ({ kind: 'item', product }));
+    return groups
+      .flatMap((g) => {
+        // Aramada bulunan kategoriler açık gelir; aramasızken yalnız bayinin açtıkları.
+        const isOpen = searching || open.has(g.category);
+        const head: Row = { kind: 'head', category: g.category, count: g.items.length, open: isOpen };
+        return isOpen ? [head, ...g.items.map((product): Row => ({ kind: 'item', product }))] : [head];
+      })
+      .concat(rest);
   }, [items, debounced, searching, open]);
 
   const toggle = (c: OpenKey) => {

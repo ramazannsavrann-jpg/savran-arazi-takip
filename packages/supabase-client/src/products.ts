@@ -217,6 +217,23 @@ export function groupCatalog(
   return groups;
 }
 
+/**
+ * Tek ürünlü kategoriler başlıksızdır (KARARLAR 77): 2+ ürünlüler açılır kategori olarak kalır, tek ürünlülerin
+ * ürünleri onların altında alfabetik düz satır olur. Sayıya göre çalışır: ikinci ürün eklenince kategori geri gelir.
+ */
+export function splitSingles(groups: readonly CatalogGroup[]): {
+  groups: CatalogGroup[];
+  singles: Product[];
+} {
+  return {
+    groups: groups.filter((g) => g.items.length > 1),
+    singles: groups
+      .filter((g) => g.items.length === 1)
+      .flatMap((g) => g.items)
+      .sort((a, b) => a.displayName.localeCompare(b.displayName, 'tr')),
+  };
+}
+
 const clean = (i: ProductInput) => ({
   category: i.category,
   display_name: i.displayName.trim().replace(/\s+/g, ' '),

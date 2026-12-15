@@ -39,7 +39,7 @@ export default function FilteredPlans() {
         const list = all.filter((p) => {
           if (kind === 'drafts') return p.lockedAt === null;
           if (kind === 'sent_today') return sentToday(p, today);
-          if (kind === 'author') return (p.authorName ?? '—') === name;
+          if (kind === 'author') return (p.authorName ?? tr.plan.deletedUser) === name;
           return true;
         });
         setPlans(list);

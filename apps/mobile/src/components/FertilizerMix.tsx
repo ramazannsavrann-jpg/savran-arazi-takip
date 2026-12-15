@@ -1,6 +1,6 @@
 import { tr } from '@savran/i18n';
 import {
-  FERT_MIX_SECTIONS,
+  fertMixPickList,
   FERT_MIX_ITEMS,
   fertMixGroups,
   fertMixRows,
@@ -34,6 +34,7 @@ export function FertilizerMix() {
   const [query, setQuery] = useState('');
   const [selected, setSelected] = useState<FertMixItem | null>(null);
   const found = useMemo(() => searchFertMix(query), [query]);
+  const picks = fertMixPickList(found, query.trim() !== '');
   const groups = useMemo(() => (selected ? fertMixGroups(selected) : null), [selected]);
 
   // Seçim değişince liste baştan açılır (ScrollView yeniden kurulur).
@@ -97,13 +98,13 @@ export function FertilizerMix() {
             <Text style={s.hint}>{t.pickHint}</Text>
           </View>
           {found.length === 0 ? <Body>{t.empty}</Body> : null}
-          {FERT_MIX_SECTIONS.map((sec) => {
-            const c = sec[0]!;
-            const list = found.filter((i) => sec.includes(i.category));
-            if (list.length === 0) return null;
+          {[
+            ...picks.sections.map((x) => ({ c: x.category, list: x.items })),
+            ...(picks.singles.length ? [{ c: null, list: picks.singles }] : []),
+          ].map(({ c, list }) => {
             return (
-              <View key={c} style={{ gap: 8 }}>
-                <Text style={s.category}>{t.categories[c]}</Text>
+              <View key={c ?? 'tekliler'} style={{ gap: 8 }}>
+                {c ? <Text style={s.category}>{t.categories[c]}</Text> : null}
                 <View style={s.tiles}>
                   {list.map((i) => (
                     <Pressable

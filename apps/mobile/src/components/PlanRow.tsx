@@ -30,7 +30,7 @@ export function PlanRow({
   const farmerCancelled = mode === 'farmer_cancelled';
   const title = mode === 'farmer' ? place : farmerCancelled ? (plan.dealerName ?? place) : farmer;
   let line: string | null = null;
-  if (mode === 'dealer') line = plan.authorName ? tr.plan.writtenBy(plan.authorName) : null;
+  if (mode === 'dealer') line = tr.plan.writtenBy(plan.authorName ?? tr.plan.deletedUser);
   if (mode === 'cancelled' || farmerCancelled)
     line = tr.plan.cancelledList.line(
       formatTrDateOfTimestamp(plan.activityAt),

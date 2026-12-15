@@ -29,6 +29,7 @@
     "eslint-config-prettier": "^10.1.9",
     "eslint-plugin-react-hooks": "^7.1.1",
     "globals": "^17.15.0",
+    "marked": "^16.4.2",
     "playwright": "1.63.0",
     "prettier": "^3.10.2",
     "supabase": "^3.5.0",

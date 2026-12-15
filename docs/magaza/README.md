@@ -1,7 +1,7 @@
 # Mağaza ve KVKK hazırlığı (Google Play + App Store)
 
 Hazırlayan: Claude, 2026-12-15 (Ramazan'ın isteği: "gizlilik, hesap silme, KVKK metinlerini App Store ve Google Play için hazırla, kaydet").
-**Durum:** Taslak. Kodda hiçbir şey yapılmadı. Bu dosyalar mağaza başvurusundan önce tamamlanacak işlerin listesi ve metin taslaklarıdır.
+**Durum (2026-12-15 akşam):** Google Play için kod ve metinler hazır: 1, 2, 3, 5 ve 6. maddeler yapıldı. Metinler sitede yayında; Ramazan'ın kararıyla **avukat görmeden** yayınlandı, avukat sonra bakacak. Kalan: 4 (iPhone), 7 (kapalı test), 8 (deneme hesapları).
 
 > **Hukuki not:** Bu metinler hukukçu tarafından yazılmadı. KVKK ve sözleşme metinlerini yayından önce bir avukata / KVKK danışmanına okutun.
 > `[DOLDURULACAK: …]` yazan yerler bilinmeyen bilgilerdir; uydurulmadı.
@@ -15,6 +15,7 @@ Hazırlayan: Claude, 2026-12-15 (Ramazan'ın isteği: "gizlilik, hesap silme, KV
 | [kullanim-kosullari.md](kullanim-kosullari.md) | Kullanım koşulları + bayi ile veri işleme ilişkisi | Kayıt ekranı, web `/kosullar` |
 | [bayi-ciftci-aydinlatma-sablonu.md](bayi-ciftci-aydinlatma-sablonu.md) | Bayinin kendi çiftçilerine vereceği kısa aydınlatma şablonu | Bayiye verilir (uygulamada "Çiftçilerinize bilgilendirme" metni) |
 | [hesap-silme.md](hesap-silme.md) | Hesap silme kuralları, uygulama içi akış tasarımı, web silme sayfası metni | Uygulama Hesabım + web `/hesap-sil` (Play zorunlu web bağlantısı) |
+| [google-play-girisi.md](google-play-girisi.md) | Mağaza metinleri, görseller, form cevapları, test daveti | Play Console |
 | [google-play-veri-guvenligi.md](google-play-veri-guvenligi.md) | Play Console "Veri güvenliği" formu cevapları | Play Console → App content |
 | [app-store-gizlilik.md](app-store-gizlilik.md) | App Store "App Privacy" cevapları, inceleme notları, izin yazıları | App Store Connect |
 
@@ -34,8 +35,8 @@ Bunlar şimdiki kapsamda yok (CLAUDE.md §4 "hesap silme, KVKK süreçleri kapsa
 ## KVKK tarafında yapılması gereken işler (hukuki / idari)
 
 1. **Veri sorumlusu (Ramazan, 2026-12-15):** Ramazan Savran, gerçek kişi (işletme yok), "Savran Arazi Takip kurucusu". Adres (Ramazan, 2026-12-15): Bağlık Mahallesi, Sarıcasu Caddesi, 07350 Kumluca / Antalya. Kapı numarası yok; posta tesliminde sorun çıkarsa kapı no eklenmeli. Not: Bayilerden abonelik ücreti alınmaya başlanınca vergi kaydı (şahıs işletmesi) gerekecek — muhasebeciye sorulacak; o zaman metinlerde unvan güncellenir.
-2. **İletişim e-postası:** `kvkk@aisaasavran.com` (Ramazan onayladı). Bu adres henüz yok — Cloudflare Email Routing ile Ramazan'ın Gmail'ine yönlendirme kurulmalı. KVKK m.13: başvurular en geç 30 günde sonuçlandırılır.
-3. **Yurt dışına aktarım (KVKK m.9, 2024 değişikliği)** — aydınlatma metnine büyük şirketlerin güncel metinlerindeki yapıyla yazıldı (alıcı–ülke–veri–amaç tablosu + "Kurul'un standart sözleşmesi, 5 iş günü içinde bildirim"). **Metnin doğru olması için yapılması gereken iş:** her sağlayıcıyla (Supabase, Resend, Expo, Cloudflare; Google/Apple bildirim) Kurul'un **Standart Sözleşme-2 (veri sorumlusundan veri işleyene)** Türkçe metninin imzalanması ve imzadan sonra 5 iş günü içinde Standart Sözleşme Bildirim Modülü'nden Kurum'a bildirilmesi. Kurum, metnin değiştirilmeden ve Türkçe metin üzerinde iki tarafça imzalanmasını istiyor; yabancı sağlayıcıların bunu küçük müşteri için imzalayıp imzalamayacağı belirsiz → sağlayıcılara sorulacak / avukata danışılacak. Eski açıklama: Veriler Supabase (AWS Frankfurt, Almanya) üzerinde tutuluyor; e-posta Resend, bildirim Expo → Google/Apple, web Cloudflare üzerinden gidiyor. Bunların hepsi yurt dışı aktarım sayılır. 2024 değişikliğinden sonra açık rıza artık genel aktarım yolu değil; yeterlilik kararı yoksa **Kurul'un standart sözleşmesi** imzalanıp imzadan itibaren **5 iş günü içinde Kurum'a bildirilmesi** gerekiyor (Standart Sözleşme Bildirim Modülü). Hangi sağlayıcılarla nasıl yapılacağı **avukata sorulmalı** — en önemli açık konu bu.
+2. **İletişim e-postası:** `kvkk@aisaasavran.com` (Ramazan onayladı). Cloudflare Email Routing ile aisaasavran@gmail.com'a yönleniyor (2026-12-15). KVKK m.13: başvurular en geç 30 günde sonuçlandırılır.
+3. **Yurt dışına aktarım (KVKK m.9, 2024 değişikliği)** — aydınlatma metninde alıcı–ülke–veri–amaç tablosu var. **Standart sözleşmeler henüz imzalanmadı; metin bunu imzalanmış gibi yazmaz** ("imzalandığında bu bölüm güncellenecektir"). **Metnin doğru olması için yapılması gereken iş:** her sağlayıcıyla (Supabase, Resend, Expo, Cloudflare; Google/Apple bildirim) Kurul'un **Standart Sözleşme-2 (veri sorumlusundan veri işleyene)** Türkçe metninin imzalanması ve imzadan sonra 5 iş günü içinde Standart Sözleşme Bildirim Modülü'nden Kurum'a bildirilmesi. Kurum, metnin değiştirilmeden ve Türkçe metin üzerinde iki tarafça imzalanmasını istiyor; yabancı sağlayıcıların bunu küçük müşteri için imzalayıp imzalamayacağı belirsiz → sağlayıcılara sorulacak / avukata danışılacak. Eski açıklama: Veriler Supabase (AWS Frankfurt, Almanya) üzerinde tutuluyor; e-posta Resend, bildirim Expo → Google/Apple, web Cloudflare üzerinden gidiyor. Bunların hepsi yurt dışı aktarım sayılır. 2024 değişikliğinden sonra açık rıza artık genel aktarım yolu değil; yeterlilik kararı yoksa **Kurul'un standart sözleşmesi** imzalanıp imzadan itibaren **5 iş günü içinde Kurum'a bildirilmesi** gerekiyor (Standart Sözleşme Bildirim Modülü). Hangi sağlayıcılarla nasıl yapılacağı **avukata sorulmalı** — en önemli açık konu bu.
 4. **VERBİS:** Yıllık çalışan sayısı 50'den az ve yıllık mali bilanço toplamı 100 milyon TL'den az olan, ana faaliyeti özel nitelikli kişisel veri işleme olmayan veri sorumluları sicile kayıttan istisna. Uygulama özel nitelikli veri (sağlık, din vb.) işlemiyor → şu an büyük ihtimalle kayıt gerekmiyor; eşik aşılınca 30 gün içinde kayıt.
 5. **Bayi ile ilişki:** Bayinin uygulamaya girdiği çiftçi bilgileri için **bayi veri sorumlusu, platform veri işleyen**dir. Kullanım koşullarında bu yazılı (bkz. kullanim-kosullari.md §6). Bayinin kendi çiftçisine aydınlatma yapması gerekir → şablon: bayi-ciftci-aydinlatma-sablonu.md.
 6. **Yedek:** Ücretsiz Supabase planında otomatik yedek yok. Gerçek müşteri öncesi Pro plan (günlük yedek, 7 gün saklama) önerildi (2026-12-15 sohbeti). Gizlilik metnindeki "yedeklerden silinme süresi" buna göre güncellenir.
@@ -76,3 +77,8 @@ Bunlar şimdiki kapsamda yok (CLAUDE.md §4 "hesap silme, KVKK süreçleri kapsa
 - KVKK yurt dışına aktarım: https://www.kvkk.gov.tr/Icerik/2053/Yurtdisina-Aktarim
 - KVKK standart sözleşmeler: https://www.kvkk.gov.tr/Icerik/7938/
 - Supabase DPA: https://supabase.com/legal/dpa
+
+
+## Metinleri değiştirmek
+
+`gizlilik-politikasi.md`, `kvkk-aydinlatma-metni.md`, `kullanim-kosullari.md` doğrudan web sayfasıdır: `scripts/build-legal.mjs` site derlenirken bunlardan `/gizlilik`, `/kvkk`, `/kosullar` üretir. Not/taslak yazısı bu dosyalara yazılmaz (derleme durur); notlar buraya yazılır. Aydınlatma metni açık rıza istemez; ayrı açık rıza metni gerekmediği değerlendirildi (avukat kontrol edecek).

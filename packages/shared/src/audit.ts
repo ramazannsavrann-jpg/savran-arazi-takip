@@ -19,6 +19,7 @@ export type AuditKind =
   | { kind: 'sponsor_removed'; name: string }
   | { kind: 'subscription_added'; plan: string; from: string; to: string }
   | { kind: 'subscription_removed'; plan: string; from: string; to: string }
+  | { kind: 'account_deleted'; name: string }
   | { kind: 'subscriptions_on' }
   | { kind: 'subscriptions_off' }
   | { kind: 'other'; action: string; table: string };
@@ -32,6 +33,10 @@ export function classifyAudit(entry: { action: string; targetTable: string; deta
   const newRow = d.new ?? null;
   const name = str(newRow?.display_name ?? newRow?.name ?? oldRow?.display_name ?? oldRow?.name);
 
+  // Hesap silme (KARARLAR 75): kimlik yazılmaz, yalnız hesap türü.
+  if (entry.action === 'account_deleted') {
+    return { kind: 'account_deleted', name: str((entry.details as { kind?: unknown } | null)?.kind) };
+  }
   if (entry.targetTable === 'dealers' && entry.action === 'update') {
     const from = str(oldRow?.status);
     const to = str(newRow?.status);

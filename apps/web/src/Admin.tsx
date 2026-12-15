@@ -15,6 +15,9 @@ import {
   subscriptionEndDate,
   trFold,
   type SubscriptionKind,
+  MONTHLY_PRICE_TRY,
+  UNLIMITED_FREE_DAYS,
+  isUnlimitedFree,
 } from '@savran/shared';
 import {
   addSubscriptionPeriod,
@@ -842,6 +845,24 @@ function SubscriptionsAdmin({ dealerId }: { dealerId: string }) {
     load();
   };
 
+  const makeFree = async (d: AdminDealer) => {
+    setBusy(true);
+    setMsg(null);
+    const r = await addSubscriptionPeriod(getSupabase(), {
+      dealerId: d.dealerId,
+      kind: 'free',
+      startsOn: today,
+      endsOn: subscriptionEndDate('free', today, UNLIMITED_FREE_DAYS),
+      amountTry: null,
+      note: '',
+    });
+    setBusy(false);
+    if (!r.ok)
+      return setMsg({ kind: 'error', text: r.error === 'invalid' ? t.invalid : adminError(r.error) });
+    setMsg({ kind: 'info', text: t.saved(d.name) });
+    load();
+  };
+
   const shown = (dealers ?? []).filter(
     (d) =>
       (filter === 'all' || stateOf(d.dealerId) === filter) &&
@@ -925,15 +946,17 @@ function SubscriptionsAdmin({ dealerId }: { dealerId: string }) {
               ) : null}
             </span>
             <span className={st === 'none' ? 'meta warn' : 'meta'}>
-              {r?.endsOn && r.kind
-                ? t.active(
-                    tr.subscription.kinds[r.kind],
-                    formatDateTr(r.endsOn),
-                    daysBetween(today, r.endsOn),
-                  )
-                : r?.lastEndsOn
-                  ? t.ended(formatDateTr(r.lastEndsOn))
-                  : t.none}
+              {r?.endsOn && isUnlimitedFree(r.kind, daysBetween(today, r.endsOn))
+                ? t.unlimited
+                : r?.endsOn && r.kind
+                  ? t.active(
+                      tr.subscription.kinds[r.kind],
+                      formatDateTr(r.endsOn),
+                      daysBetween(today, r.endsOn),
+                    )
+                  : r?.lastEndsOn
+                    ? t.ended(formatDateTr(r.lastEndsOn))
+                    : t.none}
             </span>
             {r?.nextStartsOn ? <span className="meta">{t.next(formatDateTr(r.nextStartsOn))}</span> : null}
             {openId === d.dealerId ? (
@@ -948,9 +971,22 @@ function SubscriptionsAdmin({ dealerId }: { dealerId: string }) {
                 onClose={() => setOpenId(null)}
               />
             ) : (
-              <button type="button" className="big secondary" onClick={() => setOpenId(d.dealerId)}>
-                {t.manage}
-              </button>
+              <>
+                {/* Ramazan (2026-12-15): tanıdıklarına tek dokunuşla ücretsiz tanımlasın. */}
+                {st === 'none' && !r?.nextStartsOn && today ? (
+                  <button
+                    type="button"
+                    className="big primary"
+                    disabled={busy}
+                    onClick={() => void makeFree(d)}
+                  >
+                    {t.makeFree}
+                  </button>
+                ) : null}
+                <button type="button" className="big secondary" onClick={() => setOpenId(d.dealerId)}>
+                  {t.manage}
+                </button>
+              </>
             )}
           </div>
         );
@@ -973,10 +1009,10 @@ function SubscriptionEditor({
   onClose: () => void;
 }) {
   const t = tr.admin.subscriptions;
-  const [kind, setKind] = useState<SubscriptionKind>('yearly');
+  const [kind, setKind] = useState<SubscriptionKind>('monthly');
   const [startsOn, setStartsOn] = useState(() => (today ? nextSubscriptionStart(currentEndsOn, today) : ''));
   const [freeDays, setFreeDays] = useState('30');
-  const [amount, setAmount] = useState('');
+  const [amount, setAmount] = useState(String(MONTHLY_PRICE_TRY));
   const [note, setNote] = useState('');
   const [periods, setPeriods] = useState<SubscriptionPeriod[] | null>(null);
   const [msg, setMsg] = useState<Msg>(null);
@@ -1015,7 +1051,7 @@ function SubscriptionEditor({
     setBusy(false);
     if (!r.ok)
       return setMsg({ kind: 'error', text: r.error === 'invalid' ? t.invalid : adminError(r.error) });
-    setAmount('');
+    setAmount(kind === 'monthly' ? String(MONTHLY_PRICE_TRY) : '');
     setNote('');
     loadPeriods();
     onDone(t.saved(dealer.name));
@@ -1039,7 +1075,11 @@ function SubscriptionEditor({
               key={k}
               type="button"
               className={kind === k ? 'chip on' : 'chip'}
-              onClick={() => setKind(k)}
+              onClick={() => {
+                setKind(k);
+                // Aylık tutar hazır gelir (değiştirilebilir); yıllık fiyat henüz belirlenmedi.
+                setAmount(k === 'monthly' ? String(MONTHLY_PRICE_TRY) : '');
+              }}
             >
               {tr.subscription.kinds[k]}
             </button>
@@ -1050,10 +1090,30 @@ function SubscriptionEditor({
           <input type="date" value={startsOn} onChange={(e) => setStartsOn(e.target.value)} required />
         </label>
         {kind === 'free' ? (
-          <label className="field">
-            {t.freeDays}
-            <input inputMode="numeric" value={freeDays} onChange={(e) => setFreeDays(e.target.value)} />
-          </label>
+          <>
+            <fieldset className="chips" aria-label={t.freeDays}>
+              {(
+                [
+                  ['month', 30],
+                  ['year', 365],
+                  ['unlimited', UNLIMITED_FREE_DAYS],
+                ] as const
+              ).map(([k, n]) => (
+                <button
+                  key={k}
+                  type="button"
+                  className={days === n ? 'chip on' : 'chip'}
+                  onClick={() => setFreeDays(String(n))}
+                >
+                  {t.freeChoices[k]}
+                </button>
+              ))}
+            </fieldset>
+            <label className="field">
+              {t.freeDays}
+              <input inputMode="numeric" value={freeDays} onChange={(e) => setFreeDays(e.target.value)} />
+            </label>
+          </>
         ) : (
           <label className="field">
             {t.amount}

@@ -1,6 +1,6 @@
 # Hesap silme — kurallar, akış tasarımı ve web sayfası metni
 
-**Durum:** Tasarım taslağı (kod yok). Mağaza başvurusundan önce yapılması zorunlu (Apple 5.1.1(v), Google Play kullanıcı verisi politikası). CLAUDE.md §4'te "kapsam dışı" yazıyor → yapımına başlamadan Ramazan onayı ve KARARLAR'a yeni madde gerekir.
+**Durum (2026-12-15): YAPILDI** — KARARLAR 75, migration `hesap_silme`, uygulama `delete-account.tsx`, web `/hesap-sil`. Silme Edge Function yerine veritabanı fonksiyonuyla (`delete_my_account`) tek işlemde yapılıyor. Aşağısı onaylanan tasarım. Mağaza başvurusundan önce yapılması zorunlu (Apple 5.1.1(v), Google Play kullanıcı verisi politikası).
 
 ## Mağaza kuralları (özet)
 

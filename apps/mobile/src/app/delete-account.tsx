@@ -1,0 +1,99 @@
+import { tr } from '@savran/i18n';
+import {
+  clearLocalSession,
+  deleteMyAccount,
+  getAccountDeletionInfo,
+  type AccountDeletionInfo,
+} from '@savran/supabase-client';
+import { Redirect, router } from 'expo-router';
+import { useEffect, useState } from 'react';
+import { FormScreen, Notice, TextField } from '@/components/form';
+import { BigButton, Body } from '@/components/ui';
+import { useAuth } from '@/lib/auth';
+import { getSupabase } from '@/lib/supabase';
+
+/**
+ * Hesabım / Profil → Hesabımı sil (KARARLAR 75; mağaza zorunluluğu). Ne silinip ne kalacağı rolüne göre yazılır;
+ * bayi sahibi bayi adını yazarak onaylar. Silme sunucuda, hemen ve geri alınamaz.
+ */
+export default function DeleteAccountScreen() {
+  const { session, forgetRole } = useAuth();
+  const [info, setInfo] = useState<AccountDeletionInfo | null>(null);
+  const [name, setName] = useState('');
+  const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [done, setDone] = useState(false);
+  const userId = session?.user.id;
+  const t = tr.deleteAccount;
+
+  useEffect(() => {
+    if (!userId) return;
+    getAccountDeletionInfo(getSupabase())
+      .then(setInfo)
+      .catch(() => setError(t.errors.network));
+  }, [userId, t]);
+
+  // Oturum "Tamam"a basınca temizlenir: hemen temizlenirse alttaki ekranlar giriş sayfasına yönlenip bu yazıyı kapatır.
+  const finish = async () => {
+    await forgetRole();
+    await clearLocalSession(getSupabase());
+    router.replace('/');
+  };
+
+  if (done)
+    return (
+      <FormScreen title={t.title}>
+        <Notice kind="info">{t.done}</Notice>
+        <BigButton title={t.close} onPress={() => void finish()} />
+      </FormScreen>
+    );
+  if (session === undefined) return null;
+  if (!session) return <Redirect href="/" />;
+
+  const back = () => (router.canGoBack() ? router.back() : router.replace('/'));
+  const remove = async () => {
+    setError(null);
+    setBusy(true);
+    const r = await deleteMyAccount(getSupabase(), info?.kind === 'owner' ? name : undefined);
+    setBusy(false);
+    if (!r.ok) return setError(t.errors[r.error]);
+    setDone(true);
+  };
+  const dealer = info?.dealerName ?? '';
+  return (
+    <FormScreen title={t.title} onBack={back}>
+      {error ? <Notice kind="error">{error}</Notice> : null}
+      {!info && !error ? <Body>{tr.common.loading}</Body> : null}
+      {info?.kind === 'admin' ? <Notice kind="info">{t.admin}</Notice> : null}
+      {info && info.kind !== 'admin' ? (
+        <>
+          <Body>
+            {info.kind === 'owner'
+              ? t.owner(dealer)
+              : info.kind === 'employee'
+                ? t.employee(dealer)
+                : t.farmer}
+          </Body>
+          <Notice kind="error">{t.irreversible}</Notice>
+          {info.kind === 'owner' ? (
+            <TextField
+              label={t.confirmLabel(dealer)}
+              value={name}
+              onChangeText={setName}
+              autoCorrect={false}
+              autoCapitalize="words"
+            />
+          ) : null}
+          <BigButton
+            variant="cancel"
+            title={t.yes}
+            busy={busy}
+            disabled={info.kind === 'owner' && !name.trim()}
+            onPress={() => void remove()}
+          />
+          <BigButton variant="secondary" title={tr.common.cancel} onPress={back} />
+        </>
+      ) : null}
+    </FormScreen>
+  );
+}
