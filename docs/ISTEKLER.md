@@ -52,4 +52,11 @@ Aklına geldikçe buraya eklenir. Kod değişikliği onaysız yapılmaz.
 Her küçük fikir için APK basılmaz: fikirler bu dosyada toplanır, Ramazan "yap" deyince hepsi birlikte yapılır, tek APK.
 
 ## Bekleyen istek
-Şu an yok.
+21. **Tek ürünlü kategoriler başlıksız, en altta (Ramazan, 2026-12-15 — "Öneri A" seçildi):**
+    Kategoride tek ürün varsa (bugün: Durdurucu, pH düzenleyici, Tuzluluk giderici, Mikrobiyal gübre, Sıvı potasyum)
+    kategori başlığı gösterilmez; ürün açılır kategorilerin **altında**, doğrudan kutucukla seçilen düz satır olarak durur (1 dokunuş).
+    - Tekliler kendi aralarında **alfabetik** sıralanır.
+    - Kural sayıya göre çalışır: kategoride 2+ ürün olunca (bayi ürünü, sponsor ürünü dahil) o kategori kendiliğinden açılır kategori olur.
+    - **"Kendim yazayım" yeri değişmez** (en son konduğu yer: arama kutusunun altı — KARARLAR 68).
+    - Arama aynı kalır ("durdurucu" yazan yine bulur).
+    - Her yerde birlikte: gübre seçimi, Gübre kataloğu, Gübre Karışımı, web sitesi, iPhone bağlantısı (KARARLAR 72).
