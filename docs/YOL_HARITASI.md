@@ -158,7 +158,7 @@ Ramazan: "Her dediğimi aynı anda yapma, not al, toplu yaparız." Liste birikir
 - [x] **Android APK** — GitHub'da derlenir, Release olarak yayınlanır (KARARLAR 44/46)
 - [x] Uygulama içi güncelleme: açılışta "Yeni sürüm hazır — Güncelle" (KARARLAR 46)
 - [x] Push için Firebase (FCM) bağlantısı — Ramazan'ın Google hesabıyla
-- [ ] Google Play yayını — **şimdilik yok**; Ramazan isteyince (KARARLAR 50)
+- [ ] Google Play yayını — kapalı test hazırlandı (2026-12-15, KARARLAR 75); 12 kişi / 14 gün → üretim başvurusu
 - [x] iPhone testi için uygulamanın web sürümü: arazi.aisaasavran.com/uygulama (KARARLAR 45)
 - [ ] **iPhone uygulaması (UNUTMA — Ramazan, 2026-12-08):** Apple Developer hesabı (yıllık ücretli, Ramazan alacak) → EAS ile iOS derlemesi → TestFlight testi → App Store yayını — **şimdilik yok**; Ramazan isteyince (KARARLAR 50)
 

@@ -4,6 +4,13 @@ Her oturum sonunda en üste tarihli not ekle: yapılanlar, kalanlar, açık soru
 
 ---
 
+## 2026-12-15 (gece) — Play Console formları, kapalı test sürümü
+
+- **Yapılanlar (Ramazan onayıyla, ramazannsavrann@gmail.com hesabında):** uygulama oluşturuldu; bütün beyanlar, mağaza sayfası, kategori "İş", iletişim info@aisaasavran.com dolduruldu. Kapalı test "Alpha": ülke Türkiye, e-posta listesi "Savran Arazi Takip test" (14 kişi), geri bildirim info@aisaasavran.com. Paket: `play-v38-pr63` (sürüm kodu 38). İnceleme hesaplarıyla canlı giriş denendi, ikisi de çalışıyor.
+- **Formlarda dikkat:** Logo yapay zekâ ile üretildi (Ramazan) → simge ve tanıtım görseli Play'de "yapay zekâ" etiketli; ekran görüntüleri etiketsiz. İçerik derecelendirme: çevrimiçi içerik "Evet" (katalog sunucudan), içeriğin asıl kaynağı kullanıcı paylaşımı "Hayır", engelleme/şikâyet özelliği "Hayır". Reklam kimliği: kullanılmıyor. Hizmet şartları adresi boş (isteğe bağlı; avukat kontrolünden sonra eklenebilir). Sponsorlu katalogda ödeme başlarsa Reklam beyanı "Evet" yapılmalı.
+- **Durum:** 15 değişikliğin Google incelemesine gönderilmesini Ramazan onayladı (2026-12-15); güncel durum Play Console → Yayın özeti.
+- **Sıradaki adım:** Google onayı → katılım bağlantısı test kullanıcılarına (mesaj `docs/magaza/google-play-girisi.md`); en az 12 kişi 14 gün aralıksız katılmalı; geri bildirimler `ISTEKLER.md`'ye tarihli. Sonra üretim başvurusu.
+
 ## 2026-12-15 (akşam) — Google Play hazırlığı, hesap silme, Raporlar, tek ürünlü kategoriler
 
 - **İstek (Ramazan):** Arazi Takip'i Google Play kapalı testine hazırla, bekleyen istekleri (21, 22) aynı sürüme koy; fiyat şimdilik 1.000 TL.
