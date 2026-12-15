@@ -8,6 +8,10 @@
 // güncelleyemez → APK kurma izni çıkarılır, uygulama içi güncelleme kapanır (app-update.ts). GitHub APK'sı değişmez.
 const PLAY = process.env.EXPO_PUBLIC_STORE === 'play';
 const INSTALL = 'android.permission.REQUEST_INSTALL_PACKAGES';
+// Şablon ve kütüphanelerin eklediği, uygulamanın kullanmadığı izinler (Play sayfasında görünmesin).
+const UNUSED = ['SYSTEM_ALERT_WINDOW', 'READ_EXTERNAL_STORAGE', 'WRITE_EXTERNAL_STORAGE'].map(
+  (p) => `android.permission.${p}`,
+);
 
 module.exports = ({ config }) => ({
   ...config,
@@ -20,7 +24,7 @@ module.exports = ({ config }) => ({
     ...(PLAY
       ? {
           permissions: config.android.permissions.filter((p) => p !== INSTALL),
-          blockedPermissions: [...config.android.blockedPermissions, INSTALL],
+          blockedPermissions: [...config.android.blockedPermissions, INSTALL, ...UNUSED],
         }
       : {}),
     ...(process.env.GOOGLE_SERVICES_JSON ? { googleServicesFile: process.env.GOOGLE_SERVICES_JSON } : {}),

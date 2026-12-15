@@ -29,6 +29,7 @@ describe('Google Play paketi (KARARLAR 75)', () => {
     const a = load();
     expect(a.permissions).not.toContain(INSTALL);
     expect(a.blockedPermissions).toContain(INSTALL);
+    expect(a.blockedPermissions).toContain('android.permission.SYSTEM_ALERT_WINDOW');
     expect(a.permissions).toContain('android.permission.ACCESS_FINE_LOCATION');
   });
   it('GitHub APK’sında izin durur (uygulama içi güncelleme)', () => {

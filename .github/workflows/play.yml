@@ -55,6 +55,7 @@ jobs:
           grep -q 'package="com.aisaasavran.arazitakip"' manifest.xml || { echo "Paket adı yanlış"; exit 1; }
           ! grep -q REQUEST_INSTALL_PACKAGES manifest.xml || { echo "Play paketinde APK kurma izni var"; exit 1; }
           ! grep -q ACCESS_BACKGROUND_LOCATION manifest.xml || { echo "Arka plan konum izni var"; exit 1; }
+          ! grep -qE 'SYSTEM_ALERT_WINDOW|EXTERNAL_STORAGE' manifest.xml || { echo "Kullanılmayan izin var"; exit 1; }
           SDK=$(grep -oP 'targetSdkVersion="\K[0-9]+' manifest.xml)
           CODE=$(grep -oP 'versionCode="\K[0-9]+' manifest.xml)
           NAME=$(grep -oP 'versionName="\K[^"]+' manifest.xml)
