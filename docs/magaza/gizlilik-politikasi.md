@@ -7,7 +7,7 @@ Bu politika, **Savran Arazi Takip** mobil uygulaması ve **arazi.aisaasavran.com
 ## 1. Biz kimiz
 
 Uygulamanın sahibi ve kullanıcı hesaplarına ilişkin verilerin **veri sorumlusu**:
-Ramazan Savran (gerçek kişi; Savran Arazi Takip kurucusu), Kumluca / Antalya [DOLDURULACAK: mahalle, sokak, kapı no — yazılı başvuru için açık adres gerekir], e-posta: kvkk@aisaasavran.com.
+Ramazan Savran (gerçek kişi; Savran Arazi Takip kurucusu), Bağlık Mahallesi, Sarıcasu Caddesi, 07350 Kumluca / Antalya, e-posta: kvkk@aisaasavran.com.
 
 Uygulama gübre bayileri ve ziraat danışmanları ("Bayi") ile onların çiftçileri için bir iş aracıdır. **Bayinin uygulamaya girdiği çiftçi, arazi ve plan bilgileri bakımından veri sorumlusu Bayi'dir; biz bu verileri Bayi adına, onun talimatıyla işleriz (veri işleyen).**
 
@@ -92,4 +92,4 @@ Bu politikayı güncellediğimizde yeni tarihi bu sayfaya yazarız; önemli değ
 
 ## 10. İletişim
 
-Ramazan Savran (gerçek kişi; Savran Arazi Takip kurucusu) · Kumluca / Antalya [DOLDURULACAK: mahalle, sokak, kapı no — yazılı başvuru için açık adres gerekir] · kvkk@aisaasavran.com
+Ramazan Savran (gerçek kişi; Savran Arazi Takip kurucusu) · Bağlık Mahallesi, Sarıcasu Caddesi, 07350 Kumluca / Antalya · kvkk@aisaasavran.com

@@ -47,4 +47,4 @@ Türkiye Cumhuriyeti hukuku uygulanır. Tüketici sıfatıyla kullanan çiftçil
 
 ## 10. İletişim
 
-Ramazan Savran (gerçek kişi; Savran Arazi Takip kurucusu) · Kumluca / Antalya [DOLDURULACAK: mahalle, sokak, kapı no — yazılı başvuru için açık adres gerekir] · kvkk@aisaasavran.com
+Ramazan Savran (gerçek kişi; Savran Arazi Takip kurucusu) · Bağlık Mahallesi, Sarıcasu Caddesi, 07350 Kumluca / Antalya · kvkk@aisaasavran.com
