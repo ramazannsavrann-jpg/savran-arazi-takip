@@ -36,7 +36,8 @@ jobs:
       - run: npm ci
       - uses: expo/expo-github-action@v8
         with:
-          eas-version: latest
+          # "latest" kırılabiliyor: 28.4.0 çıktığında yerel derleme eklentisi henüz yoktu (2026-12-15).
+          eas-version: 28.3.1
           token: ${{ secrets.EXPO_TOKEN }}
       - name: AAB derle (yerel EAS, uzak imza anahtarı)
         working-directory: apps/mobile
