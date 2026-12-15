@@ -9,7 +9,7 @@ Her oturum sonunda en üste tarihli not ekle: yapılanlar, kalanlar, açık soru
 - **İstek (Ramazan):** Arazi Takip'i Google Play kapalı testine hazırla, bekleyen istekleri (21, 22) aynı sürüme koy; fiyat şimdilik 1.000 TL.
 - **Yapılanlar:** KARARLAR 75–79. Migration'lar `hesap_silme` (canlı 20261215165145), `raporlar` (canlı 20261215165147); mobil `reports.tsx`, `delete-account.tsx`; web `Reports.tsx`, `/hesap-sil`, `/gizlilik`, `/kvkk`, `/kosullar` (docs/magaza'dan derlenir); `play.yml` ile .aab. Mağaza metinleri ve görseller: `docs/magaza/google-play-girisi.md`.
 - **Testler:** pgTAP 690, vitest 317, entegrasyon 85, e2e 47 adım.
-- **Kalan:** (1) Play Console'da uygulamanın açılması, formlar, .aab yükleme (giriş Ramazan'ın hesabında). (2) İnceleme için canlıda bayi + çiftçi deneme hesabı (onay gerekir; şifre repoya yazılmaz). (3) 15–16 test kullanıcısının Gmail adresi. (4) Avukat kontrolü, KVKK standart sözleşmeleri. (5) iPhone: Apple ile giriş ya da Google girişini kaldırma.
+- **Kalan:** (1) Play Console'da uygulamanın açılması, formlar, .aab yükleme (giriş Ramazan'ın hesabında). (2) İnceleme deneme hesapları canlıda açıldı (bayi "Deneme Tarım (Google inceleme)" + bağlı çiftçi; şifreler yalnız Ramazan'da, Play Console'a o yapıştırır). Otomatik ücretsiz deneme süresi **eklenmeyecek** (Ramazan: testte gerekmiyor); abonelik kontrolü kapalı kalır. (3) 15–16 test kullanıcısının Gmail adresi. (4) Avukat kontrolü, KVKK standart sözleşmeleri. (5) iPhone: Apple ile giriş ya da Google girişini kaldırma.
 
 ## 2026-12-15 — Mağaza ve KVKK hazırlığı (yalnız belge, kod yok)
 
