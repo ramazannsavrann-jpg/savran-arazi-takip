@@ -60,3 +60,19 @@ Her küçük fikir için APK basılmaz: fikirler bu dosyada toplanır, Ramazan "
     - **"Kendim yazayım" yeri değişmez** (en son konduğu yer: arama kutusunun altı — KARARLAR 68).
     - Arama aynı kalır ("durdurucu" yazan yine bulur).
     - Her yerde birlikte: gübre seçimi, Gübre kataloğu, Gübre Karışımı, web sitesi, iPhone bağlantısı (KARARLAR 72).
+22. **Raporlar ekranı (Ramazan, 2026-12-15; taslak resmi sohbette çizildi):**
+    Diğer menüsünde tek "Raporlar" ekranı. **Mobil öncelikli** (web sitesini az kişi kullanır; web'e aynısı sonra/sade).
+    **Grafik yok**, sade sayı + liste.
+    - **Tarih:** Bugün / Bu hafta / Bu ay / **Tarih aralığı** (başlangıç–bitiş seçilir).
+    - **Kim:** Hepsi / kişi kişi (bayi sahibi, danışman ve çalışanlar). **Çalışan da bütün raporları görür ve oluşturur**
+      (küçük işletmede patron uygulamayı kullanmayabilir). Başka bayinin verisi asla görünmez (RLS).
+    - **Ziyaretler:** gidilen çiftçi sayısı, gidilen arazi sayısı, **seçilen tarihler arasında gidilmeyen** arazi sayısı.
+    - **Gübreleme planları:** yazılan / çiftçiye gönderilen / iptal edilen; kişi kişi dağılım (ör. "Ahmet 9 · Emre 5").
+    - **En çok yazılan gübreler:** "20-20-20 · 11 planda" biçiminde, çoktan aza; "Tümünü gör". **Toplam miktar (kg/L) yazılmaz.**
+    - **Ekili ürünler:** "Domates · 6 arazi · 31 dekar".
+    - **Her satır dokunulabilir → ayrıntı listesi** (seçili tarih aralığı ve kişiye göre süzülü):
+      gidilen → çiftçi · arazi · ziyaret tarihi · giden kişi (dokununca arazi); gidilmeyen → çiftçi · arazi · son ziyaret
+      ("Hiç gidilmedi"); plan sayıları ve kişi satırı → planlar (dokununca plan); gübre → o gübrenin yazıldığı planlar
+      (çiftçi · arazi · tarih · yazan; dokununca plan); ekili ürün → o ürünün arazileri.
+    - **WhatsApp ile paylaş:** raporun metin özeti.
+    - İptal edilen planlar "İptal edilen" sayısı dışında hiçbir sayıya ve listeye girmez.
