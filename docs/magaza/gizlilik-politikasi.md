@@ -1,0 +1,92 @@
+# Gizlilik Politikası — Savran Arazi Takip
+
+*Son güncelleme: [DOLDURULACAK: yayın tarihi]*
+
+Bu politika, **Savran Arazi Takip** mobil uygulaması ve **arazi.aisaasavran.com** web sitesi (birlikte "Uygulama") üzerinden işlenen kişisel verileri anlatır. Kişisel verilerin korunmasına ilişkin ayrıntılı bilgi için [KVKK Aydınlatma Metni](kvkk-aydinlatma-metni.md)'ne bakınız.
+
+## 1. Biz kimiz
+
+Uygulamanın sahibi ve kullanıcı hesaplarına ilişkin verilerin **veri sorumlusu**:
+[DOLDURULACAK: tam ad / unvan], [DOLDURULACAK: adres], e-posta: [DOLDURULACAK: örn. kvkk@aisaasavran.com].
+
+Uygulama gübre bayileri ve ziraat danışmanları ("Bayi") ile onların çiftçileri için bir iş aracıdır. **Bayinin uygulamaya girdiği çiftçi, arazi ve plan bilgileri bakımından veri sorumlusu Bayi'dir; biz bu verileri Bayi adına, onun talimatıyla işleriz (veri işleyen).**
+
+## 2. Hangi bilgileri topluyoruz
+
+**Hesabınızı açarken ve kullanırken:**
+- Ad soyad, e-posta adresi, şifre (şifre yalnız şifrelenmiş/karma hâlde saklanır), size verilen üye numarası, isteğe bağlı telefon.
+- "Google ile giriş" seçerseniz Google'ın bize ilettiği ad ve e-posta.
+- Bayi başvurusunda: bayi/büro adı, telefon, il, ilçe.
+
+**Bayi ve çalışanları uygulamayı kullanırken girdiği bilgiler:**
+- Çiftçi adı soyadı, telefonu, köyü, ilçesi.
+- Arazi adı, alanı (dekar), ekili ürün ve çeşit, dikim tarihi, notlar.
+- **Arazi konumu:** yalnızca bayi araziye gidip "Konumu belirle" düğmesine bastığında, uygulama açıkken telefonun o anki konumu alınır ve araziye kaydedilir. **Uygulama arka planda veya sürekli konum takibi yapmaz.**
+- Gübreleme planları (gübre adları, dekar başına miktarlar, notlar), ziyaret kayıtları, planın kime ve ne zaman gönderildiği/paylaşıldığı.
+- Kayıtsız müşteri için yazılan planlarda müşterinin adı ve ekili ürün.
+
+**Teknik bilgiler:**
+- Bildirimlere izin verirseniz telefonunuzun bildirim jetonu (bildirimi size ulaştırmak için).
+- Güvenlik için tutulan işlem kayıtları (örneğin bağlantı kodu denemeleri, yönetici işlemleri).
+- Harita gösterilirken harita karoları harita sağlayıcısından indirilir; bu sırada cihazınızın IP adresi o sunucuya iletilir.
+
+**Toplamadıklarımız:** Reklam veya kullanım istatistiği (analitik) yazılımı kullanmıyoruz. Kişi rehberinize, fotoğraflarınıza, mikrofonunuza erişmiyoruz. Ödeme kartı bilgisi almıyoruz. Sağlık, din gibi özel nitelikli kişisel veri işlemiyoruz.
+
+## 3. Bilgileri ne için kullanıyoruz
+
+- Hesabınızı oluşturmak, giriş yapmanızı ve e-postanızı doğrulamak.
+- Bayinin çiftçi, arazi, plan ve ziyaret kayıtlarını tutmasını; planları çiftçiye uygulamada veya WhatsApp ile iletmesini sağlamak.
+- Çiftçinin kendisine gönderilen planları görmesini sağlamak.
+- Size uygulama içi bildirim göndermek (ör. "yeni gübreleme planı", çalışan daveti).
+- Uygulamanın güvenliğini sağlamak, kötüye kullanımı önlemek, hataları gidermek.
+- Bayi aboneliğini yönetmek ve yasal yükümlülüklerimizi yerine getirmek.
+
+Verilerinizi **satmıyoruz**, reklam için kullanmıyoruz ve reklamcılarla paylaşmıyoruz.
+
+## 4. Kimler görebilir
+
+- **Bayi ve çalışanları:** yalnız kendi bayilerinin çiftçilerini, arazilerini ve planlarını görür. Bir bayi başka bir bayinin hiçbir verisini göremez.
+- **Çiftçi:** yalnız bayisinin kendisine gönderdiği planları ve kendi arazilerini görür; bayinin taslaklarını göremez.
+- **Platform yöneticisi:** destek ve güvenlik için bayi başvurularını ve gerekli kayıtları görebilir; işlemleri kayıt altına alınır.
+- **Hizmet sağlayıcılarımız** (yalnız hizmeti sunmak için gereken ölçüde):
+  - Supabase — veritabanı ve kullanıcı girişi (sunucular Almanya, Frankfurt),
+  - Resend — doğrulama ve şifre e-postalarının gönderimi,
+  - Expo, Google (Firebase Cloud Messaging) ve Apple (APNs) — bildirimlerin telefonunuza iletilmesi,
+  - Cloudflare — web sitesinin barındırılması,
+  - OpenFreeMap ve unpkg — harita görüntüleri ve harita kütüphanesinin indirilmesi,
+  - Google — yalnız "Google ile giriş" seçerseniz.
+- **WhatsApp:** Bir planı "WhatsApp ile paylaş" düğmesiyle gönderdiğinizde plan metni sizin seçtiğiniz kişiye WhatsApp üzerinden iletilir; bu paylaşım WhatsApp'ın kendi kurallarına tabidir.
+- Yasal zorunluluk hâlinde yetkili kamu kurumları.
+
+Bu hizmet sağlayıcıların bir kısmı Türkiye dışındadır; aktarım KVKK'nın 9. maddesine uygun şekilde yapılır (bkz. KVKK Aydınlatma Metni).
+
+## 5. Ne kadar süre saklıyoruz
+
+- Hesap bilgileri: hesabınız açık olduğu sürece. Hesabınızı silerseniz [hesap silme kurallarına](hesap-silme.md) göre silinir.
+- Bayinin çiftçi, arazi ve plan kayıtları: bayi hesabı açık olduğu sürece; bayi silerse silinir.
+- Güvenlik kayıtları: [DOLDURULACAK: öneri 1 yıl].
+- Silinen veriler yedeklerden en geç [DOLDURULACAK: Pro planda 7 gün] içinde kalkar.
+- Yasal saklama zorunluluğu olan kayıtlar (ör. fatura) ilgili mevzuattaki süre kadar saklanır.
+
+## 6. Güvenlik
+
+Uygulama ile sunucular arasındaki tüm bağlantılar şifrelidir (HTTPS). Veritabanında her bayinin verisi satır düzeyinde güvenlik kurallarıyla (RLS) birbirinden ayrılır; yetki kontrolü sunucu tarafında yapılır. Şifreler düz metin olarak saklanmaz.
+
+## 7. Haklarınız
+
+KVKK m.11 kapsamındaki haklarınızı (bilgi isteme, düzeltme, silme, itiraz vb.) [DOLDURULACAK: e-posta] adresine yazarak kullanabilirsiniz. Başvurunuz en geç 30 gün içinde ücretsiz cevaplanır.
+
+- **Hesabınızı silmek için:** Uygulamada **Hesabım → Hesabımı sil**, ya da **arazi.aisaasavran.com/hesap-sil** sayfası.
+- Bayinizin sizin hakkınızda girdiği bilgiler (çiftçi kaydı, araziler, planlar) için öncelikle **bayinize** başvurun; bize yazarsanız talebinizi bayinize iletir ve yardımcı oluruz.
+
+## 8. Çocuklar
+
+Uygulama tarım işletmelerine yöneliktir; 18 yaşından küçüklere yönelik değildir ve bilerek 18 yaş altı kişilerden veri toplamayız.
+
+## 9. Değişiklikler
+
+Bu politikayı güncellediğimizde yeni tarihi bu sayfaya yazarız; önemli değişiklikleri uygulama içinde duyururuz.
+
+## 10. İletişim
+
+[DOLDURULACAK: tam ad / unvan] · [DOLDURULACAK: adres] · [DOLDURULACAK: e-posta]
