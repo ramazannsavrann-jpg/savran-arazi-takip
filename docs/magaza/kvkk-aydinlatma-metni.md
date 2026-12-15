@@ -8,7 +8,7 @@
 ## 1. Veri sorumlusu
 
 Ramazan Savran (gerçek kişi; Savran Arazi Takip kurucusu) ("Savran Arazi Takip")
-Adres: Kumluca / Antalya [DOLDURULACAK: mahalle, sokak, kapı no — yazılı başvuru için açık adres gerekir] · E-posta: kvkk@aisaasavran.com
+Adres: Bağlık Mahallesi, Sarıcasu Caddesi, 07350 Kumluca / Antalya · E-posta: kvkk@aisaasavran.com
 
 **Önemli ayrım:** Bayi ve danışmanların ("Bayi") uygulamaya kendi müşterileri hakkında girdiği bilgiler (çiftçi adı-telefonu, arazi, konum, gübreleme planı, ziyaret) bakımından **veri sorumlusu ilgili Bayi'dir**; Savran Arazi Takip bu verileri Bayi adına ve onun talimatıyla işleyen **veri işleyendir**. Bu metin, Savran Arazi Takip'in kendi veri sorumlusu olduğu işlemeleri (kullanıcı hesapları vb.) anlatır.
 
