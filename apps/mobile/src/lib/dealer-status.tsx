@@ -1,13 +1,10 @@
 import type { SubscriptionStatus } from '@savran/shared';
-import {
-  getDealerSubscription,
-  getMyDealerMemberships,
-  type DealerMembership,
-} from '@savran/supabase-client';
+import { getDealerSubscription, type DealerMembership } from '@savran/supabase-client';
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react';
 import { AppState } from 'react-native';
 import { useAuth } from './auth';
 import { useLiveTables } from './live';
+import { dealerMemberships } from './memberships';
 import { getSupabase } from './supabase';
 
 /**
@@ -35,7 +32,7 @@ export function DealerStatusProvider({ children }: { children: ReactNode }) {
     void (async () => {
       try {
         const supabase = getSupabase();
-        const membership = (await getMyDealerMemberships(supabase, userId))[0] ?? null;
+        const membership = (await dealerMemberships.load(userId, { fresh: tick > 0 }))[0] ?? null;
         const subscription =
           membership && membership.dealerStatus === 'active'
             ? await getDealerSubscription(supabase, membership.dealerId)

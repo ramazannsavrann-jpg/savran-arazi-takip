@@ -8,7 +8,7 @@ import {
 } from '@savran/supabase-client';
 import { colors, fontFamily, shadow, sizes } from '@savran/theme';
 import { router, useFocusEffect } from 'expo-router';
-import { useCallback, useState, type ReactNode } from 'react';
+import { useCallback, useRef, useState, type ReactNode } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { Text } from '@/components/Text';
 import { BigButton } from '@/components/ui';
@@ -31,26 +31,33 @@ type Summary = {
  */
 export function useDealerSummary(dealerId: string | undefined) {
   const [data, setData] = useState<Summary | null>(null);
+  const lastStaleDays = useRef(DEFAULT_STALE_DAYS);
   const load = useCallback(() => {
     if (!dealerId) return;
     const supabase = getSupabase();
-    getVisitSettings(supabase, dealerId)
+    // Üç istek birlikte gider: sayılar son bilinen gün sınırıyla istenir, bayinin ayarı farklı çıkarsa
+    // doğru sınırla yeniden istenir (ekrana yalnız doğru sayı yazılır).
+    const guess = lastStaleDays.current;
+    const early = getDealerDashboard(supabase, dealerId, guess);
+    early.catch(() => undefined);
+    const counts = getVisitSettings(supabase, dealerId)
       .then((v) => v.recentDays + 1)
       .catch(() => DEFAULT_STALE_DAYS)
-      .then((staleDays) =>
-        Promise.all([
-          getDealerDashboard(supabase, dealerId, staleDays),
-          listPlans(supabase, { dealerId, day: istanbulToday() }),
-          staleDays,
-        ]),
-      )
-      .then(([dashboard, today, staleDays]) => {
-        const counts = new Map<string, number>();
+      .then(async (staleDays) => {
+        lastStaleDays.current = staleDays;
+        const dashboard = await (staleDays === guess
+          ? early
+          : getDealerDashboard(supabase, dealerId, staleDays));
+        return { dashboard, staleDays };
+      });
+    Promise.all([counts, listPlans(supabase, { dealerId, day: istanbulToday() })])
+      .then(([{ dashboard, staleDays }, today]) => {
+        const perAuthor = new Map<string, number>();
         for (const p of today) {
           const n = p.authorName ?? tr.plan.deletedUser;
-          counts.set(n, (counts.get(n) ?? 0) + 1);
+          perAuthor.set(n, (perAuthor.get(n) ?? 0) + 1);
         }
-        const authors = [...counts].map(([name, count]) => ({ name, count }));
+        const authors = [...perAuthor].map(([name, count]) => ({ name, count }));
         authors.sort((a, b) => b.count - a.count || a.name.localeCompare(b.name, 'tr'));
         setData({ dashboard, authors, staleDays });
       })

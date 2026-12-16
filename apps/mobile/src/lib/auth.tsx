@@ -1,13 +1,8 @@
 import type { AppRole } from '@savran/shared';
-import {
-  getMyDealerMemberships,
-  getMyProfile,
-  type DealerMembership,
-  type MyProfile,
-  type Session,
-} from '@savran/supabase-client';
+import { getMyProfile, type DealerMembership, type MyProfile, type Session } from '@savran/supabase-client';
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react';
 import { AppState } from 'react-native';
+import { dealerMemberships } from './memberships';
 import { loadRole, saveRole, clearRole } from './role-storage';
 import { getSupabase } from './supabase';
 
@@ -87,6 +82,15 @@ export function useAuth(): AuthState {
   return ctx;
 }
 
+/**
+ * Daha önce yüklenmiş onaylı üyelik: yeni açılan ekran "yükleniyor"da beklemeden bilgisini hemen ister.
+ * Onay bekleyen / üyeliksiz durumda kullanılmaz; o ekranlar her zaman sunucudan gelen cevabı bekler.
+ */
+function knownActive(userId: string | undefined): DealerMembership[] | undefined {
+  const known = userId ? dealerMemberships.peek(userId) : undefined;
+  return known?.[0]?.dealerStatus === 'active' ? known : undefined;
+}
+
 /** Bayi rolü: kullanıcının aktif bayi üyelikleri (undefined: yükleniyor, null: hata). */
 export function useDealerMemberships(userId: string | undefined) {
   const [loaded, setLoaded] = useState<{ key: string; value: DealerMembership[] | null } | null>(null);
@@ -95,13 +99,16 @@ export function useDealerMemberships(userId: string | undefined) {
   useEffect(() => {
     if (!userId) return;
     let alive = true;
-    getMyDealerMemberships(getSupabase(), userId)
+    // İlk açılışta süren istek paylaşılır; yeniden yüklemede (bilgi değişti) her zaman yeni istek gider.
+    const first = attempt === 0;
+    dealerMemberships
+      .load(userId, { fresh: !first })
       .then((value) => alive && setLoaded({ key, value }))
-      .catch(() => alive && setLoaded({ key, value: null }));
+      .catch(() => alive && setLoaded({ key, value: (first && knownActive(userId)) || null }));
     return () => {
       alive = false;
     };
-  }, [userId, key]);
+  }, [userId, key, attempt]);
   // Yeniden yüklenirken (reload) aynı kullanıcının son bilgisi korunur: "yükleniyor"a (undefined) düşerse
   // ekran boşalıyor, bayi kimliği kaybolduğu için canlı dinleme kapanıp yeniden açılıyor ve her açılış yeni
   // bir yeniden yükleme başlatıyordu (başvurudan sonra sonsuz döngü, boş ekran — Ramazan'ın telefonunda bulundu).
@@ -110,7 +117,7 @@ export function useDealerMemberships(userId: string | undefined) {
       ? loaded.value
       : loaded && loaded.key.startsWith(`${userId}:`)
         ? loaded.value
-        : undefined;
+        : knownActive(userId);
   const reload = useCallback(() => setAttempt((n) => n + 1), []);
   return { memberships, reload };
 }
