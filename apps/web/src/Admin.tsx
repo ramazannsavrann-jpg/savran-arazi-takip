@@ -35,7 +35,9 @@ import {
   findMemberByNo,
   ADMIN_FARMER_LIMIT,
   listAllDealers,
+  ADMIN_USER_LIMIT,
   listAllFarmers,
+  listAllUsers,
   listAuditLog,
   listProducts,
   PRODUCT_CATEGORIES,
@@ -43,6 +45,7 @@ import {
   updateCentralProduct,
   type AdminDealer,
   type AdminFarmer,
+  type AdminUser,
   type AuditEntry,
   type DealerStatus,
   type MemberLookup,
@@ -70,9 +73,18 @@ function Message({ msg }: { msg: Msg }) {
 }
 
 export type AdminTab =
-  'basvurular' | 'bayiler' | 'ciftciler' | 'abonelik' | 'uye' | 'katalog' | 'sponsorlar' | 'kayitlar';
+  | 'basvurular'
+  | 'kullanicilar'
+  | 'bayiler'
+  | 'ciftciler'
+  | 'abonelik'
+  | 'uye'
+  | 'katalog'
+  | 'sponsorlar'
+  | 'kayitlar';
 export const ADMIN_TABS: [AdminTab, string][] = [
   ['basvurular', tr.admin.tabs.applications],
+  ['kullanicilar', tr.admin.tabs.users],
   ['bayiler', tr.admin.tabs.dealers],
   ['ciftciler', tr.admin.tabs.farmers],
   ['abonelik', tr.admin.tabs.subscriptions],
@@ -84,6 +96,7 @@ export const ADMIN_TABS: [AdminTab, string][] = [
 
 /** Yönetici paneli sekme içeriği. Yetki sunucuda (RLS); yönetici bayilerin çiftçi/plan verisini görmez. */
 export function AdminPanel({ tab, id = '' }: { tab: AdminTab; id?: string }) {
+  if (tab === 'kullanicilar') return <UsersAdmin />;
   if (tab === 'bayiler') return <DealersAdmin />;
   if (tab === 'ciftciler') return <FarmersAdmin dealerId={id} />;
   if (tab === 'abonelik') return <SubscriptionsAdmin dealerId={id} />;
@@ -233,6 +246,119 @@ function DealersAdmin() {
           ) : null}
         </div>
       ))}
+    </section>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Kullanıcılar (hesap açan herkes; yalnız okuma — KARARLAR 81)
+// ---------------------------------------------------------------------------
+
+type UserFilter = 'all' | 'dealer' | 'farmer' | 'none';
+const USER_FILTERS: UserFilter[] = ['all', 'dealer', 'farmer', 'none'];
+const isDealerUser = (u: AdminUser) => u.ownerOf.length + u.employeeOf.length > 0;
+const matchesUserFilter = (u: AdminUser, f: UserFilter) =>
+  f === 'all' ||
+  (f === 'dealer' && isDealerUser(u)) ||
+  (f === 'farmer' && u.farmerOf.length > 0) ||
+  (f === 'none' && !isDealerUser(u) && u.farmerOf.length === 0);
+
+function UsersAdmin() {
+  const t = tr.admin.users;
+  const [users, setUsers] = useState<AdminUser[] | null>(null);
+  const [failed, setFailed] = useState(false);
+  const [query, setQuery] = useState('');
+  const [filter, setFilter] = useState<UserFilter>('all');
+
+  const load = useCallback(() => {
+    listAllUsers(getSupabase())
+      .then((list) => {
+        setUsers(list);
+        setFailed(false);
+      })
+      .catch(() => setFailed(true));
+  }, []);
+  useEffect(() => {
+    load();
+    // Yeni hesap açılışı canlı yayında yok; sayfa açıkken dakikada bir yenilenir.
+    const timer = setInterval(load, 60_000);
+    return () => clearInterval(timer);
+  }, [load]);
+  useLive('yonetim-kullanicilar', [{ table: 'farmer_links' }, { table: 'dealers' }], load);
+
+  const q = trFold(query.trim()) ?? '';
+  const shown = (users ?? []).filter(
+    (u) =>
+      matchesUserFilter(u, filter) &&
+      (!q ||
+        (
+          trFold(
+            [u.fullName, u.email, u.memberNo, ...u.ownerOf, ...u.employeeOf, ...u.farmerOf]
+              .filter(Boolean)
+              .join(' '),
+          ) ?? ''
+        ).includes(q)),
+  );
+
+  return (
+    <section className="plans" aria-label={t.title}>
+      <h2>{t.title}</h2>
+      <p className="meta">{t.hint}</p>
+      <label className="field">
+        {t.search}
+        <input
+          type="search"
+          value={query}
+          placeholder={t.searchPlaceholder}
+          onChange={(e) => setQuery(e.target.value)}
+        />
+      </label>
+      <div className="chips">
+        {USER_FILTERS.map((f) => (
+          <button
+            key={f}
+            type="button"
+            className={filter === f ? 'chip on' : 'chip'}
+            onClick={() => setFilter(f)}
+          >
+            {t.filters[f]}
+          </button>
+        ))}
+      </div>
+      {failed ? (
+        <div className="notice error" role="alert">
+          {tr.admin.errors.network}
+        </div>
+      ) : null}
+      {users === null && !failed ? <p>{tr.common.loading}</p> : null}
+      {users ? (
+        <p className="count" aria-live="polite">
+          {t.count(shown.length)}
+        </p>
+      ) : null}
+      {users && shown.length === 0 ? <p>{query.trim() ? t.noResult(query.trim()) : t.empty}</p> : null}
+      {shown.map((u) => (
+        <div key={u.userId} className="card stack">
+          <span className="plan-top">
+            <strong>{u.fullName || t.noName}</strong>
+            <span className={u.pushEnabled ? 'status active' : 'status'}>
+              {u.pushEnabled ? t.pushOn : t.pushOff}
+            </span>
+          </span>
+          <span style={{ overflowWrap: 'anywhere' }}>{u.email ?? t.noEmail}</span>
+          {u.isAdmin ? <span>{t.admin}</span> : null}
+          {u.ownerOf.length ? <span>{t.owner(u.ownerOf.join(', '))}</span> : null}
+          {u.employeeOf.length ? <span>{t.employee(u.employeeOf.join(', '))}</span> : null}
+          {u.farmerOf.length ? <span>{t.farmer(u.farmerOf.join(', '))}</span> : null}
+          {matchesUserFilter(u, 'none') ? <span>{t.none}</span> : null}
+          <span className="meta">
+            {u.memberNo ? `${u.memberNo} · ` : ''}
+            {t.registered(when(u.createdAt))}
+            {u.lastUsedAt ? ` · ${t.lastUsed(when(u.lastUsedAt))}` : ''}
+          </span>
+        </div>
+      ))}
+      {users && users.length >= ADMIN_USER_LIMIT ? <p className="meta">{t.tooMany}</p> : null}
     </section>
   );
 }

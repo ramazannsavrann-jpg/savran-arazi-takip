@@ -138,6 +138,44 @@ export async function findMemberByNo(client: Client, input: string): Promise<Mem
   };
 }
 
+export type AdminUser = {
+  userId: string;
+  /** Giriş yaptığı e-posta. */
+  email: string | null;
+  fullName: string | null;
+  memberNo: string | null;
+  createdAt: string;
+  /** Son giriş ya da oturum yenilemesi (yaklaşık). */
+  lastUsedAt: string | null;
+  /** Telefonu bildirime kayıtlı mı. */
+  pushEnabled: boolean;
+  isAdmin: boolean;
+  ownerOf: string[];
+  employeeOf: string[];
+  farmerOf: string[];
+};
+
+export const ADMIN_USER_LIMIT = 500;
+
+/** Yönetici: hesap açan herkes, en yeni önce (KARARLAR 81; yalnız okuma). Yönetici olmayana sunucu hata verir. */
+export async function listAllUsers(client: Client): Promise<AdminUser[]> {
+  const { data, error } = await client.rpc('admin_users');
+  if (error) throw error;
+  return (data ?? []).map((u) => ({
+    userId: u.user_id,
+    email: (u.email as string | null) ?? null,
+    fullName: (u.full_name as string | null) ?? null,
+    memberNo: (u.member_no as string | null) ?? null,
+    createdAt: u.created_at,
+    lastUsedAt: (u.last_used_at as string | null) ?? null,
+    pushEnabled: u.push_enabled,
+    isAdmin: u.is_admin,
+    ownerOf: u.owner_of,
+    employeeOf: u.employee_of,
+    farmerOf: u.farmer_of,
+  }));
+}
+
 const PRODUCT_COLUMNS = 'id, dealer_id, category, display_name, formula, default_unit, is_active';
 
 /** Yönetici: merkezi kataloğa ürün ekler (listenin sonuna). Aynı ad (Türkçe harfe duyarsız) engellenir. */

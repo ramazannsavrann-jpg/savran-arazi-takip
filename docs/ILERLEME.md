@@ -4,6 +4,13 @@ Her oturum sonunda en üste tarihli not ekle: yapılanlar, kalanlar, açık soru
 
 ---
 
+## 2026-12-16 (gece) — Yönetici panelinde Kullanıcılar sekmesi
+
+- **İstek (Ramazan):** Testçileri panelden kendisi takip etsin, hangi e-postayla girdiklerini görsün. Hesap açıp bayiye bağlanmayanlar hiçbir sekmede görünmüyordu.
+- **Yapılan:** Yönetici paneli → **Kullanıcılar** (KARARLAR 81). Yalnız web + veritabanı fonksiyonu `admin_users()`; APK basılmadı.
+- **Test durumu:** 19.39'da Google Play'de **8 / 12** kayıtlı, listede 19 e-posta. 4 kişi daha gerekiyor.
+- **Bildirim (ISTEKLER 26):** Bugün giren iki çiftçinin telefonu sürüm 38 ile kaydoldu; genel bir bozukluk yok. Diğer testçilerde kayıt hâlâ yok, sebep izin olabilir (kesin değil). Panelde "Bildirim açık / kayıtlı değil" yazar.
+
 ## 2026-12-16 (akşam) — Kapalı test durumu (önce bunu oku)
 
 - **Sayı:** Google Play Console → Kontrol paneli, 18.11 itibarıyla **5 / 12 test kullanıcısı kayıtlı**. En az 7 kişi daha katılmalı. 14 gün, 12 kişi tamamlanınca dolmaya başlar. Listede 17 e-posta var (Play Console → Kapalı test "Alpha" → Test kullanıcıları → "Savran Arazi Takip test"). Ad ve e-postalar bu açık repoya **yazılmaz**.
