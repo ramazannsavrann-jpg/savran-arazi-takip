@@ -4,14 +4,38 @@ Her oturum sonunda en üste tarihli not ekle: yapılanlar, kalanlar, açık soru
 
 ---
 
-## 2026-12-16 (gece) — Yönetici panelinde Kullanıcılar sekmesi
+## 2026-12-16 (gece) — GÜNCEL DURUM (önce bunu oku)
 
-- **İstek (Ramazan):** Testçileri panelden kendisi takip etsin, hangi e-postayla girdiklerini görsün. Hesap açıp bayiye bağlanmayanlar hiçbir sekmede görünmüyordu.
-- **Yapılan:** Yönetici paneli → **Kullanıcılar** (KARARLAR 81). Yalnız web + veritabanı fonksiyonu `admin_users()`; APK basılmadı.
-- **Test durumu:** 19.39'da Google Play'de **8 / 12** kayıtlı, listede 19 e-posta. 4 kişi daha gerekiyor.
-- **Bildirim (ISTEKLER 26):** Bugün giren iki çiftçinin telefonu sürüm 38 ile kaydoldu; genel bir bozukluk yok. Diğer testçilerde kayıt hâlâ yok, sebep izin olabilir (kesin değil). Panelde "Bildirim açık / kayıtlı değil" yazar.
+**Kapalı test**
 
-## 2026-12-16 (akşam) — Kapalı test durumu (önce bunu oku)
+- 19.39'da Google Play'de **8 / 12** test kullanıcısı kayıtlı (Play Console → Kontrol paneli). **4 kişi daha** gerekiyor, hedef 14–15. 14 gün, 12 kişi tamamlanınca dolmaya başlar.
+- Test listesinde 19 e-posta var. Ad ve e-postalar bu açık repoya **yazılmaz**.
+- Test sürüm **38** ile sürüyor. `play-v40` hazır, **gönderilmedi**; Ramazan istemeden yeni paket/APK yok.
+
+**Yapılan: yönetici panelinde Kullanıcılar sekmesi (KARARLAR 81, PR #71, yayında)**
+
+- Adres: https://arazi.aisaasavran.com/#/yonetim/kullanicilar . Hesap açan herkes: ad, giriş e-postası, rol ya da "bağlanmamış", bildirim kaydı, kayıt ve son kullanım saati. Ramazan testçileri buradan kendisi takip ediyor.
+- "Kimler girdi?" sorusunda artık önce bu sekmeye bakılır (sunucuda `admin_users()`, yalnız yönetici).
+- Sayı Google'dan farklıdır: panelde 12 hesap vardı, 4'ü ayrı testçi değil (2 Google inceleme hesabı, Ramazan'ın ikinci hesabı, bir testçinin ikinci hesabı).
+- Canlı migration: `20261216165509_yonetici_kullanicilar`.
+
+**Bildirim (ISTEKLER 26)**
+
+- Bugün giren iki çiftçinin telefonu sürüm 38 ile bildirime kaydoldu; birine plan bildirimi gönderildi ve telefonda görüldü. Genel bir bozukluk yok, test ortasında acil düzeltme gerekmiyor.
+- Önceki testçilerin telefonları hâlâ kayıtlı değil. Sebep izin olabilir, **kesin değil**. İzin açık olduğu hâlde kaydolmayan çıkarsa uygulama hatasıdır.
+
+**Yapılacaklar (sırayla)**
+
+1. Katılmayan testçilere linki hatırlat → 12+ kişi.
+2. Hesap açıp bayiye bağlanmayan 2 testçiye bayi kodu gönder (panelde "Bağlanmamış").
+3. Bildirimi kayıtlı olmayanlardan telefon ayarında izni açıp uygulamayı yeniden açmalarını iste; panelden kontrol et.
+4. İkinci yeni çiftçi telefonuna deneme planı gönder (kayıtlı, bildirim henüz denenmedi).
+5. 12 kişi + 14 gün → Play Console "Üretime başvur". Testçilere 20 Ocak 2027'ye kadar silmeyin dendi.
+6. Test bitince: otomatik bayi onayını kapatmayı Ramazan'a hatırlat (KARARLAR 80); ISTEKLER 26–27 + harita düzeltmesi + hızlı açılış tek pakette.
+
+**Yayın notu:** `[skip ci]` Cloudflare Pages'i de atlar, site güncellenmez. Web değişikliği `packages/**` yüzünden `[skip ci]` ile birleştirildiyse siteyi ayrıca yayınla: Cloudflare API `POST /accounts/{id}/pages/projects/savran-arazi-takip/deployments` (`branch=main`), sonra canlı siteyi kontrol et.
+
+## 2026-12-16 (akşam) — Kapalı test durumu (18.11; sayı ve bildirim için üstteki nota bak)
 
 - **Sayı:** Google Play Console → Kontrol paneli, 18.11 itibarıyla **5 / 12 test kullanıcısı kayıtlı**. En az 7 kişi daha katılmalı. 14 gün, 12 kişi tamamlanınca dolmaya başlar. Listede 17 e-posta var (Play Console → Kapalı test "Alpha" → Test kullanıcıları → "Savran Arazi Takip test"). Ad ve e-postalar bu açık repoya **yazılmaz**.
 - **Sürüm kararı (Ramazan):** Test sürüm **38** ile sürüyor. Düzeltmeli `play-v40` hazır, **gönderilmedi**; test geçince güncelleme olarak. Ramazan istemeden yeni paket/APK çıkarılmaz.

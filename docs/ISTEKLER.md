@@ -111,6 +111,7 @@ Ramazan'la yeniden konuşulur, kısa plan yazılır, onay alınır. "Öneri" yaz
     - hata olursa birkaç kez aralıklı yeniden dene; uygulamaya her dönüşte (AppState) kaydı tekrarla,
     - başarısızlık sebebini sunucuya yaz (izin yok / jeton alınamadı / hata kodu), yönetici görebilsin,
     - izin kapalıysa Planlarım'da "Bildirimleri açın" düğmesi (telefon ayarına götürür).
+    - Güncelleme (2026-12-16 gece): iki yeni çiftçi telefonu sürüm 38 ile sorunsuz kaydoldu; genel bozukluk yok, acil değil.
 27. **Yanlış girişten dönüş:** Çiftçi yanlışlıkla "Bayi / Danışman girişi" seçince "Bayinizi kaydedin" formunda kalıyor; "Rol değiştir" en altta.
     Öneri (Claude): formun üstüne "Çiftçi misiniz? Çiftçi girişine geçin" düğmesi.
 
