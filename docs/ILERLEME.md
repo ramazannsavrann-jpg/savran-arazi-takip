@@ -4,6 +4,12 @@ Her oturum sonunda en üste tarihli not ekle: yapılanlar, kalanlar, açık soru
 
 ---
 
+## 2026-12-16 — Mart 2027 fikirleri not edildi (claude.ai sohbeti)
+
+- **Yapılan:** Ramazan'ın Mart 2027'de yapmayı planladığı fikirler yazıldı: yurt dışı + yabancı diller, sade toprak analizi (`ISTEKLER.md` 24–25). Kod değişmedi.
+- **Dikkat:** Mart 2027'den önce başlanmaz; başlamadan önce Ramazan'la yeniden konuşulur ve onay alınır.
+- **Sıradaki adım değişmedi:** Google Play kapalı testi (aşağıdaki not).
+
 ## 2026-12-15 (gece) — Play Console formları, kapalı test sürümü
 
 - **Yapılanlar (Ramazan onayıyla, ramazannsavrann@gmail.com hesabında):** uygulama oluşturuldu; bütün beyanlar, mağaza sayfası, kategori "İş", iletişim info@aisaasavran.com dolduruldu. Kapalı test "Alpha": ülke Türkiye, e-posta listesi "Savran Arazi Takip test" (14 kişi), geri bildirim info@aisaasavran.com. Paket: `play-v38-pr63` (sürüm kodu 38). İnceleme hesaplarıyla canlı giriş denendi, ikisi de çalışıyor.
