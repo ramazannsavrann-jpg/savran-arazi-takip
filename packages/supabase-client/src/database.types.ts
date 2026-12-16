@@ -682,7 +682,7 @@ isOneToOne: false
                            },
 "admin_users":
 { Args: Record<PropertyKey, never>; Returns: {
-              "created_at": string,"email": string,"employee_of": string[],"farmer_of": string[],"full_name": string,"is_admin": boolean,"last_used_at": string,"member_no": string,"owner_of": string[],"push_enabled": boolean,"user_id": string
+              "created_at": string,"email": string,"employee_of": (string)[],"farmer_of": (string)[],"full_name": string,"is_admin": boolean,"last_used_at": string,"member_no": string,"owner_of": (string)[],"push_enabled": boolean,"user_id": string
             }[]
                            },
 "apply_for_dealer":
