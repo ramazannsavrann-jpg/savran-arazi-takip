@@ -103,7 +103,18 @@ Ramazan'la yeniden konuşulur, kısa plan yazılır, onay alınır. "Öneri" yaz
     - "Şu zamanda şu kadar gübre" diyen otomatik hesap mümkün ama ayrı ve zor iş: ürün bazında güvenilir kaynak tablosu ve
       gerçek raporlarla deneme ister; toplam miktar hesaplanmaz kuralıyla (CLAUDE.md 3) birlikte ayrıca karar gerekir.
 
+## Kapalı testten gelenler (2026-12-16, bekliyor — test sonrası güncellemeyle)
+
+26. **Bildirim kaydı sessizce başarısız olabiliyor:** Bir testçinin telefonunda (Xiaomi görünümlü) çiftçi girişi yapılmış ve bildirimler açıkken
+    `register_push_token` hiç çağrılmadı (3 plan bildirimi `no_device`). Aynı Play sürümü (38) Ramazan'ın telefonunda kaydoldu, yani paket
+    sağlam; sebep bilinmiyor, çünkü `registerForPush` hatayı yutuyor (`lib/push.ts`, `catch → 'failed'`). Öneri (Claude):
+    - hata olursa birkaç kez aralıklı yeniden dene; uygulamaya her dönüşte (AppState) kaydı tekrarla,
+    - başarısızlık sebebini sunucuya yaz (izin yok / jeton alınamadı / hata kodu), yönetici görebilsin,
+    - izin kapalıysa Planlarım'da "Bildirimleri açın" düğmesi (telefon ayarına götürür).
+27. **Yanlış girişten dönüş:** Çiftçi yanlışlıkla "Bayi / Danışman girişi" seçince "Bayinizi kaydedin" formunda kalıyor; "Rol değiştir" en altta.
+    Öneri (Claude): formun üstüne "Çiftçi misiniz? Çiftçi girişine geçin" düğmesi.
+
 ## Bekleyen istek
 
-Şu an yapılacak yeni istek yok. **Kodda hazır, APK bekliyor:** Harita sürekli yenileme düzeltmesi + daha hızlı açılış
+Test sonrası güncellemede yapılacak: madde 26–27. **Kodda hazır, APK bekliyor:** Harita sürekli yenileme düzeltmesi + daha hızlı açılış
 (2026-12-16, `ILERLEME.md`). Mart 2027 fikirleri yukarıda (madde 24–25).
