@@ -19,3 +19,4 @@ export * from './pesticide';
 export * from './fertilizer-mix';
 export * from './report';
 export * from './legal';
+export * from './shared-load';

@@ -4,6 +4,14 @@ Her oturum sonunda en üste tarihli not ekle: yapılanlar, kalanlar, açık soru
 
 ---
 
+## 2026-12-16 — Harita sürekli yenileme düzeltmesi, daha hızlı açılış (APK bekliyor)
+
+- **Bulgu (canlı sunucu kayıtları):** Harita ekranı açıkken kendini durmadan yeniliyordu (12 dakikada 900'den fazla). Neden: yükleme işlevi, kendi getirdiği renk ayarına bağlıydı. Aynı kalıp diğer ekranlarda ve web sitesinde arandı, yok.
+- **Yapılan:** `dealer/map.tsx` yalnız bayi değişince yükler; iğneler veri/renk/rota değişince istek göndermeden çizilir. Bayi üyeliği ekranlar arasında paylaşılır (`packages/shared/src/shared-load.ts`, `apps/mobile/src/lib/memberships.ts`; yalnız bellek, telefona yazılmaz). Açılış özetindeki istekler birlikte gider.
+- **Ölçüm (sahte sunucu, her cevap 150 ms, web sürümü):** Haritada 6 saniyede yenileme 31 → 1. Gerçek telefonda henüz ölçülmedi.
+- **Değişmeyen:** 1 saatten uzun kapalı kalınca oturum yenileme (~1 sn, sunucu) sürer.
+- **Sıradaki adım:** Sıradaki toplu APK'ya girer (Ramazan "yap" deyince). Play kapalı test paketi (sürüm 38) bu düzeltmeyi içermez.
+
 ## 2026-12-16 — Mart 2027 fikirleri not edildi (claude.ai sohbeti)
 
 - **Yapılan:** Ramazan'ın Mart 2027'de yapmayı planladığı fikirler yazıldı: yurt dışı + yabancı diller, sade toprak analizi (`ISTEKLER.md` 24–25). Kod değişmedi.

@@ -105,4 +105,5 @@ Ramazan'la yeniden konuşulur, kısa plan yazılır, onay alınır. "Öneri" yaz
 
 ## Bekleyen istek
 
-Şu an yapılacak istek yok. Mart 2027 fikirleri yukarıda (madde 24–25).
+Şu an yapılacak yeni istek yok. **Kodda hazır, APK bekliyor:** Harita sürekli yenileme düzeltmesi + daha hızlı açılış
+(2026-12-16, `ILERLEME.md`). Mart 2027 fikirleri yukarıda (madde 24–25).

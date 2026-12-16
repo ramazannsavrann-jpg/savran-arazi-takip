@@ -15,7 +15,7 @@ import {
 import { getVisitSettings, listMapFields, type MapField } from '@savran/supabase-client';
 import { colors, fontFamily, sizes } from '@savran/theme';
 import { router, useFocusEffect } from 'expo-router';
-import { useCallback, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Linking, Pressable, StyleSheet, View } from 'react-native';
 import { Text } from '@/components/Text';
 import { Notice } from '@/components/form';
@@ -70,11 +70,17 @@ export default function MapScreen() {
       .then((d) => {
         setData(d);
         setFailed(false);
-        if (ready.current) cmd.current?.({ type: 'points', points: toPoints(d.fields), selected: route });
       })
       .catch(() => setFailed(true));
-  }, [dealerId, toPoints, route]);
+    // Yalnız bayiye bağlı: renk ayarı ya da rota da buraya yazılırsa her cevap yeni bir yükleme başlatır ve
+    // ekran durmadan kendini yeniler (2026-12-16'da sunucu kayıtlarında bulundu: 12 dakikada 900 yenileme).
+  }, [dealerId]);
   useFocusEffect(load);
+  // Veri, renk ayarı veya rota değişince iğneler yeniden çizilir (sunucuya istek gitmez).
+  useEffect(() => {
+    if (data && ready.current)
+      cmd.current?.({ type: 'points', points: toPoints(data.fields), selected: route });
+  }, [data, toPoints, route]);
   const tables = useMemo(
     () => [
       { table: 'fields', filter: `dealer_id=eq.${dealerId}` },
@@ -104,15 +110,11 @@ export default function MapScreen() {
     [data, toPoints, route, byId],
   );
 
-  const setRouteAndShow = (next: string[]) => {
-    setRoute(next);
-    cmd.current?.({ type: 'select', selected: next });
-  };
   const toggleRoute = (id: string) => {
     setNotice(null);
-    if (route.includes(id)) return setRouteAndShow(route.filter((x) => x !== id));
+    if (route.includes(id)) return setRoute(route.filter((x) => x !== id));
     if (route.length >= MAX_ROUTE_STOPS) return setNotice(tr.map.routeFull(MAX_ROUTE_STOPS));
-    setRouteAndShow([...route, id]);
+    setRoute([...route, id]);
   };
   const openRoute = async () => {
     const stops = route.map((id) => byId.get(id)).filter((f): f is MapField => !!f);
@@ -203,11 +205,7 @@ export default function MapScreen() {
                 <Text style={s.title}>{tr.map.routeTitle(route.length)}</Text>
                 <Text style={s.meta}>{tr.map.routeHint}</Text>
                 <BigButton title={tr.map.routeOpen} onPress={() => void openRoute()} />
-                <BigButton
-                  variant="secondary"
-                  title={tr.map.routeClear}
-                  onPress={() => setRouteAndShow([])}
-                />
+                <BigButton variant="secondary" title={tr.map.routeClear} onPress={() => setRoute([])} />
               </View>
             ) : (
               <Text style={s.meta}>
