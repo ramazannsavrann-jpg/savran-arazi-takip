@@ -782,10 +782,11 @@ try {
 
   // ------------------------------------------------------------------ 15. Yönetici panel sekmeleri
   await step(
-    'Yönetici: Bayiler / Çiftçiler / Abonelik / Üye no / Katalog / Erişim kayıtları',
+    'Yönetici: Kullanıcılar / Bayiler / Çiftçiler / Abonelik / Üye no / Katalog / Erişim kayıtları',
     admin,
     async () => {
       for (const [tab, expect] of [
+        ['kullanicilar', 'Bayi sahibi: Savran Ziraat'],
         ['bayiler', 'Savran Ziraat'],
         ['ciftciler', 'Mehmet Yılmaz'],
         ['abonelik', 'Abonelik kontrolü KAPALI'],

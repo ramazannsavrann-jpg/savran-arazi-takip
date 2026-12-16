@@ -10,6 +10,7 @@ import {
   findMemberByNo,
   listAllDealers,
   listAllFarmers,
+  listAllUsers,
   listAuditLog,
   listProducts,
   setDealerSuspended,
@@ -208,6 +209,16 @@ describe('Yönetici paneli', () => {
         linked: false,
       }),
     ]);
+    // Kullanıcılar (KARARLAR 81): yönetici giriş e-postasını görür, bayi listeyi alamaz.
+    const users = await listAllUsers(admin.client);
+    expect(users.find((u) => u.userId === A.id)).toMatchObject({
+      email: expect.stringContaining('@test.local'),
+      ownerOf: [A.name],
+      farmerOf: [],
+      pushEnabled: false,
+    });
+    expect(users.find((u) => u.userId === A.id)?.lastUsedAt).toBeTruthy();
+    await expect(listAllUsers(A.client)).rejects.toMatchObject({ message: 'not_allowed' });
     const ofB = await listAllFarmers(admin.client, { dealerId: B.dealerId });
     expect(ofB.map((x) => x.fullName)).toEqual(['Ali Veli']);
     expect((await listAllFarmers(admin.client, { query: '0532 999 88' })).map((x) => x.farmerId)).toContain(
