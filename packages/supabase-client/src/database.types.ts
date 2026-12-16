@@ -45,14 +45,14 @@ isOneToOne: false
                   ]
                 },"app_settings": {
                   Row: {
-                    "id": boolean,"subscriptions_enforced": boolean,"updated_at": string
+                    "auto_approve_dealers": boolean,"id": boolean,"subscriptions_enforced": boolean,"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "id"?: boolean,"subscriptions_enforced"?: boolean,"updated_at"?: string
+                    "auto_approve_dealers"?: boolean,"id"?: boolean,"subscriptions_enforced"?: boolean,"updated_at"?: string
                   }
                   Update: {
-                    "id"?: boolean,"subscriptions_enforced"?: boolean,"updated_at"?: string
+                    "auto_approve_dealers"?: boolean,"id"?: boolean,"subscriptions_enforced"?: boolean,"updated_at"?: string
                   }
                   Relationships: [
                     
