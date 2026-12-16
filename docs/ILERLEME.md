@@ -4,6 +4,18 @@ Her oturum sonunda en üste tarihli not ekle: yapılanlar, kalanlar, açık soru
 
 ---
 
+## 2026-12-16 (akşam) — Kapalı test durumu (önce bunu oku)
+
+- **Sayı:** Google Play Console → Kontrol paneli, 18.11 itibarıyla **5 / 12 test kullanıcısı kayıtlı**. En az 7 kişi daha katılmalı. 14 gün, 12 kişi tamamlanınca dolmaya başlar. Listede 17 e-posta var (Play Console → Kapalı test "Alpha" → Test kullanıcıları → "Savran Arazi Takip test"). Ad ve e-postalar bu açık repoya **yazılmaz**.
+- **Sürüm kararı (Ramazan):** Test sürüm **38** ile sürüyor. Düzeltmeli `play-v40` hazır, **gönderilmedi**; test geçince güncelleme olarak. Ramazan istemeden yeni paket/APK çıkarılmaz.
+- **Kim girdi?** Ramazan "kimler girdi?" diye sorar: canlı Supabase `auth.users` + `dealer_members` + `farmer_links` ile bakılır, listedeki e-postalarla karşılaştırılır. Play Console isim vermez, yalnız sayı. Bir testçi iki ayrı e-postayla iki hesap açtı (tek kişi).
+- **Açık sorun — bildirim (ISTEKLER 26):** Çiftçi girişi yapan iki testçinin ikisinde de telefon bildirime kaydolmadı (`push_tokens` boş, bildirimler `no_device`). Aynı sürüm Ramazan'ın telefonunda kaydoldu. Sebep bilinmiyor: izin verilmemiş olabilir ya da kayıt sessizce başarısız oluyor. Ramazan ikinci testçiye "izin sordu mu, ne dedin, telefon modeli ne?" diye soracak. **İzin verilmişse ya da hiç sorulmadıysa** uygulama hatasıdır; Claude testin bitmesini beklemeden düzeltmeyi önerdi, Ramazan henüz karar vermedi.
+- **Bildirim denerken:** plan göndermeden önce `push_tokens` kaydına bak; yeni plan gerekir (aynı planın 24 saat içindeki düzeltmesi bildirim üretmez).
+- **Otomatik bayi onayı açık** (KARARLAR 80); test bitince kapatılacak, Ramazan'a hatırlat.
+- **Testçilere gidenler:** katılım linki https://play.google.com/apps/testing/com.aisaasavran.arazitakip , 5 resimli anlatım, 52 sn kullanım videosu (Ramazan'da). Video anlatımı: `ai-saasavran` reposu, `seslendirme` dalı, `video/narration-arazi-takip-testci-tr.txt` (ses Gemini Charon, tempo 1,1). Testçilere "**20 Ocak 2027'ye kadar silmeyin**, arada açıp kullanın, şu an ücretsiz" dendi.
+- **Sıradaki adım:** girmeyenlere hatırlatma → 12 kişi → 14 gün → Play Console'da "Üretime başvur". Sonra: ISTEKLER 26–27 + harita düzeltmesi + hızlı açılış tek pakette.
+- **Ertelenenler:** yük testi (Ramazan "başlama" dedi), sponsorlu katalogda ödeme (mağaza yayınından sonra), yabancı diller ve toprak analizi (Mart 2027).
+
 ## 2026-12-16 (akşamüstü) — Kapalı test başlıyor
 
 - **Google onayı geldi** (sürüm 38, 15 Aralık 22:08). Ramazan uygulamayı Play'den kurdu. Test sürüm 38 ile yapılıyor; düzeltmeli Play paketi `play-v40` hazır ama **gönderilmedi** (Ramazan: test geçince güncelleme olarak). APK `android-v41` yayında.
