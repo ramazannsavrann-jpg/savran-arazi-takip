@@ -4,6 +4,12 @@ Her oturum sonunda en üste tarihli not ekle: yapılanlar, kalanlar, açık soru
 
 ---
 
+## 2026-12-16 (akşamüstü) — Kapalı test başlıyor
+
+- **Google onayı geldi** (sürüm 38, 15 Aralık 22:08). Ramazan uygulamayı Play'den kurdu. Test sürüm 38 ile yapılıyor; düzeltmeli Play paketi `play-v40` hazır ama **gönderilmedi** (Ramazan: test geçince güncelleme olarak). APK `android-v41` yayında.
+- **Test listesi:** 16 kişi. Testçilere "20 Ocak 2027'ye kadar silmeyin" denecek.
+- **Otomatik bayi onayı açık** (KARARLAR 80). **Test bitince kapatmayı Ramazan'a hatırlat.**
+
 ## 2026-12-16 — Harita sürekli yenileme düzeltmesi, daha hızlı açılış (APK bekliyor)
 
 - **Bulgu (canlı sunucu kayıtları):** Harita ekranı açıkken kendini durmadan yeniliyordu (12 dakikada 900'den fazla). Neden: yükleme işlevi, kendi getirdiği renk ayarına bağlıydı. Aynı kalıp diğer ekranlarda ve web sitesinde arandı, yok.
