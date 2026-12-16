@@ -79,6 +79,30 @@ Her küçük fikir için APK basılmaz: fikirler bu dosyada toplanır, Ramazan "
 
 23. Google Play hazırlığı, hesap silme, bilgi sayfaları, aylık fiyat 1.000 TL (KARARLAR 75, 78).
 
+## Mart 2027 planı (Ramazan, 2026-12-16 — yalnız fikir, şimdi yapılmaz)
+
+Ramazan bunları **Mart 2027'de** yapmayı planlıyor. O zamana kadar kod, mağaza ve APK'ya dokunulmaz. Zamanı gelince önce
+Ramazan'la yeniden konuşulur, kısa plan yazılır, onay alınır. "Öneri" yazanlar Claude'un önerisidir, karar değildir.
+
+24. **Yurt dışına açılma ve yabancı diller:**
+    - **Dil sırası (Ramazan):** İngilizce → İspanyolca → Hollandaca → Fransızca (Fas için).
+    - **Mağaza adı:** Türkiye'de "Savran Arazi Takip" kalır, yurt dışında farklı ad düşünülüyor. Öneri: "Savran Fields"
+      (marka ve mağaza uygunluğu kontrol edilmedi). Öneri: ikinci uygulama açılmaz; tek uygulama, ad dile göre değişir.
+    - **Ürün adları (Ramazan):** yabancı dillerde marka yerine etken madde / içerik yazılması düşünülüyor.
+      Öneri: gübrede içerik (ör. potasyum nitrat 13-0-46), ilaçta etken madde + oran + IRAC/FRAC kodu.
+    - **Hasat süresi ülkeye göre değişebilir:** ülke + ürün + bitki bazında tutulmalı, Türkiye verisi başka ülkede gösterilmemeli.
+      Öneri: resmî veri eklenene kadar yabancı dillerde ilaç bölümü süre ve doz göstermesin ya da kapalı olsun.
+    - **Birim (öneri):** yabancı dillerde dekar yerine hektar, kg/ha; çevirme otomatik ve testli.
+    - **Ayrıca gerekecek:** Avrupa için GDPR metinleri, yurt dışı fiyatı, mağaza sayfası çevirileri.
+    - **Çin:** araştırıldı, önerilmiyor (Google Play yok, yerel şirket/ortak ve resmî kayıt gerekiyor).
+    - Bugünkü kurallarla çakışanlar o zaman netleşir: "alan birimi dekar" (CLAUDE.md 5) ve "gübrenin altında formül yazmaz"
+      (2026-12-09). Türkçe sürümde ikisi de değişmez.
+25. **Toprak analizi (sade):** büyük bir özellik olmayacak, **fotoğraf yükleme yok** (Ramazan).
+    - Öneri: bayi birkaç değeri elle girer (pH, tuz/EC, azot, fosfor, potasyum); arazide kayıtlı durur, gübreleme planı
+      yazarken görünür.
+    - "Şu zamanda şu kadar gübre" diyen otomatik hesap mümkün ama ayrı ve zor iş: ürün bazında güvenilir kaynak tablosu ve
+      gerçek raporlarla deneme ister; toplam miktar hesaplanmaz kuralıyla (CLAUDE.md 3) birlikte ayrıca karar gerekir.
+
 ## Bekleyen istek
 
-Yok.
+Şu an yapılacak istek yok. Mart 2027 fikirleri yukarıda (madde 24–25).

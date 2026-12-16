@@ -2,6 +2,10 @@
 
 Fazlar sırayla yapılır. Her faz: plan → onay → branch → kod + test → PR → testler geçince merge → `ILERLEME.md` notu. `[ ]` bekliyor, `[x]` bitti.
 
+## Mart 2027 planı (Ramazan, 2026-12-16 — fikir; Mart 2027'den önce başlanmaz, ayrıntı `ISTEKLER.md` 24–25)
+- [ ] Yurt dışı: İngilizce → İspanyolca → Hollandaca → Fransızca; farklı mağaza adı; marka yerine etken madde / içerik
+- [ ] Toprak analizi değerleri (sade, elle giriş, fotoğrafsız)
+
 ## Ramazan'ın istekleri 2026-12-12/13 (hepsi yapıldı — APK android-v28; ayrıntı `ISTEKLER.md`, KARARLAR 57–63)
 - [x] İlaç Bilgisi: "Son ilaçlama ile hasat arası", "Hıyar" (#44)
 - [x] Gübre Karışımı bölümü (bayi, çiftçi, web)
