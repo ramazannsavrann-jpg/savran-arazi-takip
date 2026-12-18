@@ -6,7 +6,7 @@ Her oturum sonunda en üste tarihli not ekle: yapılanlar, kalanlar, açık soru
 
 ## 2026-12-18 (akşamüstü) — Abonelik fiyatı ve mağaza kararı
 
-- KARARLAR 82: aylık 1.200 / 6 aylık 6.600 / yıllık 12.000 TL, Play + App Store otomatik yenilenen abonelik, bayi hesabına bağlı (her platformda aktif), web'den satış yok, önce yalnız Türkiye. Kullanım koşulları metni güncellendi.
+- KARARLAR 82: aylık 1.200 / 6 aylık 6.600 / yıllık 12.000 TL, Play + App Store otomatik yenilenen abonelik, bayi hesabına bağlı (her platformda aktif), web'den satış yok. Güncelleme 17.16: Türkiye'de ödeme şimdilik yok, önce yurt dışı (~24 USD). Kullanım koşulları metni güncellendi.
 - Kontrol: canlı Supabase'de Apple sağlayıcısı **açık** (`/auth/v1/settings` → `apple: true`). Apple ile giriş kodu main'de; `IOS_SURUM` = 8.
 - Kodda henüz değişmedi: `packages/shared/src/subscription.ts` `MONTHLY_PRICE_TRY = 1000` (yönetici paneli varsayılanı) → mağaza aboneliği fazında 1.200 yapılacak (packages değişince APK basılır, o yüzden toplu pakette).
 - Bekleyen (Ramazan): Play Console ödeme profili, App Store Connect İş bölümü (sözleşme, banka, vergi), Apple Küçük İşletme Programı. Bunlar olmadan mağazada abonelik ürünü satılamaz/sınanamaz.
