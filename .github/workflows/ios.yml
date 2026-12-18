@@ -50,6 +50,10 @@ jobs:
       # giriş) profilin yenilenmesi gerekir; EAS bunu yalnız etkileşimli modda yapar. Bu yüzden derleme expect ile
       # etkileşimli çalışır (CI kaldırılır): Evet/Hayır sorularına "y", bildirim anahtarı sorusuna "Hayır, bir daha
       # sorma" (APNs anahtarı ayrıca yüklenecek). Apple şifresi isterse iş durur (ASC API anahtarı yetmeyen adım).
+      - name: Apple yetenekleri (Apple ile giriş, bildirim)
+        run: |
+          pip install -q pyjwt cryptography requests
+          python .github/testflight/yetenekler.py
       - name: iPhone derle (Expo bulutu)
         working-directory: apps/mobile
         run: |
@@ -72,9 +76,7 @@ jobs:
         working-directory: apps/mobile
         run: eas submit --platform ios --profile ios --latest --non-interactive --wait
       - name: TestFlight Testçiler grubuna ekle ve beta incelemesine gönder
-        run: |
-          pip install -q pyjwt cryptography requests
-          python .github/testflight/yeni_derleme.py
+        run: python .github/testflight/yeni_derleme.py
       - name: Anahtarı sil
         if: always()
         run: rm -f apps/mobile/asc.p8
