@@ -5,6 +5,7 @@ import { Redirect, router } from 'expo-router';
 import { useState } from 'react';
 import { EmailField, FormScreen, Notice, OrDivider, PasswordField, TextLink } from '@/components/form';
 import { AppleSignInButton } from '@/components/AppleSignInButton';
+import { SignInRoleSwitch } from '@/components/RoleSwitch';
 import { BigButton } from '@/components/ui';
 import { useAuth } from '@/lib/auth';
 import { signInWithApple } from '@/lib/apple';
@@ -13,7 +14,7 @@ import { getSupabase } from '@/lib/supabase';
 import { errorText } from '@/lib/messages';
 
 export default function SignIn() {
-  const { session, role, forgetRole } = useAuth();
+  const { session, role } = useAuth();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [fieldErrors, setFieldErrors] = useState<{ email?: string; password?: string }>({});
@@ -64,6 +65,7 @@ export default function SignIn() {
       title={role === 'farmer' ? tr.auth.farmerTitle : tr.auth.dealerTitle}
       subtitle={tr.auth.signInSubtitle}
     >
+      <SignInRoleSwitch role={role === 'farmer' ? 'farmer' : 'dealer'} />
       {error ? <Notice kind="error">{error}</Notice> : null}
       <EmailField value={email} onChangeText={setEmail} error={fieldErrors.email} returnKeyType="next" />
       <PasswordField
@@ -97,10 +99,6 @@ export default function SignIn() {
         hint={tr.auth.noAccount}
         onPress={() => router.push('/auth/sign-up')}
         disabled={busy !== null}
-      />
-      <TextLink
-        title={tr.roleSelect.changeRole}
-        onPress={() => forgetRole().then(() => router.replace('/'))}
       />
     </FormScreen>
   );

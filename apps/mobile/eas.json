@@ -5,6 +5,7 @@
   },
   "build": {
     "preview": {
+      "channel": "apk",
       "distribution": "internal",
       "environment": "preview",
       "autoIncrement": true,
@@ -13,6 +14,7 @@
       }
     },
     "production": {
+      "channel": "play",
       "environment": "preview",
       "autoIncrement": true,
       "env": {
@@ -23,6 +25,7 @@
       }
     },
     "ios": {
+      "channel": "appstore",
       "environment": "preview",
       "autoIncrement": true,
       "distribution": "store",

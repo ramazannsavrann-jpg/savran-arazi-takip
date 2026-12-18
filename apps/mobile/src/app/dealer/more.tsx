@@ -6,7 +6,7 @@ import { TopBand } from '@/components/ui';
 import { useMyDealer } from '@/lib/auth';
 
 /**
- * Hesabım (eski "Diğer"): giriş yapan kişi, üye no, Rol değiştir, Çıkış yap. Katalog, İptal Edilenler, Çalışanlar,
+ * Hesabım (eski "Diğer"): giriş yapan kişi, üye no, Çiftçi ekranına geç, Çıkış yap. Katalog, İptal Edilenler, Çalışanlar,
  * Bayi bilgileri, Abonelik, Yazı boyutu soldan açılan menüde (Ramazan, 2026-12-09).
  */
 export default function More() {

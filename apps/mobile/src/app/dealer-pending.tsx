@@ -9,10 +9,13 @@ import { useState } from 'react';
 import { ScrollView, View } from 'react-native';
 import { AccountPanel } from '@/components/AccountPanel';
 import { InvitationCards } from '@/components/InvitationCards';
-import { FormScreen, Notice, TextField } from '@/components/form';
+import { FormScreen, Notice, TextField, TextLink } from '@/components/form';
 import { BigButton, TopBand } from '@/components/ui';
 import { useAuth, useMyDealer } from '@/lib/auth';
 import { useLiveTable } from '@/lib/live';
+import { useMyDealers } from '@/lib/dealers';
+import { Icon } from '@/components/Icon';
+import { useSwitchRole } from '@/components/RoleSwitch';
 import { dealerErrorText } from '@/lib/messages';
 import { getSupabase } from '@/lib/supabase';
 
@@ -57,7 +60,67 @@ export default function DealerPending() {
     );
   }
 
-  return <ApplyForm memberNo={profile?.memberNo} onApplied={reload} />;
+  return <NoDealerYet memberNo={profile?.memberNo} onApplied={reload} />;
+}
+
+/**
+ * Bayi kaydı yok. Hesap bir bayiye çiftçi olarak bağlıysa form yerine önce "Siz çiftçi olarak kayıtlısınız"
+ * sorulur (yanlışlıkla Bayi'ye basan çiftçi; Ramazan, 2026-12-19; KARARLAR 86). Hiç kaydı olmayan yeni hesap formu görür.
+ */
+function NoDealerYet({ memberNo, onApplied }: { memberNo?: string; onApplied: () => void }) {
+  const dealers = useMyDealers();
+  const [applyAnyway, setApplyAnyway] = useState(false);
+  const switchRole = useSwitchRole();
+  if (dealers === null) return null;
+  if (dealers.length > 0 && !applyAnyway) {
+    return (
+      <View style={{ flex: 1, backgroundColor: colors.page }}>
+        <TopBand label={tr.appName} title={tr.roleSelect.noDealerTitle} />
+        <ScrollView contentContainerStyle={{ padding: 20, gap: 18 }}>
+          <Notice kind="info">{tr.roleSelect.noDealerBody}</Notice>
+          <BigButton
+            title={tr.roleSelect.toFarmerScreen}
+            hint={tr.roleSelect.toFarmerScreenHint}
+            icon={<Icon name="leaf" size={28} color={colors.white} />}
+            chevron
+            onPress={() => switchRole('farmer')}
+          />
+          <TextLink title={tr.roleSelect.applyAnyway} onPress={() => setApplyAnyway(true)} />
+        </ScrollView>
+      </View>
+    );
+  }
+  return <ApplyForm memberNo={memberNo} onApplied={onApplied} />;
+}
+
+/** Başvuru formunun üstünde: yanlış gelen çiftçi için çıkış (KARARLAR 86). */
+function FarmerExitBox() {
+  const switchRole = useSwitchRole();
+  return (
+    <View
+      style={{
+        borderWidth: 2,
+        borderColor: colors.blue,
+        borderRadius: 14,
+        backgroundColor: colors.card,
+        padding: 14,
+        gap: 10,
+      }}
+    >
+      <Text style={{ fontFamily, fontSize: 18, fontWeight: '700', color: colors.text }}>
+        {tr.roleSelect.areYouFarmer}
+      </Text>
+      <Text style={{ fontFamily, fontSize: 15, color: colors.textSecondary }}>
+        {tr.roleSelect.applyFormFarmerNote}
+      </Text>
+      <BigButton
+        title={tr.roleSelect.toFarmerScreen}
+        icon={<Icon name="leaf" size={26} color={colors.white} />}
+        chevron
+        onPress={() => switchRole('farmer')}
+      />
+    </View>
+  );
 }
 
 function ApplyForm({ memberNo, onApplied }: { memberNo?: string; onApplied: () => void }) {
@@ -87,6 +150,7 @@ function ApplyForm({ memberNo, onApplied }: { memberNo?: string; onApplied: () =
 
   return (
     <FormScreen title={tr.dealerPending.title} subtitle={tr.dealerPending.body}>
+      <FarmerExitBox />
       <InvitationCards onAccepted={onApplied} />
       {memberNo ? <Notice kind="info">{tr.dealerPending.employeeHint(memberNo)}</Notice> : null}
       {error ? <Notice kind="error">{error}</Notice> : null}

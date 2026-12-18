@@ -3,6 +3,14 @@
     "name": "Savran Arazi Takip",
     "slug": "savran-arazi-takip",
     "version": "1.0.0",
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/5343d6d3-1167-4003-8853-15242e19c64d",
+      "checkAutomatically": "NEVER",
+      "fallbackToCacheTimeout": 0
+    },
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",

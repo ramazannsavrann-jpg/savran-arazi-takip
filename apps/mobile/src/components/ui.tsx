@@ -116,6 +116,8 @@ type ButtonProps = Omit<PressableProps, 'children'> & {
   /** cancel: Vazgeç / iptal — beyaz zemin, kırmızı çerçeve ve yazı (Ramazan, 2026-12-14). */
   variant?: 'primary' | 'secondary' | 'cancel';
   icon?: ReactNode;
+  /** Sağda ok (›): "buna dokun, bir yere gider" hissi (rol seçimi, ekran geçişi). */
+  chevron?: boolean;
   /** true iken buton pasif ve "Yükleniyor…" yazar (çift dokunmayı önler). */
   busy?: boolean;
 };
@@ -126,6 +128,7 @@ export function BigButton({
   hint,
   variant = 'primary',
   icon,
+  chevron = false,
   style,
   busy = false,
   disabled,
@@ -170,6 +173,11 @@ export function BigButton({
           </Text>
         ) : null}
       </View>
+      {chevron ? (
+        <View style={{ marginLeft: 'auto' }}>
+          <Icon name="chevron" size={24} color={primary ? colors.white : colors.navy} />
+        </View>
+      ) : null}
     </Pressable>
   );
 }

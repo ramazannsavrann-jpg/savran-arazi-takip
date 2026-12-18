@@ -1,0 +1,87 @@
+# Otomatik güncelleme (EAS Update; KARARLAR 85): main'e uygulama kodu değişikliği gelince yeni JS paketi yayınlanır,
+# telefonlar bir sonraki açılışta alır. Üç kanal, her derleme türü kendi kanalını dinler (eas.json "channel"):
+#   appstore → iPhone (App Store / TestFlight)   play → Google Play   apk → GitHub APK
+# EXPO_PUBLIC_STORE her kanalda derlemedekiyle aynı verilir (app-update.ts buna göre davranır).
+# GÜVENLİK: Aynı gönderimde yerel (native) ayar değiştiyse (package.json, app.json, app.config.js, assets) güncelleme
+# YAYINLANMAZ — bu değişiklik ancak yeni mağaza derlemesiyle gider; eski derlemelere uyumsuz paket gitmesin.
+# runtimeVersion = app.json "version" (appVersion): yerel değişiklikte sürüm de artırılmalı (ör. 1.0.0 → 1.0.1).
+# Elle: Actions → "Otomatik güncelleme" (workflow_dispatch; yerel değişiklik denetimi atlanmaz).
+name: Otomatik güncelleme
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - apps/mobile/**
+      - packages/**
+      - '!apps/mobile/IOS_SURUM'
+      - '!apps/mobile/APK_SURUM'
+      - '!**/*.md'
+      - '!**/*.test.ts'
+  workflow_dispatch:
+
+concurrency:
+  group: guncelleme
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  update:
+    name: Güncellemeyi yayınla
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 50
+      - name: Yerel (native) değişiklik denetimi
+        id: native
+        run: |
+          BEFORE="${{ github.event.before }}"
+          if [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ] || ! git cat-file -e "$BEFORE" 2>/dev/null; then
+            BEFORE="HEAD~1"
+          fi
+          CHANGED=$(git diff --name-only "$BEFORE" HEAD -- apps/mobile/package.json apps/mobile/app.json apps/mobile/app.config.js apps/mobile/assets || true)
+          if [ -n "$CHANGED" ]; then
+            echo "Yerel değişiklik var, güncelleme yayınlanmıyor (yeni derleme gerekir):"
+            echo "$CHANGED"
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/setup-node@v4
+        if: steps.native.outputs.skip == 'false'
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+        if: steps.native.outputs.skip == 'false'
+      - uses: expo/expo-github-action@v8
+        if: steps.native.outputs.skip == 'false'
+        with:
+          eas-version: 28.3.1
+          token: ${{ secrets.EXPO_TOKEN }}
+      - name: iPhone (appstore kanalı)
+        if: steps.native.outputs.skip == 'false'
+        working-directory: apps/mobile
+        env:
+          EXPO_PUBLIC_STORE: appstore
+        run: >-
+          eas update --channel appstore --platform ios --environment preview --non-interactive
+          --message "$(git log -1 --format=%s)"
+      - name: Google Play (play kanalı)
+        if: steps.native.outputs.skip == 'false'
+        working-directory: apps/mobile
+        env:
+          EXPO_PUBLIC_STORE: play
+        run: >-
+          eas update --channel play --platform android --environment preview --non-interactive
+          --message "$(git log -1 --format=%s)"
+      - name: GitHub APK (apk kanalı)
+        if: steps.native.outputs.skip == 'false'
+        working-directory: apps/mobile
+        run: >-
+          eas update --channel apk --platform android --environment preview --non-interactive
+          --message "$(git log -1 --format=%s)"
