@@ -1,9 +1,7 @@
 import { tr } from '@savran/i18n';
 import {
-  getFrequentSettings,
   groupCatalog,
   listActiveSponsors,
-  listMyFrequentProducts,
   listProducts,
   splitSingles,
   type Product,
@@ -16,6 +14,7 @@ import { useCallback, useEffect, useMemo, useState, type ReactElement } from 're
 import { FlatList, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { Text } from '@/components/Text';
 import { useAuth } from '@/lib/auth';
+import { loadFrequent } from '@/lib/frequent';
 import { useLatest } from '@/lib/latest';
 import { getSupabase } from '@/lib/supabase';
 import { Notice, TextField } from './form';
@@ -96,13 +95,14 @@ export function CatalogList({
   useEffect(() => {
     if (!frequentDealerId || !userId) return;
     let alive = true;
-    const supabase = getSupabase();
-    listMyFrequentProducts(supabase, frequentDealerId)
-      .then((list) => alive && setFrequent(list))
+    // 5 dakika bellekte (lib/frequent); plan kaydı ve ayar değişikliği önbelleği boşaltır.
+    loadFrequent(frequentDealerId, userId)
+      .then((f) => {
+        if (!alive) return;
+        setFrequent(f.list);
+        setFrequentDays(f.days);
+      })
       .catch(() => alive && setFrequent([]));
-    getFrequentSettings(supabase, userId)
-      .then((st) => alive && setFrequentDays(st.days))
-      .catch(() => undefined);
     return () => {
       alive = false;
     };

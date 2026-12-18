@@ -4,6 +4,29 @@ Her oturum sonunda en üste tarihli not ekle: yapılanlar, kalanlar, açık soru
 
 ---
 
+## 2026-12-18 (gece) — Canlı ölçüm ve "Sık kullanılanlar" hızlandırma
+
+**Canlı ölçüm (yalnız okuma, RLS altında, en çok planı olan bayi sahibi adına).** Canlıda veri az (10 bayi, 21 plan,
+DB 41 MB). Isınmış bağlantıda: plan listesi ~4 ms, sık kullanılanlar ~2 ms, özet ~1,5 ms, rapor ~4,5 ms. Bir
+bağlantıdaki ilk çağrı 40–115 ms (fonksiyon derlemesi; PostgREST bağlantıları açık tuttuğu için seyrek).
+**İşlemci karşılaştırması** (aynı tek iş parçacıklı sorgu): Supabase ücretsiz ~480 ms, bulut çalışma makinesi
+~270 ms → canlı çekirdek başına ~1,8 kat yavaş. Yük testi raporundaki "~6 kat" tahmini temkinliydi; işlemci
+kapasitesi tahmini yükselir, ilk sınır yine Realtime 200 bağlantı. `max_connections` 60.
+
+**Bulgu:** Uygulama gübre seçiminde `my_frequent_products` (kişisel, KARARLAR 70) çağırıyor; yük testinde ölçülen ve
+#93'te düzeltilen `dealer_frequent_products` uygulamada kullanılmıyor. `my_frequent_products` bayinin bütün plan
+kalemlerini (tarih sınırı olmadan) okuyordu.
+
+**Yapılan:**
+- Migration `sik_kullanilan_hiz`: `my_frequent_products` birleştirmelerine `v.dealer_id` ve `fp.dealer_id` koşulu.
+  Yerel kopya (300 bayi, 120.000 plan, 1,44 milyon kalem): çağrı başına 6,2 ms → 0,4 ms; 900 kullanıcının
+  hepsinde eski ve yeni sonuç aynı. pgTAP `31_sik_kullanilan_hiz`.
+- Telefonda 5 dakikalık bellek önbelleği (`packages/shared/src/ttl-cache.ts`, `apps/mobile/src/lib/frequent.ts`):
+  gübre seçimi her açıldığında yeniden istek gitmez; plan kaydı ve "Sık kullanılanlar" ayarı önbelleği boşaltır.
+  Yalnız bellek, telefona yazılmaz. Web'de bu ekran yok.
+- **Canlı:** migration Supabase'e uygulandı (sürüm `20261218190101`). Önce ve sonra canlıda 10 bayi kişisinin hepsi adına sonuç alındı: özet birebir aynı.
+- **APK basılmadı** (Ramazan). Telefon tarafı (önbellek) bir sonraki istenen APK'ya girer.
+
 ## 2026-12-18 (gece) — Otomatik APK basımı kapatıldı
 
 - Ramazan: "Bundan sonra değişiklik yapınca APK çıkarmıyoruz"; otomatik basımın kapatılmasını onayladı.
