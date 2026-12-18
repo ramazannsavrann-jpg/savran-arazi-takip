@@ -464,6 +464,8 @@ export const tr = {
       network: 'İnternet bağlantısı yok gibi görünüyor. Bağlantınızı kontrol edin.',
       unknown: 'Bir sorun oluştu. Lütfen tekrar deneyin.',
       googleCancelled: 'Google girişi tamamlanmadı.',
+      appleCancelled: 'Apple girişi tamamlanmadı.',
+      appleFailed: 'Apple ile giriş yapılamadı. Lütfen tekrar deneyin.',
     },
   },
   dealerPending: {

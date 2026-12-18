@@ -54,6 +54,10 @@ jobs:
       - name: TestFlight'a gönder
         working-directory: apps/mobile
         run: eas submit --platform ios --profile ios --latest --non-interactive --wait
+      - name: TestFlight Testçiler grubuna ekle ve beta incelemesine gönder
+        run: |
+          pip install -q pyjwt cryptography requests
+          python .github/testflight/yeni_derleme.py
       - name: Anahtarı sil
         if: always()
         run: rm -f apps/mobile/asc.p8

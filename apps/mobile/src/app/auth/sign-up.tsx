@@ -15,6 +15,8 @@ import {
 import { LegalLinks } from '@/components/LegalLinks';
 import { BigButton, Body } from '@/components/ui';
 import { useAuth } from '@/lib/auth';
+import { AppleSignInButton } from '@/components/AppleSignInButton';
+import { signInWithApple } from '@/lib/apple';
 import { signInWithGoogle } from '@/lib/google';
 import { errorText } from '@/lib/messages';
 import { getSupabase } from '@/lib/supabase';
@@ -62,6 +64,14 @@ export default function SignUp() {
     if (!r.ok) setError(errorText(r.error));
   };
 
+  const apple = async () => {
+    setError(null);
+    setGoogleBusy(true);
+    const r = await signInWithApple();
+    setGoogleBusy(false);
+    if (!r.ok) setError(errorText(r.error));
+  };
+
   return (
     <FormScreen title={tr.auth.signUpTitle} subtitle={tr.auth.signUpSubtitle}>
       {error ? <Notice kind="error">{error}</Notice> : null}
@@ -84,6 +94,7 @@ export default function SignUp() {
       />
       <BigButton title={tr.auth.signUp} onPress={submit} busy={busy} disabled={googleBusy} />
       <OrDivider />
+      <AppleSignInButton mode="signUp" onPress={apple} disabled={busy || googleBusy} />
       <BigButton
         variant="secondary"
         title={tr.auth.googleSignUp}

@@ -12,7 +12,8 @@
       "infoPlist": {
         "LSApplicationQueriesSchemes": ["comgooglemaps", "whatsapp"],
         "ITSAppUsesNonExemptEncryption": false
-      }
+      },
+      "usesAppleSignIn": true
     },
     "android": {
       "adaptiveIcon": {
@@ -61,7 +62,8 @@
         {
           "color": "#1769D2"
         }
-      ]
+      ],
+      "expo-apple-authentication"
     ],
     "scheme": "savranarazi",
     "experiments": {

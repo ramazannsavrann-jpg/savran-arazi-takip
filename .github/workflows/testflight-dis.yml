@@ -7,7 +7,7 @@ on:
     branches: [main]
     paths:
       - .github/workflows/testflight-dis.yml
-      - .github/testflight/**
+      - .github/testflight/dis_test.py
   workflow_dispatch:
 
 concurrency:
