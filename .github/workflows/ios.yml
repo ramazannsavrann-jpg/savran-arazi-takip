@@ -2,7 +2,7 @@
 # imza sertifikası ve profil kendiliğinden oluşur. Gizli değer: ASC_KEY_P8 (AuthKey_DD87T77U63.p8 dosyasının içeriği)
 # ve EXPO_TOKEN. Key ID / Issuer ID gizli değil (eas.json "submit"). Team ID: 6V4TJ97D8Q (bireysel hesap).
 # Başlatma: apps/mobile/IOS_SURUM dosyası değişip main'e gelince ya da Actions → "iPhone (TestFlight)".
-# ASC_APP_ID değişkeni (Settings → Variables) tanımlıysa derlemeden sonra TestFlight'a da gönderir.
+# Derlemeden sonra TestFlight'a gönderir (App Store Connect uygulama no: 6849014354, eas.json).
 name: iPhone (TestFlight)
 
 on:
@@ -50,11 +50,8 @@ jobs:
         working-directory: apps/mobile
         run: eas build --platform ios --profile ios --non-interactive --wait
       - name: TestFlight'a gönder
-        if: ${{ vars.ASC_APP_ID != '' }}
         working-directory: apps/mobile
-        run: |
-          jq --arg id "${{ vars.ASC_APP_ID }}" '.submit.ios.ios.ascAppId = $id' eas.json > eas.tmp && mv eas.tmp eas.json
-          eas submit --platform ios --profile ios --latest --non-interactive --wait
+        run: eas submit --platform ios --profile ios --latest --non-interactive --wait
       - name: Anahtarı sil
         if: always()
         run: rm -f apps/mobile/asc.p8

@@ -36,7 +36,8 @@
       "ios": {
         "ascApiKeyPath": "./asc.p8",
         "ascApiKeyId": "DD87T77U63",
-        "ascApiKeyIssuerId": "8f7b6cc1-4ad9-418f-870f-319b222a3070"
+        "ascApiKeyIssuerId": "8f7b6cc1-4ad9-418f-870f-319b222a3070",
+        "ascAppId": "6849014354"
       }
     }
   }
