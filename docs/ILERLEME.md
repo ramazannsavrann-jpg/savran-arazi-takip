@@ -4,6 +4,15 @@ Her oturum sonunda en üste tarihli not ekle: yapılanlar, kalanlar, açık soru
 
 ---
 
+## 2026-12-18 (gece) — Otomatik APK basımı kapatıldı
+
+- Ramazan: "Bundan sonra değişiklik yapınca APK çıkarmıyoruz"; otomatik basımın kapatılmasını onayladı.
+- `.github/workflows/apk.yml`: main'e her mobil birleştirmede ve iş akışı PR'larında çalışan tetikleyiciler kaldırıldı.
+  APK yalnız `apps/mobile/APK_SURUM` dosyası eklenip (ya da içindeki sayı artırılıp) main'e gelince ya da
+  Actions → "Android APK" ile elle basılır (iPhone'daki `IOS_SURUM` yöntemiyle aynı). Testler (`ci.yml`), Cloudflare ve
+  iPhone iş akışı değişmedi. CLAUDE.md kuralı güncellendi.
+- Son APK: android-v44 (yük testi düzeltmeleri). Bundan sonraki mobil değişiklikler bir sonraki elle basılan APK'ya girer.
+
 ## 2026-12-18 (gece) — iPhone bildirim (APNs) anahtarı
 
 - Apple Developer → Keys: "Savran Push" APNs anahtarı oluşturuldu (Sandbox & Production, Team Scoped; süresiz). Key ID `V9RMG296BF`, Team `6V4TJ97D8Q`. `.p8` Ramazan'ın Mac'inde (İndirilenler), repoya girmez.

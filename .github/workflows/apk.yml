@@ -1,6 +1,8 @@
 # Android APK (KARARLAR 44/46): GitHub'da derlenir, Expo'daki AYNI imza anahtarıyla imzalanır (eas build --local)
-# ve GitHub Release olarak yayınlanır. main'e mobil değişiklik gelince "son sürüm" olur → telefondaki uygulama
-# açılışta version.json'a bakıp "Güncelle" önerir (Savran Analiz'deki yöntem). Expo kuyruğu beklenmez.
+# ve GitHub Release olarak yayınlanır ("son sürüm" olur → telefondaki uygulama açılışta version.json'a bakıp
+# "Güncelle" önerir; Savran Analiz'deki yöntem). Expo kuyruğu beklenmez.
+# Başlatma (Ramazan, 2026-12-18: "bundan sonra değişiklik yapınca APK çıkarmıyoruz"): birleştirmeler APK BASMAZ.
+# Yalnız apps/mobile/APK_SURUM dosyası eklenip (ya da içindeki sayı artırılıp) main'e gelince ya da Actions → "Android APK" ile elle.
 # Gerekli gizli değer: EXPO_TOKEN (Ramazan'ın Expo hesabı). Supabase adresi, publishable anahtar ve
 # google-services.json EAS "preview" ortamından gelir (repoya girmez).
 name: Android APK
@@ -9,14 +11,7 @@ on:
   push:
     branches: [main]
     paths:
-      - apps/mobile/**
-      - packages/**
-      - package-lock.json
-      - .github/workflows/apk.yml
-      - '!apps/mobile/IOS_SURUM' # iPhone derlemesini başlatan dosya; APK basmaz
-  pull_request:
-    paths:
-      - .github/workflows/apk.yml
+      - apps/mobile/APK_SURUM
   workflow_dispatch:
 
 permissions:
