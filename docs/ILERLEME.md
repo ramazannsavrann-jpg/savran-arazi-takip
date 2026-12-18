@@ -24,7 +24,8 @@ kalemlerini (tarih sınırı olmadan) okuyordu.
 - Telefonda 5 dakikalık bellek önbelleği (`packages/shared/src/ttl-cache.ts`, `apps/mobile/src/lib/frequent.ts`):
   gübre seçimi her açıldığında yeniden istek gitmez; plan kaydı ve "Sık kullanılanlar" ayarı önbelleği boşaltır.
   Yalnız bellek, telefona yazılmaz. Web'de bu ekran yok.
-- **APK basılmadı** (Ramazan). Telefon tarafı bir sonraki istenen APK'ya girer; sunucu tarafı canlıda.
+- **Canlı:** migration Supabase'e uygulandı (sürüm `20261218190101`). Önce ve sonra canlıda 10 bayi kişisinin hepsi adına sonuç alındı: özet birebir aynı.
+- **APK basılmadı** (Ramazan). Telefon tarafı (önbellek) bir sonraki istenen APK'ya girer.
 
 ## 2026-12-18 (gece) — Otomatik APK basımı kapatıldı
 
