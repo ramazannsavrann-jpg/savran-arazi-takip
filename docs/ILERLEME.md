@@ -8,6 +8,8 @@ Her oturum sonunda en üste tarihli not ekle: yapılanlar, kalanlar, açık soru
 
 - Apple Developer hesabı açıldı (bireysel, Team ID `6V4TJ97D8Q`). App Store Connect API anahtarı "EAS Build" (Admin, Key ID `DD87T77U63`) oluşturuldu, `.p8` Ramazan'ın PC'sine indi.
 - Eklendi: `.github/workflows/ios.yml` (Expo bulutunda iOS derleme, `apps/mobile/IOS_SURUM` değişince veya elle), `eas.json` "ios" derleme + "submit.ios" profili. `apk.yml` IOS_SURUM değişikliğinde APK basmaz.
+- İmza: dağıtım sertifikası + App Store profili Expo'da (etkileşimli ilk derlemeyle, 2027-12-18'e kadar). App Store Connect uygulama no `6849014354` (eas.json submit). Uygulama kimliği Push Notifications açık kaydedildi.
+- **Açık: iPhone bildirimleri için APNs anahtarı yok.** EAS bunu ASC API anahtarıyla üretemiyor (Apple şifresi istiyor). Yapılacak: developer.apple.com → Keys → "Apple Push Notifications service" anahtarı oluştur, .p8'i expo.dev → proje → Credentials → iOS → Push Key'e yükle. O zamana kadar iPhone'a plan bildirimi gitmez.
 - Kalan: GitHub gizli değeri `ASC_KEY_P8` (p8 içeriği) → ilk derleme → App Store Connect'te uygulama kaydı → `ASC_APP_ID` değişkeni → TestFlight.
 - Ramazan: ISTEKLER 26–27 iPhone ilk sürümüne de girmeyecek, test sonrası bekliyor. Mağaza öncesi karar: "Apple ile giriş" (magaza/README 4).
 
