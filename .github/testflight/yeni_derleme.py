@@ -72,5 +72,8 @@ r = requests.post(ASC + "/betaAppReviewSubmissions",
                   json={"data": {"type": "betaAppReviewSubmissions",
                                  "relationships": {"build": {"data": {"type": "builds", "id": bid}}}}})
 print("Beta incelemesi:", r.status_code, r.text[:300], flush=True)
-if r.status_code not in (200, 201, 409):
+if r.status_code == 422 and "ANOTHER_BUILD_IN_REVIEW" in r.text:
+    print("Önceki derleme hâlâ beta incelemesinde. O bitince 'TestFlight son derleme' işini çalıştırın "
+          "(.github/testflight/son_derleme dosyasındaki sayıyı artırın).", flush=True)
+elif r.status_code not in (200, 201, 409):
     sys.exit(1)
