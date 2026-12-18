@@ -52,7 +52,7 @@ Bu repoda çalışan her Claude oturumu (farklı hesap/sohbet olabilir) bu dosya
 ## 6. Kalite
 
 - **Bir değişiklik bütün ilgili yerlerde birlikte yapılır** (Ramazan, 2026-12-14; KARARLAR 72): aynı bilgi gübre seçiminde, Gübre kataloğunda, Gübre Karışımında, web sitesinde, yönetici panelinde, iPhone bağlantısında (web sürümü) geçiyorsa hepsi aynı PR'da güncellenir. Bitirmeden önce `grep` ile eski ad/başlık kalmadı mı kontrol et.
-- **APK toplu basılır** (Ramazan, 2026-12-14): her küçük fikir için APK basılmaz; fikirler `docs/ISTEKLER.md`'de toplanır, Ramazan "yap" deyince tek APK. Ramazan "APK'sını çıkarma" derse main'e birleştirme commit başlığına `[skip ci]` eklenir (**dikkat:** bu işaret Cloudflare'i de atlar; web değiştiyse site ayrıca elle yayınlanır, yöntem `docs/ILERLEME.md` 2026-12-16 gece notunda).
+- **Değişikliklerde APK basılmaz** (Ramazan, 2026-12-18; önceki "toplu APK" kuralının yerine): main'e birleştirme APK basmaz/yayınlamaz. Fikirler `docs/ISTEKLER.md`'de toplanır; Ramazan APK isterse `apps/mobile/APK_SURUM` dosyası eklenip (ya da içindeki sayı artırılıp) main'e gönderilir (ya da Actions → "Android APK" elle). `[skip ci]` artık APK için gerekmez (Cloudflare'i de atladığı için kullanma).
 
 - Başarı uydurma. "Çalışıyor" demeden önce test et, çıktıyı göster.
 - RLS için otomatik testler yaz: başka bayinin verisine erişim denemesi **başarısız** olmalı.
