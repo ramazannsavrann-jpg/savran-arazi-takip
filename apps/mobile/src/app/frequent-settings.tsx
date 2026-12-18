@@ -14,6 +14,7 @@ import { Notice, TextLink } from '@/components/form';
 import { Text } from '@/components/Text';
 import { Body, TopBand } from '@/components/ui';
 import { useMyDealer } from '@/lib/auth';
+import { clearFrequentCache } from '@/lib/frequent';
 import { getSupabase } from '@/lib/supabase';
 
 const t = tr.frequentSettings;
@@ -47,6 +48,7 @@ export default function FrequentSettingsScreen() {
       setValue(prev);
       return setMsg({ kind: 'error', text: t.error });
     }
+    clearFrequentCache();
     setMsg({ kind: 'info', text: t.saved });
   };
 

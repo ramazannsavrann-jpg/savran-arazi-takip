@@ -31,6 +31,7 @@ import { ProductForm } from './ProductForm';
 import { StageCard } from './PlanView';
 import { BigButton, TopBand } from './ui';
 import { getSupabase } from '@/lib/supabase';
+import { clearFrequentCache } from '@/lib/frequent';
 
 export type PlanEditorProps = {
   dealerId: string;
@@ -355,6 +356,7 @@ export function PlanEditor(props: PlanEditorProps) {
         });
     setBusy(false);
     if (!r.ok) return setError(tr.plan.errors[r.error]);
+    clearFrequentCache();
     setSavedPlanId(r.planId);
     setLeaveOk(true);
   };
