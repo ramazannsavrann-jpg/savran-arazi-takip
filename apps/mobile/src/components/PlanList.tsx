@@ -1,6 +1,13 @@
 import { tr } from '@savran/i18n';
 import { addDays, formatTrDate, istanbulDayOf, istanbulToday, splitLatestPerField } from '@savran/shared';
-import { listPlans, PLAN_LIST_LIMIT, type PlanListItem } from '@savran/supabase-client';
+import {
+  listMyFarmerLinkIds,
+  listPlans,
+  PLAN_LIST_LIMIT,
+  realtimeInFilter,
+  type MyFarmerLinkIds,
+  type PlanListItem,
+} from '@savran/supabase-client';
 import { colors, fontFamily, shadow, sizes } from '@savran/theme';
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useEffect, useMemo, useState, type ReactElement } from 'react';
@@ -75,17 +82,53 @@ export function PlanList({
   }, [farmer, dealerId, day, debounced, cancelled, latest]);
 
   useFocusEffect(load);
-  const tables = useMemo(
-    () =>
-      farmer
-        ? [{ table: 'fertilization_plans' }, { table: 'plan_versions' }]
-        : [
-            { table: 'fertilization_plans', filter: `dealer_id=eq.${dealerId}` },
-            { table: 'plan_versions', filter: `dealer_id=eq.${dealerId}` },
-          ],
-    [farmer, dealerId],
+
+  // Çiftçi: anlık yenileme yalnız bağlı olduğu çiftçi kayıtları ve bayilerle sınırlı (yük testi 2026-12-18).
+  // Ekran her odaklandığında bağlantılar tazelenir (yeni bayiye bağlanınca abonelik de genişler).
+  const [links, setLinks] = useState<MyFarmerLinkIds | 'failed' | null>(null);
+  const loadLinks = useCallback(() => {
+    if (!farmer) return;
+    listMyFarmerLinkIds(getSupabase())
+      .then((l) =>
+        setLinks((prev) =>
+          prev &&
+          prev !== 'failed' &&
+          prev.farmerIds.join() === l.farmerIds.join() &&
+          prev.dealerIds.join() === l.dealerIds.join()
+            ? prev
+            : l,
+        ),
+      )
+      .catch(() => setLinks((prev) => (prev && prev !== 'failed' ? prev : 'failed')));
+  }, [farmer]);
+  useFocusEffect(loadLinks);
+
+  const tables = useMemo(() => {
+    if (!farmer) {
+      return [
+        { table: 'fertilization_plans', filter: `dealer_id=eq.${dealerId}` },
+        { table: 'plan_versions', filter: `dealer_id=eq.${dealerId}` },
+      ];
+    }
+    if (!links) return [];
+    const unfiltered = [{ table: 'fertilization_plans' }, { table: 'plan_versions' }];
+    // Bağlantılar okunamadıysa eskisi gibi filtresiz dinlenir (RLS yine süzer).
+    if (links === 'failed') return unfiltered;
+    // Hiçbir bayiye bağlı değil: görebileceği plan yok, abone olunmaz.
+    if (links.farmerIds.length === 0) return [];
+    const byFarmer = realtimeInFilter('farmer_id', links.farmerIds);
+    const byDealer = realtimeInFilter('dealer_id', links.dealerIds);
+    if (!byFarmer || !byDealer) return unfiltered; // "in" sınırını aşan (pratikte olmaz)
+    return [
+      { table: 'fertilization_plans', filter: byFarmer },
+      { table: 'plan_versions', filter: byDealer },
+    ];
+  }, [farmer, dealerId, links]);
+  useLiveTables(
+    tables.length > 0 && (farmer || dealerId) ? `planlar-${mode}-${dealerId ?? 'ciftci'}` : undefined,
+    tables,
+    load,
   );
-  useLiveTables(farmer || dealerId ? `planlar-${mode}-${dealerId ?? 'ciftci'}` : undefined, tables, load);
 
   const today = istanbulToday();
   const yesterday = addDays(today, -1);

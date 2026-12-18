@@ -72,6 +72,39 @@ export async function listMyDealers(client: Client): Promise<LinkedDealer[]> {
   }));
 }
 
+/** Realtime "in" filtresinin kabul ettiği en çok değer. */
+export const REALTIME_IN_LIMIT = 100;
+
+/**
+ * Realtime aboneliği için "sütun=in.(a,b)" filtresi. Liste boşsa ya da sınırı aşıyorsa undefined
+ * (çağıran filtresiz dinler ya da hiç abone olmaz).
+ */
+export function realtimeInFilter(column: string, ids: readonly string[]): string | undefined {
+  const unique = [...new Set(ids)].sort();
+  if (unique.length === 0 || unique.length > REALTIME_IN_LIMIT) return undefined;
+  return `${column}=in.(${unique.join(',')})`;
+}
+
+export type MyFarmerLinkIds = { farmerIds: string[]; dealerIds: string[] };
+
+/**
+ * Çiftçi: bu hesabın bağlı olduğu çiftçi kayıtları ve bayileri. Planlarım ekranının anlık yenileme
+ * aboneliğini yalnız bunlarla sınırlamak için (yük testi 2026-12-18: filtresiz abonelikte Supabase
+ * her plan değişikliğini açık her çiftçi için ayrıca RLS ile denetliyordu).
+ */
+export async function listMyFarmerLinkIds(client: Client): Promise<MyFarmerLinkIds> {
+  const { data: session } = await client.auth.getSession();
+  const uid = session.session?.user.id;
+  if (!uid) return { farmerIds: [], dealerIds: [] };
+  const { data, error } = await client.from('farmer_links').select('farmer_id, dealer_id').eq('user_id', uid);
+  if (error) throw error;
+  const rows = data ?? [];
+  return {
+    farmerIds: [...new Set(rows.map((r) => r.farmer_id))].sort(),
+    dealerIds: [...new Set(rows.map((r) => r.dealer_id))].sort(),
+  };
+}
+
 /** Bayi: çiftçi kaydı uygulamaya bağlı mı (bağlanma zamanı)? */
 export async function getFarmerLink(client: Client, farmerId: string): Promise<{ linkedAt: string } | null> {
   const { data, error } = await client
