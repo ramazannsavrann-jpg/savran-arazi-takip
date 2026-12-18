@@ -4,8 +4,10 @@ import { resendSignUpCode, signInWithPassword } from '@savran/supabase-client';
 import { Redirect, router } from 'expo-router';
 import { useState } from 'react';
 import { EmailField, FormScreen, Notice, OrDivider, PasswordField, TextLink } from '@/components/form';
+import { AppleSignInButton } from '@/components/AppleSignInButton';
 import { BigButton } from '@/components/ui';
 import { useAuth } from '@/lib/auth';
+import { signInWithApple } from '@/lib/apple';
 import { signInWithGoogle } from '@/lib/google';
 import { getSupabase } from '@/lib/supabase';
 import { errorText } from '@/lib/messages';
@@ -16,7 +18,7 @@ export default function SignIn() {
   const [password, setPassword] = useState('');
   const [fieldErrors, setFieldErrors] = useState<{ email?: string; password?: string }>({});
   const [error, setError] = useState<string | null>(null);
-  const [busy, setBusy] = useState<'password' | 'google' | null>(null);
+  const [busy, setBusy] = useState<'password' | 'google' | 'apple' | null>(null);
 
   if (session) return <Redirect href="/" />;
 
@@ -49,6 +51,14 @@ export default function SignIn() {
     if (!r.ok) setError(errorText(r.error));
   };
 
+  const apple = async () => {
+    setError(null);
+    setBusy('apple');
+    const r = await signInWithApple();
+    setBusy(null);
+    if (!r.ok) setError(errorText(r.error));
+  };
+
   return (
     <FormScreen
       title={role === 'farmer' ? tr.auth.farmerTitle : tr.auth.dealerTitle}
@@ -73,6 +83,7 @@ export default function SignIn() {
         onPress={() => router.push({ pathname: '/auth/forgot', params: { email } })}
       />
       <OrDivider />
+      <AppleSignInButton mode="signIn" onPress={apple} disabled={busy !== null} />
       <BigButton
         variant="secondary"
         title={tr.auth.google}
