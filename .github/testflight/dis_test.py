@@ -8,8 +8,8 @@ import jwt, requests
 
 APP_ID = "6849014354"
 BUILD_NUMBER = os.environ.get("BUILD_NUMBER", "4")
-DEALER_EMAIL = "inceleme-bayi@aisaasavran.com"
-FARMER_EMAIL = "inceleme-ciftci@aisaasavran.com"
+DEALER_EMAIL = "apple-bayi@aisaasavran.com"
+FARMER_EMAIL = "apple-ciftci@aisaasavran.com"
 SB_URL = os.environ["EXPO_PUBLIC_SUPABASE_URL"].rstrip("/")
 SB_KEY = os.environ["EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY"]
 ASC = "https://api.appstoreconnect.apple.com/v1"
