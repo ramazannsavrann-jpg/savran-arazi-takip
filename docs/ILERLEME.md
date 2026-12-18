@@ -4,6 +4,13 @@ Her oturum sonunda en üste tarihli not ekle: yapılanlar, kalanlar, açık soru
 
 ---
 
+## 2026-12-18 — iPhone / TestFlight hazırlığı
+
+- Apple Developer hesabı açıldı (bireysel, Team ID `6V4TJ97D8Q`). App Store Connect API anahtarı "EAS Build" (Admin, Key ID `DD87T77U63`) oluşturuldu, `.p8` Ramazan'ın PC'sine indi.
+- Eklendi: `.github/workflows/ios.yml` (Expo bulutunda iOS derleme, `apps/mobile/IOS_SURUM` değişince veya elle), `eas.json` "ios" derleme + "submit.ios" profili. `apk.yml` IOS_SURUM değişikliğinde APK basmaz.
+- Kalan: GitHub gizli değeri `ASC_KEY_P8` (p8 içeriği) → ilk derleme → App Store Connect'te uygulama kaydı → `ASC_APP_ID` değişkeni → TestFlight.
+- Ramazan: ISTEKLER 26–27 iPhone ilk sürümüne de girmeyecek, test sonrası bekliyor. Mağaza öncesi karar: "Apple ile giriş" (magaza/README 4).
+
 ## 2026-12-16 (gece) — GÜNCEL DURUM (önce bunu oku)
 
 **Kapalı test**
