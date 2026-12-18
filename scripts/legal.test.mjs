@@ -10,7 +10,10 @@ describe('Bilgi sayfaları (gizlilik, KVKK, koşullar)', () => {
     expect(html).not.toMatch(/\.md|\[DOLDUR|standart sözleşme\W+kullanılır/);
   });
   it('İngilizce gizlilik sayfası İngilizce ve GDPR haklarını içerir (KARARLAR 84)', () => {
-    const html = renderLegal(readFileSync('docs/magaza/privacy-policy-en.md', 'utf8'), 'privacy-policy-en.md');
+    const html = renderLegal(
+      readFileSync('docs/magaza/privacy-policy-en.md', 'utf8'),
+      'privacy-policy-en.md',
+    );
     expect(html).toContain('<html lang="en">');
     expect(html).toMatch(/lodge a complaint/);
     expect(html).toContain('href="/gizlilik"');
