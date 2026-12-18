@@ -4,6 +4,13 @@ Her oturum sonunda en üste tarihli not ekle: yapılanlar, kalanlar, açık soru
 
 ---
 
+## 2026-12-18 (akşam) — Yurt dışı kararları
+
+- KARARLAR 84 eklendi: İlaç Bilgisi ve Yararlı böcek yalnız Türkiye; Gübre Karışımı yurt dışında kalır; ülke ayrımı bayinin kayıtlı ülkesine göre, dil telefona göre; sponsorlar ülkeye göre; yurt dışı listesi (birim, GDPR, çeviri, trader beyanı, Apple Ads 100 USD).
+- Kod değişmedi (yalnız belge).
+- Dikkat: **Google Play trader beyanı son günü 1 Şubat 2027** (Ramazan Play Console'da yapar).
+- Sıradaki adım: Türkiye mağaza aboneliği (KARARLAR 82–83); yurt dışı fazı sonra.
+
 ## 2026-12-18 (akşamüstü) — Abonelik fiyatı ve mağaza kararı
 
 - KARARLAR 82: aylık 1.200 / 6 aylık 6.600 / yıllık 12.000 TL, Play + App Store otomatik yenilenen abonelik, bayi hesabına bağlı (her platformda aktif), web'den satış yok. Kullanım koşulları metni güncellendi.
