@@ -18,7 +18,7 @@ https://claude.ai/artifact/AeTJSDS55rHCQeWe7x5eKw
   her Realtime olayı listeyi yeniden yüklüyordu (bir plan kaydı 2–3 olay).
 
 **Düzeltmeler (bu PR).** Fonksiyon imzaları, dönen satırlar, sıra ve RLS davranışı aynı.
-- Migration `20261218180000_hiz_iyilestirme.sql`:
+- Migration `20261218175233_hiz_iyilestirme.sql`:
   - `list_plans` plpgsql oldu; bayi / çiftçi / iptal kolları ayrı sorgu (`status` sabit, çiftçide
     `farmer_id = any(array(my_farmer_ids()))`), böylece `plans_dealer_*` ve `plans_farmer_idx` indeksleri kullanılıyor.
   - `dealer_frequent_products`: `plan_versions` ve `fertilization_plans` birleştirmelerine bayi koşulu.
@@ -35,7 +35,11 @@ https://claude.ai/artifact/AeTJSDS55rHCQeWe7x5eKw
 - Süreler (yerel kopya, JIT kapalı — canlı gibi, bir çağrı ortalaması, eski → yeni):
   plan listesi 29 → 17 ms, "bugün" 32 → 17 ms, arama 25 → 7 ms, İptal Edilenler 18 → 6 ms, çiftçinin planları
   21 → 6 ms, sık kullanılanlar 38 → 9 ms, bayi raporu ~4 sn → 25 ms (indeksle eski fonksiyon 46 ms).
-- Canlı: CANLI_NOTU
+- Canlı (2026-12-18 ~20:52 TR): migration Supabase'e uygulandı (sürüm `20261218175233`). Uygulamadan hemen önce ve
+  sonra canlıda her etkin bayi kişisi ve bağlı her çiftçi adına (RLS altında, yalnız okuma) plan listesi, İptal
+  Edilenler, bugün, arama, sık kullanılanlar, bayi raporu ve çiftçinin planları alındı: 76 sonucun hepsi birebir aynı.
+  Supabase danışmanları: yeni uyarı yok (yeni indeksler yalnız "henüz kullanılmadı" bilgisinde). Uygulama tarafı
+  (çiftçi filtresi, 700 ms toplama) main'e birleşince APK iş akışıyla yeni APK basılır; mağazaya yükleme yok.
 - Açık: Realtime 200 bağlantı sınırı (ücretsiz plan) bayi sayısı arttıkça izlenmeli; `plan_items` veritabanı alanının
   yarısından fazlası.
 
