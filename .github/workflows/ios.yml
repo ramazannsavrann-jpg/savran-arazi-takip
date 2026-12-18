@@ -53,7 +53,7 @@ jobs:
         if: ${{ vars.ASC_APP_ID != '' }}
         working-directory: apps/mobile
         run: |
-          jq --arg id "${{ vars.ASC_APP_ID }}" '.submit.ios.ascAppId = $id' eas.json > eas.tmp && mv eas.tmp eas.json
+          jq --arg id "${{ vars.ASC_APP_ID }}" '.submit.ios.ios.ascAppId = $id' eas.json > eas.tmp && mv eas.tmp eas.json
           eas submit --platform ios --profile ios --latest --non-interactive --wait
       - name: Anahtarı sil
         if: always()
