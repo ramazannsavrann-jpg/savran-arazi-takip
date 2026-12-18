@@ -4,6 +4,12 @@ Her oturum sonunda en üste tarihli not ekle: yapılanlar, kalanlar, açık soru
 
 ---
 
+## 2026-12-18 (gece) — iPhone bildirim (APNs) anahtarı
+
+- Apple Developer → Keys: "Savran Push" APNs anahtarı oluşturuldu (Sandbox & Production, Team Scoped; süresiz). Key ID `V9RMG296BF`, Team `6V4TJ97D8Q`. `.p8` Ramazan'ın Mac'inde (İndirilenler), repoya girmez.
+- Expo → Credentials → iOS `com.aisaasavran.arazitakip` → Push key yüklendi. Yeni derleme gerekmez; iPhone'a plan bildirimi artık gidebilir (TestFlight'ta denenecek).
+- Önceki "Açık: APNs anahtarı yok" notları kapandı.
+
 ## 2026-12-18 (gece) — Yük testi ve hız düzeltmeleri
 
 **Yük testi (18 Aralık, Ramazan istedi).** Canlıya dokunulmadan, bulut ortamındaki yerel PostgreSQL 16 kopyasında
