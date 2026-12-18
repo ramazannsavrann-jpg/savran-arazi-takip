@@ -4,6 +4,41 @@ Her oturum sonunda en üste tarihli not ekle: yapılanlar, kalanlar, açık soru
 
 ---
 
+## 2026-12-18 (gece) — Yük testi ve hız düzeltmeleri
+
+**Yük testi (18 Aralık, Ramazan istedi).** Canlıya dokunulmadan, bulut ortamındaki yerel PostgreSQL 16 kopyasında
+(37 migration + Supabase taklidi: auth.uid, roller, Realtime yayını, boş http/pg_net/vault). Sahte veri: 300 bayi,
+30.000 çiftçi (6.000'i uygulamaya bağlı), 60.000 arazi, 120.000 plan, ~1,4–1,8 milyon plan kalemi. Ölçümler RLS
+altında, `authenticated` rolü ve gerçek bayi/çiftçi kimliğiyle. Rapor (Claude Doc, ayrıntılı tablolar):
+https://claude.ai/artifact/AeTJSDS55rHCQeWe7x5eKw
+- Sonuç: kapalı test için fazlasıyla yeter, hata 0. Ücretsiz planda ilk sınır Realtime 200 eşzamanlı bağlantı
+  (tahmin 40–100 bayi aynı anda açık), sonra 500 MB veritabanı (~80.000 plan; plan ≈ 6 KB).
+- Kök sorun: `list_plans` (OR + `status = case …` → plan indeksleri kullanılamıyor), `dealer_frequent_products` ve
+  `dealer_report` her çağrıda bütün bayilerin satırlarını tarıyordu; çiftçinin Planlarım Realtime aboneliği filtresizdi;
+  her Realtime olayı listeyi yeniden yüklüyordu (bir plan kaydı 2–3 olay).
+
+**Düzeltmeler (bu PR).** Fonksiyon imzaları, dönen satırlar, sıra ve RLS davranışı aynı.
+- Migration `20261218180000_hiz_iyilestirme.sql`:
+  - `list_plans` plpgsql oldu; bayi / çiftçi / iptal kolları ayrı sorgu (`status` sabit, çiftçide
+    `farmer_id = any(array(my_farmer_ids()))`), böylece `plans_dealer_*` ve `plans_farmer_idx` indeksleri kullanılıyor.
+  - `dealer_frequent_products`: `plan_versions` ve `fertilization_plans` birleştirmelerine bayi koşulu.
+  - `dealer_report`: çiftçi / arazi / paylaşım birleştirmelerine bayi koşulu.
+  - Yeni indeksler: `plan_shares_plan_idx (plan_id, shared_at desc)` — bayi raporu her plan için paylaşımları
+    plan_id ile arıyordu, bu sütunda indeks yoktu (çok paylaşımlı veride rapor ~4 sn sürüyordu; yük testi raporunda
+    paylaşım verisi az olduğu için görünmemişti); `notifications_plan_idx`, `notifications_version_idx`.
+- Uygulama: çiftçinin Planlarım aboneliği yalnız kendi çiftçi kayıtları (`farmer_id=in.(…)`) ve bayileri
+  (`dealer_id=in.(…)`) ile sınırlı (`listMyFarmerLinkIds`, `realtimeInFilter`); bütün anlık yenilemelerde olaylar
+  700 ms toplanıp ekran bir kez tazeleniyor (`batched`, `LIVE_BATCH_MS`).
+- Doğrulama: aynı sahte veride eski ve yeni fonksiyonlar 745 farklı çağrıda (bayi/çalışan/çiftçi, gün, arama,
+  iptal, arazi, limit, başka bayinin kimliği) karşılaştırıldı: satırlar ve sıra birebir aynı. 707 pgTAP testi + yeni
+  `30_hiz_iyilestirme.test.sql` (12) geçti; `npm run check` geçti.
+- Süreler (yerel kopya, JIT kapalı — canlı gibi, bir çağrı ortalaması, eski → yeni):
+  plan listesi 29 → 17 ms, "bugün" 32 → 17 ms, arama 25 → 7 ms, İptal Edilenler 18 → 6 ms, çiftçinin planları
+  21 → 6 ms, sık kullanılanlar 38 → 9 ms, bayi raporu ~4 sn → 25 ms (indeksle eski fonksiyon 46 ms).
+- Canlı: CANLI_NOTU
+- Açık: Realtime 200 bağlantı sınırı (ücretsiz plan) bayi sayısı arttıkça izlenmeli; `plan_items` veritabanı alanının
+  yarısından fazlası.
+
 ## 2026-12-18 (akşam) — GDPR gizlilik politikası
 
 - `docs/magaza/privacy-policy-en.md` eklendi → web `/privacy` (İngilizce, GDPR + UK GDPR: veri sorumlusu, bayi=veri sorumlusu/biz=işleyen (md. 28), hukuki dayanak tablosu (md. 6), yurt dışı aktarım (Türkiye'de yeterlilik kararı yok; DPF/SCC), saklama, haklar ve şikâyet hakkı, md. 27 AB temsilcisi: atanmayacak).
@@ -92,7 +127,7 @@ Her oturum sonunda en üste tarihli not ekle: yapılanlar, kalanlar, açık soru
 - **Otomatik bayi onayı açık** (KARARLAR 80); test bitince kapatılacak, Ramazan'a hatırlat.
 - **Testçilere gidenler:** katılım linki https://play.google.com/apps/testing/com.aisaasavran.arazitakip , 5 resimli anlatım, 52 sn kullanım videosu (Ramazan'da). Video anlatımı: `ai-saasavran` reposu, `seslendirme` dalı, `video/narration-arazi-takip-testci-tr.txt` (ses Gemini Charon, tempo 1,1). Testçilere "**20 Ocak 2027'ye kadar silmeyin**, arada açıp kullanın, şu an ücretsiz" dendi.
 - **Sıradaki adım:** girmeyenlere hatırlatma → 12 kişi → 14 gün → Play Console'da "Üretime başvur". Sonra: ISTEKLER 26–27 + harita düzeltmesi + hızlı açılış tek pakette.
-- **Ertelenenler:** yük testi (Ramazan "başlama" dedi), sponsorlu katalogda ödeme (mağaza yayınından sonra), yabancı diller ve toprak analizi (Mart 2027).
+- **Ertelenenler:** ~~yük testi~~ (2026-12-18 yapıldı, düzeltmeler uygulandı), sponsorlu katalogda ödeme (mağaza yayınından sonra), yabancı diller ve toprak analizi (Mart 2027).
 
 ## 2026-12-16 (akşamüstü) — Kapalı test başlıyor
 

@@ -1,8 +1,15 @@
+import { batched } from '@savran/shared';
 import { useEffect, useId } from 'react';
 import { getSupabase } from './supabase';
 
 type RealtimeChannel = ReturnType<ReturnType<typeof getSupabase>['channel']>;
 type Part = { table: string; filter?: string };
+
+/**
+ * Olaylar bu süre boyunca toplanır, ekran bir kez tazelenir (yük testi 2026-12-18: bir plan kaydı 2–3 olay
+ * doğurur; her olayda yeniden yüklemek ekranı açık her kişi için aynı listeyi 2–3 kez sorguluyordu).
+ */
+export const LIVE_BATCH_MS = 700;
 
 /**
  * Kanalı açar. Önce oturum okunur ve Realtime'a kullanıcının anahtarı verilir: uygulama/sayfa yeni
@@ -15,6 +22,9 @@ function open(name: string, parts: Part[], onChange: () => void): () => void {
   const supabase = getSupabase();
   let channel: RealtimeChannel | null = null;
   let closed = false;
+  const change = batched(() => {
+    if (!closed) onChange();
+  }, LIVE_BATCH_MS);
   void (async () => {
     try {
       const { data } = await supabase.auth.getSession();
@@ -28,7 +38,7 @@ function open(name: string, parts: Part[], onChange: () => void): () => void {
       ch = ch.on(
         'postgres_changes',
         { event: '*', schema: 'public', table: p.table, ...(p.filter ? { filter: p.filter } : {}) },
-        () => onChange(),
+        () => change.call(),
       );
     }
     // Abonelik veritabanına bağlandığı an da bir kez tazelenir: ilk yükleme ile aboneliğin hazır olması
@@ -40,6 +50,7 @@ function open(name: string, parts: Part[], onChange: () => void): () => void {
   })();
   return () => {
     closed = true;
+    change.cancel();
     if (channel) void supabase.removeChannel(channel);
   };
 }
