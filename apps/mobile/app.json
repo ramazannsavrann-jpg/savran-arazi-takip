@@ -10,7 +10,8 @@
       "supportsTablet": false,
       "bundleIdentifier": "com.aisaasavran.arazitakip",
       "infoPlist": {
-        "LSApplicationQueriesSchemes": ["comgooglemaps", "whatsapp"]
+        "LSApplicationQueriesSchemes": ["comgooglemaps", "whatsapp"],
+        "ITSAppUsesNonExemptEncryption": false
       }
     },
     "android": {
