@@ -5,9 +5,15 @@ import { PAGES, renderLegal } from './build-legal.mjs';
 
 describe('Bilgi sayfaları (gizlilik, KVKK, koşullar)', () => {
   it.each(Object.keys(PAGES))('%s yayına hazır', (file) => {
-    const html = renderLegal(readFileSync(`docs/magaza/${file}`, 'utf8'));
+    const html = renderLegal(readFileSync(`docs/magaza/${file}`, 'utf8'), file);
     expect(html).toContain('kvkk@aisaasavran.com');
     expect(html).not.toMatch(/\.md|\[DOLDUR|standart sözleşme\W+kullanılır/);
+  });
+  it('İngilizce gizlilik sayfası İngilizce ve GDPR haklarını içerir (KARARLAR 84)', () => {
+    const html = renderLegal(readFileSync('docs/magaza/privacy-policy-en.md', 'utf8'), 'privacy-policy-en.md');
+    expect(html).toContain('<html lang="en">');
+    expect(html).toMatch(/lodge a complaint/);
+    expect(html).toContain('href="/gizlilik"');
   });
   it('doldurulmamış metin yayınlanmaz', () => {
     expect(() => renderLegal('# X\n[DOLDURULACAK: ad]')).toThrow();

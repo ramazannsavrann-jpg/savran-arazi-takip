@@ -4,6 +4,12 @@ Her oturum sonunda en üste tarihli not ekle: yapılanlar, kalanlar, açık soru
 
 ---
 
+## 2026-12-18 (akşam) — GDPR gizlilik politikası
+
+- `docs/magaza/privacy-policy-en.md` eklendi → web `/privacy` (İngilizce, GDPR + UK GDPR: veri sorumlusu, bayi=veri sorumlusu/biz=işleyen (md. 28), hukuki dayanak tablosu (md. 6), yurt dışı aktarım (Türkiye'de yeterlilik kararı yok; DPF/SCC), saklama, haklar ve şikâyet hakkı, md. 27 AB temsilcisi: yurt dışına açılmadan önce atanacak).
+- Türkçe gizlilik politikasına İngilizce sürüm bağlantısı ve "Apple ile giriş" eklendi (tarih 18.12.2026). `scripts/build-legal.mjs` İngilizce sayfa desteği (lang="en", İngilizce menü) + test.
+- Açık: AB temsilcisi (md. 27) ve metnin avukat kontrolü — yurt dışı fazında.
+
 ## 2026-12-18 (akşam, Mac) — Mağaza hesap kurulumu
 
 - **Google Play:** Tacir (trader) beyanı zaten yapılmış. Ödeme profiline Yapı Kredi (…1555) banka hesabı eklendi; Google 2–3 gün içinde 0,35 TL'den küçük "GOOGLE" depozitosu gönderecek → Play Console → Ödeme profili → Ödeme yöntemleri → Doğrula, tutar girilecek (Ramazan söyleyince).
