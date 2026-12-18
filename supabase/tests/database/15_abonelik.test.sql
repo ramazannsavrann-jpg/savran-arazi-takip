@@ -6,6 +6,20 @@ select * from no_plan();
 -- ---------------------------------------------------------------------------
 -- Varsayılan: kontrol kapalı → hiçbir bayi etkilenmez
 -- ---------------------------------------------------------------------------
+-- KARARLAR 83: tarih gelince kontrol kendiliğinden açılır
+update public.app_settings set subscriptions_enforced_from = public.istanbul_today() + 1;
+select is(private.subscriptions_enforced_now(), false, 'Açılış günü yarınsa kontrol henüz kapalı');
+update public.app_settings set subscriptions_enforced_from = public.istanbul_today();
+select is(private.subscriptions_enforced_now(), true, 'Açılış günü bugünse kontrol açık');
+select is(private.dealer_subscription_ok('da000000-0000-0000-0000-00000000000a'), false,
+  'Açılış gününde dönemi olmayan bayi salt okunur olur');
+select tests.as_user('a0000000-0000-0000-0000-000000000002');
+select is((public.my_dealer_subscription('da000000-0000-0000-0000-00000000000a') ->> 'enforced')::boolean, true,
+  'Bayi etkin durumu açık görür');
+select is(tests.affected('update public.app_settings set subscriptions_enforced_from = null'), 0,
+  'Bayi otomatik açılış gününü değiştiremez');
+reset role;
+update public.app_settings set subscriptions_enforced_from = null;
 select is((select subscriptions_enforced from public.app_settings), false, 'Abonelik kontrolü varsayılan kapalı (pilot)');
 
 select tests.as_user('a0000000-0000-0000-0000-000000000002');

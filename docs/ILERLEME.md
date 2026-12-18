@@ -4,6 +4,17 @@ Her oturum sonunda en üste tarihli not ekle: yapılanlar, kalanlar, açık soru
 
 ---
 
+## 2026-12-18 (akşamüstü) — Abonelik fiyatı ve mağaza kararı
+
+- KARARLAR 82: aylık 1.200 / 6 aylık 6.600 / yıllık 12.000 TL, Play + App Store otomatik yenilenen abonelik, bayi hesabına bağlı (her platformda aktif), web'den satış yok. Kullanım koşulları metni güncellendi.
+- Kontrol: canlı Supabase'de Apple sağlayıcısı **açık** (`/auth/v1/settings` → `apple: true`). Apple ile giriş kodu main'de; `IOS_SURUM` = 8.
+- Kodda henüz değişmedi: `packages/shared/src/subscription.ts` `MONTHLY_PRICE_TRY = 1000` (yönetici paneli varsayılanı) → mağaza aboneliği fazında 1.200 yapılacak (packages değişince APK basılır, o yüzden toplu pakette).
+- Bekleyen (Ramazan): Play Console ödeme profili, App Store Connect İş bölümü (sözleşme, banka, vergi), Apple Küçük İşletme Programı. Bunlar olmadan mağazada abonelik ürünü satılamaz/sınanamaz.
+- Hâlâ açık: APNs anahtarı (Apple şifresi + 2FA gerekir, kodlar arkadaşın Mac'ine gidiyor).
+- **KARARLAR 83:** 2 Şubat 2027 dahil ücretsiz, 3 Şubat'ta abonelik kontrolü kendiliğinden açılır (migration `abonelik_baslangic_tarihi`, canlıya uygulandı). Uygulama/web değişmedi: mevcut sürümler 3 Şubat'ta sunucunun `enforced` bilgisine göre zaten salt okunur ekranı gösterir.
+- **Toplu pakete eklenecek (26 Ocak'tan önce yayında olmalı):** `enforced_from` yaklaşınca (7 gün) bayiye "3 Şubat'tan itibaren abonelik gerekiyor" uyarısı; yönetici panelinde açılış tarihini gösterme/değiştirme; `MONTHLY_PRICE_TRY` 1.200; mağaza abonelik ekranı (Play + App Store).
+- Sıradaki: "Mağaza aboneliği" fazı planı Ramazan'a sunulacak, onayla başlanacak.
+
 ## 2026-12-18 — iPhone / TestFlight hazırlığı
 
 - Apple Developer hesabı açıldı (bireysel, Team ID `6V4TJ97D8Q`). App Store Connect API anahtarı "EAS Build" (Admin, Key ID `DD87T77U63`) oluşturuldu, `.p8` Ramazan'ın PC'sine indi.

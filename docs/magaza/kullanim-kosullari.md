@@ -25,7 +25,7 @@ Uygulamayı hukuka aykırı amaçla, başkasının verisine yetkisiz erişmeye �
 ## 5. Ücretlendirme
 
 - Çiftçi kullanımı ücretsizdir.
-- Bayi aboneliği **aylık 1.000 TL**'dir.
+- Bayi aboneliği **aylık 1.200 TL**, **6 aylık 6.600 TL**, **yıllık 12.000 TL**'dir; Google Play veya App Store üzerinden otomatik yenilenir ve ödemenin yapıldığı mağazadan iptal edilir.
 - Deneme döneminde bayilerden ücret alınmaz. Ücretli döneme geçmeden önce bayiye haber verilir; bayi onaylamadan ücret alınmaz.
 - Fiyat değişirse bu sayfada yazılır; değişiklik ödenmiş dönemi etkilemez.
 
