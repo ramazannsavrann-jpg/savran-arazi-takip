@@ -4,6 +4,14 @@ Her oturum sonunda en üste tarihli not ekle: yapılanlar, kalanlar, açık soru
 
 ---
 
+## 2026-12-18 (akşam, Mac) — Mağaza hesap kurulumu
+
+- **Google Play:** Tacir (trader) beyanı zaten yapılmış. Ödeme profiline Yapı Kredi (…1555) banka hesabı eklendi; Google 2–3 gün içinde 0,35 TL'den küçük "GOOGLE" depozitosu gönderecek → Play Console → Ödeme profili → Ödeme yöntemleri → Doğrula, tutar girilecek (Ramazan söyleyince).
+- **App Store Connect:** Tüzel kişi adresi güncellendi (Antalya, No 79 Daire 1). AB DSA satıcı beyanı yapıldı (adres No 79 Kumluca/Antalya, +90 532…, kvkk@aisaasavran.com; yerleşim yeri belgesi yüklendi) → "In Review". Paid Apps Agreement kabul edildi → "Processing". Banka hesabı (Yapı Kredi Kumluca 0067 00601 007, TRY) → "Processing" (24 saat). W-8BEN (ABD–Türkiye anlaşması md. 12(2)(a), %10) ve Foreign Status sertifikası → "Active".
+- **App Store Küçük İşletme Programı** başvurusu gönderildi (komisyon %15); sonuç e-postayla gelecek.
+- Bekleyen: Google depozito doğrulaması; Apple banka/DSA/sözleşme onayları (kendiliğinden); sonra mağaza abonelik ürünleri (KARARLAR 82, 3 Şubat 2027'den önce).
+- Sıradaki (Ramazan isteği): gizlilik metnini GDPR'ye uygun hâle getirmek (KARARLAR 84).
+
 ## 2026-12-18 (akşam) — Yurt dışı kararları
 
 - KARARLAR 84 eklendi: İlaç Bilgisi ve Yararlı böcek yalnız Türkiye; Gübre Karışımı yurt dışında kalır; ülke ayrımı bayinin kayıtlı ülkesine göre, dil telefona göre; sponsorlar ülkeye göre; yurt dışı listesi (birim, GDPR, çeviri, trader beyanı, Apple Ads 100 USD).
