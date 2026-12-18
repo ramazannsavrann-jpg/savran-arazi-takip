@@ -4,6 +4,15 @@ Her oturum sonunda en üste tarihli not ekle: yapılanlar, kalanlar, açık soru
 
 ---
 
+## 2026-12-19 — iPhone build 8: otomatik güncelleme + rol geçişi
+
+- **TestFlight:** Derleme 7 dış teste onaylandı (gruptan çıkarıp yeniden eklenerek incelemeye gönderildi, hemen onaylandı). Herkese açık link: https://testflight.apple.com/join/N9ANkgjH. Ramazan Mac'te (Apple Silicon) TestFlight ile kurdu, açıldı.
+- **Otomatik güncelleme (KARARLAR 85):** `expo-updates` (~58.0.24), `runtimeVersion` appVersion, kanallar appstore/play/apk, `lib/ota-update.ts`, `.github/workflows/guncelleme.yml`. Bu PR yerel değişiklik içerdiği için güncelleme yayınlanmaz; build 8 derlenir.
+- **Rol geçişi (KARARLAR 86):** açılışta iki mavi buton (dükkân/fide simgesi, ok), giriş ekranı üst kutusu, başvuru formu üst kutusu, kayıtlı çiftçi için "bayi kaydı yok" ekranı, "Rol değiştir" yerine "Çiftçi/Bayi ekranına geç". e2e adımları güncellendi.
+- **Not:** Build 7'de otomatik güncelleme yok; build 7'deki testçiler build 8'e TestFlight'tan güncellemeli. Android otomatik güncellemeyi bir sonraki Play/APK derlemesiyle alır (Ramazan isteyince).
+- **Mac'te hareketli açılış görünmedi:** kod build 7'de var; muhtemel sebep Mac'te "Hareketi azalt" ya da ilk açılıştaki bildirim izni. iPhone'da kontrol edilecek.
+- **Sıradaki:** build 8 TestFlight onayı; ilk otomatik güncelleme denemesi (küçük bir yazı değişikliğiyle); Android derlemesi Ramazan isteyince.
+
 ## 2026-12-18 (gece) — Canlı ölçüm ve "Sık kullanılanlar" hızlandırma
 
 **Canlı ölçüm (yalnız okuma, RLS altında, en çok planı olan bayi sahibi adına).** Canlıda veri az (10 bayi, 21 plan,

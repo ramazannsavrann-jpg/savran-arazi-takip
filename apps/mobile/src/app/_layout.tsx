@@ -8,6 +8,7 @@ import { AnimatedSplash } from '@/components/AnimatedSplash';
 import { UpdatePrompt } from '@/components/UpdatePrompt';
 import { AuthProvider } from '@/lib/auth';
 import { DealerStatusProvider } from '@/lib/dealer-status';
+import { applyOtaUpdateOnLaunch } from '@/lib/ota-update';
 import { TextSizeProvider } from '@/lib/text-size';
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
@@ -28,6 +29,11 @@ export default function RootLayout() {
   // Hareketli açılış: yazı tipi yüklenince bir kez (soğuk açılış); uygulama arkada açılır.
   const [intro, setIntro] = useState(true);
   const endIntro = useCallback(() => setIntro(false), []);
+
+  // Otomatik güncelleme: açılışta bir kez bakılır (KARARLAR 85).
+  useEffect(() => {
+    applyOtaUpdateOnLaunch();
+  }, []);
 
   useEffect(() => {
     if (loaded || error) {

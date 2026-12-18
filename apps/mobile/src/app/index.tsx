@@ -2,6 +2,7 @@ import { tr } from '@savran/i18n';
 import { colors } from '@savran/theme';
 import { Redirect } from 'expo-router';
 import { ScrollView, View } from 'react-native';
+import { Icon } from '@/components/Icon';
 import { BigButton, TopBand } from '@/components/ui';
 import { useAuth } from '@/lib/auth';
 import { HOME } from '@/lib/routes';
@@ -20,14 +21,18 @@ export default function RoleSelect() {
     <View style={{ flex: 1, backgroundColor: colors.page }}>
       <TopBand label={tr.appName} title={tr.roleSelect.title} subtitle={tr.roleSelect.subtitle} />
       <ScrollView contentContainerStyle={{ padding: 20, gap: 18 }}>
+        {/* İkisi de aynı mavi; ayrım simgede: dükkân = bayi, fide = çiftçi (Ramazan, 2026-12-19; KARARLAR 86). */}
         <BigButton
           title={tr.roleSelect.dealer}
           hint={tr.roleSelect.dealerHint}
+          icon={<Icon name="shop" size={30} color={colors.white} />}
+          chevron
           onPress={() => chooseRole('dealer')}
         />
         <BigButton
-          variant="secondary"
           title={tr.roleSelect.farmer}
+          icon={<Icon name="leaf" size={30} color={colors.white} />}
+          chevron
           hint={tr.roleSelect.farmerHint}
           onPress={() => chooseRole('farmer')}
         />

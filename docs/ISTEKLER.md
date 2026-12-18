@@ -114,6 +114,7 @@ Ramazan'la yeniden konuşulur, kısa plan yazılır, onay alınır. "Öneri" yaz
     - Güncelleme (2026-12-16 gece): iki yeni çiftçi telefonu sürüm 38 ile sorunsuz kaydoldu; genel bozukluk yok, acil değil.
 27. **Yanlış girişten dönüş:** Çiftçi yanlışlıkla "Bayi / Danışman girişi" seçince "Bayinizi kaydedin" formunda kalıyor; "Rol değiştir" en altta.
     Öneri (Claude): formun üstüne "Çiftçi misiniz? Çiftçi girişine geçin" düğmesi.
+    **Yapıldı (2026-12-19, KARARLAR 86; iPhone build 8).**
 
 ## Bekleyen istek
 

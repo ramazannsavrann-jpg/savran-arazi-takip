@@ -12,13 +12,14 @@ import { Notice, TextLink } from './form';
 import { LegalLinks } from './LegalLinks';
 import { getSupabase } from '@/lib/supabase';
 import { BigButton } from './ui';
+import { SwitchScreenButton } from './RoleSwitch';
 
 /**
- * Diğer / Profil altında: giriş yapan kişi, üye no, "Rol değiştir", "Çıkış yap".
+ * Diğer / Profil altında: giriş yapan kişi, üye no, "Çiftçi/Bayi ekranına geç", "Çıkış yap".
  * Bayi rolündeki çalışana "Bayiden ayrıl" (onaylı; sahipte görünmez — KARARLAR 73).
  */
 export function AccountPanel({ dealerRole = false }: { dealerRole?: boolean }) {
-  const { session, profile, forgetRole } = useAuth();
+  const { session, profile, role } = useAuth();
   const { membership, reload } = useMyDealer();
   const [confirmLeave, setConfirmLeave] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -51,14 +52,9 @@ export function AccountPanel({ dealerRole = false }: { dealerRole?: boolean }) {
           <BigButton variant="cancel" title={tr.dealer.leave} onPress={() => setConfirmLeave(true)} />
         )
       ) : null}
-      <BigButton
-        variant="secondary"
-        title={tr.roleSelect.changeRole}
-        onPress={async () => {
-          await forgetRole();
-          router.replace('/');
-        }}
-      />
+      {/* "Rol değiştir" yerine gidilecek ekran (KARARLAR 86). Çiftçide yalnız bayi kaydı olana görünür (çalışan daveti Planlarım'daki kartla gelir). */}
+      {role === 'dealer' ? <SwitchScreenButton to="farmer" /> : null}
+      {role === 'farmer' && membership ? <SwitchScreenButton to="dealer" /> : null}
       <BigButton
         variant="secondary"
         title={tr.auth.signOut}

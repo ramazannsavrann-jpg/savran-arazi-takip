@@ -877,8 +877,7 @@ try {
     owner,
     async () => {
       await owner.goto(`${APP}/dealer/more`);
-      await owner.getByText('Rol değiştir').filter({ visible: true }).first().click();
-      await owner.getByText('Çiftçi girişi').filter({ visible: true }).first().click();
+      await owner.getByText('Çiftçi ekranına geç').filter({ visible: true }).first().click();
       await owner.goto(`${APP}/farmer/fields`);
       await owner
         .getByText('Bayinizin veya danışmanınızın sizin için kaydettiği arazi henüz yok.')
@@ -889,21 +888,16 @@ try {
     },
   );
 
-  // ------------------------------------------------------------------ 17. Çıkış / rol değiştir
-  await step('Çiftçi "Rol değiştir" → açılış ekranı; "Çıkış yap" → giriş ekranı', farmer, async () => {
+  // ------------------------------------------------------------------ 17. Ekran geçişi (KARARLAR 86)
+  await step('Bayi kaydı olmayan çiftçinin Profil\'inde "Bayi ekranına geç" görünmez', farmer, async () => {
     await farmer.goto(`${APP}/farmer/profile`);
-    await farmer.getByText('Rol değiştir').filter({ visible: true }).first().click();
-    await farmer
-      .getByText('Nasıl giriş yapmak istiyorsunuz?')
-      .filter({ visible: true })
-      .first()
-      .waitFor({ timeout: 10000 });
+    await farmer.getByText('Hesabımı sil').filter({ visible: true }).first().waitFor({ timeout: 15000 });
+    if ((await text(farmer)).includes('Bayi ekranına geç')) throw new Error('çiftçide bayi geçişi görünüyor');
   });
 
   // ------------------------------------------------------------------ 18. Hesap silme (KARARLAR 75)
   await step('Çiftçi Profil → "Hesabımı sil" → hesap gider, bayinin kaydı kalır', farmer, async () => {
     const before = sql('select count(*) from public.farmers');
-    await farmer.getByText('Çiftçi girişi').filter({ visible: true }).first().click();
     await farmer.goto(`${APP}/farmer/profile`);
     await farmer.getByText('Hesabımı sil').filter({ visible: true }).first().click();
     await farmer

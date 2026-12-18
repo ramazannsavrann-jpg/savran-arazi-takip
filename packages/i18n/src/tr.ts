@@ -11,7 +11,22 @@ export const tr = {
     dealerHint: 'Bayi, ziraat danışmanı ve çalışanlar',
     farmer: 'Çiftçi girişi',
     farmerHint: 'Gübreleme planlamalarınızı görün',
-    changeRole: 'Rol değiştir',
+    /** Rol geçişi (Ramazan, 2026-12-19; KARARLAR 86): "Rol" kelimesi yerine gidilecek ekran yazılır. */
+    signingInAsDealer: 'Bayi girişi yapıyorsunuz',
+    signingInAsFarmer: 'Çiftçi girişi yapıyorsunuz',
+    areYouFarmer: 'Çiftçi misiniz?',
+    areYouDealer: 'Bayi misiniz?',
+    toFarmerSignIn: 'Çiftçi girişi',
+    toDealerSignIn: 'Bayi girişi',
+    toFarmerScreen: 'Çiftçi ekranına geç',
+    toFarmerScreenHint: 'Kendi arazilerinizin planlarını görün',
+    toDealerScreen: 'Bayi ekranına geç',
+    toDealerScreenHint: 'Çiftçilerinizi ve planlarınızı yönetin',
+    applyFormFarmerNote:
+      'Bu form bayiler ve ziraat danışmanları içindir. Gübreleme planlarınızı görmek için çiftçi ekranına geçin.',
+    noDealerTitle: 'Bu hesapta bayi kaydı yok',
+    noDealerBody: 'Siz çiftçi olarak kayıtlısınız.',
+    applyAnyway: 'Yine de bayi başvurusu yap',
   },
   dealerTabs: {
     farmers: 'Çiftçiler',
