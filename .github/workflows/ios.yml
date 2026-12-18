@@ -46,11 +46,28 @@ jobs:
           test -n "$ASC_KEY_P8" || { echo "ASC_KEY_P8 gizli değeri yok"; exit 1; }
           printf '%s\n' "$ASC_KEY_P8" > asc.p8
           grep -q "BEGIN PRIVATE KEY" asc.p8 || { echo "ASC_KEY_P8 içeriği .p8 dosyası gibi görünmüyor"; exit 1; }
-      # İmza sertifikası ve profil Expo'da kayıtlı (ilk kez 2026-12-18'de etkileşimli modla üretildi, Apple Team 6V4TJ97D8Q,
-      # 2027-12-18'e kadar). Süresi dolunca yeniden üretmek gerekir (bkz. docs/ILERLEME.md 2026-12-18).
+      # İmza: sertifika + profil Expo'da (2027-12-18'e kadar). Uygulamaya yeni Apple yeteneği eklenince (ör. Apple ile
+      # giriş) profilin yenilenmesi gerekir; EAS bunu yalnız etkileşimli modda yapar. Bu yüzden derleme expect ile
+      # etkileşimli çalışır (CI kaldırılır): Evet/Hayır sorularına "y", bildirim anahtarı sorusuna "Hayır, bir daha
+      # sorma" (APNs anahtarı ayrıca yüklenecek). Apple şifresi isterse iş durur (ASC API anahtarı yetmeyen adım).
       - name: iPhone derle (Expo bulutu)
         working-directory: apps/mobile
-        run: eas build --platform ios --profile ios --non-interactive --wait
+        run: |
+          sudo apt-get install -y -qq expect >/dev/null
+          cat > ../../eas-ios.exp <<'EXP'
+          set timeout 5400
+          set push 0
+          spawn env -u CI eas build --platform ios --profile ios --wait
+          expect {
+            -re {Apple ID:|Password \(for} { send "\003"; puts "\nApple şifresi istendi, durduruldu."; exit 2 }
+            -re {Push Notifications for your project\?} { if {!$push} { set push 1; send "\033\[B"; sleep 0.5; send "\033\[B"; sleep 0.5; send "\r" }; exp_continue }
+            -re {\(Y/n\)|\(y/N\)} { send "y\r"; exp_continue }
+            eof
+          }
+          lassign [wait] pid spawnid os_error value
+          exit $value
+          EXP
+          expect ../../eas-ios.exp
       - name: TestFlight'a gönder
         working-directory: apps/mobile
         run: eas submit --platform ios --profile ios --latest --non-interactive --wait
