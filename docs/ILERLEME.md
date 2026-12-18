@@ -6,9 +6,9 @@ Her oturum sonunda en üste tarihli not ekle: yapılanlar, kalanlar, açık soru
 
 ## 2026-12-18 (akşam) — GDPR gizlilik politikası
 
-- `docs/magaza/privacy-policy-en.md` eklendi → web `/privacy` (İngilizce, GDPR + UK GDPR: veri sorumlusu, bayi=veri sorumlusu/biz=işleyen (md. 28), hukuki dayanak tablosu (md. 6), yurt dışı aktarım (Türkiye'de yeterlilik kararı yok; DPF/SCC), saklama, haklar ve şikâyet hakkı, md. 27 AB temsilcisi: yurt dışına açılmadan önce atanacak).
+- `docs/magaza/privacy-policy-en.md` eklendi → web `/privacy` (İngilizce, GDPR + UK GDPR: veri sorumlusu, bayi=veri sorumlusu/biz=işleyen (md. 28), hukuki dayanak tablosu (md. 6), yurt dışı aktarım (Türkiye'de yeterlilik kararı yok; DPF/SCC), saklama, haklar ve şikâyet hakkı, md. 27 AB temsilcisi: atanmayacak).
 - Türkçe gizlilik politikasına İngilizce sürüm bağlantısı ve "Apple ile giriş" eklendi (tarih 18.12.2026). `scripts/build-legal.mjs` İngilizce sayfa desteği (lang="en", İngilizce menü) + test.
-- Açık: AB temsilcisi (md. 27) ve metnin avukat kontrolü — yurt dışı fazında.
+- Karar (Ramazan): AB/İngiltere temsilcisi atanmayacak; `/privacy` metni buna göre düzeltildi. Açık: metnin avukat kontrolü — yurt dışı fazında.
 
 ## 2026-12-18 (akşam, Mac) — Mağaza hesap kurulumu
 
