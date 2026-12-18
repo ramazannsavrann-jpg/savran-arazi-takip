@@ -140,3 +140,7 @@ create or replace function tests.dealer_tables() returns setof text language sql
   ]);
 $$;
 grant execute on all functions in schema tests to authenticated, anon;
+
+-- KARARLAR 83: otomatik abonelik açılış günü (3 Şubat 2027) testleri gerçek tarihe bağlamasın.
+-- Her test kendi işleminde çalışır (rollback), canlı/yerel ayar değişmez.
+update public.app_settings set subscriptions_enforced_from = null;
