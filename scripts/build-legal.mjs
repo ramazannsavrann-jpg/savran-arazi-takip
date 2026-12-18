@@ -12,10 +12,14 @@ export const PAGES = {
   'gizlilik-politikasi.md': 'gizlilik',
   'kvkk-aydinlatma-metni.md': 'kvkk',
   'kullanim-kosullari.md': 'kosullar',
+  'privacy-policy-en.md': 'privacy',
 };
+// İngilizce sayfalar (AB/İngiltere kullanıcıları için GDPR sürümü, KARARLAR 84).
+const EN = new Set(['privacy-policy-en.md']);
 const LINKS = { ...PAGES, 'hesap-silme.md': 'hesap-sil' };
 
-export function renderLegal(md) {
+export function renderLegal(md, file = '') {
+  const en = EN.has(file);
   // Doldurulmamış ya da taslak metin yayına çıkmasın.
   if (/DOLDURULACAK|Taslak/.test(md)) throw new Error('Metinde doldurulmamış/taslak bölüm var');
   const linked = md.replace(/\]\(([\w-]+\.md)\)/g, (_, f) => {
@@ -28,7 +32,7 @@ export function renderLegal(md) {
     .replaceAll('<table>', '<div class="t"><table>')
     .replaceAll('</table>', '</table></div>');
   return `<!doctype html>
-<html lang="tr">
+<html lang="${en ? 'en' : 'tr'}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -46,7 +50,11 @@ nav{display:flex;flex-wrap:wrap;gap:8px 18px;border-top:1px solid #cfd8e3;margin
 <body><main>
 <p><a href="/">← Savran Arazi Takip</a></p>
 ${body}
-<nav><a href="/gizlilik">Gizlilik politikası</a><a href="/kvkk">KVKK aydınlatma metni</a><a href="/kosullar">Kullanım koşulları</a><a href="/hesap-sil">Hesabımı sil</a></nav>
+${
+  en
+    ? '<nav><a href="/privacy">Privacy policy</a><a href="/gizlilik">Gizlilik politikası (Türkçe)</a><a href="/kosullar">Terms of use (Turkish)</a><a href="/hesap-sil">Delete my account</a></nav>'
+    : '<nav><a href="/gizlilik">Gizlilik politikası</a><a href="/kvkk">KVKK aydınlatma metni</a><a href="/kosullar">Kullanım koşulları</a><a href="/privacy">Privacy policy (English)</a><a href="/hesap-sil">Hesabımı sil</a></nav>'
+}
 </main></body>
 </html>
 `;
@@ -56,7 +64,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   for (const [file, out] of Object.entries(PAGES)) {
     writeFileSync(
       join(root, 'apps/web/dist', `${out}.html`),
-      renderLegal(readFileSync(join(root, 'docs/magaza', file), 'utf8')),
+      renderLegal(readFileSync(join(root, 'docs/magaza', file), 'utf8'), file),
     );
   }
   console.log(`Bilgi sayfaları hazır: ${Object.values(PAGES).join(', ')}`);

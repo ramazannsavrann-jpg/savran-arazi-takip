@@ -1,8 +1,8 @@
 # Gizlilik Politikası — Savran Arazi Takip
 
-*Son güncelleme: 15.12.2026*
+*Son güncelleme: 18.12.2026*
 
-Bu politika, **Savran Arazi Takip** mobil uygulaması ve **arazi.aisaasavran.com** web sitesi (birlikte "Uygulama") üzerinden işlenen kişisel verileri anlatır. Kişisel verilerin korunmasına ilişkin ayrıntılı bilgi için [KVKK Aydınlatma Metni](kvkk-aydinlatma-metni.md)'ne bakınız.
+Bu politika, **Savran Arazi Takip** mobil uygulaması ve **arazi.aisaasavran.com** web sitesi (birlikte "Uygulama") üzerinden işlenen kişisel verileri anlatır. Kişisel verilerin korunmasına ilişkin ayrıntılı bilgi için [KVKK Aydınlatma Metni](kvkk-aydinlatma-metni.md)'ne bakınız. Avrupa Birliği ve Birleşik Krallık'taki kullanıcılar için GDPR'ye uygun İngilizce sürüm: [Privacy Policy](privacy-policy-en.md).
 
 ## 1. Biz kimiz
 
@@ -15,7 +15,7 @@ Uygulama gübre bayileri ve ziraat danışmanları ("Bayi") ile onların çiftç
 
 **Hesabınızı açarken ve kullanırken:**
 - Ad soyad, e-posta adresi, şifre (şifre yalnız şifrelenmiş/karma hâlde saklanır), size verilen üye numarası, isteğe bağlı telefon.
-- "Google ile giriş" seçerseniz Google'ın bize ilettiği ad ve e-posta.
+- "Google ile giriş" veya "Apple ile giriş" seçerseniz Google'ın ya da Apple'ın bize ilettiği ad ve e-posta.
 - Bayi başvurusunda: bayi/büro adı, telefon, il, ilçe.
 
 **Bayi ve çalışanları uygulamayı kullanırken girdiği bilgiler:**
@@ -55,7 +55,7 @@ Verilerinizi **satmıyoruz**, reklam için kullanmıyoruz ve reklamcılarla payl
   - Cloudflare — web sitesinin barındırılması,
   - GitHub — yalnız Android uygulamasını Google Play dışından (web sitemizdeki dosyadan) kurduysanız, uygulama dosyasının ve güncellemelerin indirilmesi,
   - OpenFreeMap ve unpkg — harita görüntüleri ve harita kütüphanesinin indirilmesi,
-  - Google — yalnız "Google ile giriş" seçerseniz.
+  - Google ve Apple — yalnız onlarla giriş yapmayı seçerseniz.
 - **WhatsApp:** Bir planı "WhatsApp ile paylaş" düğmesiyle gönderdiğinizde plan metni sizin seçtiğiniz kişiye WhatsApp üzerinden iletilir; bu paylaşım WhatsApp'ın kendi kurallarına tabidir.
 - Yasal zorunluluk hâlinde yetkili kamu kurumları.
 
