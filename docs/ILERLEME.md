@@ -10,7 +10,8 @@ Her oturum sonunda en üste tarihli not ekle: yapılanlar, kalanlar, açık soru
 - Eklendi: `.github/workflows/ios.yml` (Expo bulutunda iOS derleme, `apps/mobile/IOS_SURUM` değişince veya elle), `eas.json` "ios" derleme + "submit.ios" profili. `apk.yml` IOS_SURUM değişikliğinde APK basmaz.
 - İmza: dağıtım sertifikası + App Store profili Expo'da (etkileşimli ilk derlemeyle, 2027-12-18'e kadar). App Store Connect uygulama no `6849014354` (eas.json submit). Uygulama kimliği Push Notifications açık kaydedildi.
 - **Açık: iPhone bildirimleri için APNs anahtarı yok.** EAS bunu ASC API anahtarıyla üretemiyor (Apple şifresi istiyor). Yapılacak: developer.apple.com → Keys → "Apple Push Notifications service" anahtarı oluştur, .p8'i expo.dev → proje → Credentials → iOS → Push Key'e yükle. O zamana kadar iPhone'a plan bildirimi gitmez.
-- Kalan: GitHub gizli değeri `ASC_KEY_P8` (p8 içeriği) → ilk derleme → App Store Connect'te uygulama kaydı → `ASC_APP_ID` değişkeni → TestFlight.
+- **Yapıldı:** `ASC_KEY_P8` eklendi; ilk iPhone derlemesi (1.0.0, derleme no 4) Expo'da derlendi ve App Store Connect'e yüklendi (2026-12-18 ~12.00). Apple işledikten sonra TestFlight'ta görünür. Yeni iPhone derlemesi: `apps/mobile/IOS_SURUM` içindeki sayıyı artırıp main'e gönder (APK basmaz).
+- Sıradaki: TestFlight'ta iç test (Ramazan'ın Apple hesabı), APNs anahtarı, mağaza öncesi "Apple ile giriş" kararı.
 - Ramazan: ISTEKLER 26–27 iPhone ilk sürümüne de girmeyecek, test sonrası bekliyor. Mağaza öncesi karar: "Apple ile giriş" (magaza/README 4).
 
 ## 2026-12-16 (gece) — GÜNCEL DURUM (önce bunu oku)
