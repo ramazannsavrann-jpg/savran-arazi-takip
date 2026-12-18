@@ -10,8 +10,6 @@ The controller for user account data is:
 **Ramazan Savran** (individual; founder of Savran Arazi Takip), Bağlık Mahallesi, Sarıcasu Caddesi No 79, 07350 Kumluca / Antalya, Türkiye.
 Contact for all privacy matters: **kvkk@aisaasavran.com**
 
-**EU/UK representative (Article 27 GDPR):** The App is currently offered mainly in Türkiye. Before we start offering it to people in the EU/EEA or the UK, we will appoint a representative where Article 27 requires it and name them here. Until then, please contact us directly at the address above.
-
 The App is a business tool for fertilizer dealers and agricultural advisers ("Dealers") and the farmers they work with. **For the farmer, field and plan records a Dealer enters, the Dealer is the controller and we act as its processor (Article 28 GDPR):** we process those records only on the Dealer's instructions and to provide the App. The terms between us and Dealers are in our [Terms of Use](kullanim-kosullari.md).
 
 ## 2. What data we process
