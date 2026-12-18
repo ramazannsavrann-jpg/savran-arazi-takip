@@ -30,13 +30,18 @@ def asc(method, path, body=None, ok=(200, 201, 204)):
     return r.json() if r.text else {}
 
 
+# BASLANGIC (UTC, ISO) verilmişse yalnız bu işte yüklenen derleme beklenir; yoksa en yüksek numaralı derleme.
+START = os.environ.get("BASLANGIC", "")
 build = None
 for _ in range(90):
-    data = asc("GET", f"/builds?filter[app]={APP_ID}&sort=-uploadedDate&limit=1")["data"]
+    data = asc("GET", f"/builds?filter[app]={APP_ID}&limit=50")["data"]
+    data = [b for b in data if b["attributes"]["uploadedDate"] >= START] if START else data
+    data.sort(key=lambda b: int(b["attributes"]["version"]), reverse=True)
     if data and data[0]["attributes"]["processingState"] == "VALID":
         build = data[0]
         break
-    print("Apple derlemeyi işliyor…", data[0]["attributes"]["processingState"] if data else "-", flush=True)
+    print("Apple derlemeyi işliyor…", data[0]["attributes"]["processingState"] if data else "henüz listede yok",
+          flush=True)
     time.sleep(30)
 if not build:
     print("Derleme 45 dakikada işlenmedi."); sys.exit(1)
