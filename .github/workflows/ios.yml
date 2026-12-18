@@ -46,9 +46,25 @@ jobs:
           test -n "$ASC_KEY_P8" || { echo "ASC_KEY_P8 gizli değeri yok"; exit 1; }
           printf '%s\n' "$ASC_KEY_P8" > asc.p8
           grep -q "BEGIN PRIVATE KEY" asc.p8 || { echo "ASC_KEY_P8 içeriği .p8 dosyası gibi görünmüyor"; exit 1; }
+      # EAS, ilk imza sertifikasını ve profili yalnız etkileşimli modda üretebiliyor (non-interactive "Credentials are
+      # not set up" der). Apple girişi ASC API anahtarıyla (EXPO_ASC_*) yapılır; sorulara expect varsayılanı (Evet) verir.
       - name: iPhone derle (Expo bulutu)
         working-directory: apps/mobile
-        run: eas build --platform ios --profile ios --non-interactive --wait
+        run: |
+          sudo apt-get install -y -qq expect >/dev/null
+          cat > ../../eas-ios.exp <<'EXP'
+          set timeout 5400
+          spawn eas build --platform ios --profile ios --wait
+          expect {
+            -re {\(Y/n\)|\(y/N\)} { send "y\r"; exp_continue }
+            -re {Select|Choose|›} { send "\r"; exp_continue }
+            -re {Build finished|Build failed|build command failed|Error:} { exp_continue }
+            eof
+          }
+          lassign [wait] pid spawnid os_error value
+          exit $value
+          EXP
+          expect ../../eas-ios.exp
       - name: TestFlight'a gönder
         working-directory: apps/mobile
         run: eas submit --platform ios --profile ios --latest --non-interactive --wait
