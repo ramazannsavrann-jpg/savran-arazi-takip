@@ -1,0 +1,60 @@
+# iPhone (App Store / TestFlight): Expo bulut sunucusunda derlenir (Mac gerekmez), App Store Connect API anahtarıyla
+# imza sertifikası ve profil kendiliğinden oluşur. Gizli değer: ASC_KEY_P8 (AuthKey_DD87T77U63.p8 dosyasının içeriği)
+# ve EXPO_TOKEN. Key ID / Issuer ID gizli değil (eas.json "submit"). Team ID: 6V4TJ97D8Q (bireysel hesap).
+# Başlatma: apps/mobile/IOS_SURUM dosyası değişip main'e gelince ya da Actions → "iPhone (TestFlight)".
+# ASC_APP_ID değişkeni (Settings → Variables) tanımlıysa derlemeden sonra TestFlight'a da gönderir.
+name: iPhone (TestFlight)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - apps/mobile/IOS_SURUM
+  workflow_dispatch:
+
+concurrency:
+  group: ios
+  cancel-in-progress: false
+
+jobs:
+  ios:
+    name: iPhone derle ve gönder
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      EXPO_ASC_API_KEY_PATH: ${{ github.workspace }}/apps/mobile/asc.p8
+      EXPO_ASC_KEY_ID: DD87T77U63
+      EXPO_ASC_ISSUER_ID: 8f7b6cc1-4ad9-418f-870f-319b222a3070
+      EXPO_APPLE_TEAM_ID: 6V4TJ97D8Q
+      EXPO_APPLE_TEAM_TYPE: INDIVIDUAL
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - uses: expo/expo-github-action@v8
+        with:
+          eas-version: 28.3.1
+          token: ${{ secrets.EXPO_TOKEN }}
+      - name: App Store Connect anahtarı
+        working-directory: apps/mobile
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          test -n "$ASC_KEY_P8" || { echo "ASC_KEY_P8 gizli değeri yok"; exit 1; }
+          printf '%s\n' "$ASC_KEY_P8" > asc.p8
+          grep -q "BEGIN PRIVATE KEY" asc.p8 || { echo "ASC_KEY_P8 içeriği .p8 dosyası gibi görünmüyor"; exit 1; }
+      - name: iPhone derle (Expo bulutu)
+        working-directory: apps/mobile
+        run: eas build --platform ios --profile ios --non-interactive --wait
+      - name: TestFlight'a gönder
+        if: ${{ vars.ASC_APP_ID != '' }}
+        working-directory: apps/mobile
+        run: |
+          jq --arg id "${{ vars.ASC_APP_ID }}" '.submit.ios.ascAppId = $id' eas.json > eas.tmp && mv eas.tmp eas.json
+          eas submit --platform ios --profile ios --latest --non-interactive --wait
+      - name: Anahtarı sil
+        if: always()
+        run: rm -f apps/mobile/asc.p8

@@ -8,13 +8,34 @@
       "distribution": "internal",
       "environment": "preview",
       "autoIncrement": true,
-      "android": { "buildType": "apk" }
+      "android": {
+        "buildType": "apk"
+      }
     },
     "production": {
       "environment": "preview",
       "autoIncrement": true,
-      "env": { "EXPO_PUBLIC_STORE": "play" },
-      "android": { "buildType": "app-bundle" }
+      "env": {
+        "EXPO_PUBLIC_STORE": "play"
+      },
+      "android": {
+        "buildType": "app-bundle"
+      }
+    },
+    "ios": {
+      "environment": "preview",
+      "autoIncrement": true,
+      "distribution": "store",
+      "env": {
+        "EXPO_PUBLIC_STORE": "appstore"
+      }
+    }
+  },
+  "submit": {
+    "ios": {
+      "ascApiKeyPath": "./asc.p8",
+      "ascApiKeyId": "DD87T77U63",
+      "ascApiKeyIssuerId": "8f7b6cc1-4ad9-418f-870f-319b222a3070"
     }
   }
 }
