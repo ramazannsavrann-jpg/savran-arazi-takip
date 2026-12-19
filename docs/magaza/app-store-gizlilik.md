@@ -20,13 +20,13 @@ Toplanmayan: Health & Fitness, Financial Info, Sensitive Info, Contacts (rehber)
 
 ## Gizlilik politikası URL
 
-`https://arazi.aisaasavran.com/gizlilik` (yayınlanmalı). Uygulama içinden de erişilebilir olmalı (Hesabım / Profil).
+`https://arazi.aisaasavran.com/gizlilik` (yayında). Uygulama içinden de erişilebilir olmalı (Hesabım / Profil).
 
 ## İzin yazıları (Info.plist)
 
 | Anahtar | Önerilen yazı | Durum |
 |---|---|---|
-| `NSLocationWhenInUseUsageDescription` | Arazinin yerini kaydetmek için konumunuz yalnızca "Konumu belirle"ye bastığınızda alınır. | `app.json`'daki mevcut yazı eski düğme adını ("Konumu işaretle") kullanıyor → **güncellenmeli** |
+| `NSLocationWhenInUseUsageDescription` | Arazinin yerini kaydetmek için konumunuz yalnızca "Konumu belirle"ye bastığınızda alınır. | Güncellendi (#97); iPhone'a yeni build ile gider |
 | Arka plan konum | Yok (kapalı) | Doğru |
 | Bildirim | Sistem istemi (özel yazı gerekmez) | — |
 
@@ -55,5 +55,5 @@ Zorunlu — bkz. [hesap-silme.md](hesap-silme.md). İnceleme notunda yerini yaz�
 - **Yaş derecelendirmesi:** 4+ (sakıncalı içerik yok) — hedef kitle yetişkin tarım işletmeleri.
 - **Kategori:** Business (iş) — ikincil: Productivity.
 - **Uygulama içi satın alma:** Şu an yok. Bayi aboneliği uygulama içinde satılırsa Apple uygulama içi satın alma zorunlu (3.1.1); dijital olmayan hizmet/kurumsal satış istisnaları için bkz. SPONSORLU_KATALOG.md (3.1.3(g) notu).
-- **Destek URL'si:** [DOLDURULACAK: örn. https://arazi.aisaasavran.com/destek]
+- **Destek URL'si:** `https://arazi.aisaasavran.com/destek` (metin: [destek.md](destek.md))
 - **Telif hakkı:** © 2026 Ramazan Savran

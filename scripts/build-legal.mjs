@@ -13,6 +13,7 @@ export const PAGES = {
   'kvkk-aydinlatma-metni.md': 'kvkk',
   'kullanim-kosullari.md': 'kosullar',
   'privacy-policy-en.md': 'privacy',
+  'destek.md': 'destek',
 };
 // İngilizce sayfalar (AB/İngiltere kullanıcıları için GDPR sürümü, KARARLAR 84).
 const EN = new Set(['privacy-policy-en.md']);
@@ -53,7 +54,7 @@ ${body}
 ${
   en
     ? '<nav><a href="/privacy">Privacy policy</a><a href="/gizlilik">Gizlilik politikası (Türkçe)</a><a href="/kosullar">Terms of use (Turkish)</a><a href="/hesap-sil">Delete my account</a></nav>'
-    : '<nav><a href="/gizlilik">Gizlilik politikası</a><a href="/kvkk">KVKK aydınlatma metni</a><a href="/kosullar">Kullanım koşulları</a><a href="/privacy">Privacy policy (English)</a><a href="/hesap-sil">Hesabımı sil</a></nav>'
+    : '<nav><a href="/gizlilik">Gizlilik politikası</a><a href="/kvkk">KVKK aydınlatma metni</a><a href="/kosullar">Kullanım koşulları</a><a href="/privacy">Privacy policy (English)</a><a href="/hesap-sil">Hesabımı sil</a><a href="/destek">Destek</a></nav>'
 }
 </main></body>
 </html>

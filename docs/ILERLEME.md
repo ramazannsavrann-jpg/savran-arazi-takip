@@ -4,6 +4,13 @@ Her oturum sonunda en üste tarihli not ekle: yapılanlar, kalanlar, açık soru
 
 ---
 
+## 2026-12-19 — Destek sayfası (App Store Destek URL'si)
+
+- `docs/magaza/destek.md` → web `/destek` (build-legal.mjs; Türkçe sayfaların alt menüsüne "Destek" eklendi). İletişim: info@aisaasavran.com, KVKK: kvkk@aisaasavran.com; sık sorulanlar (giriş, başvuru inceleniyor, çiftçi bağlama, bildirim, hesap silme).
+- `app-store-gizlilik.md`: Destek URL'si dolduruldu; konum izin yazısı #97'de "Konumu belirle" olarak güncellenmiş (iPhone'a yeni build ile gider, IOS_SURUM'a dokunulmadı).
+- iPad desteği kapalı kalacak (`supportsTablet: false`, Ramazan 2026-12-19).
+- Sıradaki: App Store sayfa metinleri (ad, alt başlık, açıklama, anahtar kelimeler) App Store Connect'e girilecek; TestFlight testleri sonrası gönderim, yayın "elle".
+
 ## 2026-12-19 — iPhone build 8: otomatik güncelleme + rol geçişi
 
 - **TestFlight:** Derleme 7 dış teste onaylandı (gruptan çıkarıp yeniden eklenerek incelemeye gönderildi, hemen onaylandı). Herkese açık link: https://testflight.apple.com/join/N9ANkgjH. Ramazan Mac'te (Apple Silicon) TestFlight ile kurdu, açıldı.
