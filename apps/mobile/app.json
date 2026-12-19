@@ -80,7 +80,13 @@
           "color": "#1769D2"
         }
       ],
-      "expo-apple-authentication"
+      "expo-apple-authentication",
+      [
+        "expo-localization",
+        {
+          "supportedLocales": ["tr", "en", "es", "de", "fr", "pt"]
+        }
+      ]
     ],
     "scheme": "savranarazi",
     "experiments": {
