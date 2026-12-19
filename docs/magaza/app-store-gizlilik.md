@@ -26,7 +26,7 @@ Toplanmayan: Health & Fitness, Financial Info, Sensitive Info, Contacts (rehber)
 
 | Anahtar | Önerilen yazı | Durum |
 |---|---|---|
-| `NSLocationWhenInUseUsageDescription` | Arazinin yerini kaydetmek ve rotayı bulunduğunuz yerden başlatmak için, konumunuz yalnızca "Konumu belirle" veya "Rotayı haritada aç" düğmesine bastığınızda alınır. | 2026-12-19 düzeltildi (rota da konum kullanıyor); iPhone'a build 9 ile gider |
+| `NSLocationWhenInUseUsageDescription` | Arazinin yerini kaydetmek ve rotayı bulunduğunuz yerden başlatmak için, konumunuz yalnızca "Konumu belirle" veya "Rotayı haritada aç" düğmesine bastığınızda alınır. | 2026-12-19 düzeltildi (rota da konum kullanıyor); İngilizcesi `apps/mobile/locales/en.json`; iPhone'a build 9 ile gider |
 | Arka plan konum | Yok (kapalı) | Doğru |
 | Bildirim | Sistem istemi (özel yazı gerekmez) | — |
 

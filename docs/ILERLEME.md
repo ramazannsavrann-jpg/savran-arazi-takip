@@ -4,6 +4,14 @@ Her oturum sonunda en üste tarihli not ekle: yapılanlar, kalanlar, açık soru
 
 ---
 
+## 2026-12-19 (gece) — Build 8 onaylandı; build 9 hazırlığı (konum metni + İngilizce)
+
+- **Build 8** TestFlight'ta "Testing" (Testçiler grubu). Gruba ekleme işi saat dilimi hatası yüzünden 45 dk bekleyip durdu; "TestFlight son derleme" işiyle eklendi; hata #99'da düzeltildi (`yeni_derleme.py` tarihleri zaman olarak karşılaştırır).
+- **Konum izni metni (#101):** "Rotayı haritada aç" da o anki konumu alıyor (yalnız durak sıralaması, saklanmaz); metin buna göre düzeltildi.
+- **iPhone dil desteği (KARARLAR 87):** `locales` (tr, en) + `CFBundleAllowMixedLocalizations`; prebuild ile denendi, `tr.lproj` ve `en.lproj/InfoPlist.strings` doğru üretiliyor.
+- **Build 9 başlatılmadı:** Ramazan build 8'de test edecek; hazır olunca `IOS_SURUM` artırılır. Yerel değişiklik olduğu için otomatik güncelleme bu PR'larda yayınlanmaz (doğru davranış).
+- **Sıradaki:** yurt dışı fazı B kısmı (dil altyapısı + çeviri + Ülke alanı + bölüm gizleme) otomatik güncellemeyle; diğer sohbetin mağaza metinleri repoya yazılınca İngilizce terimler onlarla uyumlu tutulur.
+
 ## 2026-12-19 — Destek sayfası (App Store Destek URL'si)
 
 - `docs/magaza/destek.md` → web `/destek` (build-legal.mjs; Türkçe sayfaların alt menüsüne "Destek" eklendi). İletişim: info@aisaasavran.com, KVKK: kvkk@aisaasavran.com; sık sorulanlar (giriş, başvuru inceleniyor, çiftçi bağlama, bildirim, hesap silme).
