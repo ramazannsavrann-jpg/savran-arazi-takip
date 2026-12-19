@@ -15,6 +15,7 @@ Hazırlayan: Claude, 2026-12-15 (Ramazan'ın isteği: "gizlilik, hesap silme, KV
 | [kvkk-aydinlatma-metni.md](kvkk-aydinlatma-metni.md) | 6698 sayılı KVKK m.10 aydınlatma metni | Kayıt ekranında bağlantı, web `/kvkk` |
 | [kullanim-kosullari.md](kullanim-kosullari.md) | Kullanım koşulları + bayi ile veri işleme ilişkisi | Kayıt ekranı, web `/kosullar` |
 | [bayi-ciftci-aydinlatma-sablonu.md](bayi-ciftci-aydinlatma-sablonu.md) | Bayinin kendi çiftçilerine vereceği kısa aydınlatma şablonu | Bayiye verilir (uygulamada "Çiftçilerinize bilgilendirme" metni) |
+| [destek.md](destek.md) | Destek sayfası (iletişim info@, sık sorulanlar, hesap silme yolu) | Web `/destek`; App Store "Destek URL'si" |
 | [hesap-silme.md](hesap-silme.md) | Hesap silme kuralları, uygulama içi akış tasarımı, web silme sayfası metni | Uygulama Hesabım + web `/hesap-sil` (Play zorunlu web bağlantısı) |
 | [google-play-girisi.md](google-play-girisi.md) | Mağaza metinleri, görseller, form cevapları, test daveti | Play Console |
 | [google-play-veri-guvenligi.md](google-play-veri-guvenligi.md) | Play Console "Veri güvenliği" formu cevapları | Play Console → App content |
