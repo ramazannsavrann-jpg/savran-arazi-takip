@@ -1,0 +1,5 @@
+{
+  "ios": {
+    "NSLocationWhenInUseUsageDescription": "Ihr Standort wird verwendet, um die Lage eines Feldes zu speichern und eine Route von Ihrem Standort aus zu starten. Er wird nur abgefragt, wenn Sie auf die Schaltfläche zum Festlegen des Feldstandorts oder zum Öffnen einer Route tippen."
+  }
+}
