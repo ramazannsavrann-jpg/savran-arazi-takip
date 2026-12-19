@@ -1,0 +1,5 @@
+{
+  "ios": {
+    "NSLocationWhenInUseUsageDescription": "Arazinin yerini kaydetmek ve rotayı bulunduğunuz yerden başlatmak için, konumunuz yalnızca \"Konumu belirle\" veya \"Rotayı haritada aç\" düğmesine bastığınızda alınır."
+  }
+}
