@@ -4,6 +4,12 @@ Her oturum sonunda en üste tarihli not ekle: yapılanlar, kalanlar, açık soru
 
 ---
 
+## 2026-12-19 (gece, son) — Build 9 hazırlığı tamam (başlatılmadı)
+
+- main'de build 9 için: konum izni metni düzeltmesi (#101), 6 dilde izin metni (#102, #104), `expo-localization` + desteklenen 6 dil (KARARLAR 88–89). Prebuild ile iOS `CFBundleLocalizations` ve Android `locales_config.xml` doğrulandı.
+- Diğer sohbet App Store TR/EN metinlerini `docs/magaza/app-store-metinleri.md`'ye yazdı (#103); İngilizce açıklamaya "arayüz şimdilik Türkçe" notu Mac açılınca App Store Connect'e girilecek.
+- **Sıradaki:** Ramazan testten sonra "build 9'u başlat" → `IOS_SURUM` artırılır. Ardından yurt dışı fazı B (dil altyapısı, 6 dil çeviri, Ülke alanı, bölüm gizleme, 1 hafta deneme) otomatik güncellemeyle; plan Ramazan'a sunulacak.
+
 ## 2026-12-19 (gece) — Build 8 onaylandı; build 9 hazırlığı (konum metni + İngilizce)
 
 - **Build 8** TestFlight'ta "Testing" (Testçiler grubu). Gruba ekleme işi saat dilimi hatası yüzünden 45 dk bekleyip durdu; "TestFlight son derleme" işiyle eklendi; hata #99'da düzeltildi (`yeni_derleme.py` tarihleri zaman olarak karşılaştırır).
