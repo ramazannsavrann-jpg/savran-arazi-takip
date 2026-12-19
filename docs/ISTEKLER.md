@@ -116,7 +116,20 @@ Ramazan'la yeniden konuşulur, kısa plan yazılır, onay alınır. "Öneri" yaz
     Öneri (Claude): formun üstüne "Çiftçi misiniz? Çiftçi girişine geçin" düğmesi.
     **Yapıldı (2026-12-19, KARARLAR 86; iPhone build 8).**
 
+## 2026-12-19 öğleden sonra — bekleyen (Ramazan: "sonra tüm işleri toplu yaparız")
+
+28. **Arazide birden çok ürün:** Bir araziye 2–3 ürün seçilebilsin (ör. 4 dekar serada patlıcan ve hıyar).
+    Ürün başına ayrı dekar/bölüm **olmayacak**; sadece birden çok ürün seçimi.
+29. **Gram birimi:** Gübreleme planında miktar birimlerine kg ve litrenin yanına **gram** eklensin.
+30. **Kayıtta "Bayide çalışanım" seçeneği:** Bayi açmaz; üye numarasını gösterip "Bu numarayı bayi sahibinize verin" der.
+    Sebep: çalışanlar "Bayi" ya da "Danışman" seçip kendi bayilerini açıyor, sonra bir kişi tek bayide olabildiği için
+    çalışan olarak eklenemiyor (`add_dealer_employee` → `member_of_other_dealer`). O zamana kadar çalışanlar **"Çiftçi"**
+    olarak kaydolup üye numarasını bayi sahibine verir.
+31. **Çiftçiyi pasife al / aktif yap:** Çiftçi detayında tek düğme "Pasife al" ↔ "Aktif yap" (şu an sadece Düzenle var:
+    ad, telefon, köy, ilçe). Pasif çiftçi listeden ve haritadan kalkar, ona yeni plan yazılmaz; eski plan ve ziyaretler
+    silinmez, bağlı çiftçi eski planlarını görür. Pasifler menüde ayrı "Pasif çiftçiler" bölümünde durur.
+
 ## Bekleyen istek
 
-Test sonrası güncellemede yapılacak: madde 26–27. **Kodda hazır, APK bekliyor:** Harita sürekli yenileme düzeltmesi + daha hızlı açılış
+Test sonrası güncellemede yapılacak: madde 26. Toplu yapılacak: madde 28–31. **Kodda hazır, APK bekliyor:** Harita sürekli yenileme düzeltmesi + daha hızlı açılış
 (2026-12-16, `ILERLEME.md`). Mart 2027 fikirleri yukarıda (madde 24–25).

@@ -4,6 +4,13 @@ Her oturum sonunda en üste tarihli not ekle: yapılanlar, kalanlar, açık soru
 
 ---
 
+## 2026-12-19 (öğleden sonra) — Çalışan ekleme sorunu düzeltildi, yeni istekler
+
+- ST000023 (Murat Ceylan) kayıtta "Bayi" seçip kendi adına boş bir bayi açmıştı; bu yüzden Kumluca Teknik Tarım onu
+  çalışan olarak ekleyemiyordu. Ramazan onayıyla o boş bayi `rejected` yapıldı, sahipliği pasife alındı (veri silinmedi).
+  Teknik Tarım sahibi ST000023'ü yeniden ekleyecek.
+- Yeni istekler `ISTEKLER.md` 28–31 (çoklu ürün, gram, "Bayide çalışanım", çiftçi pasife al). Kod değişikliği yok; toplu yapılacak.
+
 ## 2026-12-19 (gece, son) — Build 9 hazırlığı tamam (başlatılmadı)
 
 - main'de build 9 için: konum izni metni düzeltmesi (#101), 6 dilde izin metni (#102, #104), `expo-localization` + desteklenen 6 dil (KARARLAR 88–89). Prebuild ile iOS `CFBundleLocalizations` ve Android `locales_config.xml` doğrulandı.
