@@ -1,5 +1,5 @@
 {
   "ios": {
-    "NSLocationWhenInUseUsageDescription": "Your location is used to save the position of a field and to start a route from where you are. It is taken only when you tap \"Konumu belirle\" (Set location) or \"Rotayı haritada aç\" (Open route in map)."
+    "NSLocationWhenInUseUsageDescription": "Your location is used to save the position of a field and to start a route from where you are. It is taken only when you tap the button to set a field's location or to open a route."
   }
 }

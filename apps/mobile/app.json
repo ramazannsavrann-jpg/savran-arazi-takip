@@ -26,7 +26,11 @@
     },
     "locales": {
       "tr": "./locales/tr.json",
-      "en": "./locales/en.json"
+      "en": "./locales/en.json",
+      "es": "./locales/es.json",
+      "de": "./locales/de.json",
+      "fr": "./locales/fr.json",
+      "pt": "./locales/pt.json"
     },
     "android": {
       "adaptiveIcon": {
