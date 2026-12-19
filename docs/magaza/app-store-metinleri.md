@@ -125,6 +125,10 @@ Not: Son satır ("The app interface is currently in Turkish…") 2026-12-19 itib
 - Marketing: `https://arazi.aisaasavran.com`
 - Privacy Policy: `https://arazi.aisaasavran.com/privacy`
 
+## Yayın ülkesi ve derleme (2026-12-19)
+
+İlk yayın **yalnız Türkiye** (Ramazan: ilk sadece Türkiye'de; dil işi bitince diğer ülkelere açılacak). App Store Connect → Pricing and Availability → 1 ülke (Türkiye). Sürüm 1.0'a **build 9** seçildi; inceleme notu güncellendi (rota da konum kullanır).
+
 ## Bu sürümdeki yenilikler (What's New)
 
 İlk sürüm (1.0) için App Store bu alanı istemiyor; boş. Sonraki sürümlerde buraya yazılacak.
@@ -140,7 +144,7 @@ Demo accounts (same password for both, see the password field):
 - Dealer: apple-bayi@aisaasavran.com — on the first screen tap "Bayi / Danışman girişi". Sample farmers, fields and plans are loaded.
 - Farmer: apple-ciftci@aisaasavran.com — on the first screen tap "Çiftçi girişi". Linked to the demo dealer; sent plans are visible.
 
-Location is used only in the foreground, when the dealer taps "Konumu belirle" on a field. No background location.
+Location is used only in the foreground: when the dealer taps "Konumu belirle" on a field, or "Rotayı haritada aç" on the map (to order the route from the current position; not stored). No background location.
 Account deletion: Dealer: Diğer > Hesabım > Hesabımı sil. Farmer: Profil > Hesabımı sil.
 No in-app purchases in this version.
 ```
