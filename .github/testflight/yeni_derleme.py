@@ -4,6 +4,7 @@ ios.yml'de `eas submit`ten sonra çalışır. Apple derlemeyi işleyene kadar be
 Test bilgileri ve inceleme hesabı ilk kurulumdan (dis_test.py) kalır; burada değişmez.
 """
 import os, sys, time
+from datetime import datetime
 import jwt, requests
 
 APP_ID = "6849014354"
@@ -32,10 +33,17 @@ def asc(method, path, body=None, ok=(200, 201, 204)):
 
 # BASLANGIC (UTC, ISO) verilmişse yalnız bu işte yüklenen derleme beklenir; yoksa en yüksek numaralı derleme.
 START = os.environ.get("BASLANGIC", "")
+
+
+def _when(text):
+    return datetime.fromisoformat(text.replace("Z", "+00:00"))
+
+
 build = None
 for _ in range(90):
     data = asc("GET", f"/builds?filter[app]={APP_ID}&limit=50")["data"]
-    data = [b for b in data if b["attributes"]["uploadedDate"] >= START] if START else data
+    # Apple tarihi kendi saat dilimiyle verir (ör. 2026-12-18T16:05:00-08:00); metin olarak değil, zaman olarak karşılaştır.
+    data = [b for b in data if _when(b["attributes"]["uploadedDate"]) >= _when(START + "+00:00")] if START else data
     data.sort(key=lambda b: int(b["attributes"]["version"]), reverse=True)
     if data and data[0]["attributes"]["processingState"] == "VALID":
         build = data[0]
