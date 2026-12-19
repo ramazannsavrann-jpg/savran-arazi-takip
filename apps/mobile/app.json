@@ -59,7 +59,7 @@
       [
         "expo-location",
         {
-          "locationWhenInUsePermission": "Arazinin yerini kaydetmek için, konumunuz yalnızca \"Konumu belirle\"ye bastığınızda alınır.",
+          "locationWhenInUsePermission": "Arazinin yerini kaydetmek ve rotayı bulunduğunuz yerden başlatmak için, konumunuz yalnızca \"Konumu belirle\" veya \"Rotayı haritada aç\" düğmesine bastığınızda alınır.",
           "isIosBackgroundLocationEnabled": false,
           "isAndroidBackgroundLocationEnabled": false,
           "isAndroidForegroundServiceEnabled": false

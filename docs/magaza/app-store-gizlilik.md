@@ -26,7 +26,7 @@ Toplanmayan: Health & Fitness, Financial Info, Sensitive Info, Contacts (rehber)
 
 | Anahtar | Önerilen yazı | Durum |
 |---|---|---|
-| `NSLocationWhenInUseUsageDescription` | Arazinin yerini kaydetmek için konumunuz yalnızca "Konumu belirle"ye bastığınızda alınır. | Güncellendi (#97); iPhone'a yeni build ile gider |
+| `NSLocationWhenInUseUsageDescription` | Arazinin yerini kaydetmek ve rotayı bulunduğunuz yerden başlatmak için, konumunuz yalnızca "Konumu belirle" veya "Rotayı haritada aç" düğmesine bastığınızda alınır. | 2026-12-19 düzeltildi (rota da konum kullanıyor); iPhone'a build 9 ile gider |
 | Arka plan konum | Yok (kapalı) | Doğru |
 | Bildirim | Sistem istemi (özel yazı gerekmez) | — |
 
@@ -48,7 +48,7 @@ Zorunlu — bkz. [hesap-silme.md](hesap-silme.md). İnceleme notunda yerini yaz�
 > - Bayi: [DOLDURULACAK e-posta] / [şifre] — örnek çiftçiler, araziler ve planlar yüklü.
 > - Çiftçi: [DOLDURULACAK e-posta] / [şifre] — bayiye bağlı, gönderilmiş planlar görünür.
 >
-> Girişte "Bayi / Danışman girişi" veya "Çiftçi girişi" seçilir. Konum yalnız bayi bir arazide "Konumu belirle"ye bastığında, ön planda alınır. Hesap silme: Diğer → Hesabım → Hesabımı sil (bayi), Profil → Hesabımı sil (çiftçi).
+> Girişte "Bayi / Danışman girişi" veya "Çiftçi girişi" seçilir. Konum yalnız bayi bir arazide "Konumu belirle"ye ya da Harita'da "Rotayı haritada aç"a bastığında, ön planda alınır (rota en yakın araziden başlasın diye). Hesap silme: Diğer → Hesabım → Hesabımı sil (bayi), Profil → Hesabımı sil (çiftçi).
 
 ## Diğer App Store Connect maddeleri
 

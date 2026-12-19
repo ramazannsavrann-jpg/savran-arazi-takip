@@ -30,7 +30,7 @@ Bunlar şimdiki kapsamda yok (CLAUDE.md §4 "hesap silme, KVKK süreçleri kapsa
 3. **Play sürümünde uygulama içi APK güncellemesini kapat** — Şu an Android sürümü kendi kendini GitHub'dan indirip güncelliyor (`REQUEST_INSTALL_PACKAGES`, KARARLAR 46). Google Play'den dağıtılan uygulama yalnız Play'in güncelleme yoluyla güncellenebilir; bu izin kendini güncellemek için kullanılamaz. Play derlemesinde bu izin ve `app-update.ts` kapatılmalı (GitHub APK'sı ayrı kanal olarak kalabilir).
 4. **iPhone'da "Google ile giriş" varken ek giriş seçeneği** — Apple 4.8: üçüncü taraf girişi (Google) sunan uygulama, yalnız ad ve e-posta toplayan, e-postayı gizleme imkânı veren eşdeğer bir giriş daha sunmalı (pratikte "Apple ile giriş"). Seçenekler: (a) iPhone sürümüne "Apple ile giriş" eklemek, (b) iPhone'da Google girişini kaldırıp yalnız e-posta+şifre bırakmak (kendi hesap sistemi tek başına kuralı tetiklemez). Ramazan karar verecek.
 5. **Gizlilik politikası ve KVKK metninin web'de yayınlanması** (`/gizlilik`, `/kvkk`, `/kosullar`) ve uygulamada Hesabım + kayıt ekranından bağlantı.
-6. **iOS konum izni yazısını güncelle** — `app.json` içindeki yazı "Konumu işaretle" diyor; düğmenin adı artık "Konumu belirle". Öneri: *"Arazinin yerini kaydetmek için konumunuz yalnızca "Konumu belirle"ye bastığınızda alınır."*
+6. **iOS konum izni yazısını güncelle** — `app.json` içindeki yazı "Konumu işaretle" diyor; düğmenin adı artık "Konumu belirle". **Yapıldı (2026-12-19, build 9 ile gider):** *"Arazinin yerini kaydetmek ve rotayı bulunduğunuz yerden başlatmak için, konumunuz yalnızca "Konumu belirle" veya "Rotayı haritada aç" düğmesine bastığınızda alınır."* (Harita'daki "Rotayı haritada aç" da o anki konumu alıyor; eski metin bunu söylemiyordu.)
 7. **Google Play kapalı test** — Kişisel geliştirici hesabı 13.11.2023'ten sonra açıldıysa üretime çıkmadan önce en az 12 test kullanıcısıyla 14 gün kesintisiz kapalı test gerekiyor. (Kuruluş hesabı bu kurala tabi değil ama D-U-N-S numarası ister.)
 8. **İnceleme için deneme hesapları** — Apple ve Google inceleyicisi için bir bayi ve bir çiftçi deneme hesabı (veri dolu). Bkz. [app-store-gizlilik.md](app-store-gizlilik.md) "İnceleme notları".
 
@@ -51,7 +51,7 @@ Bunlar şimdiki kapsamda yok (CLAUDE.md §4 "hesap silme, KVKK süreçleri kapsa
 | Telefon (isteğe bağlı) | Kullanıcı | Profil | `profiles.phone` |
 | Bayi adı, telefon, il, ilçe, tür (bayi/danışman) | Bayi | Başvuru | `dealers` |
 | Çiftçi adı, telefonu, köy, ilçe | Bayinin girdiği çiftçi | Bayi | `farmers` |
-| Arazi adı, alanı (dekar), ekili ürün/çeşit, dikim tarihi, not, **konum (enlem/boylam, doğruluk)** | Çiftçinin arazisi | Bayi (konum yalnız "Konumu belirle"ye basınca, ön planda) | `fields` |
+| Arazi adı, alanı (dekar), ekili ürün/çeşit, dikim tarihi, not, **konum (enlem/boylam, doğruluk)** | Çiftçinin arazisi | Bayi (konum yalnız "Konumu belirle"ye ya da "Rotayı haritada aç"a basınca, ön planda; rota konumu saklanmaz) | `fields` |
 | Gübreleme planları, gübre kalemleri, notlar, paylaşım kayıtları | Bayi ↔ çiftçi | Bayi | `fertilization_plans`, `plan_versions`, `plan_stages`, `plan_items`, `plan_shares` |
 | Kayıtsız çiftçi adı + ekili ürün | Bayinin müşterisi | Bayi | `fertilization_plans.guest_name` |
 | Ziyaretler (tarih, not, giden kişi) | Bayi | Bayi | `visits` |
