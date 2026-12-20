@@ -1242,6 +1242,13 @@ export const tr = {
     webOpenApp: 'Uygulamada aç',
     webNoCode: 'Bağlantı kodu bulunamadı. Bayinizden yeni kod isteyin.',
     webValid: 'Kod 30 dakika geçerlidir ve yalnız bir kez kullanılır.',
+    /** QR uygulamayı açar; yüklü değilse mağaza bağlantıları (ISTEKLER 33). */
+    webOpening: 'Uygulama açılıyor…',
+    webNoApp:
+      'Telefonunuzda uygulama yüklü değil gibi görünüyor. Önce uygulamayı indirin, sonra bu kodu girin.',
+    webGetApp: 'Uygulama yüklü değil mi? İndirin:',
+    appStore: 'App Store (iPhone)',
+    googlePlay: 'Google Play (Android)',
   },
   /** Ziyaret takibi (Faz 9). */
   visits: {
