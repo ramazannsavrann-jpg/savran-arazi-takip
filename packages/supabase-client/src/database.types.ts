@@ -629,8 +629,7 @@ isOneToOne: false
 isOneToOne: false
       referencedRelation: "profiles"
       referencedColumns: ["id"]
-    },
-                    {
+    },{
       foreignKeyName: "sales_season_owner_fk"
       columns: ["season_id","owner_id"]
 isOneToOne: false
