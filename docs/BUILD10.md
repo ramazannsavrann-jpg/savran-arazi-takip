@@ -35,8 +35,22 @@ Ayrıntılı kararlar için önce `docs/KARARLAR.md` madde 82, 89 ve 90'ı oku. 
 - Şu an iPhone'da QR → arazi.aisaasavran.com/baglan sayfası → "Uygulamada aç" düğmesi ile açılıyor. Android'de PR 110 ile doğrudan açılıyor.
 - iPhone için Associated Domains (Universal Links) eklenecek: `applinks:arazi.aisaasavran.com` ve sitede `apple-app-site-association` dosyası. Uygulama yüklü değilse sayfadaki App Store bağlantısı kalır.
 
+## 5. Hesap silmede Apple bağlantısını iptal et (Apple kuralı 5.1.1(v))
+
+- Şu an `delete_my_account` hesabı ve verileri hemen siliyor, ama Apple ile giriş yapmış kullanıcının Apple bağlantısı iptal edilmiyor (Apple REST API `/auth/revoke` çağrısı yok).
+- Yapılacak: iPhone'da Apple ile girmiş kullanıcı "Hesabımı sil" dediğinde Apple girişi bir kez daha açılır; gelen `authorizationCode` bir Edge Function'a gider. Fonksiyon kodu Apple `/auth/token` ile jetona çevirir, `/auth/revoke` ile iptal eder, sonra silme devam eder. Refresh token saklanmaz.
+- İptal başarısız olsa bile hesap silme durmaz (kullanıcının silme hakkı engellenmez); hata loglanır.
+- Anahtar (.p8), Key ID ve Team ID yalnız Supabase sırlarında durur, repoya girmez.
+
+## 6. App Privacy beyanlarını güncelle (`docs/magaza/app-store-gizlilik.md`)
+
+- Bildirim jetonu: **Identifiers → Device ID** olarak işaretlenir (kullanıcıya bağlı, App Functionality, takip yok). Belgedeki "Hayır sayılabilir" satırı kaldırılır.
+- Ödeme modülüyle birlikte **Purchases → Purchase History** eklenir (kullanıcıya bağlı, App Functionality, takip yok); "Toplanmayan" listesinden Purchases çıkarılır.
+- App Store Connect → App Privacy cevapları build 10 gönderilmeden önce bu tabloya göre güncellenir.
+
 ## Ramazan'ın kendisinin yapması gerekenler (Mac başında)
 
+- Apple Developer → Keys: "Sign in with Apple" anahtarı (.p8) oluşturup indirmek; Key ID'yi not almak (madde 5 için).
 - App Store Connect: "Paid Apps" sözleşmesi, banka ve vergi bilgileri, In-App Purchase anahtarı.
 - Google Play: ödeme profili ve servis hesabı.
 - Vergi kaydı için muhasebeci (3 Şubat'tan önce).
