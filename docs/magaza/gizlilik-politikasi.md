@@ -1,6 +1,6 @@
 # Gizlilik Politikası — Savran Arazi Takip
 
-*Son güncelleme: 18.12.2026*
+*Son güncelleme: 20.12.2026*
 
 Bu politika, **Savran Arazi Takip** mobil uygulaması ve **arazi.aisaasavran.com** web sitesi (birlikte "Uygulama") üzerinden işlenen kişisel verileri anlatır. Kişisel verilerin korunmasına ilişkin ayrıntılı bilgi için [KVKK Aydınlatma Metni](kvkk-aydinlatma-metni.md)'ne bakınız. Avrupa Birliği ve Birleşik Krallık'taki kullanıcılar için GDPR'ye uygun İngilizce sürüm: [Privacy Policy](privacy-policy-en.md).
 
@@ -25,6 +25,8 @@ Uygulama gübre bayileri ve ziraat danışmanları ("Bayi") ile onların çiftç
 - Gübreleme planları (gübre adları, dekar başına miktarlar, notlar), ziyaret kayıtları, planın kime ve ne zaman gönderildiği/paylaşıldığı.
 - Kayıtsız müşteri için yazılan planlarda müşterinin adı ve ekili ürün.
 
+**Çiftçi "Satışlarım" bölümünü kullanırsa:** kendi yazdığı ürün sezonları (ad, bitiş tarihi) ve satış kayıtları (tarih, miktar, birim, birim fiyat, satış şekli, komisyon oranı). **Bu bilgileri yalnız çiftçinin kendisi görür;** bayi, bayi çalışanları ve platform yöneticisi göremez. Hesap silinince bunlar da silinir.
+
 **Teknik bilgiler:**
 - Bildirimlere izin verirseniz telefonunuzun bildirim jetonu (bildirimi size ulaştırmak için).
 - Güvenlik için tutulan işlem kayıtları (örneğin bağlantı kodu denemeleri, yönetici işlemleri).
@@ -47,6 +49,7 @@ Verilerinizi **satmıyoruz**, reklam için kullanmıyoruz ve reklamcılarla payl
 
 - **Bayi ve çalışanları:** yalnız kendi bayilerinin çiftçilerini, arazilerini ve planlarını görür. Bir bayi başka bir bayinin hiçbir verisini göremez.
 - **Çiftçi:** yalnız bayisinin kendisine gönderdiği planları ve kendi arazilerini görür; bayinin taslaklarını göremez.
+- **Satışlarım** kayıtlarını yalnız kaydı yazan çiftçi görür; bayi ve platform yöneticisi dahil başka kimse göremez.
 - **Platform yöneticisi:** destek ve güvenlik için bayi başvurularını ve gerekli kayıtları görebilir; işlemleri kayıt altına alınır.
 - **Hizmet sağlayıcılarımız** (yalnız hizmeti sunmak için gereken ölçüde):
   - Supabase — veritabanı ve kullanıcı girişi (sunucular Almanya, Frankfurt),

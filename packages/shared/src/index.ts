@@ -22,3 +22,4 @@ export * from './legal';
 export * from './shared-load';
 export * from './batched';
 export * from './ttl-cache';
+export * from './sales';

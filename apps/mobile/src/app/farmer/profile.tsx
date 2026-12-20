@@ -8,13 +8,20 @@ import { AccountPanel } from '@/components/AccountPanel';
 import { Body, BigButton, TopBand } from '@/components/ui';
 import { useMyDealers } from '@/lib/dealers';
 
-/** Çiftçi → Profil: bağlı olduğu bayiler, "Başka bayi ekle" (kod gir), hesap. */
+/** Çiftçi → Profil: Satışlarım, bağlı olduğu bayiler, "Başka bayi ekle" (kod gir), hesap. */
 export default function Profile() {
   const dealers = useMyDealers();
   return (
     <View style={{ flex: 1, backgroundColor: colors.page }}>
       <TopBand label={tr.appName} title={tr.farmerTabs.profile} />
       <ScrollView contentContainerStyle={{ padding: sizes.screenPadding, gap: 16, paddingBottom: 48 }}>
+        {/* Satışlarım (ISTEKLER 32): yalnız çiftçi menüsünde; alt menü 5 sekmede kalsın diye Profil'in en üstünde. */}
+        <BigButton
+          title={tr.sales.title}
+          hint={tr.sales.menuHint}
+          chevron
+          onPress={() => router.push('/sales')}
+        />
         <Text style={s.section}>{tr.link.myDealers}</Text>
         {dealers && dealers.length === 0 ? <Body>{tr.link.noDealer}</Body> : null}
         {dealers?.map((d) => (
