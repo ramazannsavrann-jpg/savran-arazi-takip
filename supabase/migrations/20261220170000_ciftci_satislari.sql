@@ -76,9 +76,9 @@ alter table public.sales enable row level security;
 revoke all on public.sale_seasons, public.sales from anon, authenticated;
 
 grant select, delete on public.sale_seasons, public.sales to authenticated;
-grant insert (name, ends_on, currency) on public.sale_seasons to authenticated;
+grant insert (id, name, ends_on, currency) on public.sale_seasons to authenticated;
 grant update (name, ends_on) on public.sale_seasons to authenticated;
-grant insert (season_id, sold_on, quantity, unit, unit_price, channel, commission_pct)
+grant insert (id, season_id, sold_on, quantity, unit, unit_price, channel, commission_pct)
   on public.sales to authenticated;
 grant update (season_id, sold_on, quantity, unit, unit_price, channel, commission_pct)
   on public.sales to authenticated;
