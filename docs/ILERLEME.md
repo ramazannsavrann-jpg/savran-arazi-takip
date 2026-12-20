@@ -20,6 +20,8 @@ Her oturum sonunda en üste tarihli not ekle: yapılanlar, kalanlar, açık soru
   sunucunun sağlık adresine istek; para birimi için expo-localization yerine RN yerel ayarı + Intl (eski derlemeler).
 - **Testler:** Vitest 359, lint, tip, Prettier, terim ve sır taraması yerelde temiz; GitHub CI'da pgTAP + Realtime +
   giriş + uçtan uca. (Bu bulut ortamında Docker imajları indirilemediği için veritabanı testleri yalnız CI'da koştu.)
+- **Ramazan kararı (20:24 TR): Apple onayına kadar canlıya alınmaz** (inceleme sırasında gizlilik etiketiyle tutarsızlık
+  olmasın). Onaydan sonra sıra: etiket → 3 migration → PR #110 birleştirme.
 - **Bekleyen (Ramazan onayı):** PR'ı main'e birleştirme (→ OTA + web yayını), 3 migration'ı canlı Supabase'e uygulama
   (birleştirmeden ÖNCE uygulanmalı; yoksa yeni uygulama `inactive_at` sütununu bulamaz). Mağaza panellerinde
   "Finansal bilgi → Diğer finansal bilgiler" beyanı (Ramazan). QR'ın kamerada sayfa açmadan doğrudan uygulamayı

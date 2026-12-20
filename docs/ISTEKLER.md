@@ -165,5 +165,8 @@ Android bildirim sorunu (kapalı test sonrası, madde 26), yurt dışı dil faz�
 
 ## Bekleyen istek
 
-Test sonrası güncellemede yapılacak: madde 26. Toplu yapılacak (2026-12-20 paketi): madde 28–35 — **kodda yapıldı (dal `ciftci-satis-ve-duzeltmeler`, KARARLAR 91–97); main'e birleştirme ve canlı veritabanı Ramazan'ın onayını bekliyor.** **Kodda hazır, APK bekliyor:** Harita sürekli yenileme düzeltmesi + daha hızlı açılış
+Test sonrası güncellemede yapılacak: madde 26. Toplu yapılacak (2026-12-20 paketi): madde 28–35 — **kodda yapıldı (dal `ciftci-satis-ve-duzeltmeler`, KARARLAR 91–97); main'e birleştirme ve canlı veritabanı bekliyor.**
+**Ramazan kararı (2026-12-20 20:24): Apple onayına kadar BEKLENİR.** Kalan tek iş, onaydan sonra: (1) App Store Connect
+gizlilik etiketine "Financial Info → Other Financial Info", Play Veri güvenliğine "Finansal bilgiler → Diğer finansal
+bilgiler" eklenir; (2) PR #110'daki 3 migration canlı Supabase'e uygulanır; (3) PR #110 birleştirilir (OTA + web). **Kodda hazır, APK bekliyor:** Harita sürekli yenileme düzeltmesi + daha hızlı açılış
 (2026-12-16, `ILERLEME.md`). Mart 2027 fikirleri yukarıda (madde 24–25).
