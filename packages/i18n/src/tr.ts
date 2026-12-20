@@ -584,6 +584,13 @@ export const tr = {
     applyTitle: 'Bayi / danışman başvurusu',
     applyHint: 'Kendi bayiniz veya danışmanlık büronuz için başvuru yapın. Onaylanınca menüler açılır.',
     retry: 'Tekrar kontrol et',
+    /** "Bayide çalışanım" (ISTEKLER 30): bayi açmaz, üye numarasını gösterir. */
+    employeeKind: 'Bayide çalışanım',
+    employeeTitle: 'Üye numaranız',
+    employeeGive: 'Bu numarayı bayi sahibinize verin.',
+    employeeNext:
+      'Bayi sahibiniz numarayı "Çalışanlar" bölümüne yazınca burada "Onayla" düğmesi çıkar. Onaylayınca bayinin menüleri açılır.',
+    employeeNoBayi: 'Kendi bayinizi açmanız gerekmez.',
     reviewTitle: 'Başvurunuz inceleniyor',
     reviewBody: (name: string) => `"${name}" başvurunuz alındı. Onaylanınca menüler açılacak.`,
     suspendedTitle: 'Bayi hesabı askıda',
@@ -600,7 +607,7 @@ export const tr = {
   },
   dealer: {
     /** Bayi / Danışman (Ramazan, 2026-12-13): özellikler aynı, yalnız yazılar. */
-    kindQuestion: 'Bayi misiniz, ziraat danışmanı mı?',
+    kindQuestion: 'Hangisi sizsiniz?',
     kinds: { dealer: 'Bayi', consultant: 'Ziraat danışmanı' },
     name: 'Bayi adı',
     consultantName: 'Danışman / büro adı',

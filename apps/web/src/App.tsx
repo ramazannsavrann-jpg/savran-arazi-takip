@@ -155,10 +155,7 @@ function Home({ session }: { session: Session }) {
         {data && !admin && !dealer ? (
           <>
             <InvitationCards userId={userId} onAccepted={reload} />
-            {data.profile ? (
-              <div className="notice info">{tr.dealerPending.employeeHint(data.profile.memberNo)}</div>
-            ) : null}
-            <DealerApplyForm onApplied={reload} />
+            <DealerApplyForm onApplied={reload} memberNo={data.profile?.memberNo} />
           </>
         ) : null}
         {dealer?.dealerStatus === 'pending' && !admin ? (

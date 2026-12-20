@@ -123,8 +123,11 @@ function FarmerExitBox() {
   );
 }
 
+/** Başvuru formundaki seçim: Bayi · Ziraat danışmanı · Bayide çalışanım (ISTEKLER 30; çalışan bayi açmaz). */
+type ApplyKind = DealerKind | 'employee';
+
 function ApplyForm({ memberNo, onApplied }: { memberNo?: string; onApplied: () => void }) {
-  const [kind, setKind] = useState<DealerKind>('dealer');
+  const [kind, setKind] = useState<ApplyKind>('dealer');
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [city, setCity] = useState('');
@@ -140,9 +143,9 @@ function ApplyForm({ memberNo, onApplied }: { memberNo?: string; onApplied: () =
     };
     setErrs(next);
     setError(null);
-    if (next.name || next.phone) return;
+    if (next.name || next.phone || kind === 'employee') return;
     setBusy(true);
-    const r = await applyForDealer(getSupabase(), { name, phone, city, district, kind });
+    const r = await applyForDealer(getSupabase(), { name, phone, city, district, kind: kind as DealerKind });
     setBusy(false);
     if (!r.ok) return setError(dealerErrorText(r.error));
     onApplied();
@@ -152,48 +155,96 @@ function ApplyForm({ memberNo, onApplied }: { memberNo?: string; onApplied: () =
     <FormScreen title={tr.dealerPending.title} subtitle={tr.dealerPending.body}>
       <FarmerExitBox />
       <InvitationCards onAccepted={onApplied} />
-      {memberNo ? <Notice kind="info">{tr.dealerPending.employeeHint(memberNo)}</Notice> : null}
       {error ? <Notice kind="error">{error}</Notice> : null}
       <Text style={{ fontFamily, fontSize: 17, fontWeight: '700', color: colors.text }}>
         {tr.dealer.kindQuestion}
       </Text>
       <Chips style={{ alignSelf: 'stretch' }}>
-        {(['dealer', 'consultant'] as const).map((k) => (
+        {(['dealer', 'consultant', 'employee'] as const).map((k) => (
           <Chip
             key={k}
-            label={tr.dealer.kinds[k]}
+            label={k === 'employee' ? tr.dealerPending.employeeKind : tr.dealer.kinds[k]}
             on={kind === k}
             onPress={() => setKind(k)}
             style={{ flexBasis: '48%', flexGrow: 1 }}
           />
         ))}
       </Chips>
-      <TextField
-        label={kind === 'consultant' ? tr.dealer.consultantName : tr.dealer.name}
-        value={name}
-        onChangeText={setName}
-        error={errs.name}
-        autoCapitalize="words"
-      />
-      <TextField
-        label={kind === 'consultant' ? tr.dealer.consultantPhone : tr.dealer.phone}
-        value={phone}
-        onChangeText={setPhone}
-        error={errs.phone}
-        placeholder={tr.dealer.phonePlaceholder}
-        keyboardType="phone-pad"
-        inputMode="tel"
-        autoComplete="tel"
-      />
-      <TextField label={tr.dealer.city} value={city} onChangeText={setCity} autoCapitalize="words" />
-      <TextField
-        label={tr.dealer.district}
-        value={district}
-        onChangeText={setDistrict}
-        autoCapitalize="words"
-      />
-      <BigButton title={tr.dealer.apply} onPress={submit} busy={busy} />
+      {kind === 'employee' ? (
+        <EmployeeNumber memberNo={memberNo} />
+      ) : (
+        <>
+          {memberNo ? <Notice kind="info">{tr.dealerPending.employeeHint(memberNo)}</Notice> : null}
+          <TextField
+            label={kind === 'consultant' ? tr.dealer.consultantName : tr.dealer.name}
+            value={name}
+            onChangeText={setName}
+            error={errs.name}
+            autoCapitalize="words"
+          />
+          <TextField
+            label={kind === 'consultant' ? tr.dealer.consultantPhone : tr.dealer.phone}
+            value={phone}
+            onChangeText={setPhone}
+            error={errs.phone}
+            placeholder={tr.dealer.phonePlaceholder}
+            keyboardType="phone-pad"
+            inputMode="tel"
+            autoComplete="tel"
+          />
+          <TextField label={tr.dealer.city} value={city} onChangeText={setCity} autoCapitalize="words" />
+          <TextField
+            label={tr.dealer.district}
+            value={district}
+            onChangeText={setDistrict}
+            autoCapitalize="words"
+          />
+          <BigButton title={tr.dealer.apply} onPress={submit} busy={busy} />
+        </>
+      )}
       <AccountPanel />
     </FormScreen>
+  );
+}
+
+/**
+ * "Bayide çalışanım" (ISTEKLER 30): bayi açılmaz. Üye numarası büyük gösterilir; bayi sahibi numarayı yazınca
+ * yukarıdaki davet kartında "Onayla" çıkar (InvitationCards canlı). Önceden çalışanlar "Bayi" seçip boş bayi
+ * açıyordu, sonra tek bayi kuralı yüzünden çalışan olarak eklenemiyordu.
+ */
+function EmployeeNumber({ memberNo }: { memberNo?: string }) {
+  return (
+    <View
+      style={{
+        borderWidth: 2,
+        borderColor: colors.blue,
+        borderRadius: 16,
+        backgroundColor: colors.card,
+        padding: 18,
+        gap: 10,
+        alignItems: 'center',
+      }}
+      accessible
+      accessibilityLabel={`${tr.dealerPending.employeeTitle}: ${memberNo ?? ''}. ${tr.dealerPending.employeeGive}`}
+    >
+      <Text style={{ fontFamily, fontSize: 17, fontWeight: '700', color: colors.textSecondary }}>
+        {tr.dealerPending.employeeTitle}
+      </Text>
+      <Text
+        style={{ fontFamily, fontSize: 36, fontWeight: '800', color: colors.navy, letterSpacing: 2 }}
+        selectable
+      >
+        {memberNo ?? '…'}
+      </Text>
+      <Text style={{ fontFamily, fontSize: 20, fontWeight: '800', color: colors.text, textAlign: 'center' }}>
+        {tr.dealerPending.employeeGive}
+      </Text>
+      <Text style={{ fontFamily, fontSize: 16, color: colors.textSecondary, textAlign: 'center' }}>
+        {tr.dealerPending.employeeNext}
+      </Text>
+      <Text style={{ fontFamily, fontSize: 16, color: colors.textSecondary, textAlign: 'center' }}>
+        {tr.dealerPending.employeeNoBayi}
+      </Text>
+    </View>
   );
 }
