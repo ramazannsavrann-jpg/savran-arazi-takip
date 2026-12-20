@@ -3,6 +3,7 @@ import { formatTrDateOfTimestamp } from '@savran/shared';
 import { colors, fontFamily, shadow, sizes } from '@savran/theme';
 import { router } from 'expo-router';
 import { ScrollView, StyleSheet, View } from 'react-native';
+import { NotificationsOff } from '@/components/NotificationsOff';
 import { Text } from '@/components/Text';
 import { AccountPanel } from '@/components/AccountPanel';
 import { Body, BigButton, TopBand } from '@/components/ui';
@@ -16,6 +17,7 @@ export default function Profile() {
       <TopBand label={tr.appName} title={tr.farmerTabs.profile} />
       <ScrollView contentContainerStyle={{ padding: sizes.screenPadding, gap: 16, paddingBottom: 48 }}>
         {/* Satışlarım (ISTEKLER 32): yalnız çiftçi menüsünde; alt menü 5 sekmede kalsın diye Profil'in en üstünde. */}
+        <NotificationsOff />
         <BigButton
           title={tr.sales.title}
           hint={tr.sales.menuHint}

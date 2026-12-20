@@ -1361,6 +1361,11 @@ export const tr = {
     signUp: 'Hesap açarak kullanım koşullarını kabul etmiş olursunuz.',
   },
   /** Uygulama içi güncelleme (Android APK, KARARLAR 46). */
+  /** Bildirim izni kapalı uyarısı (ISTEKLER 35). */
+  push: {
+    offWarning: 'Bildirimler kapalı, plan gelince haber alamazsınız.',
+    open: 'Aç',
+  },
   update: {
     title: 'Yeni sürüm hazır',
     body: 'Uygulamanın yeni sürümü var. Güncellemek bir dakika sürer; bilgileriniz silinmez.',
