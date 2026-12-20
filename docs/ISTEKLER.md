@@ -126,10 +126,44 @@ Ramazan'la yeniden konuşulur, kısa plan yazılır, onay alınır. "Öneri" yaz
     çalışan olarak eklenemiyor (`add_dealer_employee` → `member_of_other_dealer`). O zamana kadar çalışanlar **"Çiftçi"**
     olarak kaydolup üye numarasını bayi sahibine verir.
 31. **Çiftçiyi pasife al / aktif yap:** Çiftçi detayında tek düğme "Pasife al" ↔ "Aktif yap" (şu an sadece Düzenle var:
-    ad, telefon, köy, ilçe). Pasif çiftçi listeden ve haritadan kalkar, ona yeni plan yazılmaz; eski plan ve ziyaretler
-    silinmez, bağlı çiftçi eski planlarını görür. Pasifler menüde ayrı "Pasif çiftçiler" bölümünde durur.
+    ad, telefon, köy, ilçe). Pasif çiftçi listeden ve haritadan kalkar, ona yeni plan yazılamaz; eski plan ve ziyaretler
+    silinmez, bağlı çiftçi eski planlarını görür. Pasifler menüde ayrı "Pasif çiftçiler" bölümünde durur, oradan geri
+    alınır.
+
+## 2026-12-20 — toplu paket (Ramazan: "sırayla uygula, her madde için testleri çalıştır")
+
+Sıra: 32 (Satışlarım), 28, 29, 30, 31, 33, 34, 35. Mağaza güncellemesi gerektiren (yeni native modül vb.) bir şey çıkarsa
+önce Ramazan'a sorulur; diğerleri otomatik güncellemeyle (OTA) gider.
+
+32. **Çiftçi satış takibi ("Satışlarım", yalnız çiftçi menüsünde):**
+    - Yalnız çiftçinin kendi bilgisi: bayi ve sistem yöneticisi paneli **görmez** (RLS: yalnız sahibi okur/yazar).
+    - Yalnız çevrimiçi kayıt; internet yokken "Satış ekle" kapalı, altında "İnternet bağlantısı gerekli".
+    - "+ Ürün sezonu ekle": serbest isim (ör. "Biricik domatesim", "Bana Mercedes aldıran biber") + sezon bitiş tarihi;
+      istediği kadar ekler.
+    - Satış kaydı: ürün sezonu (son kullanılan hazır gelir), tarih, miktar, birim (kg / kasa / adet), birim fiyat,
+      Komisyoncu / Direkt satış (son seçim hazır gelir), komisyon oranı % (son yazılan oran hazır gelir, değiştirilebilir).
+    - Net = miktar × fiyat − komisyon. Komisyon dışında kesinti yok.
+    - Ana ekran: en üstte devam eden sezonların toplam NET kazancı; altında her ürün sezonu kartı net rakamıyla.
+      Biten sezonlar "Geçmiş sezonlar" bölümünde.
+    - Kart içi: toplam miktar, ortalama fiyat, toplam komisyon, net; altında satış kayıtları (en yeni üstte); kayda
+      dokununca düzenle / sil / başka karta taşı.
+    - Sezon bitişi: satış **tarihi** bitiş tarihinden sonraysa "Eski sezona mı, yeni sezona mı?" sorulur. "Eski" →
+      eklenir, sonraki satışta yine sorulur; soruda "Bitiş tarihini uzat" seçeneği de var. "Yeni" → yeni sezon adı
+      (önceki addan otomatik öneri, değiştirilebilir) ve bitiş tarihi sorulur, bir daha sorulmaz. Bitişten önceki
+      tarihli satış soru sormadan eski sezona girer.
+    - Yurt dışına uygun: metinler çeviri dosyasında, "komisyon / aracı payı" genel ifade, para birimi telefonun ülkesinden.
+    - Gizlilik politikasına bir cümle; App Store gizlilik etiketi ve Google Play Veri güvenliği formuna
+      "Finansal bilgi → Diğer finansal bilgiler" eklenecek (Ramazan, mağaza panelinde).
+33. **Bağlama QR'ı uygulamayı açsın:** QR doğrudan uygulamayı açar; uygulama yüklü değilse
+    `arazi.aisaasavran.com/baglan` sayfasında App Store ve Google Play bağlantıları çıkar.
+34. **Web sitesinde "Bayiden ayrıl":** Çalışan web sitesinden de bayiden ayrılabilsin (şu an yalnız mobilde).
+35. **Bildirimler kapalı uyarısı:** Bildirim izni kapalıysa profilde ve plan ekranında "Bildirimler kapalı, plan gelince
+    haber alamazsınız" uyarısı ve telefonun uygulama ayarlarını açan "Aç" düğmesi.
+
+**Bu pakette YAPILMAZ:** ödeme modülü ve Yardım bölümü (build 10, ayrıca "başla" denecek), Android harita yenileme ve
+Android bildirim sorunu (kapalı test sonrası, madde 26), yurt dışı dil fazı.
 
 ## Bekleyen istek
 
-Test sonrası güncellemede yapılacak: madde 26. Toplu yapılacak: madde 28–31. **Kodda hazır, APK bekliyor:** Harita sürekli yenileme düzeltmesi + daha hızlı açılış
+Test sonrası güncellemede yapılacak: madde 26. Toplu yapılacak (2026-12-20 paketi): madde 28–35. **Kodda hazır, APK bekliyor:** Harita sürekli yenileme düzeltmesi + daha hızlı açılış
 (2026-12-16, `ILERLEME.md`). Mart 2027 fikirleri yukarıda (madde 24–25).
