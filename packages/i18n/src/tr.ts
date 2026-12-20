@@ -79,6 +79,7 @@ export const tr = {
     pesticides: 'İlaç Bilgisi',
     mapColors: 'Harita renkleri',
     fertMix: 'Gübre Karışımı',
+    inactiveFarmers: 'Pasif çiftçiler',
   },
   farmerTabs: {
     plans: 'Planlarım',
@@ -352,6 +353,7 @@ export const tr = {
       invalid_dose: 'Miktarı sayı olarak yazın (ör. 2,5).',
       plan_cancelled: 'Bu plan iptal edilmiş; değiştirilemez.',
       plan_stale: 'Bu plan bu arada başka bir cihazda değiştirildi. Planı yeniden açıp tekrar deneyin.',
+      farmer_inactive: 'Bu çiftçi pasif; yeni plan yazılamaz. Önce çiftçi detayında "Aktif yap"a basın.',
       not_found: 'Plan bulunamadı.',
       not_allowed: 'Bu işlem yapılamadı. Yetkiniz yok ya da bayi hesabınız şu an yalnız görüntülemeye açık.',
       network: 'İnternet bağlantısı yok gibi görünüyor. Bağlantınızı kontrol edin.',
@@ -703,6 +705,19 @@ export const tr = {
     saveAnyway: 'Yine de kaydet',
     cancel: 'Vazgeç',
     notFound: 'Çiftçi bulunamadı.',
+    /** Pasife al / Aktif yap (ISTEKLER 31). */
+    deactivate: 'Pasife al',
+    activate: 'Aktif yap',
+    deactivateTitle: (name: string) => `${name} pasife alınsın mı?`,
+    deactivateText:
+      'Çiftçi listeden ve haritadan kalkar, ona yeni plan yazılmaz. Eski planlar ve ziyaretler silinmez; çiftçi eski planlarını görmeye devam eder. "Pasif çiftçiler" bölümünden geri alabilirsiniz.',
+    deactivated: 'Çiftçi pasife alındı.',
+    activated: 'Çiftçi yeniden aktif.',
+    inactiveBadge: 'Pasif',
+    inactiveNotice: 'Bu çiftçi pasif. Yeni plan yazmak için önce "Aktif yap"a basın.',
+    inactiveTitle: 'Pasif çiftçiler',
+    inactiveEmpty: 'Pasif çiftçi yok.',
+    inactiveHint: 'Pasife aldığınız çiftçiler burada durur. Çiftçiye dokunup "Aktif yap" ile geri alın.',
     validation: {
       nameRequired: 'Adını soyadını yazın.',
       phoneInvalid: 'Telefonu 10 haneli yazın (ör. 0555 123 45 67).',

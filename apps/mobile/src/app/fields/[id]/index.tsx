@@ -8,6 +8,7 @@ import {
   visitAge,
 } from '@savran/shared';
 import {
+  getFarmer,
   getField,
   listPlans,
   listSeasons,
@@ -43,6 +44,7 @@ export default function FieldDetail() {
   const [seasons, setSeasons] = useState<Season[]>([]);
   const [plans, setPlans] = useState<PlanListItem[]>([]);
   const [visits, setVisits] = useState<Visit[]>([]);
+  const [farmerInactive, setFarmerInactive] = useState(false);
   const message = located ? tr.map.fixSaved : null;
 
   const load = useCallback(() => {
@@ -56,6 +58,11 @@ export default function FieldDetail() {
     ])
       .then(([f, s, p, v]) => {
         if (!alive) return;
+        // Pasif çiftçinin arazisinde "Gübreleme planı yaz" yerine bilgi (ISTEKLER 31).
+        if (f)
+          getFarmer(supabase, f.farmerId)
+            .then((fm) => alive && setFarmerInactive(!!fm?.inactive))
+            .catch(() => undefined);
         setField(f);
         setSeasons(s);
         setPlans(p);
@@ -111,11 +118,15 @@ export default function FieldDetail() {
       <ScrollView contentContainerStyle={{ padding: sizes.screenPadding, gap: 16, paddingBottom: 48 }}>
         {message ? <Notice kind="info">{message}</Notice> : null}
 
-        <BigButton
-          title={tr.plan.write}
-          hint={tr.plan.writeHint}
-          onPress={() => router.push({ pathname: '/plans/new', params: { fieldId: field.id } })}
-        />
+        {farmerInactive ? (
+          <Notice kind="info">{tr.farmers.inactiveNotice}</Notice>
+        ) : (
+          <BigButton
+            title={tr.plan.write}
+            hint={tr.plan.writeHint}
+            onPress={() => router.push({ pathname: '/plans/new', params: { fieldId: field.id } })}
+          />
+        )}
 
         <View style={s.card}>
           <Text style={s.heading}>{tr.visits.lastVisit}</Text>

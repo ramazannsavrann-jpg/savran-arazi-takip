@@ -53,10 +53,10 @@ export default function NewPlan() {
   }
   if (!session || !membership || !fieldId) return <Redirect href="/" />;
   if (data === undefined) return null;
-  if (!data.field) {
+  if (!data.field || data.farmer?.inactive) {
     return (
       <View style={{ flex: 1, backgroundColor: colors.page, padding: sizes.screenPadding }}>
-        <Notice kind="error">{tr.fields.notFound}</Notice>
+        <Notice kind="error">{data.field ? tr.farmers.inactiveNotice : tr.fields.notFound}</Notice>
       </View>
     );
   }
