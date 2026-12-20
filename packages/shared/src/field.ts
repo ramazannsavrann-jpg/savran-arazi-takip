@@ -4,6 +4,27 @@ import { parseNumberTr } from './format';
 export const CROP_SUGGESTIONS = ['Domates', 'Biber', 'Hıyar', 'Patlıcan', 'Kabak', 'Fasulye'] as const;
 
 /**
+ * Arazide birden çok ürün (ISTEKLER 28): en fazla 3. Ürün başına ayrı dekar yok; tek "Ekili ürün" alanında
+ * virgülle saklanır ("Patlıcan, Hıyar"), böylece listeler, plan kopyası ve WhatsApp metni değişmeden çalışır.
+ */
+export const MAX_CROPS = 3;
+
+/** "Patlıcan, hıyar ,  " → ["Patlıcan", "hıyar"]; aynı ürün (büyük/küçük harf farkıyla) bir kez. */
+export function splitCrops(text: string | null | undefined): string[] {
+  const out: string[] = [];
+  for (const raw of (text ?? '').split(',')) {
+    const c = raw.trim().replace(/\s+/g, ' ');
+    if (c && !out.some((o) => o.toLocaleLowerCase('tr-TR') === c.toLocaleLowerCase('tr-TR'))) out.push(c);
+  }
+  return out;
+}
+
+/** Listeyi kaydedilecek metne çevirir; en fazla 3 ürün. */
+export function joinCrops(crops: string[]): string {
+  return splitCrops(crops.join(',')).slice(0, MAX_CROPS).join(', ');
+}
+
+/**
  * Dekar okur: "5", "5,5", "1.250,5" (Türkçe) ve yaşlı kullanıcının sık yazdığı "5.5" (nokta ondalık).
  * 0 veya geçersiz → null. En fazla 99.999.999,99.
  */

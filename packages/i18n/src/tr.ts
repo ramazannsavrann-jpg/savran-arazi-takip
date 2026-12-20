@@ -718,6 +718,8 @@ export const tr = {
     areaPlaceholder: 'ör. 5 veya 5,5',
     crop: 'Ekili ürün',
     cropOther: 'Diğer ürün',
+    cropMultiHint: 'En fazla 3 ürün seçebilirsiniz (ör. patlıcan ve hıyar).',
+    cropOtherHint: 'Listede yoksa yazın. Birden çoksa virgülle ayırın.',
     variety: 'Tohum / çeşit',
     plantedOn: 'Ekim tarihi',
     datePlaceholder: 'gün.ay.yıl (ör. 15.9.2026)',
@@ -749,6 +751,7 @@ export const tr = {
     validation: {
       nameRequired: 'Arazi adını yazın.',
       areaInvalid: 'Alanı dekar olarak yazın (ör. 5 veya 5,5).',
+      tooManyCrops: 'En fazla 3 ürün yazabilirsiniz.',
       dateInvalid: 'Tarihi gün.ay.yıl olarak yazın (ör. 15.9.2026).',
       seasonNameRequired: 'Sezon adını yazın.',
     },

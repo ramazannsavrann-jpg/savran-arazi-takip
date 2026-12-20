@@ -1,5 +1,12 @@
 import { tr } from '@savran/i18n';
-import { CROP_SUGGESTIONS, formatNumberTr, parseDecare } from '@savran/shared';
+import {
+  CROP_SUGGESTIONS,
+  formatNumberTr,
+  joinCrops,
+  MAX_CROPS,
+  parseDecare,
+  splitCrops,
+} from '@savran/shared';
 import type { FieldInput } from '@savran/supabase-client';
 import { colors, fontFamily, sizes } from '@savran/theme';
 import { useState } from 'react';
@@ -18,7 +25,10 @@ type Initial = Partial<{
   notes: string | null;
 }>;
 
-/** Arazi ekle/düzenle: ad, alan (dekar), ekili ürün (hızlı seçim + serbest), çeşit, ekim tarihi, notlar. */
+/**
+ * Arazi ekle/düzenle: ad, alan (dekar), ekili ürün (hızlı seçim + serbest; en fazla 3 ürün, ISTEKLER 28), çeşit,
+ * ekim tarihi, notlar. Ürün başına ayrı dekar yok.
+ */
 export function FieldForm({
   initial,
   onSave,
@@ -28,28 +38,41 @@ export function FieldForm({
 }) {
   const [name, setName] = useState(initial?.name ?? '');
   const [area, setArea] = useState(initial?.areaDecare ? formatNumberTr(initial.areaDecare) : '');
-  const [crop, setCrop] = useState(initial?.crop ?? '');
+  const initialCrops = splitCrops(initial?.crop);
+  const isSuggestion = (c: string) =>
+    CROP_SUGGESTIONS.some((x) => x.toLocaleLowerCase('tr-TR') === c.toLocaleLowerCase('tr-TR'));
+  // Hızlı seçimdeki ürünler düğmeyle, listede olmayanlar "Diğer ürün" kutusunda (virgülle) durur.
+  const [picked, setPicked] = useState<string[]>(
+    initialCrops
+      .filter(isSuggestion)
+      .map((c) =>
+        CROP_SUGGESTIONS.find((x) => x.toLocaleLowerCase('tr-TR') === c.toLocaleLowerCase('tr-TR'))!,
+      ),
+  );
+  const [other, setOther] = useState(initialCrops.filter((c) => !isSuggestion(c)).join(', '));
   const [variety, setVariety] = useState(initial?.variety ?? '');
   const [planted, setPlanted] = useState<string | null>(initial?.plantedOn ?? null);
   const [notes, setNotes] = useState(initial?.notes ?? '');
-  const [errs, setErrs] = useState<{ name?: string; area?: string }>({});
+  const [errs, setErrs] = useState<{ name?: string; area?: string; crop?: string }>({});
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
+  const allCrops = splitCrops([...picked, other].join(','));
   const save = async () => {
     const areaValue = area.trim() ? parseDecare(area) : null;
     const next = {
       name: name.trim() ? undefined : tr.fields.validation.nameRequired,
       area: area.trim() && areaValue === null ? tr.fields.validation.areaInvalid : undefined,
+      crop: allCrops.length > MAX_CROPS ? tr.fields.validation.tooManyCrops : undefined,
     };
     setErrs(next);
     setError(null);
-    if (next.name || next.area) return;
+    if (next.name || next.area || next.crop) return;
     setBusy(true);
     const failure = await onSave({
       name,
       areaDecare: areaValue,
-      crop,
+      crop: joinCrops(allCrops),
       variety,
       plantedOn: planted,
       notes,
@@ -80,34 +103,30 @@ export function FieldForm({
       />
       <View style={{ gap: 8 }}>
         <Text style={s.label}>{tr.fields.crop}</Text>
+        <Text style={s.hint}>{tr.fields.cropMultiHint}</Text>
         <View style={s.chips}>
           {CROP_SUGGESTIONS.map((c) => {
-            const on = crop.trim().toLocaleLowerCase('tr-TR') === c.toLocaleLowerCase('tr-TR');
+            const on = picked.includes(c);
             return (
               <Pressable
                 key={c}
                 accessibilityRole="button"
                 accessibilityState={{ selected: on }}
-                onPress={() => setCrop(on ? '' : c)}
+                onPress={() => setPicked(on ? picked.filter((x) => x !== c) : [...picked, c])}
                 style={[s.chip, on && s.chipOn]}
               >
-                <Text style={[s.chipText, on && { color: colors.white }]}>{c}</Text>
+                <Text style={[s.chipText, on && { color: colors.white }]}>{on ? `✓ ${c}` : c}</Text>
               </Pressable>
             );
           })}
         </View>
-        {/* "Diğer ürün" yalnız listede olmayan ürün içindir: hızlı seçimdeki ürün buraya tekrar yazılmaz
-            (Ramazan, 2026-12-08). Buraya yazmak hızlı seçimi kaldırır. */}
+        {/* "Diğer ürün" yalnız listede olmayan ürün içindir (Ramazan, 2026-12-08); birden çoksa virgülle. */}
         <TextField
           label={tr.fields.cropOther}
-          value={
-            CROP_SUGGESTIONS.some(
-              (c) => c.toLocaleLowerCase('tr-TR') === crop.trim().toLocaleLowerCase('tr-TR'),
-            )
-              ? ''
-              : crop
-          }
-          onChangeText={setCrop}
+          hint={tr.fields.cropOtherHint}
+          value={other}
+          onChangeText={setOther}
+          error={errs.crop}
           autoCapitalize="words"
         />
       </View>
@@ -138,6 +157,7 @@ export function FieldForm({
 
 const s = StyleSheet.create({
   label: { fontFamily, fontSize: 18, fontWeight: '700', color: colors.text },
+  hint: { fontFamily, fontSize: 16, color: colors.textSecondary },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
   chip: {
     minHeight: sizes.minTouch,
