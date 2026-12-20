@@ -1,6 +1,6 @@
 # CLAUDE.md — Savran Arazi Takip çalışma kuralları
 
-Bu repoda çalışan her Claude oturumu (farklı hesap/sohbet olabilir) bu dosyayı **ilk iş** olarak okur, sonra sırasıyla `docs/ILERLEME.md`, `docs/KARARLAR.md`, `docs/YOL_HARITASI.md` dosyalarını okur.
+Bu repoda çalışan her Claude oturumu (farklı hesap/sohbet olabilir) bu dosyayı **ilk iş** olarak okur, sonra sırasıyla `docs/ILERLEME.md`, `docs/KARARLAR.md`, `docs/YOL_HARITASI.md` dosyalarını okur. Build 10 (mağaza sürümü: abonelik, Yardım, iPhone QR) işleri `docs/BUILD10.md`'dedir.
 
 ## 1. İletişim
 
