@@ -11,7 +11,7 @@ import {
 import { useCallback, useEffect, useState } from 'react';
 import { AuthScreens } from './Auth';
 import { ADMIN_TABS, AdminPanel, type AdminTab } from './Admin';
-import { DealerApplyForm, InvitationCards } from './Dealer';
+import { DealerApplyForm, InvitationCards, LeaveDealer } from './Dealer';
 import { FarmerDetail, FarmerList, FieldDetail, VisitsPage } from './Farmers';
 import { LinkLanding } from './LinkLanding';
 import { useLive } from './live';
@@ -185,6 +185,9 @@ function Home({ session }: { session: Session }) {
           {tr.auth.signedInAs(name)}
           {data?.profile ? <div className="meta">{tr.auth.memberNo(data.profile.memberNo)}</div> : null}
         </div>
+        {dealer && dealer.role === 'employee' && dealerView ? (
+          <LeaveDealer dealerName={dealer.dealerName} onLeft={reload} />
+        ) : null}
         <button type="button" className="big secondary" onClick={() => signOut(getSupabase())}>
           {tr.auth.signOut}
         </button>

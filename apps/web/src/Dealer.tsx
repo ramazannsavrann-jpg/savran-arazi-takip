@@ -2,6 +2,7 @@ import { tr } from '@savran/i18n';
 import { isValidPhone } from '@savran/shared';
 import {
   applyForDealer,
+  leaveDealer,
   listPendingApplications,
   reviewDealerApplication,
   type DealerApplication,
@@ -269,6 +270,54 @@ export function InvitationCards({ userId, onAccepted }: { userId: string; onAcce
           </button>
         </div>
       ))}
+    </>
+  );
+}
+
+/**
+ * Çalışan için "Bayiden ayrıl" (ISTEKLER 34; mobildeki AccountPanel ile aynı, KARARLAR 73): onay sorulur; sahipte
+ * görünmez (sunucu da engeller).
+ */
+export function LeaveDealer({ dealerName, onLeft }: { dealerName: string; onLeft: () => void }) {
+  const [confirm, setConfirm] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const leave = async () => {
+    setBusy(true);
+    setError(null);
+    const r = await leaveDealer(getSupabase());
+    setBusy(false);
+    if (!r.ok) return setError(dealerErrorText(r.error));
+    setConfirm(false);
+    onLeft();
+  };
+  return (
+    <>
+      {error ? (
+        <div className="notice error" role="alert">
+          {error}
+        </div>
+      ) : null}
+      {confirm ? (
+        <>
+          <div className="notice error">{tr.dealer.leaveConfirm(dealerName)}</div>
+          <button type="button" className="big primary" disabled={busy} onClick={leave}>
+            {busy ? tr.common.loading : tr.dealer.leaveYes}
+          </button>
+          <button
+            type="button"
+            className="big secondary cancel"
+            disabled={busy}
+            onClick={() => setConfirm(false)}
+          >
+            {tr.dealer.cancel}
+          </button>
+        </>
+      ) : (
+        <button type="button" className="big secondary cancel" onClick={() => setConfirm(true)}>
+          {tr.dealer.leave}
+        </button>
+      )}
     </>
   );
 }
