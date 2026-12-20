@@ -103,8 +103,8 @@ describe('planErrorKey', () => {
 });
 
 describe('toUnit', () => {
-  it('yalnız kg ve L', () => expect(['kg', 'L'].map(toUnit)).toEqual(['kg', 'L']));
-  it.each(['çuval', 'g', 'ml'])('%s kabul edilmez', (u) => expect(() => toUnit(u)).toThrow());
+  it('kg, L ve g', () => expect(['kg', 'L', 'g'].map(toUnit)).toEqual(['kg', 'L', 'g']));
+  it.each(['çuval', 'gr', 'ml'])('%s kabul edilmez', (u) => expect(() => toUnit(u)).toThrow());
 });
 
 describe('İstanbul günü ve saati', () => {
