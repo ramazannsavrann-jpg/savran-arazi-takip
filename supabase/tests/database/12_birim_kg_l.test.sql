@@ -1,4 +1,4 @@
--- Toplu düzeltme: dekar başına birim yalnız kg ve L (KARARLAR 36).
+-- Dekar başına birim kg, L ve g (KARARLAR 36; gram 2026-12-20'de geri geldi, KARARLAR 92). ml yok.
 begin;
 \ir ../ortak.psql
 select * from no_plan();
@@ -9,10 +9,14 @@ select lives_ok(
     '[{"items":[{"product_id":"9c000000-0000-0000-0000-000000000001","dose":2,"unit":"kg"},
                 {"product_id":"9c000000-0000-0000-0000-000000000002","dose":0.5,"unit":"L"}]}]')$$,
   'kg ve L kabul edilir');
-select throws_ok(
+select lives_ok(
   $$select public.save_plan_draft('da000000-0000-0000-0000-00000000000a', '1a000000-0000-0000-0000-00000000000a', null, null, null,
     '[{"items":[{"product_id":"9c000000-0000-0000-0000-000000000001","dose":500,"unit":"g"}]}]')$$,
-  'P0001', 'invalid_item', 'g kabul edilmez');
+  'g kabul edilir (ISTEKLER 29)');
+select throws_ok(
+  $$select public.save_plan_draft('da000000-0000-0000-0000-00000000000a', '1a000000-0000-0000-0000-00000000000a', null, null, null,
+    '[{"items":[{"product_id":"9c000000-0000-0000-0000-000000000001","dose":500,"unit":"gr"}]}]')$$,
+  'P0001', 'invalid_item', 'Bilinmeyen birim kabul edilmez');
 select throws_ok(
   $$select public.save_plan_draft('da000000-0000-0000-0000-00000000000a', '1a000000-0000-0000-0000-00000000000a', null, null, null,
     '[{"items":[{"product_id":"9c000000-0000-0000-0000-000000000001","dose":250,"unit":"ml"}]}]')$$,
@@ -27,7 +31,7 @@ select throws_ok(
   '23514', null, 'Veritabanı da ml kalemi kabul etmez');
 select throws_ok(
   $$update public.products set default_unit = 'g' where id = '9c000000-0000-0000-0000-000000000001'$$,
-  '23514', null, 'Ürün birimi de yalnız kg / L');
+  '23514', null, 'Katalogdaki ürün birimi yalnız kg / L (planda kullanılmaz)');
 
 select * from finish();
 rollback;

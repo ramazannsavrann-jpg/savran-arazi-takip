@@ -1,6 +1,6 @@
 # Privacy Policy — Savran Arazi Takip
 
-*Last updated: 18 December 2026*
+*Last updated: 20 December 2026*
 
 This policy explains how personal data is processed through the **Savran Arazi Takip** mobile app and the website **arazi.aisaasavran.com** (together, the "App"). It is written to meet the EU General Data Protection Regulation (GDPR) and the UK GDPR, and applies to everyone who uses the App, wherever they are. People in Türkiye can also read the Turkish [privacy policy](gizlilik-politikasi.md) and [KVKK notice](kvkk-aydinlatma-metni.md).
 
@@ -29,6 +29,9 @@ The App is a business tool for fertilizer dealers and agricultural advisers ("De
 **Subscriptions**
 - Dealer subscriptions are bought through Google Play or the App Store. We receive the purchase status, product, dates and the store's transaction identifiers so we can activate the subscription. **We never receive your card or bank details;** the store handles payment.
 
+**If a farmer uses "My sales"**
+- The crop seasons (name, end date) and sale records (date, quantity, unit, unit price, how it was sold, commission rate) the farmer enters. **Only that farmer can see them;** the Dealer, the Dealer's staff and the platform administrator cannot. They are deleted when the account is deleted.
+
 **Technical data**
 - If you allow notifications: your device's push token, used only to deliver notifications to you.
 - Security logs (for example link-code attempts and administrator actions).
@@ -54,6 +57,7 @@ We **do not sell** your data, do not use it for advertising and do not share it 
 
 - **Dealer and its staff:** only their own Dealer's farmers, fields and plans. One Dealer can never see another Dealer's data.
 - **Farmer:** only the plans their Dealer sent them and their own fields; never a Dealer's drafts.
+- **"My sales"** records are visible only to the farmer who entered them; nobody else, including the Dealer and the platform administrator.
 - **Platform administrator:** Dealer applications and the records needed for support and security; these actions are logged.
 - **Our service providers (processors),** only as far as needed to run the App:
   - Supabase — database and sign-in (servers in Frankfurt, Germany),

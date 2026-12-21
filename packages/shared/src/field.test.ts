@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
+  joinCrops,
+  splitCrops,
   directionsUrls,
   formatAccuracy,
   formatTrDate,
@@ -75,5 +77,18 @@ describe('formatTrDateOfTimestamp (İstanbul günü)', () => {
   it('boş / geçersiz', () => {
     expect(formatTrDateOfTimestamp(null)).toBe('');
     expect(formatTrDateOfTimestamp('abc')).toBe('');
+  });
+});
+
+describe('çoklu ürün (ISTEKLER 28)', () => {
+  it('virgülle ayırır, boşluk ve tekrarı temizler', () => {
+    expect(splitCrops(' Patlıcan, hıyar ,  , HIYAR,Domates ')).toEqual(['Patlıcan', 'hıyar', 'Domates']);
+    expect(splitCrops(null)).toEqual([]);
+    expect(splitCrops('Domates')).toEqual(['Domates']);
+  });
+  it('en fazla 3 ürün kaydeder', () => {
+    expect(joinCrops(['Patlıcan', 'Hıyar'])).toBe('Patlıcan, Hıyar');
+    expect(joinCrops(['A', 'B', 'C', 'D'])).toBe('A, B, C');
+    expect(joinCrops([])).toBe('');
   });
 });

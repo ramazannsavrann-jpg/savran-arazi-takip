@@ -75,6 +75,7 @@ export const PLAN_ERROR_KEYS = [
   'invalid_dose',
   'plan_cancelled',
   'plan_stale',
+  'farmer_inactive',
   'not_found',
   'not_allowed',
   'network',

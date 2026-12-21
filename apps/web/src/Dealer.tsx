@@ -2,6 +2,7 @@ import { tr } from '@savran/i18n';
 import { isValidPhone } from '@savran/shared';
 import {
   applyForDealer,
+  leaveDealer,
   listPendingApplications,
   reviewDealerApplication,
   type DealerApplication,
@@ -47,9 +48,12 @@ function Input(props: {
   );
 }
 
-/** Bayiye bağlı olmayan kullanıcı: başvuru formu. */
-export function DealerApplyForm({ onApplied }: { onApplied: () => void }) {
-  const [kind, setKind] = useState<DealerKind>('dealer');
+/**
+ * Bayiye bağlı olmayan kullanıcı: başvuru formu. Seçim: Bayi · Ziraat danışmanı · Bayide çalışanım
+ * (ISTEKLER 30: çalışan bayi açmaz, üye numarasını görüp bayi sahibine verir).
+ */
+export function DealerApplyForm({ onApplied, memberNo }: { onApplied: () => void; memberNo?: string }) {
+  const [kind, setKind] = useState<DealerKind | 'employee'>('dealer');
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [city, setCity] = useState('');
@@ -66,7 +70,7 @@ export function DealerApplyForm({ onApplied }: { onApplied: () => void }) {
     };
     setErrs(next);
     setError(null);
-    if (next.name || next.phone) return;
+    if (next.name || next.phone || kind === 'employee') return;
     setBusy(true);
     const r = await applyForDealer(getSupabase(), { name, phone, city, district, kind });
     setBusy(false);
@@ -85,7 +89,7 @@ export function DealerApplyForm({ onApplied }: { onApplied: () => void }) {
       <div role="radiogroup" aria-label={tr.dealer.kindQuestion}>
         <strong>{tr.dealer.kindQuestion}</strong>
         <div className="chips">
-          {(['dealer', 'consultant'] as const).map((k) => (
+          {(['dealer', 'consultant', 'employee'] as const).map((k) => (
             <button
               key={k}
               type="button"
@@ -94,30 +98,47 @@ export function DealerApplyForm({ onApplied }: { onApplied: () => void }) {
               className={kind === k ? 'chip on' : 'chip'}
               onClick={() => setKind(k)}
             >
-              {tr.dealer.kinds[k]}
+              {k === 'employee' ? tr.dealerPending.employeeKind : tr.dealer.kinds[k]}
             </button>
           ))}
         </div>
       </div>
-      <Input
-        label={kind === 'consultant' ? tr.dealer.consultantName : tr.dealer.name}
-        value={name}
-        onChange={setName}
-        error={errs.name}
-      />
-      <Input
-        label={kind === 'consultant' ? tr.dealer.consultantPhone : tr.dealer.phone}
-        type="tel"
-        value={phone}
-        onChange={setPhone}
-        error={errs.phone}
-        placeholder={tr.dealer.phonePlaceholder}
-      />
-      <Input label={tr.dealer.city} value={city} onChange={setCity} />
-      <Input label={tr.dealer.district} value={district} onChange={setDistrict} />
-      <button type="submit" className="big primary" disabled={busy}>
-        {busy ? tr.common.loading : tr.dealer.apply}
-      </button>
+      {kind === 'employee' ? (
+        <div className="notice info" style={{ textAlign: 'center' }}>
+          <div>{tr.dealerPending.employeeTitle}</div>
+          <p className="link-code" aria-label={`${tr.dealerPending.employeeTitle}: ${memberNo ?? ''}`}>
+            {memberNo ?? '…'}
+          </p>
+          <p>
+            <strong>{tr.dealerPending.employeeGive}</strong>
+          </p>
+          <p>{tr.dealerPending.employeeNext}</p>
+          <p className="meta">{tr.dealerPending.employeeNoBayi}</p>
+        </div>
+      ) : (
+        <>
+          {memberNo ? <div className="notice info">{tr.dealerPending.employeeHint(memberNo)}</div> : null}
+          <Input
+            label={kind === 'consultant' ? tr.dealer.consultantName : tr.dealer.name}
+            value={name}
+            onChange={setName}
+            error={errs.name}
+          />
+          <Input
+            label={kind === 'consultant' ? tr.dealer.consultantPhone : tr.dealer.phone}
+            type="tel"
+            value={phone}
+            onChange={setPhone}
+            error={errs.phone}
+            placeholder={tr.dealer.phonePlaceholder}
+          />
+          <Input label={tr.dealer.city} value={city} onChange={setCity} />
+          <Input label={tr.dealer.district} value={district} onChange={setDistrict} />
+          <button type="submit" className="big primary" disabled={busy}>
+            {busy ? tr.common.loading : tr.dealer.apply}
+          </button>
+        </>
+      )}
     </form>
   );
 }
@@ -249,6 +270,54 @@ export function InvitationCards({ userId, onAccepted }: { userId: string; onAcce
           </button>
         </div>
       ))}
+    </>
+  );
+}
+
+/**
+ * Çalışan için "Bayiden ayrıl" (ISTEKLER 34; mobildeki AccountPanel ile aynı, KARARLAR 73): onay sorulur; sahipte
+ * görünmez (sunucu da engeller).
+ */
+export function LeaveDealer({ dealerName, onLeft }: { dealerName: string; onLeft: () => void }) {
+  const [confirm, setConfirm] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const leave = async () => {
+    setBusy(true);
+    setError(null);
+    const r = await leaveDealer(getSupabase());
+    setBusy(false);
+    if (!r.ok) return setError(dealerErrorText(r.error));
+    setConfirm(false);
+    onLeft();
+  };
+  return (
+    <>
+      {error ? (
+        <div className="notice error" role="alert">
+          {error}
+        </div>
+      ) : null}
+      {confirm ? (
+        <>
+          <div className="notice error">{tr.dealer.leaveConfirm(dealerName)}</div>
+          <button type="button" className="big primary" disabled={busy} onClick={leave}>
+            {busy ? tr.common.loading : tr.dealer.leaveYes}
+          </button>
+          <button
+            type="button"
+            className="big secondary cancel"
+            disabled={busy}
+            onClick={() => setConfirm(false)}
+          >
+            {tr.dealer.cancel}
+          </button>
+        </>
+      ) : (
+        <button type="button" className="big secondary cancel" onClick={() => setConfirm(true)}>
+          {tr.dealer.leave}
+        </button>
+      )}
     </>
   );
 }

@@ -201,14 +201,14 @@ isOneToOne: false
                   ]
                 },"farmers": {
                   Row: {
-                    "created_at": string,"created_by": string | null,"dealer_id": string,"district": string | null,"full_name": string,"id": string,"phone": string,"phone_key": string | null,"search_name": string | null,"updated_at": string,"village": string | null
+                    "created_at": string,"created_by": string | null,"dealer_id": string,"district": string | null,"full_name": string,"id": string,"inactive_at": string | null,"phone": string,"phone_key": string | null,"search_name": string | null,"updated_at": string,"village": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "created_at"?: string,"created_by"?: string | null,"dealer_id": string,"district"?: string | null,"full_name": string,"id"?: string,"phone": string,"phone_key"?: string | null,"search_name"?: string | null,"updated_at"?: string,"village"?: string | null
+                    "created_at"?: string,"created_by"?: string | null,"dealer_id": string,"district"?: string | null,"full_name": string,"id"?: string,"inactive_at"?: string | null,"phone": string,"phone_key"?: string | null,"search_name"?: string | null,"updated_at"?: string,"village"?: string | null
                   }
                   Update: {
-                    "created_at"?: string,"created_by"?: string | null,"dealer_id"?: string,"district"?: string | null,"full_name"?: string,"id"?: string,"phone"?: string,"phone_key"?: string | null,"search_name"?: string | null,"updated_at"?: string,"village"?: string | null
+                    "created_at"?: string,"created_by"?: string | null,"dealer_id"?: string,"district"?: string | null,"full_name"?: string,"id"?: string,"inactive_at"?: string | null,"phone"?: string,"phone_key"?: string | null,"search_name"?: string | null,"updated_at"?: string,"village"?: string | null
                   }
                   Relationships: [
                     {
@@ -589,6 +589,52 @@ isOneToOne: false
 isOneToOne: false
       referencedRelation: "profiles"
       referencedColumns: ["id"]
+    }
+                  ]
+                },"sale_seasons": {
+                  Row: {
+                    "created_at": string,"currency": string,"ends_on": string,"id": string,"name": string,"owner_id": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"currency"?: string,"ends_on": string,"id"?: string,"name": string,"owner_id"?: string,"updated_at"?: string
+                  }
+                  Update: {
+                    "created_at"?: string,"currency"?: string,"ends_on"?: string,"id"?: string,"name"?: string,"owner_id"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "sale_seasons_owner_id_fkey"
+      columns: ["owner_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"sales": {
+                  Row: {
+                    "channel": string,"commission_pct": number,"created_at": string,"id": string,"owner_id": string,"quantity": number,"season_id": string,"sold_on": string,"unit": string,"unit_price": number,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "channel": string,"commission_pct"?: number,"created_at"?: string,"id"?: string,"owner_id"?: string,"quantity": number,"season_id": string,"sold_on": string,"unit": string,"unit_price": number,"updated_at"?: string
+                  }
+                  Update: {
+                    "channel"?: string,"commission_pct"?: number,"created_at"?: string,"id"?: string,"owner_id"?: string,"quantity"?: number,"season_id"?: string,"sold_on"?: string,"unit"?: string,"unit_price"?: number,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "sales_owner_id_fkey"
+      columns: ["owner_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "sales_season_owner_fk"
+      columns: ["season_id","owner_id"]
+isOneToOne: false
+      referencedRelation: "sale_seasons"
+      referencedColumns: ["id","owner_id"]
     }
                   ]
                 },"seasons": {

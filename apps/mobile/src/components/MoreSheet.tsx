@@ -22,6 +22,7 @@ export function MoreSheet({ visible, onClose }: { visible: boolean; onClose: () 
     { icon: 'map', label: m.map, href: '/dealer/map', tab: true },
     { icon: 'report', label: m.reports, href: '/reports' },
     { icon: 'ban', label: m.cancelled, href: '/plans/cancelled' },
+    { icon: 'users', label: m.inactiveFarmers, href: '/farmers/inactive' },
     { icon: 'book', label: m.catalog, href: '/catalog' },
     { icon: 'drop', label: m.pesticides, href: '/pesticides' },
     { icon: 'mix', label: m.fertMix, href: '/fertilizer-mix' },

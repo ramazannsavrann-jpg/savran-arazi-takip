@@ -15,19 +15,29 @@ export type Farmer = {
   district: string | null;
   /** Yalnız listede dolu: çiftçi uygulamaya bağlı mı (bağlantı kodunu kullanmış). */
   linked?: boolean;
+  /** Pasif çiftçi (ISTEKLER 31): listede/haritada yok, yeni plan yazılmaz. */
+  inactive: boolean;
 };
 export type FarmerInput = { fullName: string; phone: string; village: string; district: string };
 export type FarmerResult<T = object> =
   ({ ok: true } & T) | { ok: false; error: 'network' | 'not_allowed' | 'unknown' };
 
-const COLUMNS = 'id, full_name, phone, village, district';
-type Row = { id: string; full_name: string; phone: string; village: string | null; district: string | null };
+const COLUMNS = 'id, full_name, phone, village, district, inactive_at';
+type Row = {
+  id: string;
+  full_name: string;
+  phone: string;
+  village: string | null;
+  district: string | null;
+  inactive_at: string | null;
+};
 const toFarmer = (r: Row): Farmer => ({
   id: r.id,
   fullName: r.full_name,
   phone: formatPhoneTr(r.phone),
   village: r.village,
   district: r.district,
+  inactive: r.inactive_at !== null,
 });
 
 function failKey(error: { message?: string; code?: string } | null): 'network' | 'not_allowed' | 'unknown' {
@@ -39,10 +49,19 @@ function failKey(error: { message?: string; code?: string } | null): 'network' |
 
 export const FARMER_LIST_LIMIT = 200;
 
-/** Bayinin çiftçileri, ada göre; arama: ad (Türkçe karaktersiz) veya telefon. */
-export async function listFarmers(client: Client, dealerId: string, query = ''): Promise<Farmer[]> {
+/**
+ * Bayinin çiftçileri, ada göre; arama: ad (Türkçe karaktersiz) veya telefon.
+ * Varsayılan yalnız aktif çiftçiler; inactive: true → "Pasif çiftçiler" (ISTEKLER 31).
+ */
+export async function listFarmers(
+  client: Client,
+  dealerId: string,
+  query = '',
+  { inactive = false }: { inactive?: boolean } = {},
+): Promise<Farmer[]> {
   const search = farmerSearch(query);
   let q = client.from('farmers').select(`${COLUMNS}, farmer_links(farmer_id)`).eq('dealer_id', dealerId);
+  q = inactive ? q.not('inactive_at', 'is', null) : q.is('inactive_at', null);
   if (search.kind === 'name') q = q.like('search_name', search.pattern);
   if (search.kind === 'phone') q = q.like('phone_key', search.pattern);
   const { data, error } = await q.order('search_name').limit(FARMER_LIST_LIMIT);
@@ -100,6 +119,21 @@ export async function createFarmer(
 export async function updateFarmer(client: Client, id: string, input: FarmerInput): Promise<FarmerResult> {
   try {
     const { data, error } = await client.from('farmers').update(clean(input)).eq('id', id).select('id');
+    if (error) return { ok: false, error: failKey(error) };
+    return data.length === 1 ? { ok: true } : { ok: false, error: 'not_allowed' };
+  } catch (e) {
+    return { ok: false, error: failKey(e as { message?: string }) };
+  }
+}
+
+/** "Pasife al" / "Aktif yap" (ISTEKLER 31). Pasife alma zamanını sunucu yazar; eski plan ve ziyaretler durur. */
+export async function setFarmerActive(client: Client, id: string, active: boolean): Promise<FarmerResult> {
+  try {
+    const { data, error } = await client
+      .from('farmers')
+      .update({ inactive_at: active ? null : new Date().toISOString() })
+      .eq('id', id)
+      .select('id');
     if (error) return { ok: false, error: failKey(error) };
     return data.length === 1 ? { ok: true } : { ok: false, error: 'not_allowed' };
   } catch (e) {

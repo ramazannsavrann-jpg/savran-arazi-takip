@@ -22,6 +22,7 @@ import {
   getField,
   getVisitSettings,
   listFarmers,
+  setFarmerActive,
   listFieldVisits,
   listPlans,
   listSeasons,
@@ -118,14 +119,38 @@ function Back() {
 /** Çiftçiler: arama (ad Türkçe karaktersiz / telefon) + liste. Telefonda eklenen çiftçi canlı gelir. */
 export function FarmerList({ dealerId }: { dealerId: string }) {
   const [query, setQuery] = useState('');
+  // Pasif çiftçiler ayrı listede (ISTEKLER 31); detaydan "Aktif yap" ile geri alınır.
+  const [inactive, setInactive] = useState(false);
   const q = useDebounced(query.trim());
-  const fn = useCallback(() => listFarmers(getSupabase(), dealerId, q), [dealerId, q]);
+  const fn = useCallback(
+    () => listFarmers(getSupabase(), dealerId, q, { inactive }),
+    [dealerId, q, inactive],
+  );
   const { data, failed, load } = useLoad(fn);
   useLive(`web-ciftciler-${dealerId}`, [{ table: 'farmers', filter: `dealer_id=eq.${dealerId}` }], load);
 
   return (
     <section className="plans" aria-label={tr.farmers.title}>
-      <h2>{tr.farmers.title}</h2>
+      <h2>{inactive ? tr.farmers.inactiveTitle : tr.farmers.title}</h2>
+      <div className="chips" role="group">
+        <button
+          type="button"
+          className={!inactive ? 'chip on' : 'chip'}
+          aria-pressed={!inactive}
+          onClick={() => setInactive(false)}
+        >
+          {tr.farmers.title}
+        </button>
+        <button
+          type="button"
+          className={inactive ? 'chip on' : 'chip'}
+          aria-pressed={inactive}
+          onClick={() => setInactive(true)}
+        >
+          {tr.farmers.inactiveTitle}
+        </button>
+      </div>
+      {inactive ? <p className="meta">{tr.farmers.inactiveHint}</p> : null}
       <label className="field">
         {tr.farmers.search}
         <input
@@ -142,7 +167,9 @@ export function FarmerList({ dealerId }: { dealerId: string }) {
           {tr.farmers.count(data.length)}
         </p>
       ) : null}
-      {data?.length === 0 ? <p>{q ? tr.farmers.noResult(q) : tr.farmers.empty}</p> : null}
+      {data?.length === 0 ? (
+        <p>{q ? tr.farmers.noResult(q) : inactive ? tr.farmers.inactiveEmpty : tr.farmers.empty}</p>
+      ) : null}
       {data?.map((f) => (
         <a key={f.id} className="card plan-row" href={href('ciftciler', f.id)}>
           <strong className="row-title">{f.fullName}</strong>
@@ -209,6 +236,7 @@ export function FarmerDetail({ dealerId, farmerId }: { dealerId: string; farmerI
     <section className="plans" aria-label={farmer.fullName}>
       <Back />
       <h2>{farmer.fullName}</h2>
+      {farmer.inactive ? <div className="notice info">{tr.farmers.inactiveNotice}</div> : null}
       <div className="card">
         <div>{farmer.phone}</div>
         {farmer.village || farmer.district ? (
@@ -230,7 +258,45 @@ export function FarmerDetail({ dealerId, farmerId }: { dealerId: string; farmerI
       {plans.map((p) => (
         <PlanRow key={p.planId} p={p} showDate showFarmer={false} />
       ))}
+      <ActiveToggle farmer={farmer} onDone={load} />
     </section>
+  );
+}
+
+/** Tek düğme "Pasife al" / "Aktif yap" (ISTEKLER 31); pasife almadan önce onay. */
+function ActiveToggle({ farmer, onDone }: { farmer: Farmer; onDone: () => void }) {
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const run = async (active: boolean) => {
+    if (
+      !active &&
+      !window.confirm(`${tr.farmers.deactivateTitle(farmer.fullName)}\n\n${tr.farmers.deactivateText}`)
+    )
+      return;
+    setBusy(true);
+    setError(null);
+    const r = await setFarmerActive(getSupabase(), farmer.id, active);
+    setBusy(false);
+    if (!r.ok) return setError(tr.farmers.errors[r.error]);
+    onDone();
+  };
+  return (
+    <>
+      {error ? (
+        <div className="notice error" role="alert">
+          {error}
+        </div>
+      ) : null}
+      {farmer.inactive ? (
+        <button type="button" className="big primary" disabled={busy} onClick={() => run(true)}>
+          {busy ? tr.common.loading : tr.farmers.activate}
+        </button>
+      ) : (
+        <button type="button" className="big secondary cancel" disabled={busy} onClick={() => run(false)}>
+          {busy ? tr.common.loading : tr.farmers.deactivate}
+        </button>
+      )}
+    </>
   );
 }
 

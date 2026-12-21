@@ -24,6 +24,7 @@ Play Console → Policy → App content → **Data safety**. Cevaplar 2026-12-15
 | Kişisel bilgiler → **Telefon numarası** | Evet | Hayır | Hayır | İsteğe bağlı | Uygulama işlevi (bayinin çiftçi kaydı, bayi telefonu) |
 | Kişisel bilgiler → **Kullanıcı kimlikleri** | Evet | Hayır | Hayır | Zorunlu | Hesap yönetimi (üye numarası, hesap kimliği) |
 | Uygulama etkinliği → **Kullanıcı tarafından oluşturulan diğer içerik** | Evet | Hayır | Hayır | Zorunlu | Uygulama işlevi (gübreleme planları, notlar, ziyaretler) |
+| Finansal bilgiler → **Diğer finansal bilgiler** (çiftçinin "Satışlarım" kayıtları; 2026-12-20, ISTEKLER 32) — **Play Console'a Ramazan girecek** | Evet | Hayır | Hayır | İsteğe bağlı | Uygulama işlevi |
 | Cihaz veya diğer kimlikler | Evet | Hayır | Hayır | İsteğe bağlı | Uygulama işlevi (bildirim jetonu) |
 
 **İşaretlenmeyecekler:** Yaklaşık konum (yalnız kesin konum, düğmeyle), adres (köy/ilçe adı serbest metin; "Adres" yerine "Kullanıcı tarafından oluşturulan diğer içerik" kapsamında değerlendirilebilir — emin olunamazsa "Adres → İsteğe bağlı → Uygulama işlevi" olarak da işaretlenebilir), finansal bilgi, sağlık, mesajlar, fotoğraf/video, ses, dosyalar, takvim, kişiler, uygulama etkinliği (etkileşim/arama geçmişi), web tarama, uygulama bilgisi ve performansı (çökme raporu yok), reklam kimliği.

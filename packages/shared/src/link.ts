@@ -29,6 +29,22 @@ export function linkCodeAppUrl(code: string): string {
   return `${APP_SCHEME}://baglan?kod=${encodeURIComponent(normalizeLinkCode(code) ?? code)}`;
 }
 
+/** Mağaza sayfaları (ISTEKLER 33: uygulama yüklü değilse /baglan sayfasında gösterilir). */
+export const APP_PACKAGE = 'com.aisaasavran.arazitakip';
+export const APP_STORE_URL = 'https://apps.apple.com/app/id6849014354';
+export const PLAY_STORE_URL = `https://play.google.com/store/apps/details?id=${APP_PACKAGE}`;
+
+/**
+ * Android'de QR'dan açılan sayfanın uygulamayı açması için Chrome "intent" adresi: uygulama yüklüyse kod ekranında
+ * açılır, değilse tarayıcı fallback adresine (aynı sayfa, ?uygulama=yok) döner. Yeni yerel ayar gerektirmez
+ * (savranarazi:// zaten kayıtlı).
+ */
+export function linkCodeIntentUrl(code: string): string {
+  const kod = encodeURIComponent(normalizeLinkCode(code) ?? code);
+  const fallback = encodeURIComponent(`${SITE_URL}/baglan?kod=${kod}&uygulama=yok`);
+  return `intent://baglan?kod=${kod}#Intent;scheme=${APP_SCHEME};package=${APP_PACKAGE};S.browser_fallback_url=${fallback};end`;
+}
+
 export type LinkCodeError =
   | 'invalid_code'
   | 'code_expired'

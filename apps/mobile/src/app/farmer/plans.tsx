@@ -7,6 +7,7 @@ import { PlanList } from '@/components/PlanList';
 import { Body, BigButton, TopBand } from '@/components/ui';
 import { useMyDealers } from '@/lib/dealers';
 import { InvitationCards } from '@/components/InvitationCards';
+import { NotificationsOff } from '@/components/NotificationsOff';
 import { useAuth } from '@/lib/auth';
 
 /**
@@ -22,7 +23,8 @@ export default function MyPlans() {
     <View style={{ flex: 1, backgroundColor: colors.page }}>
       <TopBand label={tr.appName} title={tr.farmerTabs.plans} />
       {/* Çalışan daveti çiftçi olarak girene de görünür; onaylayınca bayi menüsüne geçer (KARARLAR 73). */}
-      <View style={{ paddingHorizontal: sizes.screenPadding }}>
+      <View style={{ paddingHorizontal: sizes.screenPadding, gap: 12 }}>
+        <NotificationsOff />
         <InvitationCards
           onAccepted={async () => {
             await chooseRole('dealer');

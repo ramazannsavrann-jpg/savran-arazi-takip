@@ -79,6 +79,7 @@ export const tr = {
     pesticides: 'İlaç Bilgisi',
     mapColors: 'Harita renkleri',
     fertMix: 'Gübre Karışımı',
+    inactiveFarmers: 'Pasif çiftçiler',
   },
   farmerTabs: {
     plans: 'Planlarım',
@@ -86,6 +87,99 @@ export const tr = {
     pesticides: 'İlaç Bilgisi',
     fertMix: 'Karışım',
     profile: 'Profil',
+  },
+  /**
+   * Çiftçi satış takibi — "Satışlarım" (ISTEKLER 32, KARARLAR 91). Yalnız çiftçinin kendisi görür.
+   * Yurt dışı için genel ifade: "komisyon / aracı payı" (hal komisyoncusu her ülkede başka adla geçer).
+   */
+  sales: {
+    title: 'Satışlarım',
+    menuHint: 'Ürün satışlarınızı ve kazancınızı yazın. Yalnız siz görürsünüz.',
+    privacyNote: 'Bu bilgileri yalnız siz görürsünüz. Bayiniz göremez.',
+    activeTotal: 'Devam eden sezonların net kazancı',
+    pastSeasons: 'Geçmiş sezonlar',
+    addSeason: '+ Ürün sezonu ekle',
+    addSale: 'Satış ekle',
+    editSale: 'Satışı düzenle',
+    needOnline: 'İnternet bağlantısı gerekli',
+    empty: 'Henüz ürün sezonu yok. Önce bir ürün sezonu ekleyin, sonra satışlarınızı yazın.',
+    seasonEmpty: 'Bu sezonda henüz satış yok.',
+    net: 'Net',
+    endsOn: (date: string) => `Bitiş: ${date}`,
+    ended: (date: string) => `Bitti: ${date}`,
+    saleCount: (n: number) => `${n} satış`,
+    // Sezon formu
+    seasonNew: 'Yeni ürün sezonu',
+    seasonEdit: 'Sezonu düzenle',
+    seasonName: 'Ürün sezonunun adı',
+    seasonNamePlaceholder: 'Örn. Biricik domatesim',
+    seasonNameHint: 'İstediğiniz adı verin.',
+    seasonEnd: 'Sezon bitiş tarihi',
+    seasonEndHint: 'Bu tarihten sonra sezon "Geçmiş sezonlar"a geçer.',
+    seasonSave: 'Kaydet',
+    seasonDelete: 'Sezonu sil',
+    seasonDeleteTitle: 'Sezon silinsin mi?',
+    seasonDeleteText: 'Sezon ve içindeki bütün satış kayıtları silinir. Geri alınamaz.',
+    // Satış formu
+    season: 'Ürün sezonu',
+    date: 'Satış tarihi',
+    quantity: 'Miktar',
+    unit: 'Birim',
+    units: { kg: 'kg', kasa: 'kasa', adet: 'adet' } as Record<'kg' | 'kasa' | 'adet', string>,
+    unitPrice: 'Birim fiyat',
+    unitPriceOf: (unit: string) => `1 ${unit} fiyatı`,
+    channel: 'Nasıl sattınız?',
+    channels: { broker: 'Komisyoncu', direct: 'Direkt satış' } as Record<'broker' | 'direct', string>,
+    commission: 'Komisyon / aracı payı (%)',
+    commissionHint: 'Son yazdığınız oran hazır gelir; değiştirebilirsiniz.',
+    preview: (gross: string, commission: string, net: string) =>
+      `Tutar ${gross} − komisyon ${commission} = net ${net}`,
+    save: 'Kaydet',
+    saved: 'Satış kaydedildi',
+    deleted: 'Satış silindi',
+    moved: 'Satış taşındı',
+    // Kart içi
+    totalQuantity: 'Toplam miktar',
+    averagePrice: 'Ortalama fiyat',
+    totalCommission: 'Toplam komisyon',
+    quantityLine: (q: string, unit: string) => `${q} ${unit}`,
+    averageLine: (price: string, unit: string) => `${price} / ${unit}`,
+    saleLine: (q: string, unit: string, price: string) => `${q} ${unit} × ${price}`,
+    commissionLine: (pct: string, amount: string) => `Komisyon %${pct}: ${amount}`,
+    directLine: 'Direkt satış',
+    saleActions: 'Bu satışla ne yapmak istersiniz?',
+    edit: 'Düzenle',
+    move: 'Başka karta taşı',
+    moveTitle: 'Hangi karta taşınsın?',
+    delete: 'Sil',
+    deleteTitle: 'Satış silinsin mi?',
+    deleteText: 'Bu satış kaydı silinir. Geri alınamaz.',
+    // Sezon bitişi sorusu
+    endedQuestionTitle: 'Eski sezona mı, yeni sezona mı?',
+    endedQuestionText: (name: string, date: string) =>
+      `"${name}" sezonu ${date} tarihinde bitti. Bu satış hangi sezona yazılsın?`,
+    toOldSeason: 'Eski sezona yaz',
+    toNewSeason: 'Yeni sezon aç',
+    extendEnd: 'Bitiş tarihini uzat',
+    extendTitle: 'Yeni bitiş tarihi',
+    newSeasonTitle: 'Yeni sezon',
+    newSeasonText: 'Bu satış yeni sezona yazılır. Adını değiştirebilirsiniz.',
+    validation: {
+      seasonName: 'Sezon adı yazın (en fazla 80 harf).',
+      seasonEnd: 'Bitiş tarihi seçin.',
+      season: 'Ürün sezonu seçin.',
+      date: 'Satış tarihi seçin.',
+      quantity: 'Miktarı yazın (ör. 1.250 ya da 12,5).',
+      unitPrice: 'Birim fiyatı yazın (ör. 12,5).',
+      commission: 'Komisyon oranını 0 ile 100 arasında yazın.',
+      extendEnd: 'Yeni bitiş tarihi satış tarihinden önce olamaz.',
+    },
+    errors: {
+      network: 'İnternet bağlantısı yok. Bağlantı gelince tekrar deneyin.',
+      not_allowed: 'Bu kayıt değiştirilemedi.',
+      invalid: 'Bilgilerde hata var, kontrol edin.',
+      unknown: 'Bir sorun oldu. Tekrar deneyin.',
+    } as Record<'network' | 'not_allowed' | 'invalid' | 'unknown', string>,
   },
   plan: {
     title: 'Gübreleme Planlaması',
@@ -259,6 +353,7 @@ export const tr = {
       invalid_dose: 'Miktarı sayı olarak yazın (ör. 2,5).',
       plan_cancelled: 'Bu plan iptal edilmiş; değiştirilemez.',
       plan_stale: 'Bu plan bu arada başka bir cihazda değiştirildi. Planı yeniden açıp tekrar deneyin.',
+      farmer_inactive: 'Bu çiftçi pasif; yeni plan yazılamaz. Önce çiftçi detayında "Aktif yap"a basın.',
       not_found: 'Plan bulunamadı.',
       not_allowed: 'Bu işlem yapılamadı. Yetkiniz yok ya da bayi hesabınız şu an yalnız görüntülemeye açık.',
       network: 'İnternet bağlantısı yok gibi görünüyor. Bağlantınızı kontrol edin.',
@@ -491,6 +586,13 @@ export const tr = {
     applyTitle: 'Bayi / danışman başvurusu',
     applyHint: 'Kendi bayiniz veya danışmanlık büronuz için başvuru yapın. Onaylanınca menüler açılır.',
     retry: 'Tekrar kontrol et',
+    /** "Bayide çalışanım" (ISTEKLER 30): bayi açmaz, üye numarasını gösterir. */
+    employeeKind: 'Bayide çalışanım',
+    employeeTitle: 'Üye numaranız',
+    employeeGive: 'Bu numarayı bayi sahibinize verin.',
+    employeeNext:
+      'Bayi sahibiniz numarayı "Çalışanlar" bölümüne yazınca burada "Onayla" düğmesi çıkar. Onaylayınca bayinin menüleri açılır.',
+    employeeNoBayi: 'Kendi bayinizi açmanız gerekmez.',
     reviewTitle: 'Başvurunuz inceleniyor',
     reviewBody: (name: string) => `"${name}" başvurunuz alındı. Onaylanınca menüler açılacak.`,
     suspendedTitle: 'Bayi hesabı askıda',
@@ -507,7 +609,7 @@ export const tr = {
   },
   dealer: {
     /** Bayi / Danışman (Ramazan, 2026-12-13): özellikler aynı, yalnız yazılar. */
-    kindQuestion: 'Bayi misiniz, ziraat danışmanı mı?',
+    kindQuestion: 'Hangisi sizsiniz?',
     kinds: { dealer: 'Bayi', consultant: 'Ziraat danışmanı' },
     name: 'Bayi adı',
     consultantName: 'Danışman / büro adı',
@@ -603,6 +705,19 @@ export const tr = {
     saveAnyway: 'Yine de kaydet',
     cancel: 'Vazgeç',
     notFound: 'Çiftçi bulunamadı.',
+    /** Pasife al / Aktif yap (ISTEKLER 31). */
+    deactivate: 'Pasife al',
+    activate: 'Aktif yap',
+    deactivateTitle: (name: string) => `${name} pasife alınsın mı?`,
+    deactivateText:
+      'Çiftçi listeden ve haritadan kalkar, ona yeni plan yazılmaz. Eski planlar ve ziyaretler silinmez; çiftçi eski planlarını görmeye devam eder. "Pasif çiftçiler" bölümünden geri alabilirsiniz.',
+    deactivated: 'Çiftçi pasife alındı.',
+    activated: 'Çiftçi yeniden aktif.',
+    inactiveBadge: 'Pasif',
+    inactiveNotice: 'Bu çiftçi pasif. Yeni plan yazmak için önce "Aktif yap"a basın.',
+    inactiveTitle: 'Pasif çiftçiler',
+    inactiveEmpty: 'Pasif çiftçi yok.',
+    inactiveHint: 'Pasife aldığınız çiftçiler burada durur. Çiftçiye dokunup "Aktif yap" ile geri alın.',
     validation: {
       nameRequired: 'Adını soyadını yazın.',
       phoneInvalid: 'Telefonu 10 haneli yazın (ör. 0555 123 45 67).',
@@ -625,6 +740,8 @@ export const tr = {
     areaPlaceholder: 'ör. 5 veya 5,5',
     crop: 'Ekili ürün',
     cropOther: 'Diğer ürün',
+    cropMultiHint: 'En fazla 3 ürün seçebilirsiniz (ör. patlıcan ve hıyar).',
+    cropOtherHint: 'Listede yoksa yazın. Birden çoksa virgülle ayırın.',
     variety: 'Tohum / çeşit',
     plantedOn: 'Ekim tarihi',
     datePlaceholder: 'gün.ay.yıl (ör. 15.9.2026)',
@@ -656,6 +773,7 @@ export const tr = {
     validation: {
       nameRequired: 'Arazi adını yazın.',
       areaInvalid: 'Alanı dekar olarak yazın (ör. 5 veya 5,5).',
+      tooManyCrops: 'En fazla 3 ürün yazabilirsiniz.',
       dateInvalid: 'Tarihi gün.ay.yıl olarak yazın (ör. 15.9.2026).',
       seasonNameRequired: 'Sezon adını yazın.',
     },
@@ -1124,6 +1242,13 @@ export const tr = {
     webOpenApp: 'Uygulamada aç',
     webNoCode: 'Bağlantı kodu bulunamadı. Bayinizden yeni kod isteyin.',
     webValid: 'Kod 30 dakika geçerlidir ve yalnız bir kez kullanılır.',
+    /** QR uygulamayı açar; yüklü değilse mağaza bağlantıları (ISTEKLER 33). */
+    webOpening: 'Uygulama açılıyor…',
+    webNoApp:
+      'Telefonunuzda uygulama yüklü değil gibi görünüyor. Önce uygulamayı indirin, sonra bu kodu girin.',
+    webGetApp: 'Uygulama yüklü değil mi? İndirin:',
+    appStore: 'App Store (iPhone)',
+    googlePlay: 'Google Play (Android)',
   },
   /** Ziyaret takibi (Faz 9). */
   visits: {
@@ -1236,6 +1361,11 @@ export const tr = {
     signUp: 'Hesap açarak kullanım koşullarını kabul etmiş olursunuz.',
   },
   /** Uygulama içi güncelleme (Android APK, KARARLAR 46). */
+  /** Bildirim izni kapalı uyarısı (ISTEKLER 35). */
+  push: {
+    offWarning: 'Bildirimler kapalı, plan gelince haber alamazsınız.',
+    open: 'Aç',
+  },
   update: {
     title: 'Yeni sürüm hazır',
     body: 'Uygulamanın yeni sürümü var. Güncellemek bir dakika sürer; bilgileriniz silinmez.',

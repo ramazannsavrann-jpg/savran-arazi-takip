@@ -4,6 +4,29 @@ Her oturum sonunda en üste tarihli not ekle: yapılanlar, kalanlar, açık soru
 
 ---
 
+## 2026-12-20 — Toplu paket: Satışlarım + ISTEKLER 28–35 (dal `ciftci-satis-ve-duzeltmeler`, main'e birleşmedi)
+
+- **Satışlarım (ISTEKLER 32, KARARLAR 91):** çiftçi Profil'in en üstünde. Tablolar `sale_seasons`, `sales`
+  (migration `20261220170000_ciftci_satislari`), RLS yalnız sahibi; pgTAP `32_ciftci_satislari` (başka çiftçi,
+  bayi sahibi, çalışan, yönetici göremez; başkasının sezonuna yazılamaz; hesap silinince gider). Hesaplar
+  `packages/shared/src/sales.ts` (birim testli). Ekranlar `apps/mobile/src/app/sales/`. Gizlilik politikası (TR/EN),
+  KVKK metni, App Store / Play beyan taslakları güncellendi.
+- **28 çoklu ürün** (en fazla 3, "Patlıcan, Hıyar" tek alanda), **29 gram** (migration `20261220170100_birim_gram`,
+  KARARLAR 92), **30 "Bayide çalışanım"** (mobil + web, KARARLAR 93), **31 Pasife al / Aktif yap** (migration
+  `20261220170200_ciftci_pasif`, pgTAP `33_ciftci_pasif`, KARARLAR 94), **33 QR sayfası uygulamayı açar** (Android
+  intent + mağaza bağlantıları, KARARLAR 95), **34 web "Bayiden ayrıl"** (KARARLAR 96), **35 bildirimler kapalı
+  uyarısı** (KARARLAR 97).
+- Yeni yerel modül YOK → hepsi otomatik güncellemeyle (OTA) gidebilir. İnternet kontrolü için NetInfo yerine
+  sunucunun sağlık adresine istek; para birimi için expo-localization yerine RN yerel ayarı + Intl (eski derlemeler).
+- **Testler:** Vitest 359, lint, tip, Prettier, terim ve sır taraması yerelde temiz; GitHub CI'da pgTAP + Realtime +
+  giriş + uçtan uca. (Bu bulut ortamında Docker imajları indirilemediği için veritabanı testleri yalnız CI'da koştu.)
+- **Ramazan kararı (20:24 TR): Apple onayına kadar canlıya alınmaz** (inceleme sırasında gizlilik etiketiyle tutarsızlık
+  olmasın). Onaydan sonra sıra: etiket → 3 migration → PR #110 birleştirme.
+- **Bekleyen (Ramazan onayı):** PR'ı main'e birleştirme (→ OTA + web yayını), 3 migration'ı canlı Supabase'e uygulama
+  (birleştirmeden ÖNCE uygulanmalı; yoksa yeni uygulama `inactive_at` sütununu bulamaz). Mağaza panellerinde
+  "Finansal bilgi → Diğer finansal bilgiler" beyanı (Ramazan). QR'ın kamerada sayfa açmadan doğrudan uygulamayı
+  açması (Universal Links / App Links) mağaza derlemesi ister — karar bekliyor.
+
 ## 2026-12-19 (öğleden sonra) — Çalışan ekleme sorunu düzeltildi, yeni istekler
 
 - ST000023 (Murat Ceylan) kayıtta "Bayi" seçip kendi adına boş bir bayi açmıştı; bu yüzden Kumluca Teknik Tarım onu

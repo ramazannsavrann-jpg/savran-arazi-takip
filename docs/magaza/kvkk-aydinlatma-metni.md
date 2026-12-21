@@ -1,7 +1,7 @@
 # Kişisel Verilerin Korunması Hakkında Aydınlatma Metni
 
 *6698 sayılı Kişisel Verilerin Korunması Kanunu ("KVKK") m.10 ve Aydınlatma Yükümlülüğünün Yerine Getirilmesinde Uyulacak Usul ve Esaslar Hakkında Tebliğ uyarınca hazırlanmıştır.*
-*Son güncelleme: 15.12.2026*
+*Son güncelleme: 20.12.2026*
 
 ## 1. Veri sorumlusu
 
@@ -20,6 +20,7 @@ Adres: Bağlık Mahallesi, Sarıcasu Caddesi, 07350 Kumluca / Antalya · E-posta
 | Konum | Arazinin enlem-boylamı (yalnız "Konumu belirle"ye basınca alınır) | Arazinin haritada gösterilmesi ve yol tarifi | (c) sözleşmenin ifası |
 | İşlem güvenliği | Şifrenin karma değeri, giriş kayıtları, bağlantı kodu denemeleri, yönetici işlem kayıtları, bildirim cihaz jetonu, IP adresi (sunucu kayıtları) | Hesap güvenliği, kötüye kullanımın önlenmesi, bildirim gönderimi | (f) meşru menfaat; (ç) hukuki yükümlülük (5651 s. Kanun kapsamında gerekiyorsa) |
 | Finans | Bayi abonelik kayıtları (dönem, tutar) | Aboneliğin yönetilmesi, faturalama | (c) sözleşmenin ifası; (ç) hukuki yükümlülük (vergi mevzuatı) |
+| Finans | Çiftçinin "Satışlarım"a kendi yazdığı satışlar (ürün sezonu, tarih, miktar, fiyat, komisyon oranı); **yalnız çiftçinin kendisi görür**, bayi ve yönetici göremez | Çiftçinin kendi satış ve kazanç takibini yapabilmesi | (c) sözleşmenin ifası |
 
 "Google ile giriş" seçilirse ad ve e-posta Google'dan alınır; amaç ve hukuki sebep yukarıdaki "Kimlik/İletişim" satırıyla aynıdır.
 
