@@ -13,9 +13,9 @@ App Store Connect → App Privacy. Cevaplar 2026-12-15 kod durumuna göre.
 | Contact Info → **Phone Number** | Evet | Evet | Hayır | App Functionality |
 | Location → **Precise Location** | Evet | Evet | Hayır | App Functionality |
 | User Content → **Other User Content** (gübreleme planları, notlar, ziyaretler) | Evet | Evet | Hayır | App Functionality |
-| Financial Info → **Other Financial Info** (çiftçinin "Satışlarım" kayıtları: satış miktarı, fiyat, komisyon; 2026-12-20, ISTEKLER 32) — **App Store Connect'e Ramazan girecek** | Evet | Evet | Hayır | App Functionality |
+| Financial Info → **Other Financial Info** (çiftçinin "Satışlarım" kayıtları: satış miktarı, fiyat, komisyon; 2026-12-20, ISTEKLER 32) — App Store Connect'te 2026-12-21 yayınlandı | Evet | Evet | Hayır | App Functionality |
 | Identifiers → **User ID** (hesap kimliği, üye no) | Evet | Evet | Hayır | App Functionality |
-| Identifiers → **Device ID** | **Hayır** sayılabilir | — | — | Bildirim jetonu Apple tanımında "Device ID" değil; emin olunamazsa App Functionality olarak işaretlenir |
+| Identifiers → **Device ID** (bildirim jetonu; App Store Connect'te 2026-12-21 yayınlandı) | Evet | Evet | Hayır | App Functionality |
 
 Toplanmayan: Health & Fitness, Financial Info'nun diğer türleri (ödeme bilgisi, kredi bilgisi), Sensitive Info, Contacts (rehber), Browsing/Search History, Purchases, Usage Data, Diagnostics (çökme raporu SDK'sı yok), Photos/Videos, Audio, Gameplay, Customer Support kayıtları (uygulama içi destek yok).
 

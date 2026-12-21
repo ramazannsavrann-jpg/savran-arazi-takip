@@ -44,7 +44,7 @@ Ayrıntılı kararlar için önce `docs/KARARLAR.md` madde 82, 89 ve 90'ı oku. 
 
 ## 6. App Privacy beyanlarını güncelle (`docs/magaza/app-store-gizlilik.md`)
 
-- Bildirim jetonu: **Identifiers → Device ID** olarak işaretlenir (kullanıcıya bağlı, App Functionality, takip yok). Belgedeki "Hayır sayılabilir" satırı kaldırılır.
+- ~~Bildirim jetonu: **Identifiers → Device ID**~~ (2026-12-21 yayınlandı; Other Financial Info da yayında).
 - Ödeme modülüyle birlikte **Purchases → Purchase History** eklenir (kullanıcıya bağlı, App Functionality, takip yok); "Toplanmayan" listesinden Purchases çıkarılır.
 - App Store Connect → App Privacy cevapları build 10 gönderilmeden önce bu tabloya göre güncellenir.
 
