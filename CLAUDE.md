@@ -55,6 +55,7 @@ Bu repoda çalışan her Claude oturumu (farklı hesap/sohbet olabilir) bu dosya
 - **Bir değişiklik bütün ilgili yerlerde birlikte yapılır** (Ramazan, 2026-12-14; KARARLAR 72): aynı bilgi gübre seçiminde, Gübre kataloğunda, Gübre Karışımında, web sitesinde, yönetici panelinde, iPhone bağlantısında (web sürümü) geçiyorsa hepsi aynı PR'da güncellenir. Bitirmeden önce `grep` ile eski ad/başlık kalmadı mı kontrol et.
 - **Değişikliklerde APK basılmaz** (Ramazan, 2026-12-18; önceki "toplu APK" kuralının yerine): main'e birleştirme APK basmaz/yayınlamaz. Fikirler `docs/ISTEKLER.md`'de toplanır; Ramazan APK isterse `apps/mobile/APK_SURUM` dosyası eklenip (ya da içindeki sayı artırılıp) main'e gönderilir (ya da Actions → "Android APK" elle). `[skip ci]` artık APK için gerekmez (Cloudflare'i de atladığı için kullanma).
 
+- **Yalnız not değişince (docs/ ve `*.md`) CI uzun testleri atlar** (Ramazan, 2026-12-22; `scripts/ci-kod-degisti.sh`): veritabanı ve uçtan uca işleri "skipped" görünür, bu normaldir; diğerleri geçince birleştir. Kod değişince hepsi çalışır.
 - Başarı uydurma. "Çalışıyor" demeden önce test et, çıktıyı göster.
 - RLS için otomatik testler yaz: başka bayinin verisine erişim denemesi **başarısız** olmalı.
 - Miktar biçimlendirme için birim testi yaz (ondalık virgül, birim: "2,5 kg/dekar").

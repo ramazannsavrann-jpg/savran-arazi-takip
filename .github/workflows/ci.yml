@@ -8,12 +8,30 @@ on:
 
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  # main'de kod testi, hemen ardından gelen not değişikliğiyle yarıda kesilmesin.
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 permissions:
   contents: read
 
 jobs:
+  # Yalnız not dosyaları (docs/ ve *.md) değiştiyse uzun testler (veritabanı, uçtan uca) atlanır.
+  # Dalda main'e göre, main'de bir önceki gönderime göre bakılır. Emin olunamazsa her şey test edilir.
+  changes:
+    name: Ne değişti
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      code: ${{ steps.diff.outputs.code }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - id: diff
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: bash scripts/ci-kod-degisti.sh
+
   check:
     name: Lint + tip + test + tarama
     runs-on: ubuntu-latest
@@ -36,6 +54,8 @@ jobs:
 
   database:
     name: Veritabanı (migration + pgTAP)
+    needs: changes
+    if: ${{ !cancelled() && needs.changes.outputs.code != 'false' }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -64,6 +84,8 @@ jobs:
 
   e2e:
     name: Müşteri gibi uçtan uca (tarayıcı)
+    needs: changes
+    if: ${{ !cancelled() && needs.changes.outputs.code != 'false' }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
