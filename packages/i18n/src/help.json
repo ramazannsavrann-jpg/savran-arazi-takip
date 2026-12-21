@@ -1,0 +1,196 @@
+{
+  "dealer": [
+    {
+      "title": "En çok sorulanlar",
+      "items": [
+        {
+          "q": "Çiftçi nasıl eklerim, uygulamaya nasıl bağlarım?",
+          "steps": [
+            "Çiftçiler → \"Çiftçi ekle\"ye basın. Adını ve telefonunu yazıp kaydedin.",
+            "Çiftçinin sayfasında \"Bağlantı kodu oluştur\"a basın.",
+            "4 rakamlı kodu söyleyin, QR'ı okutun ya da \"WhatsApp ile gönder\"e basın.",
+            "Çiftçi uygulamayı indirir, \"Çiftçi girişi\"nden hesap açıp kodu yazar."
+          ],
+          "note": "Kod 30 dakika geçerlidir ve bir kez kullanılır. Süresi dolarsa yeni kod oluşturun."
+        },
+        {
+          "q": "Çalışan nasıl eklerim?",
+          "steps": [
+            "Çalışanınız uygulamada hesap açar, \"Bayi/zirai danışman çalışanıyım\"ı seçer ve ST ile başlayan üye numarasını size söyler.",
+            "Siz Diğer → Çalışanlar'a girip numarayı yazın, \"Çalışan ekle\"ye basın.",
+            "Çalışanınız uygulamayı açıp \"Onayla\"ya basar."
+          ],
+          "note": "Çalışanı yalnız bayi sahibi/zirai danışman ekler. Davet 7 gün geçerlidir."
+        },
+        {
+          "q": "Gübreleme planı nasıl yazarım?",
+          "steps": [
+            "Alttaki mavi \"Yeni plan\" düğmesine basın.",
+            "Çiftçiyi seçin. Birden çok arazisi varsa araziyi de seçin.",
+            "\"Gübre ekle\"ye basıp gübreleri işaretleyin.",
+            "Her gübrenin dekar başına miktarını yazın. Başka sulama varsa \"Sulama ekle\"ye basın.",
+            "\"Kaydet\"e basın."
+          ],
+          "note": "Çiftçinin arazisi yoksa önce çiftçinin sayfasında \"Arazi ekle\"ye basın."
+        }
+      ]
+    },
+    {
+      "title": "Planlar",
+      "items": [
+        {
+          "q": "Eski plandan yeni plan nasıl yaparım?",
+          "steps": [
+            "Eski planı açın.",
+            "En altlara inip \"Bu plandan yeni plan\"a basın.",
+            "Gübreler ve miktarlar dolu gelir. Değişenleri düzeltip \"Kaydet\"e basın."
+          ],
+          "note": "Eski plan değişmez."
+        },
+        {
+          "q": "Planı çiftçiye nasıl gönderirim?",
+          "steps": [
+            "Planı açın.",
+            "Çiftçi uygulamaya bağlıysa \"Çiftçiye gönder\"e basın. Plan onun telefonuna gider.",
+            "İsterseniz \"WhatsApp ile Paylaş\"a basıp kişiyi seçin."
+          ]
+        },
+        {
+          "q": "Çiftçide uygulama yoksa ne yaparım?",
+          "steps": ["Planı her zamanki gibi yazıp kaydedin.", "\"WhatsApp ile Paylaş\"a basıp kişiyi seçin."],
+          "note": "Çiftçiyi kaydetmek istemiyorsanız \"Yeni plan\"dan sonra en üstteki \"Kayıtsız çiftçi\"yi seçin."
+        },
+        {
+          "q": "Gönderdiğim planı nasıl düzeltirim?",
+          "steps": [
+            "Planı açıp \"Düzenle\"ye basın.",
+            "Düzeltip \"Kaydet\"e basın.",
+            "Planı yeniden gönderin. Göndermezseniz çiftçi eski hâlini görür."
+          ]
+        },
+        {
+          "q": "Planı nasıl iptal ederim?",
+          "steps": ["Planı açıp \"Planı iptal et\"e basın.", "\"Evet, iptal et\" ile onaylayın."],
+          "note": "İptal geri alınamaz. Plan silinmez, Diğer → İptal Edilenler'de durur."
+        },
+        {
+          "q": "Listede olmayan gübreyi nasıl yazarım?",
+          "steps": [
+            "Plan yazarken \"Listede yoksa kendim yazayım\"a basın.",
+            "Gübrenin adını yazıp \"Kaydet\"e basın. Gübre o sulamaya eklenir."
+          ],
+          "note": "Yazdığınız gübre sonraki planlarda da listede çıkar. Başka bayiler/zirai danışmanlar görmez."
+        }
+      ]
+    },
+    {
+      "title": "Arazi ve harita",
+      "items": [
+        {
+          "q": "Arazinin konumunu nasıl işaretlerim?",
+          "steps": [
+            "Araziye gidin ve uygulamada o araziyi açın.",
+            "\"Konumu belirle\"ye basın. Konum izni sorulursa izin verin.",
+            "Mavi iğne araziyi göstermiyorsa sürükleyin.",
+            "\"Bu konumu kaydet\"e basın."
+          ]
+        },
+        {
+          "q": "Haritadaki renkler ne demek?",
+          "text": "Araziye ne kadar süredir gidilmediğini gösterir. Renkleri değiştirmediyseniz: mavi yakın zamanda gidildi, sarı ziyaret sınırını aştı, kırmızı uzun süredir gidilmedi, siyah hiç gidilmedi.",
+          "note": "Gün sınırlarını ve renkleri bayi sahibi/zirai danışman Diğer → Ayarlar → Harita renkleri'nden değiştirir. Bir araziye gübreleme planı yazınca ziyaret de sayılır."
+        }
+      ]
+    },
+    {
+      "title": "Hesap ve ayarlar",
+      "items": [
+        {
+          "q": "Şifremi unuttum, ne yapayım?",
+          "steps": [
+            "Giriş ekranında \"Şifremi unuttum\"a basın.",
+            "E-postanızı yazıp \"Kod gönder\"e basın.",
+            "Gelen 6 haneli kodu ve yeni şifrenizi yazın."
+          ],
+          "note": "Kod gelmediyse \"Gereksiz / Spam\" klasörüne bakın. Google veya Apple ile kayıt olduysanız şifre gerekmez, aynı düğmeyle girin."
+        },
+        {
+          "q": "Yazıları nasıl büyütürüm?",
+          "text": "Diğer → Ayarlar → Yazı boyutu'na girin. \"Büyük\" ya da \"Çok büyük\"ü seçin."
+        },
+        {
+          "q": "Hesabımı nasıl silerim?",
+          "text": "Diğer → Hesabım → \"Hesabımı sil\"e basın ve onaylayın.",
+          "note": "Geri alınamaz. Bayi sahibi/zirai danışman hesabını silerse bütün çiftçi, arazi, plan ve ziyaret kayıtları da silinir."
+        }
+      ]
+    }
+  ],
+  "farmer": [
+    {
+      "title": "En çok sorulanlar",
+      "items": [
+        {
+          "q": "Bayimin/zirai danışmanımın planını nasıl görürüm?",
+          "steps": [
+            "Bayinizden/zirai danışmanınızdan bağlantı kodu isteyin.",
+            "Profil → \"Bayi/zirai danışman kodunu gir\"e basın.",
+            "4 rakamlı kodu yazıp \"Bağlan\"a basın.",
+            "Size gönderilen planlar Planlarım'da görünür."
+          ],
+          "note": "Başka bir bayiye/zirai danışmana da bağlanmak için Profil → \"Başka bayi/zirai danışman ekle\"ye basın."
+        },
+        {
+          "q": "Bağlantı kodu çalışmıyor, ne yapayım?",
+          "text": "Kod 30 dakika geçerlidir ve yalnız bir kez kullanılır. Bayinizden/zirai danışmanınızdan yeni kod isteyin.",
+          "note": "Çok fazla yanlış kod yazdıysanız 15 dakika bekleyin."
+        },
+        {
+          "q": "Bildirim gelmiyor, ne yapayım?",
+          "steps": [
+            "Profil'e girin. \"Bildirimler kapalı\" yazıyorsa altındaki \"Aç\"a basın.",
+            "Yazmıyorsa telefonunuzun ayarlarında Savran Arazi Takip bildirimlerine bakın."
+          ],
+          "note": "Bildirim gelmese de gönderilen plan Planlarım'da durur. WhatsApp'tan gönderilen plan için bildirim gelmez."
+        }
+      ]
+    },
+    {
+      "title": "Satış ve ilaç",
+      "items": [
+        {
+          "q": "Satışlarımı kim görür?",
+          "text": "Yalnız siz görürsünüz. Bayiniz/zirai danışmanınız göremez."
+        },
+        {
+          "q": "İlaç Bilgisi'ndeki gün sayıları ne demek?",
+          "text": "\"Son ilaçlama ile hasat arası: 7 gün\" yazıyorsa, son ilaçlamadan sonra hasat için en az 7 gün beklenir. \"Bombus\" satırı, kovanın kaç gün kapalı tutulacağını ya da seradan çıkarılacağını gösterir.",
+          "note": "Uygulamadan önce mutlaka ürün etiketini okuyun."
+        }
+      ]
+    },
+    {
+      "title": "Hesap ve ayarlar",
+      "items": [
+        {
+          "q": "Şifremi unuttum, ne yapayım?",
+          "steps": [
+            "Giriş ekranında \"Şifremi unuttum\"a basın.",
+            "E-postanızı yazıp \"Kod gönder\"e basın.",
+            "Gelen 6 haneli kodu ve yeni şifrenizi yazın."
+          ],
+          "note": "Kod gelmediyse \"Gereksiz / Spam\" klasörüne bakın. Google veya Apple ile kayıt olduysanız şifre gerekmez, aynı düğmeyle girin."
+        },
+        {
+          "q": "Yazıları nasıl büyütürüm?",
+          "text": "Profil → Yazı boyutu'na girin. \"Büyük\" ya da \"Çok büyük\"ü seçin."
+        },
+        {
+          "q": "Hesabımı nasıl silerim?",
+          "text": "Profil → \"Hesabımı sil\"e basın ve onaylayın.",
+          "note": "Geri alınamaz. Bayinizin/zirai danışmanınızın sizin için tuttuğu kayıtlar onda kalır."
+        }
+      ]
+    }
+  ]
+}

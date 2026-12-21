@@ -1,3 +1,9 @@
+import help from './help.json';
+
+/** Yardım sorusu: ya adımlar (steps) ya düz cevap (text); note = altta küçük ek bilgi. */
+export type HelpItem = { q: string; steps?: string[]; text?: string; note?: string };
+export type HelpSection = { title: string; items: HelpItem[] };
+
 /**
  * Bütün arayüz metinleri burada (Türkçe). Ekranlara doğrudan metin yazılmaz.
  * Kural (CLAUDE.md §3): yasaklı terim kullanılmaz; doğru terim "Gübreleme Planlaması".
@@ -80,6 +86,7 @@ export const tr = {
     mapColors: 'Harita renkleri',
     fertMix: 'Gübre Karışımı',
     inactiveFarmers: 'Pasif çiftçiler',
+    help: 'Yardım',
   },
   farmerTabs: {
     plans: 'Planlarım',
@@ -509,6 +516,17 @@ export const tr = {
     source:
       'Kaynak: gübre üreticilerinin ve üniversitelerin karışım tabloları. Bu bilgi yol göstermek içindir.',
     empty: 'Aramanıza uyan gübre bulunamadı.',
+  },
+  /** Yardım (ISTEKLER 41). Sorular help.json'da: uygulama ve sitedeki /destek aynı metni kullanır. */
+  help: {
+    title: 'Yardım',
+    subtitle: 'Sorunuza dokunun, cevabı açılır.',
+    contactTitle: 'Cevabı bulamadınız mı?',
+    contactText: 'Bize e-posta yazın. Üye numaranızı da eklerseniz daha hızlı yardımcı oluruz.',
+    email: 'info@aisaasavran.com',
+    emailButton: 'E-posta yaz',
+    dealer: help.dealer as HelpSection[],
+    farmer: help.farmer as HelpSection[],
   },
   common: {
     back: 'Geri',
@@ -1373,6 +1391,7 @@ export const tr = {
     privacy: 'Gizlilik politikası',
     kvkk: 'KVKK aydınlatma metni',
     terms: 'Kullanım koşulları',
+    support: 'Yardım',
     signUp: 'Hesap açarak kullanım koşullarını kabul etmiş olursunuz.',
   },
   /** Uygulama içi güncelleme (Android APK, KARARLAR 46). */

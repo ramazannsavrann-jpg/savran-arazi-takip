@@ -1,4 +1,4 @@
-# Destek — Savran Arazi Takip
+# Yardım ve destek — Savran Arazi Takip
 
 Savran Arazi Takip, gübre bayilerinin/zirai danışmanların çiftçilerine gübreleme planı yazıp göndermesi ve arazileri takip etmesi için bir uygulamadır. Bir sorun yaşarsanız ya da sorunuz varsa bize yazın.
 
@@ -12,22 +12,11 @@ Yazarken şunları eklerseniz daha hızlı yardımcı oluruz:
 - Bayi/zirai danışman mı, çiftçi mi olarak girdiğiniz
 - Telefonunuz (iPhone / Android) ve sorunu anlatan kısa bir not; mümkünse ekran görüntüsü
 
-## Sık sorulanlar
+{{YARDIM}}
 
-**Giriş yapamıyorum.**
-Girişte doğru seçeneği seçtiğinizden emin olun: **Bayi/Zirai danışman girişi** ya da **Çiftçi girişi**. Google veya Apple ile kayıt olduysanız yine aynı yolla girin. Şifrenizi unuttuysanız giriş ekranındaki **Şifremi unuttum** ile e-postanıza kod isteyin.
+## Uygulamaya giremiyorum
 
-**"Başvurunuz inceleniyor" yazıyor.**
-Yeni bayi/zirai danışman hesapları kontrol edildikten sonra açılır. Onaylanınca uygulamayı kullanmaya başlayabilirsiniz.
-
-**Çiftçiyim, bayimin/zirai danışmanımın planlarını nasıl görürüm?**
-Bayinizin/zirai danışmanınızın verdiği davet kodunu girin, QR kodu okutun ya da gönderdiği bağlantıyı açın. Birden fazla bayiye/zirai danışmana bağlanabilirsiniz.
-
-**Bildirim gelmiyor.**
-Telefonunuzun ayarlarında Savran Arazi Takip için bildirimlerin açık olduğunu kontrol edin.
-
-**Hesabımı nasıl silerim?**
-Uygulamada: bayiler/zirai danışmanlar **Diğer → Hesabım → Hesabımı sil**, çiftçiler **Profil → Hesabımı sil**. Uygulamaya giremiyorsanız [hesap silme sayfasını](hesap-silme.md) kullanabilirsiniz.
+Girişte doğru seçeneği seçtiğinizden emin olun: **Bayi/Zirai danışman girişi** ya da **Çiftçi girişi**. "Başvurunuz inceleniyor" yazıyorsa bayi/zirai danışman hesabınız kontrol edildikten sonra açılır. Hesabınızı uygulamaya girmeden silmek için [hesap silme sayfasını](hesap-silme.md) kullanabilirsiniz.
 
 ## Kişisel veriler
 

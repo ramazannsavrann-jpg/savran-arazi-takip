@@ -18,6 +18,14 @@ describe('Bilgi sayfaları (gizlilik, KVKK, koşullar)', () => {
     expect(html).toMatch(/lodge a complaint/);
     expect(html).toContain('href="/gizlilik"');
   });
+  it('destek sayfası uygulamadaki Yardım sorularının hepsini içerir (ISTEKLER 41)', () => {
+    const html = renderLegal(readFileSync('docs/magaza/destek.md', 'utf8'), 'destek.md');
+    const help = JSON.parse(readFileSync('packages/i18n/src/help.json', 'utf8'));
+    const items = [...help.dealer, ...help.farmer].flatMap((s) => s.items);
+    expect(html).not.toContain('{{');
+    expect(html.match(/<details>/g)).toHaveLength(items.length);
+    for (const i of items) expect(html).toContain(`<summary>${i.q}</summary>`);
+  });
   it('doldurulmamış metin yayınlanmaz', () => {
     expect(() => renderLegal('# X\n[DOLDURULACAK: ad]')).toThrow();
   });

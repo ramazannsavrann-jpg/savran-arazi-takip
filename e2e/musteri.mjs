@@ -700,6 +700,20 @@ try {
     await farmer.getByText('Başka bayi/zirai danışman ekle').filter({ visible: true }).first().waitFor();
   });
 
+  await step('Yardım: çiftçide Profil, bayide Diğer → soruya dokununca cevap açılır', owner, async () => {
+    const ask = async (p, q, answer) => {
+      await p.getByRole('button', { name: q }).filter({ visible: true }).click();
+      await p.getByText(answer).filter({ visible: true }).first().waitFor({ timeout: 10000 });
+    };
+    await farmer.getByRole('button', { name: 'Yardım', exact: true }).filter({ visible: true }).click();
+    await ask(farmer, 'Bağlantı kodu çalışmıyor, ne yapayım?', /yalnız bir kez kullanılır/);
+    if (/Çalışan nasıl eklerim/.test(await text(farmer))) throw new Error('çiftçi bayi sorularını görüyor');
+    await farmer.screenshot({ path: `${OUT}/yardim-ciftci.png` });
+    await owner.goto(`${APP}/dealer/plans`);
+    await openMenu(owner, 'Yardım');
+    await ask(owner, 'Çalışan nasıl eklerim?', /Davet 7 gün geçerlidir/);
+  });
+
   // ------------------------------------------------------------------ 13. Katalog, bayi ürünü
   await step('Diğer → Gübre kataloğu → kendi ürününü ekle', owner, async () => {
     await owner.goto(`${APP}/dealer/plans`);
