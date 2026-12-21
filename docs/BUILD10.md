@@ -12,7 +12,7 @@ Ayrıntılı kararlar için önce `docs/KARARLAR.md` madde 82, 89 ve 90'ı oku. 
 - Diğer → **Abonelik** ekranı: durum, 3 paket, "Satın alımları geri yükle", Gizlilik, Koşullar.
 - Abonelik yokken yazma düğmesine (Yeni plan, Çiftçi ekle, Ziyaret…) basınca doğrudan abonelik ekranı açılır; ödeme bitince kaldığı yere döner.
 - Şerit: 26 Ocak–2 Şubat sarı "3 Şubat'tan itibaren abonelik gerekecek · Abone ol"; süre bitince kırmızı "Aboneliğiniz bitti. Kayıtlarınızı görebilirsiniz · Abone ol".
-- Satın almayı yalnız **Bayi Sahibi** yapar; çalışan "Aboneliği bayi sahibiniz yenileyebilir" görür.
+- Satın almayı **Bayi Sahibi ve Ortak** yapar (madde 9); çalışan "Aboneliği bayi sahibiniz yenileyebilir" görür.
 - Çiftçi hiçbir abonelik öğesi görmez (çiftçiler şimdilik ücretsiz; "her zaman ücretsiz" yazılmaz).
 - Web'de satış yok: yalnız durum + "uygulamadan abone olun".
 - Ödeme zamanı sunucuda ülkeye göre: Türkiye **3 Şubat 2027**; yurt dışı onaydan 7 gün sonra.
@@ -99,8 +99,12 @@ Bugün ortak yalnız çalışan olarak eklenebiliyor (`dealer_members.role`: `ow
 - Ortağın sahip gibi yapabildikleri: çalışan ekleme/çıkarma, bayi bilgilerini değiştirme, harita renkleri, abonelik tutarını görme.
 - Ortak **yapamaz:** asıl sahibi çıkarmak, bayiyi silmek, başkasını ortak yapmak. Ortak kendi hesabını silerse bayi kayıtları durur.
 - Yetki sunucuda denetlenir (RLS + fonksiyonlar); pgTAP ile sınanır. Mobil, web, yönetici paneli ve Yardım birlikte güncellenir.
-- [ ] Yapılırken Ramazan'a sorulacak: ortak abonelik **satın alabilsin mi** (madde 1: yalnız sahip alır); sahip hesabını silerse
-      bayi ortağa geçsin mi (bugünkü kural: bütün kayıtlar silinir).
+- **Ortak abonelik satın alabilir** (Ramazan, 2026-12-22). Bayi başına tek abonelik: biri aldıysa diğeri "Abone ol" görmez.
+- **Sahip hesabını silerse bayi ortağa geçer** (Ramazan, 2026-12-22): kayıtlar silinmez, ortak sahip olur. Birden çok ortak varsa
+  en eski ortağa geçer. Ortak yoksa bugünkü kural sürer: bütün kayıtlar silinir. Hesap silme ekranı (mobil + web) hangisi
+  olacağını silmeden önce yazar; gizlilik/hesap silme sayfası metni de buna göre güncellenir (hukuki metin, Ramazan onaylar).
+- Dikkat: silinen sahibin mağaza aboneliği kendi Apple/Google hesabında kalır. Silme ekranı "mağazadan iptal edin" der; ödenmiş
+  süre bitince ortak kendi hesabından abone olur.
 
 ## Ramazan'ın kendisinin yapması gerekenler (Mac başında)
 
