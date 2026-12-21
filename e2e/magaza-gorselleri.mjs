@@ -111,7 +111,7 @@ const shot = async (p, path, wait, name) => {
   await p.waitForTimeout(path ? 4500 : 500);
   await p.screenshot({ path: `${OUT}/${name}.png` });
 };
-const b = await open('Bayi / Danışman girişi', 'sahip@ornek.test');
+const b = await open('Bayi/Zirai danışman girişi', 'sahip@ornek.test');
 await shot(b, '/dealer/plans', 'Mehmet Demir', '1-planlar');
 await shot(b, '/plans/9a000000-0000-0000-0000-000000000000', '1. Sulama', '2-plan');
 await shot(b, '/dealer/farmers', 'Ayşe Arslan', '3-ciftciler');

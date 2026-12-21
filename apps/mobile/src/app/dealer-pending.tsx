@@ -123,7 +123,7 @@ function FarmerExitBox() {
   );
 }
 
-/** Başvuru formundaki seçim: Bayi · Ziraat danışmanı · Bayide çalışanım (ISTEKLER 30; çalışan bayi açmaz). */
+/** Başvuru formundaki seçim: Bayi · Zirai danışman · Bayide çalışanım (ISTEKLER 30; çalışan bayi açmaz). */
 type ApplyKind = DealerKind | 'employee';
 
 function ApplyForm({ memberNo, onApplied }: { memberNo?: string; onApplied: () => void }) {

@@ -72,7 +72,7 @@ async function openMenu(p, item) {
 async function signUp(p, role, name, email) {
   await p.goto(APP);
   await p
-    .getByText(role === 'dealer' ? 'Bayi / Danışman girişi' : 'Çiftçi girişi')
+    .getByText(role === 'dealer' ? 'Bayi/Zirai danışman girişi' : 'Çiftçi girişi')
     .filter({ visible: true })
     .first()
     .click();
@@ -158,7 +158,7 @@ try {
   await step('Çalışan: hesap açar, üye numarasını görür', emp, async () => {
     await signUp(emp, 'dealer', 'Ayşe Çalışan', 'calisan@test.local');
     await emp
-      .getByText(/bayinizin yöneticisine iletin: ST\d{6}/)
+      .getByText(/bu üye numarasını ona iletin: ST\d{6}/)
       .filter({ visible: true })
       .waitFor({ timeout: 15000 });
     empNo = /ST\d{6}/.exec(await text(emp))[0];
@@ -444,7 +444,11 @@ try {
   const farmer = await phone();
   await step('Çiftçi: hesap açar → "Bayi kodunu gir" görünür', farmer, async () => {
     await signUp(farmer, 'farmer', 'Mehmet Yılmaz', 'ciftci@test.local');
-    await farmer.getByText('Bayi kodunu gir').filter({ visible: true }).first().waitFor({ timeout: 15000 });
+    await farmer
+      .getByText('Bayi/zirai danışman kodunu gir')
+      .filter({ visible: true })
+      .first()
+      .waitFor({ timeout: 15000 });
   });
   let code = '';
   await step('Bayi çiftçi detayında "Bağlantı kodu oluştur" → 4 rakam + QR', emp, async () => {
@@ -467,7 +471,7 @@ try {
     'Çiftçi yanlış kod → hata; doğru kod → bağlanır; bayide "Uygulamaya bağlı" canlı',
     emp,
     async () => {
-      await farmer.getByText('Bayi kodunu gir').filter({ visible: true }).first().click();
+      await farmer.getByText('Bayi/zirai danışman kodunu gir').filter({ visible: true }).first().click();
       await farmer
         .getByLabel('Bağlantı kodu')
         .filter({ visible: true })
@@ -481,7 +485,7 @@ try {
       await farmer.getByLabel('Bağlantı kodu').filter({ visible: true }).fill(code);
       await farmer.getByRole('button', { name: 'Bağlan' }).filter({ visible: true }).click();
       await farmer
-        .getByText(/Savran Ziraat bayisine bağlandınız/)
+        .getByText(/Savran Ziraat ile bağlantınız kuruldu/)
         .filter({ visible: true })
         .first()
         .waitFor({ timeout: 10000 });
@@ -689,11 +693,11 @@ try {
   await step('Çiftçi Profil: bağlı bayiler + "Başka bayi ekle"', farmer, async () => {
     await farmer.goto(`${APP}/farmer/profile`);
     await farmer
-      .getByText('Bağlı olduğum bayiler')
+      .getByText('Bağlı olduğum bayiler/zirai danışmanlar')
       .filter({ visible: true })
       .first()
       .waitFor({ timeout: 15000 });
-    await farmer.getByText('Başka bayi ekle').filter({ visible: true }).first().waitFor();
+    await farmer.getByText('Başka bayi/zirai danışman ekle').filter({ visible: true }).first().waitFor();
   });
 
   // ------------------------------------------------------------------ 13. Katalog, bayi ürünü
@@ -718,7 +722,7 @@ try {
   });
   await step('Diğer → Bayi bilgileri / Abonelik / İptal Edilenler açılır', owner, async () => {
     await owner.goto(`${APP}/dealer-info`);
-    await owner.getByLabel('Bayi adı').filter({ visible: true }).waitFor({ timeout: 10000 });
+    await owner.getByLabel('Bayi/zirai danışman adı').filter({ visible: true }).waitFor({ timeout: 10000 });
     await owner.goto(`${APP}/dealer-subscription`);
     await owner
       .getByText(/Şu an abonelik gerekmiyor/)
@@ -786,12 +790,12 @@ try {
     admin,
     async () => {
       for (const [tab, expect] of [
-        ['kullanicilar', 'Bayi sahibi: Savran Ziraat'],
+        ['kullanicilar', 'Bayi sahibi/zirai danışman: Savran Ziraat'],
         ['bayiler', 'Savran Ziraat'],
         ['ciftciler', 'Mehmet Yılmaz'],
         ['abonelik', 'Abonelik kontrolü KAPALI'],
         ['katalog', '20-20-20'],
-        ['kayitlar', 'Bayi onaylandı'],
+        ['kayitlar', 'Bayi/zirai danışman onaylandı'],
       ]) {
         await admin.goto(`${WEB}/#/yonetim/${tab}`);
         await admin.getByText(expect).filter({ visible: true }).first().waitFor({ timeout: 10000 });
@@ -869,7 +873,11 @@ try {
       .filter({ visible: true })
       .click();
     await emp.goto(`${APP}/dealer/plans`);
-    await emp.getByText('Bayinizi kaydedin').filter({ visible: true }).first().waitFor({ timeout: 15000 });
+    await emp
+      .getByText('Bayi/zirai danışman kaydı')
+      .filter({ visible: true })
+      .first()
+      .waitFor({ timeout: 15000 });
   });
 
   await step(
@@ -880,7 +888,7 @@ try {
       await owner.getByText('Çiftçi ekranına geç').filter({ visible: true }).first().click();
       await owner.goto(`${APP}/farmer/fields`);
       await owner
-        .getByText('Bayinizin veya danışmanınızın sizin için kaydettiği arazi henüz yok.')
+        .getByText('Bayinizin/zirai danışmanınızın sizin için kaydettiği arazi henüz yok.')
         .filter({ visible: true })
         .first()
         .waitFor({ timeout: 15000 });
@@ -892,7 +900,8 @@ try {
   await step('Bayi kaydı olmayan çiftçinin Profil\'inde "Bayi ekranına geç" görünmez', farmer, async () => {
     await farmer.goto(`${APP}/farmer/profile`);
     await farmer.getByText('Hesabımı sil').filter({ visible: true }).first().waitFor({ timeout: 15000 });
-    if ((await text(farmer)).includes('Bayi ekranına geç')) throw new Error('çiftçide bayi geçişi görünüyor');
+    if ((await text(farmer)).includes('Bayi/zirai danışman ekranına geç'))
+      throw new Error('çiftçide bayi geçişi görünüyor');
   });
 
   // ------------------------------------------------------------------ 18. Hesap silme (KARARLAR 75)
@@ -901,7 +910,7 @@ try {
     await farmer.goto(`${APP}/farmer/profile`);
     await farmer.getByText('Hesabımı sil').filter({ visible: true }).first().click();
     await farmer
-      .getByText(/bayinizin defterinde kalır/)
+      .getByText(/zirai danışmanınızın defterinde kalır/)
       .filter({ visible: true })
       .first()
       .waitFor({ timeout: 15000 });
@@ -938,11 +947,11 @@ try {
       await site.getByLabel('E-posta').first().fill(email);
       await site.getByLabel('Şifreniz').first().fill(PW);
       await site.getByRole('button', { name: 'Giriş yap', exact: true }).click();
-      const box = site.getByLabel(/Onaylamak için bayi adını yazın/);
+      const box = site.getByLabel(/Onaylamak için bayi\/zirai danışman adını yazın/);
       await box.waitFor({ timeout: 15000 });
       await box.fill('Başka Bayi');
       await site.getByRole('button', { name: /Evet, hesabımı/ }).click();
-      await site.getByText(/bayi adıyla aynı değil/).waitFor({ timeout: 10000 });
+      await site.getByText(/danışman adıyla aynı değil/).waitFor({ timeout: 10000 });
       if (sql('select count(*) from public.dealers') === '0') throw new Error('yanlış adla silindi');
       await box.fill(dealer);
       await site.getByRole('button', { name: /Evet, hesabımı/ }).click();

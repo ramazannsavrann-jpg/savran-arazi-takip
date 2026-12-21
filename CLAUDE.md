@@ -20,6 +20,7 @@ Bu repoda çalışan her Claude oturumu (farklı hesap/sohbet olabilir) bu dosya
 ## 3. Ürün kuralları (ihlal etme)
 
 - Kullanıcıya görünen hiçbir yerde **"reçete" kelimesi kullanılmaz.** Doğru terim: **"Gübreleme Planlaması"** (tekil kayıt: "gübreleme planı"). Aşama adları: **"1. Sulama", "2. Sulama", "3. Sulama"…**
+- Kullanıcıya görünen yazılarda yalnız "bayi" yazılmaz: **"bayi/zirai danışman"** (Ramazan, 2026-12-21; ISTEKLER 39). "Ziraat danışmanı" yazılmaz.
 - Hedef kullanıcı küçük bayi ve çoğu ileri yaşta çiftçi: büyük yazı, büyük dokunma alanı, az menü, sık işler 2–3 dokunuş.
 - Özellik kalabalığı yapma. Kapsamda olmayan özelliği ekleme; öneri olarak Ramazan'a sun.
 - **Toplam miktar hesaplanmaz ve gösterilmez.** Planda her gübre için yalnızca **dekar başına miktar** yazılır (ör. "2 kg/dekar"). Çuval sayısı da yok (bayi bilir).

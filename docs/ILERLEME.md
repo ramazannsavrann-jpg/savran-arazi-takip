@@ -4,6 +4,14 @@ Her oturum sonunda en üste tarihli not ekle: yapılanlar, kalanlar, açık soru
 
 ---
 
+## 2026-12-21 (akşam, 6) — Her yerde "bayi/zirai danışman" (ISTEKLER 39)
+
+- `packages/i18n/src/tr.ts` (mobil + web + yönetici paneli), site tanımı, destek sayfası ve uçtan uca test güncellendi.
+  Migration ve yerel modül yok → iPhone'a otomatik güncellemeyle; Android kapalı test sürümü (38) sonraki derlemeyle alır.
+- App Store / Google Play metin ve görsellerine **dokunulmadı**; değişecek yerler `docs/BUILD10.md` madde 8'de.
+- Gizlilik, KVKK ve kullanım koşulları değiştirilmedi (hukuki metin; Ramazan'ın onayı gerekir).
+- **Sıradaki adım:** Ramazan "başla" deyince build 10.
+
 ## 2026-12-21 (akşam, 5) — WhatsApp metninin altından uygulama adı kalktı (ISTEKLER 38)
 
 - Paylaşılan planın en altında yalnız bayi adı yazar (mobil ve web aynı metin). iPhone'a otomatik güncellemeyle; Android

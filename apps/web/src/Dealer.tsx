@@ -49,7 +49,7 @@ function Input(props: {
 }
 
 /**
- * Bayiye bağlı olmayan kullanıcı: başvuru formu. Seçim: Bayi · Ziraat danışmanı · Bayide çalışanım
+ * Bayiye bağlı olmayan kullanıcı: başvuru formu. Seçim: Bayi · Zirai danışman · Bayide çalışanım
  * (ISTEKLER 30: çalışan bayi açmaz, üye numarasını görüp bayi sahibine verir).
  */
 export function DealerApplyForm({ onApplied, memberNo }: { onApplied: () => void; memberNo?: string }) {
