@@ -175,9 +175,12 @@ Android bildirim sorunu (kapalı test sonrası, madde 26), yurt dışı dil faz�
     Birlikte güncellenir: `docs/magaza/google-play-girisi.md` (Gübre Karışımı satırı), `docs/GUBRE_KARISIMI.md` ve bu
     ekranı gösteren mağaza görselleri (ekran görüntüsü yeniden çekilir). Yalnız metin değişikliği; yeni native modül gerekmez.
 
+38. **WhatsApp metninin altından uygulama adı kalktı (Ramazan, 2026-12-21 — yapıldı):** Paylaşılan planın en altında
+    yalnız bayi adı yazar; "Savran Arazi Takip" satırı yok. Bağlantı kodu mesajı değişmedi.
+
 ## Bekleyen istek
 
-Sıradaki toplu güncellemede yapılacak: madde 37 (bidon → tank). Test sonrası güncellemede yapılacak: madde 26. Toplu yapılacak (2026-12-20 paketi): madde 28–35 — **yapıldı ve canlıda (PR #110, 2026-12-21; KARARLAR 91–97).** Kalan (Ramazan): App Store Connect
+Build 10 ile yapılacak: madde 37 (bidon → tank; uygulama ve mağaza görselleri aynı anda değişsin diye). Test sonrası güncellemede yapılacak: madde 26. Toplu yapılacak (2026-12-20 paketi): madde 28–35 — **yapıldı ve canlıda (PR #110, 2026-12-21; KARARLAR 91–97).** Kalan (Ramazan): App Store Connect
 gizlilik etiketine "Financial Info → Other Financial Info", Play Veri güvenliğine "Finansal bilgiler → Diğer finansal
 bilgiler". **Kodda hazır, APK bekliyor:** Harita sürekli yenileme düzeltmesi + daha hızlı açılış
 (2026-12-16, `ILERLEME.md`). Mart 2027 fikirleri yukarıda (madde 24–25).

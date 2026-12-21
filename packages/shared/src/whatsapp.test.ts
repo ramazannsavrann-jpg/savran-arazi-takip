@@ -40,8 +40,7 @@ describe('WhatsApp metni', () => {
 
       Not: Gübrelemeyi sabah erken saatlerde yapınız.
 
-      A Tarım Bayisi
-      Savran Arazi Takip"
+      A Tarım Bayisi"
     `);
   });
 
@@ -71,8 +70,7 @@ describe('WhatsApp metni', () => {
       2. Sulama
       - Bor: 0,25 L/dekar
 
-      A Tarım Bayisi
-      Savran Arazi Takip"
+      A Tarım Bayisi"
     `);
   });
 
@@ -80,6 +78,12 @@ describe('WhatsApp metni', () => {
     const text = build({ ...base, note: 'Sabah verin.\n\n  Bol su ile.  ' });
     expect(text).toContain('Not: Sabah verin.\nBol su ile.');
     expect(text).not.toMatch(/toplam|çuval|re[çc]ete/i);
+  });
+
+  it('en altta yalnız bayi adı; uygulamanın adı yazılmaz', () => {
+    expect(build(base).endsWith('\n\nA Tarım Bayisi')).toBe(true);
+    expect(build(base)).not.toContain(tr.appName);
+    expect(build({ ...base, dealerName: null }).endsWith('yapınız.')).toBe(true);
   });
 
   it('adres: numara yok, metin kodlanır', () => {

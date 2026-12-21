@@ -1387,7 +1387,6 @@ export const tr = {
     introNoField: 'Gübreleme planlamanız hazırlanmıştır.',
     area: (area: string) => `${area} dekar`,
     note: (note: string) => `Not: ${note}`,
-    footer: 'Savran Arazi Takip',
   },
 } as const;
 

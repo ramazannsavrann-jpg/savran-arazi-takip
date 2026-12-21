@@ -70,7 +70,6 @@ Merhaba Ahmet Bey,
 Not: Gübrelemeyi sabah erken saatlerde yapınız.
 
 A Tarım Bayisi
-Savran Arazi Takip
 ```
 
 Güncellenmiş planda başa yalnız `GÜNCELLENDİ` eklenir (sürüm numarası yazılmaz; KARARLAR 36). İptal edilen plan paylaşılamaz.

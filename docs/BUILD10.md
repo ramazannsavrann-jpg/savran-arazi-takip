@@ -48,6 +48,11 @@ Ayrıntılı kararlar için önce `docs/KARARLAR.md` madde 82, 89 ve 90'ı oku. 
 - Ödeme modülüyle birlikte **Purchases → Purchase History** eklenir (kullanıcıya bağlı, App Functionality, takip yok); "Toplanmayan" listesinden Purchases çıkarılır.
 - App Store Connect → App Privacy cevapları build 10 gönderilmeden önce bu tabloya göre güncellenir.
 
+## 7. Gübre Karışımı'nda "bidon" → "tank" (`docs/ISTEKLER.md` madde 37)
+
+- Uygulama metni ve App Store ekran görüntüleri **aynı sürümde** değişir (Ramazan, 2026-12-21): uygulama ile mağaza görselleri
+  aynı görünsün. Metin önceden OTA ile gönderilmez.
+
 ## Ramazan'ın kendisinin yapması gerekenler (Mac başında)
 
 - Apple Developer → Keys: "Sign in with Apple" anahtarı (.p8) oluşturup indirmek; Key ID'yi not almak (madde 5 için).

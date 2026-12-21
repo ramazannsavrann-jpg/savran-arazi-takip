@@ -4,6 +4,13 @@ Her oturum sonunda en üste tarihli not ekle: yapılanlar, kalanlar, açık soru
 
 ---
 
+## 2026-12-21 (akşam, 5) — WhatsApp metninin altından uygulama adı kalktı (ISTEKLER 38)
+
+- Paylaşılan planın en altında yalnız bayi adı yazar (mobil ve web aynı metin). iPhone'a otomatik güncellemeyle; Android
+  kapalı test sürümü (38) sonraki derlemeyle alır.
+- "bidon → tank" (madde 37) build 10'a alındı: uygulama ve mağaza görselleri birlikte değişecek (`docs/BUILD10.md` madde 7).
+- **Sıradaki adım:** Ramazan "başla" deyince build 10.
+
 ## 2026-12-21 (akşam, 4) — Kapalı test bitene kadar Play Console'a dokunulmaz (Ramazan onayladı)
 
 - Google Play kapalı testi sürüyor (12 testçiye 2026-12-17'de ulaşıldı; 14 gün yaklaşık 2026-12-31'de dolar, kesin
