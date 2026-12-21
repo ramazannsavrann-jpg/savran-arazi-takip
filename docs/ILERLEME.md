@@ -4,6 +4,13 @@ Her oturum sonunda en üste tarihli not ekle: yapılanlar, kalanlar, açık soru
 
 ---
 
+## 2026-12-21 (akşam, 2) — Google Play ödeme profili doğrulandı
+
+- Ramazan, Play Console ödeme profilindeki banka hesabını doğruladığını bildirdi. Google Play tarafında build 10 için
+  **servis hesabı** kaldı.
+- **Sıradaki adım:** mağaza gizlilik beyanları. App Store: Other Financial Info + Device ID. Google Play: Diğer
+  finansal bilgiler.
+
 ## 2026-12-21 (akşam) — Web çevirisi, birim yazımı, ürün sınırı, Satışlarım örneği (ISTEKLER 36)
 
 - **Web'de Chrome çevirisi:** `/uygulama` sayfası `lang="en"` olduğu için Chrome Türkçe ekranı çeviriyordu ("kg" →
