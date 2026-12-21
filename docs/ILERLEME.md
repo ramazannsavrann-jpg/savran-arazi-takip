@@ -4,11 +4,19 @@ Her oturum sonunda en üste tarihli not ekle: yapılanlar, kalanlar, açık soru
 
 ---
 
+## 2026-12-21 (akşam, 4) — Kapalı test bitene kadar Play Console'a dokunulmaz (Ramazan onayladı)
+
+- Google Play kapalı testi sürüyor (12 testçiye 2026-12-17'de ulaşıldı; 14 gün yaklaşık 2026-12-31'de dolar, kesin
+  durum Play Console'da). **O zamana kadar Play Console'da hiçbir şey değiştirilmez.**
+- Play'deki test sürümünde (derleme 38) Satışlarım yok ve otomatik güncelleme almaz. Bu yüzden Veri güvenliği formuna
+  "Diğer finansal bilgiler", Satışlarım'ı içeren **yeni Android sürümü gönderilirken aynı anda** eklenir.
+- **Sıradaki adım:** Ramazan "başla" deyince build 10 (`docs/BUILD10.md`).
+
 ## 2026-12-21 (akşam, 3) — App Privacy yayınlandı
 
 - App Store Connect → App Privacy: **Other Financial Info** (Satışlarım) ve **Device ID** (bildirim jetonu) eklendi ve
   yayınlandı (App Functionality, kullanıcıya bağlı, takip yok). Toplam 8 veri türü; sayfa yenilenerek kontrol edildi.
-- **Sıradaki adım:** Google Play → Veri güvenliği: "Diğer finansal bilgiler".
+- Google Play → Veri güvenliği **şimdi yapılmaz**, yeni Android sürümüyle birlikte (üstteki not).
 - Purchases beyanı ve Apple `/auth/revoke` build 10'da (`docs/BUILD10.md`).
 
 ## 2026-12-21 (akşam, 2) — Google Play ödeme profili doğrulandı
