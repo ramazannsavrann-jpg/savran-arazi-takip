@@ -53,6 +53,41 @@ Ayrıntılı kararlar için önce `docs/KARARLAR.md` madde 82, 89 ve 90'ı oku. 
 - Uygulama metni ve App Store ekran görüntüleri **aynı sürümde** değişir (Ramazan, 2026-12-21): uygulama ile mağaza görselleri
   aynı görünsün. Metin önceden OTA ile gönderilmez.
 
+## 8. "Bayi" → "bayi/zirai danışman": mağaza tarafı (`docs/ISTEKLER.md` madde 39)
+
+Uygulama, site ve yönetici paneli yazıları 2026-12-21'de değişti (otomatik güncelleme). Aşağıdakiler mağaza incelemesine
+girdiği için **build 10 ile birlikte** değişecek. Terim: **zirai danışman** ("ziraat danışmanı" yazılmaz).
+
+**App Store** (`docs/magaza/app-store-metinleri.md`, `app-store-gizlilik.md`)
+
+- [ ] Alt başlık: "Gübre bayisi ve çiftçi planı" → zirai danışmanı da anlatsın (en çok 30 karakter).
+- [ ] Açıklamanın ilk cümlesi: "zirai gübre bayileri ve çiftçiler için" → "gübre bayileri/zirai danışmanlar ve çiftçiler için".
+- [ ] Açıklama, çiftçi maddeleri: "Bayinizin gönderdiği…" ve "birden fazla bayiye bağlanın".
+- [ ] Anahtar kelimeler: "zirai" ve "danışman" zaten var; değişiklik gerekmez, yalnız kontrol.
+- [ ] **İnceleme notu (önemli):** giriş düğmesinin adı "Bayi / Danışman girişi" → **"Bayi/Zirai danışman girişi"**. İnceleyici
+      deneme hesabına bu düğmeyle girer; Türkçe ve İngilizce notun ikisinde de geçer.
+- [ ] Ekran görüntüsü `gorsel/ios/4.jpg` (Ziyaret): "günleri bayi sahibi Ayarlar'dan değiştirir" yazısı eski; yeniden çekilir.
+      `7.jpg` (Gübre Karışımı) zaten madde 7 için yeniden çekilecek. Diğerlerinde "bayi" yazısı yok.
+
+**Google Play** (`docs/magaza/google-play-girisi.md`; kapalı test bitmeden Play Console'a dokunulmaz)
+
+- [ ] Kısa açıklama: "Gübre bayileri için…" → zirai danışman eklenir (en çok 80 karakter).
+- [ ] Tam açıklama: "gübre bayileri ve ziraat danışmanları" → "gübre bayileri/zirai danışmanlar"; "Bayinizin gönderdiği planı"
+      ve "Her bayi yalnız kendi kayıtlarını görür" satırları.
+- [ ] Tanıtım görseli `gorsel/tanitim-1024x500.png`: "Gübre bayileri için gübreleme planı…" yazısı.
+- [ ] Uygulamaya erişim (inceleme) notunda giriş düğmesinin yeni adı.
+
+**Bu sürümde yazılacak yeni ekranlar** (baştan yeni terimle)
+
+- [ ] Abonelik ekranı: "Aboneliği bayi sahibiniz/zirai danışmanınız yenileyebilir" (madde 1).
+- [ ] Yardım bölümünün soru ve cevapları (madde 3).
+
+**Ayrıca, Ramazan onaylayınca**
+
+- [ ] Gizlilik politikası, KVKK metni ve kullanım koşulları: "ziraat danışmanı" → "zirai danışman". Hukuki metin olduğu için
+      şimdi değiştirilmedi; ilk ikisinde "Bayi" tanımı danışmanı zaten kapsıyor, kullanım koşullarına tanım eklenmeli.
+- [ ] Tanıtım videosu: "Gübre bayileri ve zirai danışmanlar".
+
 ## Ramazan'ın kendisinin yapması gerekenler (Mac başında)
 
 - Apple Developer → Keys: "Sign in with Apple" anahtarı (.p8) oluşturup indirmek; Key ID'yi not almak (madde 5 için).

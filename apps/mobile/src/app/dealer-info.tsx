@@ -66,9 +66,9 @@ export default function DealerInfoScreen() {
       title={tr.dealer.info}
     >
       {message ? <Notice kind={message.kind}>{message.text}</Notice> : null}
-      <TextField label={tr.dealer.name} value={form.name} onChangeText={set('name')} error={errs.name} />
+      <TextField label={tr.dealer.infoName} value={form.name} onChangeText={set('name')} error={errs.name} />
       <TextField
-        label={tr.dealer.phone}
+        label={tr.dealer.infoPhone}
         value={form.phone}
         onChangeText={set('phone')}
         error={errs.phone}

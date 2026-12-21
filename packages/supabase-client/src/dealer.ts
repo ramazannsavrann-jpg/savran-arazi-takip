@@ -39,7 +39,7 @@ export function applyForDealer(
   });
 }
 
-/** Bayi / ziraat danışmanı: özellikler aynı, yalnız yazılar farklı (Ramazan, 2026-12-13). */
+/** Bayi / zirai danışman: özellikler aynı, yalnız yazılar farklı (Ramazan, 2026-12-13). */
 export type DealerKind = 'dealer' | 'consultant';
 
 export type DealerInfo = { name: string; phone: string | null; city: string | null; district: string | null };

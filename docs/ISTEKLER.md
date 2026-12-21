@@ -178,6 +178,11 @@ Android bildirim sorunu (kapalı test sonrası, madde 26), yurt dışı dil faz�
 38. **WhatsApp metninin altından uygulama adı kalktı (Ramazan, 2026-12-21 — yapıldı):** Paylaşılan planın en altında
     yalnız bayi adı yazar; "Savran Arazi Takip" satırı yok. Bağlantı kodu mesajı değişmedi.
 
+39. **Her yerde "bayi/zirai danışman" (Ramazan, 2026-12-21 — yapıldı):** Uygulama, site, yönetici paneli, bağlantı kodu
+    mesajı ve destek sayfasında yalnız "bayi" yazan yerler "bayi/zirai danışman" oldu. "Ziraat danışmanı" yazılmaz. Başvuru
+    formunda kişi türünü seçtiği için "Bayi" ve "Zirai danışman" ayrı kalır. Videolar bu işe dahil değil. Mağaza tarafı:
+    `docs/BUILD10.md` madde 8.
+
 ## Bekleyen istek
 
 Build 10 ile yapılacak: madde 37 (bidon → tank; uygulama ve mağaza görselleri aynı anda değişsin diye). Test sonrası güncellemede yapılacak: madde 26. Toplu yapılacak (2026-12-20 paketi): madde 28–35 — **yapıldı ve canlıda (PR #110, 2026-12-21; KARARLAR 91–97).** Kalan (Ramazan): App Store Connect
