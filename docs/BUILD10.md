@@ -52,7 +52,7 @@ Ayrıntılı kararlar için önce `docs/KARARLAR.md` madde 82, 89 ve 90'ı oku. 
 
 - Apple Developer → Keys: "Sign in with Apple" anahtarı (.p8) oluşturup indirmek; Key ID'yi not almak (madde 5 için).
 - App Store Connect: "Paid Apps" sözleşmesi, banka ve vergi bilgileri, In-App Purchase anahtarı.
-- Google Play: ödeme profili ve servis hesabı.
+- Google Play: ~~ödeme profili~~ (2026-12-21: banka hesabı doğrulandı, Ramazan bildirdi); servis hesabı kaldı.
 - Vergi kaydı için muhasebeci (3 Şubat'tan önce).
 
 ## Bu sürüme GİRMEYECEKLER
