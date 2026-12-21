@@ -4,6 +4,18 @@ Her oturum sonunda en üste tarihli not ekle: yapılanlar, kalanlar, açık soru
 
 ---
 
+## 2026-12-21 (gece) — "Bu plandan yeni plan", çift kayıt engeli, sitede App Store düğmesi (ISTEKLER 40)
+
+- **Bu plandan yeni plan:** plan detayında düğme; ekrandaki sürümün gübreleri ve miktarları dolu gelir, not gelmez, eski
+  plan değişmez. Kayıtsız çiftçi planında da var, iptal edilen planda yok.
+- **Çift kayıt engeli:** migration `20261221210000_cift_kayit_onleme` (`fertilization_plans.request_id`). Eski uygulama
+  sürümleri numara göndermez, onlar için davranış aynıdır (KARARLAR 98). pgTAP: `34_cift_kayit_onleme`.
+- **Site:** iPhone düğmesi App Store'a gider ("Safari'de aç, ana ekrana ekle" yazısı kalktı).
+- Yeni yerel modül yok → mağaza incelemesine gitmez; iPhone'a otomatik güncellemeyle, Android sonraki derlemeyle.
+- **Yapılmayacaklar (Ramazan):** arazi sayfası eski hâliyle kalır (tek liste "arazi geçmişi" istenmedi); uygulama
+  kapanırsa yarım plan saklanmaz, baştan yazılır.
+- **Sıradaki adım:** Ramazan "başla" deyince build 10.
+
 ## 2026-12-21 (akşam, 6) — Her yerde "bayi/zirai danışman" (ISTEKLER 39)
 
 - `packages/i18n/src/tr.ts` (mobil + web + yönetici paneli), site tanımı, destek sayfası ve uçtan uca test güncellendi.

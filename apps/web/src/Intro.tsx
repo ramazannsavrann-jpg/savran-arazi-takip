@@ -1,5 +1,5 @@
 import { tr } from '@savran/i18n';
-import { APK_LATEST_URL } from '@savran/shared';
+import { APK_LATEST_URL, APP_STORE_URL } from '@savran/shared';
 
 /**
  * Tanıtım (fotoğrafsız — Ramazan, 2026-12-09). Giriş seçenekleri (Google, Hesap oluştur dahil) ilk açılışta
@@ -15,7 +15,7 @@ export function IntroBottom({ onApply }: { onApply: () => void }) {
           <a className="big primary" href={APK_LATEST_URL}>
             {t.android}
           </a>
-          <a className="big secondary" href="/uygulama/">
+          <a className="big secondary" href={APP_STORE_URL} target="_blank" rel="noopener noreferrer">
             {t.iphone}
           </a>
         </div>

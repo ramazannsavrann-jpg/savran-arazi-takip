@@ -305,6 +305,25 @@ export default function PlanDetailScreen() {
           </>
         ) : null}
 
+        {/* Ekrandaki sürümün gübreleriyle yeni plan; bu plan değişmez (ISTEKLER 40). İptal edilende yok. */}
+        {asDealer && active ? (
+          <BigButton
+            variant="secondary"
+            title={tr.plan.copy}
+            hint={tr.plan.copyHint}
+            onPress={() =>
+              router.push({
+                pathname: '/plans/new',
+                params: {
+                  ...(plan.fieldId ? { fieldId: plan.fieldId } : { guest: '1' }),
+                  copy: plan.id,
+                  copyV: String(shown.versionNo),
+                },
+              })
+            }
+          />
+        ) : null}
+
         {asDealer || plan.versions.length > 1 ? (
           <View style={s.card}>
             <Text style={s.heading}>{tr.plan.versions}</Text>
