@@ -227,14 +227,14 @@ isOneToOne: false
                   ]
                 },"fertilization_plans": {
                   Row: {
-                    "cancelled_at": string | null,"cancelled_by": string | null,"created_at": string,"created_by": string | null,"crop": string | null,"dealer_id": string,"farmer_id": string | null,"field_id": string | null,"guest_name": string | null,"id": string,"status": string,"updated_at": string
+                    "cancelled_at": string | null,"cancelled_by": string | null,"created_at": string,"created_by": string | null,"crop": string | null,"dealer_id": string,"farmer_id": string | null,"field_id": string | null,"guest_name": string | null,"id": string,"request_id": string | null,"status": string,"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "cancelled_at"?: string | null,"cancelled_by"?: string | null,"created_at"?: string,"created_by"?: string | null,"crop"?: string | null,"dealer_id": string,"farmer_id"?: string | null,"field_id"?: string | null,"guest_name"?: string | null,"id"?: string,"status"?: string,"updated_at"?: string
+                    "cancelled_at"?: string | null,"cancelled_by"?: string | null,"created_at"?: string,"created_by"?: string | null,"crop"?: string | null,"dealer_id": string,"farmer_id"?: string | null,"field_id"?: string | null,"guest_name"?: string | null,"id"?: string,"request_id"?: string | null,"status"?: string,"updated_at"?: string
                   }
                   Update: {
-                    "cancelled_at"?: string | null,"cancelled_by"?: string | null,"created_at"?: string,"created_by"?: string | null,"crop"?: string | null,"dealer_id"?: string,"farmer_id"?: string | null,"field_id"?: string | null,"guest_name"?: string | null,"id"?: string,"status"?: string,"updated_at"?: string
+                    "cancelled_at"?: string | null,"cancelled_by"?: string | null,"created_at"?: string,"created_by"?: string | null,"crop"?: string | null,"dealer_id"?: string,"farmer_id"?: string | null,"field_id"?: string | null,"guest_name"?: string | null,"id"?: string,"request_id"?: string | null,"status"?: string,"updated_at"?: string
                   }
                   Relationships: [
                     {
@@ -821,10 +821,10 @@ isOneToOne: false
 { Args: { "p_approve": boolean,"p_dealer_id": string }; Returns: string
                            },
 "save_guest_plan_draft":
-{ Args: { "p_base_version_no": number,"p_crop": string,"p_dealer_id": string,"p_guest_name": string,"p_note": string,"p_plan_id": string,"p_stages": Json }; Returns: Json
+{ Args: { "p_base_version_no": number,"p_crop": string,"p_dealer_id": string,"p_guest_name": string,"p_note": string,"p_plan_id": string,"p_request_id"?: string,"p_stages": Json }; Returns: Json
                            },
 "save_plan_draft":
-{ Args: { "p_base_version_no": number,"p_dealer_id": string,"p_field_id": string,"p_note": string,"p_plan_id": string,"p_stages": Json }; Returns: Json
+{ Args: { "p_base_version_no": number,"p_dealer_id": string,"p_field_id": string,"p_note": string,"p_plan_id": string,"p_request_id"?: string,"p_stages": Json }; Returns: Json
                            },
 "tr_fold":
 { Args: { "input": string }; Returns: string

@@ -259,6 +259,8 @@ export function savePlanDraft(
     fieldId?: string | null;
     planId?: string | null;
     baseVersionNo?: number | null;
+    /** Yeni planın işlem numarası: aynı numarayla ikinci kayıt yeni plan açmaz. */
+    requestId?: string;
     note: string;
     stages: DraftStage[];
   },
@@ -271,6 +273,7 @@ export function savePlanDraft(
       p_base_version_no: input.baseVersionNo ?? null,
       p_note: input.note,
       p_stages: stagesPayload(input.stages),
+      p_request_id: input.requestId ?? null,
     } as unknown as Database['public']['Functions']['save_plan_draft']['Args'];
     const { data, error } = await client.rpc('save_plan_draft', args);
     if (error || !data) return { ok: false, error: planErrorKey(error) };
@@ -289,6 +292,7 @@ export function saveGuestPlanDraft(
     dealerId: string;
     planId?: string;
     baseVersionNo?: number;
+    requestId?: string;
     guestName: string;
     crop: string;
     note: string;
@@ -304,6 +308,7 @@ export function saveGuestPlanDraft(
       p_crop: input.crop,
       p_note: input.note,
       p_stages: stagesPayload(input.stages),
+      p_request_id: input.requestId ?? null,
     } as unknown as Database['public']['Functions']['save_guest_plan_draft']['Args'];
     const { data, error } = await client.rpc('save_guest_plan_draft', args);
     if (error || !data) return { ok: false, error: planErrorKey(error) };

@@ -864,6 +864,55 @@ try {
     if (/Gübreleme planları/.test(t)) throw new Error('yönetici panelinde plan bölümü var');
   });
 
+  // ------------------------------------------------------------------ 15b. Bu plandan yeni plan + çift kayıt engeli
+  await step(
+    'Kayıt cevabı telefona ulaşmaz, yeniden "Kaydet" → tek plan; "Bu plandan yeni plan" gübreleri dolu getirir',
+    emp,
+    async () => {
+      const count = () => Number(sql('select count(*) from public.fertilization_plans'));
+      const before = count();
+      const [src, field] = sql(
+        'select id, field_id from public.fertilization_plans where field_id is not null order by created_at limit 1',
+      ).split('|');
+      const dose = emp.getByLabel(/: Dekara miktar$/).filter({ visible: true });
+      const save = emp.getByRole('button', { name: /^Kaydet$/ }).filter({ visible: true });
+      const copy = emp.getByRole('button', { name: /^Bu plandan yeni plan/ }).filter({ visible: true });
+
+      await emp.goto(`${APP}/plans/new?fieldId=${field}&copy=${src}`);
+      await dose.first().waitFor({ timeout: 20000 });
+      // Sunucu kaydeder ama cevap telefona dönmez (zayıf internet).
+      await emp.route(
+        '**/rpc/save_plan_draft',
+        async (route) => {
+          await route.fetch();
+          await route.abort();
+        },
+        { times: 1 },
+      );
+      await save.click();
+      await emp.waitForTimeout(3000);
+      if (count() !== before + 1) throw new Error('ilk kayıt sunucuya ulaşmadı');
+      await dose.first().fill('4,5');
+      await save.click();
+      await copy.waitFor({ timeout: 15000 });
+      if (count() !== before + 1) throw new Error('aynı plan iki kez kaydedildi');
+      if (!/4,5\s*KG/.test(await text(emp))) throw new Error('son yazılan miktar kayboldu');
+
+      await emp.waitForTimeout(4000); // "kaydedildi" bildirimi kapansın
+      await copy.click();
+      await emp
+        .getByText(/dolu geldi/)
+        .filter({ visible: true })
+        .first()
+        .waitFor({ timeout: 15000 });
+      if ((await dose.first().inputValue()) !== '4,5') throw new Error('miktar dolu gelmedi');
+      await emp.screenshot({ path: `${OUT}/plan-kopyala.png` });
+      await save.click();
+      await copy.waitFor({ timeout: 15000 });
+      if (count() !== before + 2) throw new Error('kopya ayrı plan olmadı');
+    },
+  );
+
   // ------------------------------------------------------------------ 16. Çalışan çıkarma → erişim kesilir
   await step('Sahip çalışanı çıkarır (onaylı) → çalışanın bayi menüsü kapanır', emp, async () => {
     await owner.goto(`${APP}/dealer-employees`);

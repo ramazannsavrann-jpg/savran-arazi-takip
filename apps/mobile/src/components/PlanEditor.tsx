@@ -20,6 +20,7 @@ import {
   type Product,
 } from '@savran/supabase-client';
 import { colors, fontFamily, sizes } from '@savran/theme';
+import * as Crypto from 'expo-crypto';
 import { router, useNavigation, usePreventRemove } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
@@ -82,6 +83,8 @@ type Picking = { stage: number; replaceKey?: string; own?: boolean };
  * Toplam miktar hesaplanmaz. "Kaydet" → plan detayı.
  */
 export function PlanEditor(props: PlanEditorProps) {
+  /** Ekran başına tek numara: cevap gelmeyip yeniden "Kaydet"e basılırsa ikinci plan açılmaz (KARARLAR 98). */
+  const [requestId] = useState(() => (props.planId ? undefined : Crypto.randomUUID()));
   const [stages, setStages] = useState<EditStage[]>(() => {
     const initial = toEditStages(props.initialStages, newKey, (d) => formatNumberTr(d, 3));
     return initial.length ? initial : [{ items: [] }];
@@ -342,6 +345,7 @@ export function PlanEditor(props: PlanEditorProps) {
           dealerId: props.dealerId,
           planId: props.planId,
           baseVersionNo: props.baseVersionNo,
+          requestId,
           guestName,
           crop: guestCrop,
           note,
@@ -352,6 +356,7 @@ export function PlanEditor(props: PlanEditorProps) {
           fieldId: props.fieldId,
           planId: props.planId,
           baseVersionNo: props.baseVersionNo,
+          requestId,
           note,
           stages: draft,
         });

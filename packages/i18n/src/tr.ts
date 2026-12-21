@@ -281,6 +281,11 @@ export const tr = {
     draftNotice: 'Bu plan henüz çiftçiye gönderilmedi.',
     draftNewerNotice: 'Bu değişiklik henüz gönderilmedi. Çiftçi önceki gönderilen planı görüyor.',
     lockedNotice: 'Gönderilen plan değiştirilemez. "Düzenle" ile güncellenir, eskisi saklanır.',
+    copy: 'Bu plandan yeni plan',
+    copyHint: 'Aynı gübreler dolu gelir; bu plan değişmez',
+    copyNotice: (date: string) =>
+      `${date} tarihli planın gübreleri ve miktarları dolu geldi. Değişenleri düzeltip kaydedin.`,
+    copyFailed: 'Plan açılamadı. İnternet bağlantınızı kontrol edip yeniden deneyin.',
     cancelPlan: 'Planı iptal et',
     cancelConfirm:
       'Plan iptal edilsin mi? İptal edilen plan silinmez, "İptal Edilenler" bölümünde saklanır. Geri alınamaz.',
@@ -1098,9 +1103,8 @@ export const tr = {
       downloadTitle: 'Uygulamayı indirin',
       android: 'Android için indir',
       androidHint: 'Android: Dosyayı indirip açın, ardından "Yükle"ye dokunun.',
-      iphone: "iPhone'da aç",
-      iphoneHint:
-        'iPhone: Uygulama Safari\'de açılır. Paylaş → "Ana Ekrana Ekle" ile telefonunuza ekleyebilirsiniz.',
+      iphone: 'iPhone için indir',
+      iphoneHint: 'iPhone: App Store açılır, oradan indirin.',
       featuresTitle: 'Neler yapabilirsiniz?',
       features: [
         {
