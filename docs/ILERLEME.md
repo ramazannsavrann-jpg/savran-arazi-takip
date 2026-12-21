@@ -4,6 +4,13 @@ Her oturum sonunda en üste tarihli not ekle: yapılanlar, kalanlar, açık soru
 
 ---
 
+## 2026-12-21 (akşam, 3) — App Privacy yayınlandı
+
+- App Store Connect → App Privacy: **Other Financial Info** (Satışlarım) ve **Device ID** (bildirim jetonu) eklendi ve
+  yayınlandı (App Functionality, kullanıcıya bağlı, takip yok). Toplam 8 veri türü; sayfa yenilenerek kontrol edildi.
+- **Sıradaki adım:** Google Play → Veri güvenliği: "Diğer finansal bilgiler".
+- Purchases beyanı ve Apple `/auth/revoke` build 10'da (`docs/BUILD10.md`).
+
 ## 2026-12-21 (akşam, 2) — Google Play ödeme profili doğrulandı
 
 - Ramazan, Play Console ödeme profilindeki banka hesabını doğruladığını bildirdi. Google Play tarafında build 10 için

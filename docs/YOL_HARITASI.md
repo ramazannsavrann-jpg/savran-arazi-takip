@@ -166,7 +166,8 @@ Ramazan: "Her dediğimi aynı anda yapma, not al, toplu yaparız." Liste birikir
 - [x] iPhone testi için uygulamanın web sürümü: arazi.aisaasavran.com/uygulama (KARARLAR 45)
 - [x] **iPhone uygulaması:** Apple Developer hesabı → EAS ile iOS derlemesi → TestFlight testi → App Store yayını (2026-12-21: iOS 1.0 onaylandı, yalnızca Türkiye'de yayında)
 - [x] Satışlarım + ISTEKLER 28–35 canlıda (2026-12-21, PR #110; iPhone'a otomatik güncellemeyle)
-- [ ] App Store Connect → App Privacy: Satışlarım için "Other Financial Info"
+- [x] App Store Connect → App Privacy: "Other Financial Info" (Satışlarım) ve "Device ID" (bildirim jetonu) yayınlandı (2026-12-21)
+- [ ] Google Play → Veri güvenliği: Satışlarım için "Diğer finansal bilgiler"
 - [ ] Build 10 mağaza sürümü (`BUILD10.md`): ödeme modülü, Yardım, iPhone QR (Universal Links); mağaza açıklamasına Satışlarım
 
 ## Son — Tasarım: mobil uygulama + web sitesi (Ramazan, 2026-12-08 — KARARLAR 49)
