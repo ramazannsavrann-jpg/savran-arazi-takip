@@ -309,7 +309,7 @@ describe('Gübreleme planlaması', () => {
     expect(text.startsWith('GÜNCELLENDİ\n\nMerhaba ')).toBe(true);
     expect(text).not.toContain('Sürüm');
     expect(text).toContain('3. Sulama');
-    expect(text).toMatch(/kg\/dekar|L\/dekar/);
+    expect(text).toMatch(/KG\/dekar|L\/dekar/);
     expect(text).not.toMatch(/toplam|çuval/i);
   });
 

@@ -41,7 +41,7 @@ describe('parseDose', () => {
   );
 
   it('okunan miktar geri yazılınca aynı görünür', () => {
-    expect(formatAmountPerDecare(parseDose('2.5')!, 'kg')).toBe('2,5 kg/dekar');
+    expect(formatAmountPerDecare(parseDose('2.5')!, 'kg')).toBe('2,5 KG/dekar');
     expect(formatAmountPerDecare(parseDose('0,25')!, 'L')).toBe('0,25 L/dekar');
   });
 });

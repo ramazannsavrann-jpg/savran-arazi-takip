@@ -5,9 +5,12 @@
  */
 
 /** Dekar başına miktar birimleri: kg, L ve g (KARARLAR 36; gram ISTEKLER 29 ile geri geldi). Yeni kalemde varsayılan kg. */
-export const AMOUNT_UNITS = ['kg', 'L', 'g'] as const;
+export const AMOUNT_UNITS = ['kg', 'g', 'L'] as const;
 export const DEFAULT_UNIT: AmountUnit = 'kg';
 export type AmountUnit = (typeof AMOUNT_UNITS)[number];
+
+/** Ekranda ve WhatsApp metninde görünen birim adı (KARARLAR 98); veritabanında kg / g / L kalır. */
+export const UNIT_LABELS: Record<AmountUnit, string> = { kg: 'KG', g: 'gr', L: 'L' };
 
 export function isAmountUnit(value: string): value is AmountUnit {
   return (AMOUNT_UNITS as readonly string[]).includes(value);
@@ -33,7 +36,7 @@ export function formatNumberTr(value: number, maxDecimals = 2): string {
 
 /** Ekranda büyük gösterilen kısım ve altındaki "/dekar" ayrı ayrı. */
 export interface AmountParts {
-  /** Örn. "2,5 kg" */
+  /** Örn. "2,5 KG" */
   main: string;
   /** Her zaman "/dekar" */
   suffix: '/dekar';
@@ -47,10 +50,10 @@ function assertAmount(amount: number): void {
 
 export function amountPerDecareParts(amount: number, unit: AmountUnit): AmountParts {
   assertAmount(amount);
-  return { main: `${formatNumberTr(amount)} ${unit}`, suffix: '/dekar' };
+  return { main: `${formatNumberTr(amount)} ${UNIT_LABELS[unit]}`, suffix: '/dekar' };
 }
 
-/** Tek satırlık metin: "2,5 kg/dekar" (WhatsApp metni ve listeler için). */
+/** Tek satırlık metin: "2,5 KG/dekar" (WhatsApp metni ve listeler için). */
 export function formatAmountPerDecare(amount: number, unit: AmountUnit): string {
   const { main, suffix } = amountPerDecareParts(amount, unit);
   return main + suffix;

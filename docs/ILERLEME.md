@@ -4,6 +4,16 @@ Her oturum sonunda en üste tarihli not ekle: yapılanlar, kalanlar, açık soru
 
 ---
 
+## 2026-12-21 (akşam) — Web çevirisi, birim yazımı, ürün sınırı, Satışlarım örneği (ISTEKLER 36)
+
+- **Web'de Chrome çevirisi:** `/uygulama` sayfası `lang="en"` olduğu için Chrome Türkçe ekranı çeviriyordu ("kg" →
+  "kilogram", "Araziyi düzenle" → "Araziyi"). `scripts/build-app-web.mjs` sayfayı `lang="tr"` + çeviri kapalı işaretler.
+- **Birimler:** planda ve WhatsApp metninde **KG · gr · L** (`UNIT_LABELS`; veritabanında kg / g / L kalır, eski planlar
+  da yeni yazımla görünür). Satışlarım'daki "kg" değişmedi.
+- **Arazide ürün sayısı sınırı kalktı.** Veritabanındaki 80 karakter sınırı durur; aşılırsa uygulama uyarır.
+- **Satışlarım → Yeni ürün sezonu** örnek yazısı "Örn. Domates".
+- Migration ve yerel modül yok → iPhone'a otomatik güncellemeyle; Android sonraki derlemeyle.
+
 ## 2026-12-21 — iOS 1.0 App Store'da yayında, PR #110 canlıda
 
 - **iOS 1.0 App Store'da onaylandı**, yalnızca Türkiye'de yayında (Ready for Distribution; App ID 6849014354).

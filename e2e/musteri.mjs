@@ -522,7 +522,7 @@ try {
     if (r !== '1|Savran Ziraat') throw new Error(`bildirim: ${r}`);
   });
   await step(
-    'Çiftçi planı açar: "2 sulama var" uyarısı, "dekar başına", "2,5 kg", not, "Planın sonu"; toplam YOK',
+    'Çiftçi planı açar: "2 sulama var" uyarısı, "dekar başına", "2,5 KG", not, "Planın sonu"; toplam YOK',
     farmer,
     async () => {
       await farmer.getByRole('button', { name: 'Planı aç' }).filter({ visible: true }).first().click();
@@ -538,7 +538,7 @@ try {
         'Planın sonu',
       ])
         if (!t.includes(s)) throw new Error(`yok: ${s}`);
-      if (!/2,5\s*kg/.test(t)) throw new Error('2,5 kg yok');
+      if (!/2,5\s*KG/.test(t)) throw new Error('2,5 KG yok');
       if (/\/dekar/.test(t)) throw new Error('satırlarda "/dekar" kaldı');
       if (/toplam/i.test(t)) throw new Error('toplam miktar görünüyor');
       if (/reçete/i.test(t)) throw new Error('yasak kelime');
@@ -607,7 +607,7 @@ try {
       ]);
       const url = decodeURIComponent(popup.url().replace(/\+/g, ' '));
       await popup.close();
-      for (const s of ['GÜNCELLENDİ', 'Merhaba Mehmet Yılmaz', '1. Sulama', '3 kg/dekar', 'Domates Serası'])
+      for (const s of ['GÜNCELLENDİ', 'Merhaba Mehmet Yılmaz', '1. Sulama', '3 KG/dekar', 'Domates Serası'])
         if (!url.includes(s)) throw new Error(`metinde yok: ${s} (${url.slice(0, 200)})`);
       if (/toplam|reçete|Sürüm/i.test(url)) throw new Error('yasak içerik');
     },

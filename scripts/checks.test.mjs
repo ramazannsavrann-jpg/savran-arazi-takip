@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { scan } from './check-secrets.mjs';
 import { findForbidden } from './check-terms.mjs';
-import { BASE, FALLBACK } from './build-app-web.mjs';
+import { BASE, FALLBACK, markTurkish } from './build-app-web.mjs';
 
 const reader = (map) => (f) => map[f];
 
@@ -35,5 +35,12 @@ describe('build-app-web', () => {
   it('uygulama /uygulama altında, yedek sayfa klasör içi 404.html', () => {
     expect(BASE).toBe('/uygulama');
     expect(FALLBACK).toBe('404.html');
+  });
+  it('sayfa Türkçe işaretlenir, tarayıcı çevirisi kapalı', () => {
+    const html = markTurkish('<!doctype html>\n<html lang="en">\n  <head>\n  </head></html>');
+    expect(html).toContain('<html lang="tr" translate="no" class="notranslate">');
+    expect(html).toContain('<meta name="google" content="notranslate" />');
+    expect(html).not.toContain('lang="en"');
+    expect(() => markTurkish('<html><body></body></html>')).toThrow();
   });
 });

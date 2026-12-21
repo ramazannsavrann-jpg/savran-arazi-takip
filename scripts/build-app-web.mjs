@@ -9,7 +9,7 @@
 //      Kök dizinde 404.html olmadığı için bayi sitesinin tek sayfa davranışı değişmez.
 // Supabase adresi ve publishable anahtar Pages'teki VITE_PUBLIC_* değişkenlerinden alınır (gizli değildir).
 import { execFileSync } from 'node:child_process';
-import { copyFileSync, cpSync, existsSync, mkdtempSync, rmSync } from 'node:fs';
+import { copyFileSync, cpSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -21,6 +21,19 @@ const dist = join(root, 'apps/web/dist');
 
 /** Uygulamanın alt yolları için Pages'in sunacağı yedek sayfa (klasör içi 404.html). */
 export const FALLBACK = '404.html';
+
+/**
+ * Expo'nun hazır sayfası kendini İngilizce tanıtır (lang="en"); Chrome da Türkçe ekranı "çevirip" bozar
+ * ("kg" → "kilogram", "Araziyi düzenle" → "Araziyi"). Sayfa Türkçe işaretlenir, tarayıcı çevirisi kapatılır.
+ */
+export function markTurkish(html) {
+  const out = html
+    .replace(/<html lang="[^"]*">/, '<html lang="tr" translate="no" class="notranslate">')
+    .replace('<head>', '<head>\n    <meta name="google" content="notranslate" />');
+  if (!out.includes('<html lang="tr" translate="no"') || !out.includes('content="notranslate"'))
+    throw new Error('Sayfa dili Türkçe yapılamadı: Expo index.html biçimi değişmiş');
+  return out;
+}
 
 function main() {
   if (!existsSync(dist)) throw new Error('Önce web derlemesi (vite build) çalışmalı: apps/web/dist yok');
@@ -44,7 +57,9 @@ function main() {
     const target = join(dist, BASE.slice(1));
     rmSync(target, { recursive: true, force: true });
     cpSync(out, target, { recursive: true });
-    copyFileSync(join(target, 'index.html'), join(target, FALLBACK));
+    const index = join(target, 'index.html');
+    writeFileSync(index, markTurkish(readFileSync(index, 'utf8')));
+    copyFileSync(index, join(target, FALLBACK));
     if (existsSync(join(dist, FALLBACK)))
       throw new Error('Kökte 404.html olmamalı (bayi sitesi tek sayfa çalışır)');
     console.log(`Uygulamanın web sürümü hazır: dist${BASE}`);

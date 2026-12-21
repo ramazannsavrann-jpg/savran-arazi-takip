@@ -163,6 +163,12 @@ Sıra: 32 (Satışlarım), 28, 29, 30, 31, 33, 34, 35. Mağaza güncellemesi ger
 **Bu pakette YAPILMAZ:** ödeme modülü ve Yardım bölümü (build 10, ayrıca "başla" denecek), Android harita yenileme ve
 Android bildirim sorunu (kapalı test sonrası, madde 26), yurt dışı dil fazı.
 
+## 2026-12-21 — küçük düzeltmeler
+
+36. **Web ve yazım düzeltmeleri:** Web'de "Araziyi düzenle" başlığı tam görünsün; planda birimler **KG, gr, L** yazsın;
+    arazide ürün sayısı sınırı ve "En fazla 3 ürün" yazısı kalksın (madde 28'i değiştirir); Satışlarım → Yeni ürün
+    sezonu örneği "Örn. Domates" olsun.
+
 ## Bekleyen istek
 
 Test sonrası güncellemede yapılacak: madde 26. Toplu yapılacak (2026-12-20 paketi): madde 28–35 — **yapıldı ve canlıda (PR #110, 2026-12-21; KARARLAR 91–97).** Kalan (Ramazan): App Store Connect

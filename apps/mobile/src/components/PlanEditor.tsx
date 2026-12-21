@@ -3,6 +3,7 @@ import {
   addProductsToStage,
   AMOUNT_UNITS,
   DEFAULT_UNIT,
+  UNIT_LABELS,
   formatNumberTr,
   fromEditStages,
   toEditStages,
@@ -77,7 +78,7 @@ type Picking = { stage: number; replaceKey?: string; own?: boolean };
 /**
  * Gübreleme planı yazma/düzenleme (Ramazan, 2026-12-08 sadeleştirmesi):
  * 1. Sulama, 2. Sulama… ; "Gübre ekle" → katalogda birden çok gübre işaretlenir → "N gübreyi ekle" →
- * her gübrenin yanında dekara miktar kutusu + kg/L. Marka ve gübre değiştirme satırın ayrıntısında.
+ * her gübrenin yanında dekara miktar kutusu + KG/gr/L. Marka ve gübre değiştirme satırın ayrıntısında.
  * Toplam miktar hesaplanmaz. "Kaydet" → plan detayı.
  */
 export function PlanEditor(props: PlanEditorProps) {
@@ -497,7 +498,7 @@ export function PlanEditor(props: PlanEditorProps) {
   );
 }
 
-/** Sulama içindeki bir gübre: adı, dekara miktar kutusu, kg / L, "/dekar"; ayrıntı ve çıkar. */
+/** Sulama içindeki bir gübre: adı, dekara miktar kutusu, KG / gr / L, "/dekar"; ayrıntı ve çıkar. */
 function ItemRow({
   item,
   invalid,
@@ -548,11 +549,11 @@ function ItemRow({
             key={u}
             accessibilityRole="button"
             accessibilityState={{ selected: item.unit === u }}
-            accessibilityLabel={`${item.productName}: ${tr.plan.unit} ${u}`}
+            accessibilityLabel={`${item.productName}: ${tr.plan.unit} ${UNIT_LABELS[u]}`}
             onPress={() => onUnit(u)}
             style={[s.unit, item.unit === u && s.unitOn]}
           >
-            <Text style={[s.unitText, item.unit === u && { color: colors.white }]}>{u}</Text>
+            <Text style={[s.unitText, item.unit === u && { color: colors.white }]}>{UNIT_LABELS[u]}</Text>
           </Pressable>
         ))}
       </View>

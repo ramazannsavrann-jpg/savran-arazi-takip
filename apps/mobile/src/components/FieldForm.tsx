@@ -3,7 +3,7 @@ import {
   CROP_SUGGESTIONS,
   formatNumberTr,
   joinCrops,
-  MAX_CROPS,
+  MAX_CROP_TEXT,
   parseDecare,
   splitCrops,
 } from '@savran/shared';
@@ -26,7 +26,7 @@ type Initial = Partial<{
 }>;
 
 /**
- * Arazi ekle/düzenle: ad, alan (dekar), ekili ürün (hızlı seçim + serbest; en fazla 3 ürün, ISTEKLER 28), çeşit,
+ * Arazi ekle/düzenle: ad, alan (dekar), ekili ürün (hızlı seçim + serbest; istediği kadar ürün, ISTEKLER 28, 36), çeşit,
  * ekim tarihi, notlar. Ürün başına ayrı dekar yok.
  */
 export function FieldForm({
@@ -63,7 +63,7 @@ export function FieldForm({
     const next = {
       name: name.trim() ? undefined : tr.fields.validation.nameRequired,
       area: area.trim() && areaValue === null ? tr.fields.validation.areaInvalid : undefined,
-      crop: allCrops.length > MAX_CROPS ? tr.fields.validation.tooManyCrops : undefined,
+      crop: joinCrops(allCrops).length > MAX_CROP_TEXT ? tr.fields.validation.cropsTooLong : undefined,
     };
     setErrs(next);
     setError(null);

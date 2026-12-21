@@ -36,18 +36,18 @@ describe('formatNumberTr', () => {
 
 describe('formatAmountPerDecare (yalnız dekara miktar)', () => {
   it.each([
-    [2, 'kg', '2 kg/dekar'],
-    [2.5, 'kg', '2,5 kg/dekar'],
-    [3, 'kg', '3 kg/dekar'],
+    [2, 'kg', '2 KG/dekar'],
+    [2.5, 'kg', '2,5 KG/dekar'],
+    [3, 'kg', '3 KG/dekar'],
     [1.5, 'L', '1,5 L/dekar'],
     [0.25, 'L', '0,25 L/dekar'],
-    [500, 'g', '500 g/dekar'],
+    [500, 'g', '500 gr/dekar'],
   ] as const)('%s %s → %s', (amount, unit, expected) => {
     expect(formatAmountPerDecare(amount, unit)).toBe(expected);
   });
 
   it('büyük gösterim için parçalara ayırır', () => {
-    expect(amountPerDecareParts(2.5, 'kg')).toEqual({ main: '2,5 kg', suffix: '/dekar' });
+    expect(amountPerDecareParts(2.5, 'kg')).toEqual({ main: '2,5 KG', suffix: '/dekar' });
   });
 
   it('sıfır ve negatif miktarı reddeder', () => {

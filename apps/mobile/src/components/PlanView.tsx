@@ -17,7 +17,7 @@ export type StageLine = {
 
 /**
  * Sulama adımı (KARARLAR 56): renkli numaralı yuvarlak + "1. Sulama" (her sulama ayrı renk), sağda bir kez
- * "dekar başına"; altında beyaz kartta gübre adı ve büyük miktar ("2 kg"). Formül gösterilmez. Toplam miktar YOK.
+ * "dekar başına"; altında beyaz kartta gübre adı ve büyük miktar ("2 KG"). Formül gösterilmez. Toplam miktar YOK.
  */
 export function StageCard({
   stageNo,
