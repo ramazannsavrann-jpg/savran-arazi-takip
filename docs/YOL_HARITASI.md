@@ -164,7 +164,10 @@ Ramazan: "Her dediğimi aynı anda yapma, not al, toplu yaparız." Liste birikir
 - [x] Push için Firebase (FCM) bağlantısı — Ramazan'ın Google hesabıyla
 - [ ] Google Play yayını — kapalı test hazırlandı (2026-12-15, KARARLAR 75); 12 kişi / 14 gün → üretim başvurusu
 - [x] iPhone testi için uygulamanın web sürümü: arazi.aisaasavran.com/uygulama (KARARLAR 45)
-- [ ] **iPhone uygulaması (UNUTMA — Ramazan, 2026-12-08):** Apple Developer hesabı (yıllık ücretli, Ramazan alacak) → EAS ile iOS derlemesi → TestFlight testi → App Store yayını — **şimdilik yok**; Ramazan isteyince (KARARLAR 50)
+- [x] **iPhone uygulaması:** Apple Developer hesabı → EAS ile iOS derlemesi → TestFlight testi → App Store yayını (2026-12-21: iOS 1.0 onaylandı, yalnızca Türkiye'de yayında)
+- [x] Satışlarım + ISTEKLER 28–35 canlıda (2026-12-21, PR #110; iPhone'a otomatik güncellemeyle)
+- [ ] App Store Connect → App Privacy: Satışlarım için "Other Financial Info"
+- [ ] Build 10 mağaza sürümü (`BUILD10.md`): ödeme modülü, Yardım, iPhone QR (Universal Links); mağaza açıklamasına Satışlarım
 
 ## Son — Tasarım: mobil uygulama + web sitesi (Ramazan, 2026-12-08 — KARARLAR 49)
 Bütün özellikler bittikten sonra yapılır.

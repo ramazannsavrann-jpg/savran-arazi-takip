@@ -4,6 +4,20 @@ Her oturum sonunda en üste tarihli not ekle: yapılanlar, kalanlar, açık soru
 
 ---
 
+## 2026-12-21 — iOS 1.0 App Store'da yayında, PR #110 canlıda
+
+- **iOS 1.0 App Store'da onaylandı**, yalnızca Türkiye'de yayında (Ready for Distribution; App ID 6849014354).
+- **PR #110 squash ile birleştirildi** (commit `e0690834`). Kapsamı: Satışlarım + ISTEKLER 28–35 (ayrıntı alttaki notta).
+- **3 migration canlı Supabase'e uygulandı** (`votuyrcowabiflosbqxn`) ve `schema_migrations`'a repodaki sürüm
+  numaralarıyla kaydedildi: `20261220170000_ciftci_satislari`, `20261220170100_birim_gram`, `20261220170200_ciftci_pasif`.
+- **CI ve Otomatik güncelleme (OTA) başarılı.**
+- **Kalan:**
+  - App Privacy güncellemesi: Satışlarım için "Financial Info → Other Financial Info" (App Functionality, kullanıcıya
+    bağlı, takip yok).
+  - Build 10 (`docs/BUILD10.md`): ödeme modülü + Yardım + iPhone QR (Universal Links); mağaza açıklamasına ve
+    "Yenilikler" metnine Satışlarım eklenecek.
+- **Sıradaki adım:** App Privacy güncellemesi, ardından Ramazan "başla" deyince build 10.
+
 ## 2026-12-20 — Toplu paket: Satışlarım + ISTEKLER 28–35 (PR #110, 2026-12-21 canlıda)
 
 - **Satışlarım (ISTEKLER 32, KARARLAR 91):** çiftçi Profil'in en üstünde. Tablolar `sale_seasons`, `sales`
