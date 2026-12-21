@@ -4,6 +4,13 @@ Her oturum sonunda en üste tarihli not ekle: yapılanlar, kalanlar, açık soru
 
 ---
 
+## 2026-12-22 (2) — Yalnız not değişince uzun testler atlanır
+
+- `scripts/ci-kod-degisti.sh`: değişenler yalnız `docs/` ve `*.md` ise veritabanı ve uçtan uca testleri "skipped" olur. Kod
+  değişince ya da emin olunamazsa hepsi çalışır.
+- CI'da ara sıra görülen "address already in use" (54324) için Supabase kapıları ayrıldı.
+- **Sıradaki adım:** Ramazan "başla" deyince build 10.
+
 ## 2026-12-22 — "Ortak" rolü build 10 listesine alındı (ISTEKLER 42)
 
 - Yalnız not; kod değişmedi. Ortak abonelik alabilir; sahip hesabını silerse bayi ortağa geçer (KARARLAR 99). Ayrıntı: `docs/BUILD10.md` madde 9. O zamana kadar ortak çalışan olarak eklenir.
