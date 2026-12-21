@@ -59,6 +59,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
+      # 54320-54329 geçici bağlantılara verilmesin; yoksa Supabase ara sıra "address already in use" ile açılamıyor.
+      - run: sudo sysctl -w net.ipv4.ip_local_reserved_ports=54320-54329
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
@@ -93,6 +95,8 @@ jobs:
       EXPO_PUBLIC_SUPABASE_URL: http://127.0.0.1:54321
       VITE_PUBLIC_SUPABASE_URL: http://127.0.0.1:54321
     steps:
+      # 54320-54329 geçici bağlantılara verilmesin; yoksa Supabase ara sıra "address already in use" ile açılamıyor.
+      - run: sudo sysctl -w net.ipv4.ip_local_reserved_ports=54320-54329
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
