@@ -14,7 +14,6 @@ export type WhatsAppTexts = {
   introNoField: string;
   area: (area: string) => string;
   note: (note: string) => string;
-  footer: string;
 };
 
 export type WhatsAppPlan = {
@@ -69,7 +68,9 @@ export function buildWhatsAppText(
     .join('\n');
   if (note) blocks.push(t.note(note));
 
-  blocks.push([clean(plan.dealerName), t.footer].filter(Boolean).join('\n'));
+  // En altta yalnız bayi adı; uygulamanın adı yazılmaz (ISTEKLER 38).
+  const dealer = clean(plan.dealerName);
+  if (dealer) blocks.push(dealer);
   return blocks.join('\n\n');
 }
 
