@@ -121,7 +121,7 @@ notes = ("B2B app for fertilizer dealers in Turkey. Sign in with the demo accoun
          f"Farmer view: tap 'Çiftçi girişi' and sign in with {FARMER_EMAIL} (same password). UI language is Turkish.")
 rd = asc("GET", f"/apps/{APP_ID}/betaAppReviewDetail")["data"]
 asc("PATCH", f"/betaAppReviewDetails/{rd['id']}", {"data": {"type": "betaAppReviewDetails", "id": rd["id"],
-    "attributes": {"contactFirstName": "Ramazan", "contactLastName": "Savran", "contactPhone": "+905323355667",
+    "attributes": {"contactFirstName": "Ramazan", "contactLastName": "Savran", **({"contactPhone": os.environ["CONTACT_PHONE"]} if os.environ.get("CONTACT_PHONE") else {}),
                    "contactEmail": "aisaasavran@gmail.com", "demoAccountName": DEALER_EMAIL,
                    "demoAccountPassword": pw, "demoAccountRequired": True, "notes": notes}}})
 log("İnceleme bilgileri yazıldı.")
