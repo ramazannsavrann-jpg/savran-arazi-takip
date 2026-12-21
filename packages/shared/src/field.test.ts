@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import {
+  CROP_SUGGESTIONS,
   joinCrops,
+  MAX_CROP_TEXT,
   splitCrops,
   directionsUrls,
   formatAccuracy,
@@ -86,9 +88,10 @@ describe('çoklu ürün (ISTEKLER 28)', () => {
     expect(splitCrops(null)).toEqual([]);
     expect(splitCrops('Domates')).toEqual(['Domates']);
   });
-  it('en fazla 3 ürün kaydeder', () => {
+  it('ürün sayısını sınırlamaz; hızlı seçimdeki ürünlerin hepsi alana sığar', () => {
     expect(joinCrops(['Patlıcan', 'Hıyar'])).toBe('Patlıcan, Hıyar');
-    expect(joinCrops(['A', 'B', 'C', 'D'])).toBe('A, B, C');
+    expect(joinCrops(['A', 'B', 'C', 'D'])).toBe('A, B, C, D');
+    expect(joinCrops([...CROP_SUGGESTIONS]).length).toBeLessThanOrEqual(MAX_CROP_TEXT);
     expect(joinCrops([])).toBe('');
   });
 });

@@ -32,11 +32,11 @@ describe('WhatsApp metni', () => {
       Domates Serası (Domates, 5 dekar) için gübreleme planlamanız hazırlanmıştır.
 
       1. Sulama
-      - 20-20-20: 2 kg/dekar
-      - Kalsiyum nitrat: 3 kg/dekar
+      - 20-20-20: 2 KG/dekar
+      - Kalsiyum nitrat: 3 KG/dekar
 
       2. Sulama
-      - 16-8-24: 2,5 kg/dekar
+      - 16-8-24: 2,5 KG/dekar
 
       Not: Gübrelemeyi sabah erken saatlerde yapınız.
 
@@ -66,7 +66,7 @@ describe('WhatsApp metni', () => {
       Domates Serası için gübreleme planlamanız hazırlanmıştır.
 
       1. Sulama
-      - MAP 12-61-0: 1.250 kg/dekar
+      - MAP 12-61-0: 1.250 KG/dekar
 
       2. Sulama
       - Bor: 0,25 L/dekar
@@ -83,8 +83,8 @@ describe('WhatsApp metni', () => {
   });
 
   it('adres: numara yok, metin kodlanır', () => {
-    expect(whatsAppUrl('Merhaba Ş & 2,5 kg/dekar')).toBe(
-      'whatsapp://send?text=Merhaba%20%C5%9E%20%26%202%2C5%20kg%2Fdekar',
+    expect(whatsAppUrl('Merhaba Ş & 2,5 KG/dekar')).toBe(
+      'whatsapp://send?text=Merhaba%20%C5%9E%20%26%202%2C5%20KG%2Fdekar',
     );
   });
 });

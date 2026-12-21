@@ -4,10 +4,10 @@ import { parseNumberTr } from './format';
 export const CROP_SUGGESTIONS = ['Domates', 'Biber', 'Hıyar', 'Patlıcan', 'Kabak', 'Fasulye'] as const;
 
 /**
- * Arazide birden çok ürün (ISTEKLER 28): en fazla 3. Ürün başına ayrı dekar yok; tek "Ekili ürün" alanında
+ * Arazide birden çok ürün (ISTEKLER 28, 36): sayı sınırı yok. Ürün başına ayrı dekar yok; tek "Ekili ürün" alanında
  * virgülle saklanır ("Patlıcan, Hıyar"), böylece listeler, plan kopyası ve WhatsApp metni değişmeden çalışır.
  */
-export const MAX_CROPS = 3;
+export const MAX_CROP_TEXT = 80; // veritabanındaki alanın sınırı (fields / seasons / plan kopyası)
 
 /** "Patlıcan, hıyar ,  " → ["Patlıcan", "hıyar"]; aynı ürün (büyük/küçük harf farkıyla) bir kez. */
 export function splitCrops(text: string | null | undefined): string[] {
@@ -19,9 +19,9 @@ export function splitCrops(text: string | null | undefined): string[] {
   return out;
 }
 
-/** Listeyi kaydedilecek metne çevirir; en fazla 3 ürün. */
+/** Listeyi kaydedilecek metne çevirir. */
 export function joinCrops(crops: string[]): string {
-  return splitCrops(crops.join(',')).slice(0, MAX_CROPS).join(', ');
+  return splitCrops(crops.join(',')).join(', ');
 }
 
 /**
