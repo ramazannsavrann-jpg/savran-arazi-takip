@@ -190,9 +190,12 @@ Android bildirim sorunu (kapalı test sonrası, madde 26), yurt dışı dil faz�
 41. **Yardım bölümü (Ramazan, 2026-12-21 — yapıldı):** Bayide Diğer, çiftçide Profil; sorular ve cevaplar
     `packages/i18n/src/help.json`, sitedeki `/destek` ile ortak. Abonelik soruları ödeme gelince (build 10) eklenir.
 
+42. **"Ortak" rolü (Ramazan, 2026-12-22 — listeye alındı, henüz yapılmadı):** Bayi sahibi, ortağını çalışan olarak değil
+    "Ortak" olarak kaydedebilsin. Build 10 ile yapılır; ayrıntı `docs/BUILD10.md` madde 9.
+
 ## Bekleyen istek
 
-Build 10 ile yapılacak: madde 37 (bidon → tank; uygulama ve mağaza görselleri aynı anda değişsin diye). Test sonrası güncellemede yapılacak: madde 26. Toplu yapılacak (2026-12-20 paketi): madde 28–35 — **yapıldı ve canlıda (PR #110, 2026-12-21; KARARLAR 91–97).** Kalan (Ramazan): App Store Connect
+Build 10 ile yapılacak: madde 42 ("Ortak" rolü) ve madde 37 (bidon → tank; uygulama ve mağaza görselleri aynı anda değişsin diye). Test sonrası güncellemede yapılacak: madde 26. Toplu yapılacak (2026-12-20 paketi): madde 28–35 — **yapıldı ve canlıda (PR #110, 2026-12-21; KARARLAR 91–97).** Kalan (Ramazan): App Store Connect
 gizlilik etiketine "Financial Info → Other Financial Info", Play Veri güvenliğine "Finansal bilgiler → Diğer finansal
 bilgiler". **Kodda hazır, APK bekliyor:** Harita sürekli yenileme düzeltmesi + daha hızlı açılış
 (2026-12-16, `ILERLEME.md`). Mart 2027 fikirleri yukarıda (madde 24–25).

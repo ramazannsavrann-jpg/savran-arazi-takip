@@ -90,6 +90,18 @@ girdiği için **build 10 ile birlikte** değişecek. Terim: **zirai danışman*
       şimdi değiştirilmedi; ilk ikisinde "Bayi" tanımı danışmanı zaten kapsıyor, kullanım koşullarına tanım eklenmeli.
 - [ ] Tanıtım videosu: "Gübre bayileri ve zirai danışmanlar".
 
+## 9. "Ortak" rolü (`docs/ISTEKLER.md` madde 42)
+
+Bugün ortak yalnız çalışan olarak eklenebiliyor (`dealer_members.role`: `owner` / `employee`).
+
+- Ortak önce bugünkü gibi üye numarasıyla davet edilir ve onaylar. Sonra sahip Çalışanlar ekranında kişiye **"Ortak yap"** der;
+  aynı yerden yeniden çalışana çevirebilir. Listede "Ortak" yazar.
+- Ortağın sahip gibi yapabildikleri: çalışan ekleme/çıkarma, bayi bilgilerini değiştirme, harita renkleri, abonelik tutarını görme.
+- Ortak **yapamaz:** asıl sahibi çıkarmak, bayiyi silmek, başkasını ortak yapmak. Ortak kendi hesabını silerse bayi kayıtları durur.
+- Yetki sunucuda denetlenir (RLS + fonksiyonlar); pgTAP ile sınanır. Mobil, web, yönetici paneli ve Yardım birlikte güncellenir.
+- [ ] Yapılırken Ramazan'a sorulacak: ortak abonelik **satın alabilsin mi** (madde 1: yalnız sahip alır); sahip hesabını silerse
+      bayi ortağa geçsin mi (bugünkü kural: bütün kayıtlar silinir).
+
 ## Ramazan'ın kendisinin yapması gerekenler (Mac başında)
 
 - Apple Developer → Keys: "Sign in with Apple" anahtarı (.p8) oluşturup indirmek; Key ID'yi not almak (madde 5 için).

@@ -4,6 +4,11 @@ Her oturum sonunda en üste tarihli not ekle: yapılanlar, kalanlar, açık soru
 
 ---
 
+## 2026-12-22 — "Ortak" rolü build 10 listesine alındı (ISTEKLER 42)
+
+- Yalnız not; kod değişmedi. Ayrıntı ve sorulacak iki konu: `docs/BUILD10.md` madde 9. O zamana kadar ortak çalışan olarak eklenir.
+- **Sıradaki adım:** Ramazan "başla" deyince build 10.
+
 ## 2026-12-21 (gece, 2) — Yardım bölümü (ISTEKLER 41)
 
 - Uygulamada **Yardım**: bayide Diğer → Yardım, çiftçide Profil → Yardım. Her rol kendi sorularını görür; soruya dokununca
