@@ -1,7 +1,7 @@
 import { tr } from '@savran/i18n';
 import { colors, fontFamily, sizes } from '@savran/theme';
 import { router, type Href } from 'expo-router';
-import { Modal, Pressable, StyleSheet, View } from 'react-native';
+import { Modal, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useMyDealer } from '@/lib/auth';
 import { Icon, type IconName } from './Icon';
@@ -48,6 +48,16 @@ export function MoreSheet({ visible, onClose }: { visible: boolean; onClose: () 
             <Text style={s.title} accessibilityRole="header">
               {m.more}
             </Text>
+            {/* Yardım başlıkta: küçük ekranda da kaydırmadan görünür (ISTEKLER 41). */}
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel={m.help}
+              onPress={() => go({ icon: 'help', label: m.help, href: '/help' })}
+              style={({ pressed }) => [s.help, pressed && { opacity: 0.7 }]}
+            >
+              <Icon name="help" size={24} color={colors.blue} />
+              <Text style={s.helpText}>{m.help}</Text>
+            </Pressable>
             <Pressable
               accessibilityRole="button"
               accessibilityLabel={m.close}
@@ -58,7 +68,8 @@ export function MoreSheet({ visible, onClose }: { visible: boolean; onClose: () 
               <Icon name="close" size={22} color={colors.text} />
             </Pressable>
           </View>
-          <View style={s.grid}>
+          {/* Küçük ekranda son satır taşmasın: kutular kayar. */}
+          <ScrollView style={{ flexGrow: 0 }} contentContainerStyle={s.grid}>
             {tiles
               .filter((t) => !t.ownerOnly || owner)
               .map((t) => (
@@ -77,7 +88,7 @@ export function MoreSheet({ visible, onClose }: { visible: boolean; onClose: () 
                   </Text>
                 </Pressable>
               ))}
-          </View>
+          </ScrollView>
         </View>
       </View>
     </Modal>
@@ -92,10 +103,22 @@ const s = StyleSheet.create({
     borderTopRightRadius: 26,
     paddingHorizontal: sizes.screenPadding,
     paddingTop: 10,
+    maxHeight: '88%',
   },
   grab: { width: 44, height: 5, borderRadius: 3, backgroundColor: colors.border, alignSelf: 'center' },
   head: { flexDirection: 'row', alignItems: 'center', marginTop: 10, marginBottom: 14 },
   title: { flex: 1, fontFamily, fontSize: 21, fontWeight: '800', color: colors.text },
+  help: {
+    minHeight: sizes.minTouch,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    paddingHorizontal: 14,
+    marginRight: 12,
+    borderRadius: 24,
+    backgroundColor: colors.blueSoft,
+  },
+  helpText: { fontFamily, fontSize: 17, fontWeight: '700', color: colors.blue },
   close: {
     width: 40,
     height: 40,

@@ -187,6 +187,9 @@ Android bildirim sorunu (kapalı test sonrası, madde 26), yurt dışı dil faz�
     düğme aynı arazi için gübreleri dolu yeni plan açar. Zayıf internette iki kez "Kaydet" tek plan oluşturur (KARARLAR 98).
     Sitedeki iPhone düğmesi App Store'a gider. İstenmedi: tek liste arazi geçmişi, yarım planın saklanması.
 
+41. **Yardım bölümü (Ramazan, 2026-12-21 — yapıldı):** Bayide Diğer, çiftçide Profil; sorular ve cevaplar
+    `packages/i18n/src/help.json`, sitedeki `/destek` ile ortak. Abonelik soruları ödeme gelince (build 10) eklenir.
+
 ## Bekleyen istek
 
 Build 10 ile yapılacak: madde 37 (bidon → tank; uygulama ve mağaza görselleri aynı anda değişsin diye). Test sonrası güncellemede yapılacak: madde 26. Toplu yapılacak (2026-12-20 paketi): madde 28–35 — **yapıldı ve canlıda (PR #110, 2026-12-21; KARARLAR 91–97).** Kalan (Ramazan): App Store Connect

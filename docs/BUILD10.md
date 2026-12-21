@@ -23,7 +23,9 @@ Ayrıntılı kararlar için önce `docs/KARARLAR.md` madde 82, 89 ve 90'ı oku. 
 
 - Web paneldeki abonelik fiyatı **1.200 TL** yapılacak.
 
-## 3. Yardım bölümü
+## 3. Yardım bölümü — yapıldı (2026-12-21, ISTEKLER 41)
+
+- [ ] Kalan: abonelik soruları (`packages/i18n/src/help.json`).
 
 - Yalnız menüde: bayide sol menü, çiftçide Profil. Ekranlarda "?" düğmesi yok.
 - En üstte "En çok sorulanlar". Bayide ilk sorular: "Çiftçi nasıl eklerim / bağlarım?" ve "Çalışan nasıl eklerim?".
@@ -80,7 +82,7 @@ girdiği için **build 10 ile birlikte** değişecek. Terim: **zirai danışman*
 **Bu sürümde yazılacak yeni ekranlar** (baştan yeni terimle)
 
 - [ ] Abonelik ekranı: "Aboneliği bayi sahibiniz/zirai danışmanınız yenileyebilir" (madde 1).
-- [ ] Yardım bölümünün soru ve cevapları (madde 3).
+- [x] Yardım bölümünün soru ve cevapları (madde 3; abonelik soruları kaldı).
 
 **Ayrıca, Ramazan onaylayınca**
 

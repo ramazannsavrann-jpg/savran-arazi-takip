@@ -28,6 +28,7 @@ export type IconName =
   | 'settings'
   | 'report'
   | 'drop'
+  | 'help'
   | 'mix';
 
 const P: Record<IconName, React.ReactNode> = {
@@ -111,6 +112,12 @@ const P: Record<IconName, React.ReactNode> = {
     </>
   ),
   settings: <Path d="M4 6h9M17 6h3M13 4v4M4 12h3M11 12h9M7 10v4M4 18h11M19 18h1M15 16v4" />,
+  help: (
+    <>
+      <Circle cx={12} cy={12} r={9} />
+      <Path d="M9.3 9.3a2.8 2.8 0 115 1.8c-.9.9-2.3 1.2-2.3 2.7M12 17v.2" />
+    </>
+  ),
   report: <Path d="M6 3h9l4 4v14H6zM9.5 12h6M9.5 16h6M9.5 8h2" />,
   edit: <Path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z" />,
 };

@@ -4,6 +4,16 @@ Her oturum sonunda en üste tarihli not ekle: yapılanlar, kalanlar, açık soru
 
 ---
 
+## 2026-12-21 (gece, 2) — Yardım bölümü (ISTEKLER 41)
+
+- Uygulamada **Yardım**: bayide Diğer → Yardım, çiftçide Profil → Yardım. Her rol kendi sorularını görür; soruya dokununca
+  cevap açılır, en altta info@aisaasavran.com. Metinler tek yerde: `packages/i18n/src/help.json`.
+- Sitedeki `/destek` aynı dosyadan üretilir (`build-legal.mjs`); site altına "Yardım" bağlantısı eklendi.
+- Test: cevaplarda tırnak içindeki düğme adları uygulamadaki yazılarla aynı olmalı (`help.test.ts`). Düğme adı değişince
+  yardım metni de değişmeli.
+- Build 10'dan bu işe alındı (Ramazan onayladı); abonelik soruları build 10'da eklenecek. Yerel modül yok.
+- **Sıradaki adım:** build 10 ay sonunda, Ramazan "başla" deyince.
+
 ## 2026-12-21 (gece) — "Bu plandan yeni plan", çift kayıt engeli, sitede App Store düğmesi (ISTEKLER 40)
 
 - **Bu plandan yeni plan:** plan detayında düğme; ekrandaki sürümün gübreleri ve miktarları dolu gelir, not gelmez, eski

@@ -127,6 +127,7 @@ function DeleteForm({ onDone }: { onDone: () => void }) {
 export function LegalFooter() {
   return (
     <footer className="legal-links">
+      <a href="/destek">{tr.legal.support}</a>
       <a href="/gizlilik">{tr.legal.privacy}</a>
       <a href="/kvkk">{tr.legal.kvkk}</a>
       <a href="/kosullar">{tr.legal.terms}</a>
