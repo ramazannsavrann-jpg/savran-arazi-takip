@@ -4,7 +4,7 @@ Her oturum sonunda en üste tarihli not ekle: yapılanlar, kalanlar, açık soru
 
 ---
 
-## 2026-12-20 — Toplu paket: Satışlarım + ISTEKLER 28–35 (dal `ciftci-satis-ve-duzeltmeler`, main'e birleşmedi)
+## 2026-12-20 — Toplu paket: Satışlarım + ISTEKLER 28–35 (PR #110, 2026-12-21 canlıda)
 
 - **Satışlarım (ISTEKLER 32, KARARLAR 91):** çiftçi Profil'in en üstünde. Tablolar `sale_seasons`, `sales`
   (migration `20261220170000_ciftci_satislari`), RLS yalnız sahibi; pgTAP `32_ciftci_satislari` (başka çiftçi,
@@ -20,12 +20,13 @@ Her oturum sonunda en üste tarihli not ekle: yapılanlar, kalanlar, açık soru
   sunucunun sağlık adresine istek; para birimi için expo-localization yerine RN yerel ayarı + Intl (eski derlemeler).
 - **Testler:** Vitest 359, lint, tip, Prettier, terim ve sır taraması yerelde temiz; GitHub CI'da pgTAP + Realtime +
   giriş + uçtan uca. (Bu bulut ortamında Docker imajları indirilemediği için veritabanı testleri yalnız CI'da koştu.)
-- **Ramazan kararı (20:24 TR): Apple onayına kadar canlıya alınmaz** (inceleme sırasında gizlilik etiketiyle tutarsızlık
-  olmasın). Onaydan sonra sıra: etiket → 3 migration → PR #110 birleştirme.
-- **Bekleyen (Ramazan onayı):** PR'ı main'e birleştirme (→ OTA + web yayını), 3 migration'ı canlı Supabase'e uygulama
-  (birleştirmeden ÖNCE uygulanmalı; yoksa yeni uygulama `inactive_at` sütununu bulamaz). Mağaza panellerinde
-  "Finansal bilgi → Diğer finansal bilgiler" beyanı (Ramazan). QR'ın kamerada sayfa açmadan doğrudan uygulamayı
-  açması (Universal Links / App Links) mağaza derlemesi ister — karar bekliyor.
+- **Canlıya alındı (2026-12-21 03:04 TR):** Ramazan PR #110'u main'e birleştirdi. 3 migration canlı Supabase'de
+  (`20261220170000`, `…170100`, `…170200`; `sale_seasons`/`sales` RLS açık, `farmers.inactive_at` var). CI, Cloudflare
+  Pages (web) ve "Otomatik güncelleme" (OTA) başarılı. iPhone (OTA'lı derleme) bir sonraki açılışta alır; Android Play
+  derlemesi 38 ve APK'larda OTA yok, sonraki derlemeyle gelir.
+- **Kalan (Ramazan):** App Store Connect gizlilik etiketine "Financial Info → Other Financial Info", Play Veri
+  güvenliğine "Finansal bilgiler → Diğer finansal bilgiler". QR'ın sayfasız doğrudan açması (Universal Links / App
+  Links) mağaza derlemesi ister — karar bekliyor.
 
 ## 2026-12-19 (öğleden sonra) — Çalışan ekleme sorunu düzeltildi, yeni istekler
 
