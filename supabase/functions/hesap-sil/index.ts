@@ -5,11 +5,12 @@ import { createClient } from 'npm:@supabase/supabase-js@2';
 import { appleRefreshToken, appleSubject, revokeApple, type AppleSignInConfig } from './core.ts';
 
 const env = (k: string) => Deno.env.get(k) ?? '';
+// Kimlikler sır değildir; sır yalnız APPLE_SIGNIN_KEY.
 const TEAM_ID = '6V4TJ97D8Q';
+const KEY_ID = 'HC3S6L299Y';
 function config(): AppleSignInConfig | null {
   const privateKey = env('APPLE_SIGNIN_KEY');
-  const keyId = env('APPLE_SIGNIN_KEY_ID');
-  return privateKey && keyId ? { teamId: TEAM_ID, keyId, privateKey } : null;
+  return privateKey ? { teamId: TEAM_ID, keyId: KEY_ID, privateKey } : null;
 }
 
 const CORS = {
