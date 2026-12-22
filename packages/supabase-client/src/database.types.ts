@@ -91,14 +91,14 @@ isOneToOne: false
                   ]
                 },"dealer_members": {
                   Row: {
-                    "added_by": string | null,"created_at": string,"dealer_id": string,"is_active": boolean,"removed_at": string | null,"role": string,"user_id": string
+                    "added_by": string | null,"created_at": string,"dealer_id": string,"is_active": boolean,"partner_since": string | null,"removed_at": string | null,"role": string,"user_id": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "added_by"?: string | null,"created_at"?: string,"dealer_id": string,"is_active"?: boolean,"removed_at"?: string | null,"role": string,"user_id": string
+                    "added_by"?: string | null,"created_at"?: string,"dealer_id": string,"is_active"?: boolean,"partner_since"?: string | null,"removed_at"?: string | null,"role": string,"user_id": string
                   }
                   Update: {
-                    "added_by"?: string | null,"created_at"?: string,"dealer_id"?: string,"is_active"?: boolean,"removed_at"?: string | null,"role"?: string,"user_id"?: string
+                    "added_by"?: string | null,"created_at"?: string,"dealer_id"?: string,"is_active"?: boolean,"partner_since"?: string | null,"removed_at"?: string | null,"role"?: string,"user_id"?: string
                   }
                   Relationships: [
                     {
@@ -856,6 +856,9 @@ isOneToOne: false
                            },
 "save_plan_draft":
 { Args: { "p_base_version_no": number,"p_dealer_id": string,"p_field_id": string,"p_note": string,"p_plan_id": string,"p_request_id"?: string,"p_stages": Json }; Returns: Json
+                           },
+"set_dealer_partner":
+{ Args: { "p_dealer_id": string,"p_partner": boolean,"p_user_id": string }; Returns: undefined
                            },
 "tr_fold":
 { Args: { "input": string }; Returns: string

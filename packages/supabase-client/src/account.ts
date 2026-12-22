@@ -4,14 +4,31 @@ import type { Database } from './database.types';
 
 type Client = SupabaseClient<Database>;
 export type AccountKind = 'farmer' | 'employee' | 'owner' | 'admin';
-export type AccountDeletionInfo = { kind: AccountKind; dealerName: string | null };
+export type AccountDeletionInfo = {
+  kind: AccountKind;
+  dealerName: string | null;
+  /** Sahip silinince bayinin geçeceği ortak. */
+  successor: string | null;
+  /** Süren mağaza aboneliği var; kişi mağazadan iptal etmeli. */
+  storeRenews: boolean;
+};
 export type DeleteAccountError = 'confirm_name_mismatch' | 'admin_cannot_delete' | 'network' | 'unknown';
 
 export async function getAccountDeletionInfo(client: Client): Promise<AccountDeletionInfo> {
   const { data, error } = await client.rpc('account_deletion_info');
   if (error) throw error;
-  const d = data as { kind: AccountKind; dealer_name: string | null };
-  return { kind: d.kind, dealerName: d.dealer_name };
+  const d = data as {
+    kind: AccountKind;
+    dealer_name: string | null;
+    successor?: string | null;
+    store_renews?: boolean;
+  };
+  return {
+    kind: d.kind,
+    dealerName: d.dealer_name,
+    successor: d.successor ?? null,
+    storeRenews: d.store_renews ?? false,
+  };
 }
 
 /** Hesabı kalıcı siler. Bayi sahibi bayi adını yazar (confirmName). Sonra clearLocalSession çağrılmalı. */

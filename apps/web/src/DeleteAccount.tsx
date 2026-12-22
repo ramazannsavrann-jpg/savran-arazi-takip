@@ -96,13 +96,16 @@ function DeleteForm({ onDone }: { onDone: () => void }) {
       {info && info.kind !== 'admin' ? (
         <>
           <div className="notice error">
-            {info.kind === 'owner'
-              ? t.owner(dealer)
-              : info.kind === 'employee'
-                ? t.employee(dealer)
-                : t.farmer}{' '}
+            {info.successor
+              ? t.transfer(dealer, info.successor)
+              : info.kind === 'owner'
+                ? t.owner(dealer)
+                : info.kind === 'employee'
+                  ? t.employee(dealer)
+                  : t.farmer}{' '}
             {t.irreversible}
           </div>
+          {info.storeRenews ? <div className="notice info">{t.storeRenews}</div> : null}
           {info.kind === 'owner' ? (
             <label className="field">
               {t.confirmLabel(dealer)}

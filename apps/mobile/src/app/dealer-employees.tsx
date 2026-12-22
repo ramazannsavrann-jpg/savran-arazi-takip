@@ -1,11 +1,12 @@
 import { tr } from '@savran/i18n';
-import { normalizeMemberNo } from '@savran/shared';
+import { managesDealer, normalizeMemberNo } from '@savran/shared';
 import {
   addDealerEmployee,
   cancelInvitation,
   listDealerMembers,
   listPendingInvitations,
   removeDealerEmployee,
+  setDealerPartner,
   type DealerMember,
   type PendingInvitation,
 } from '@savran/supabase-client';
@@ -21,9 +22,20 @@ import { useLiveTable } from '@/lib/live';
 import { dealerErrorText } from '@/lib/messages';
 import { getSupabase } from '@/lib/supabase';
 
+type Action = 'partner' | 'employee' | 'remove';
+const QUESTIONS: Record<Action, { ask: (n: string) => string; yes: string; done: (n: string) => string }> = {
+  partner: { ask: tr.dealer.makePartnerConfirm, yes: tr.dealer.makePartnerYes, done: tr.dealer.madePartner },
+  employee: {
+    ask: tr.dealer.makeEmployeeConfirm,
+    yes: tr.dealer.makeEmployeeYes,
+    done: tr.dealer.madeEmployee,
+  },
+  remove: { ask: tr.dealer.removeConfirm, yes: tr.dealer.removeYes, done: tr.dealer.removed },
+};
+
 /**
- * Sahip: çalışan listesi, üye numarasıyla DAVET (kişi uygulamada onaylar; KARARLAR 73), onay bekleyenler +
- * "Daveti geri al", çıkar (onaylı). Liste canlı güncellenir.
+ * Sahip ve ortak: çalışan listesi, üye numarasıyla DAVET (kişi uygulamada onaylar; KARARLAR 73), onay bekleyenler +
+ * "Daveti geri al", çıkar (onaylı); sahip "Ortak yap" / "Çalışana çevir" (KARARLAR 103). Liste canlı güncellenir.
  */
 export default function DealerEmployees() {
   const { session, membership } = useMyDealer();
@@ -34,7 +46,7 @@ export default function DealerEmployees() {
   const [fieldError, setFieldError] = useState<string | null>(null);
   const [message, setMessage] = useState<{ kind: 'error' | 'info'; text: string } | null>(null);
   const [busy, setBusy] = useState(false);
-  const [confirming, setConfirming] = useState<string | null>(null);
+  const [ask, setAsk] = useState<{ userId: string; action: Action } | null>(null);
 
   const load = useCallback(() => {
     if (!dealerId) return;
@@ -54,7 +66,7 @@ export default function DealerEmployees() {
 
   if (session === undefined || membership === undefined) return null;
   if (!session) return <Redirect href="/auth/sign-in" />;
-  if (!membership || membership.role !== 'owner') return <Redirect href="/dealer/more" />;
+  if (!membership || !managesDealer(membership.role)) return <Redirect href="/dealer/more" />;
 
   const add = async () => {
     const no = normalizeMemberNo(memberNo);
@@ -70,12 +82,18 @@ export default function DealerEmployees() {
     load();
   };
 
-  const remove = async (m: DealerMember) => {
+  const owner = membership.role === 'owner';
+  const act = async (m: DealerMember, action: Action) => {
     if (!dealerId) return;
-    setConfirming(null);
-    const r = await removeDealerEmployee(getSupabase(), dealerId, m.userId);
+    setBusy(true);
+    const r =
+      action === 'remove'
+        ? await removeDealerEmployee(getSupabase(), dealerId, m.userId)
+        : await setDealerPartner(getSupabase(), dealerId, m.userId, action === 'partner');
+    setBusy(false);
+    setAsk(null);
     if (!r.ok) return setMessage({ kind: 'error', text: dealerErrorText(r.error) });
-    setMessage({ kind: 'info', text: tr.dealer.removed(m.fullName || tr.dealer.noName) });
+    setMessage({ kind: 'info', text: QUESTIONS[action].done(m.fullName || tr.dealer.noName) });
     load();
   };
 
@@ -123,20 +141,39 @@ export default function DealerEmployees() {
           <View key={m.userId} style={s.card}>
             <Text style={s.name}>{name}</Text>
             <Text style={s.meta}>
-              {m.role === 'owner' ? tr.dealer.owner : tr.dealer.employee}
+              {tr.dealer[m.role]}
               {m.memberNo ? ` · ${m.memberNo}` : ''}
             </Text>
-            {m.role === 'employee' ? (
-              confirming === m.userId ? (
-                <View style={{ gap: 10, marginTop: 8 }}>
-                  <Notice kind="error">{tr.dealer.removeConfirm(name)}</Notice>
-                  <BigButton title={tr.dealer.removeYes} onPress={() => remove(m)} />
-                  <BigButton variant="cancel" title={tr.dealer.cancel} onPress={() => setConfirming(null)} />
-                </View>
-              ) : (
-                <TextLink title={tr.dealer.remove} onPress={() => setConfirming(m.userId)} align="left" />
-              )
-            ) : null}
+            {ask?.userId === m.userId ? (
+              <View style={{ gap: 10, marginTop: 8 }}>
+                <Notice kind={ask.action === 'partner' ? 'info' : 'error'}>
+                  {QUESTIONS[ask.action].ask(name)}
+                </Notice>
+                <BigButton title={QUESTIONS[ask.action].yes} onPress={() => act(m, ask.action)} busy={busy} />
+                <BigButton variant="cancel" title={tr.dealer.cancel} onPress={() => setAsk(null)} />
+              </View>
+            ) : (
+              <View style={{ flexDirection: 'row', flexWrap: 'wrap', columnGap: 28 }}>
+                {/* Ortak yapmak ve ortağa dokunmak yalnız asıl sahibin işi; sunucu da denetler. */}
+                {owner && m.role !== 'owner' ? (
+                  <TextLink
+                    title={m.role === 'partner' ? tr.dealer.makeEmployee : tr.dealer.makePartner}
+                    onPress={() =>
+                      setAsk({ userId: m.userId, action: m.role === 'partner' ? 'employee' : 'partner' })
+                    }
+                    align="left"
+                  />
+                ) : null}
+                {m.role === 'employee' || (owner && m.role === 'partner') ? (
+                  <TextLink
+                    title={tr.dealer.remove}
+                    onPress={() => setAsk({ userId: m.userId, action: 'remove' })}
+                    align="left"
+                    danger
+                  />
+                ) : null}
+              </View>
+            )}
           </View>
         );
       })}

@@ -6,7 +6,7 @@
  * E-posta doğrulama ve şifre yenileme 6 haneli kodla yapılır (link yok): e-posta hangi cihazda
  * açılırsa açılsın kod uygulamaya/siteye yazılır.
  */
-import { authErrorKey, normalizeEmail, type AuthErrorKey } from '@savran/shared';
+import { type DealerRole, authErrorKey, normalizeEmail, type AuthErrorKey } from '@savran/shared';
 import type { Session, SupabaseClient } from '@supabase/supabase-js';
 import { isolatedClientFor } from './client';
 import type { Database } from './database.types';
@@ -146,7 +146,7 @@ export type DealerMembership = {
   dealerId: string;
   dealerName: string;
   dealerStatus: 'pending' | 'active' | 'suspended' | 'rejected';
-  role: 'owner' | 'employee';
+  role: DealerRole;
   /** Bayinin ülkesi (ISO, iki harf). */
   country: string;
 };

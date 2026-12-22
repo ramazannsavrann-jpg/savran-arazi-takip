@@ -1,5 +1,5 @@
 import { tr } from '@savran/i18n';
-import { HOME_COUNTRY } from '@savran/shared';
+import { managesDealer, HOME_COUNTRY } from '@savran/shared';
 import {
   getMyDealerMemberships,
   getMyProfile,
@@ -175,7 +175,7 @@ function Home({ session }: { session: Session }) {
           <DealerSection
             dealerId={dealer.dealerId}
             dealerName={dealer.dealerName}
-            owner={dealer.role === 'owner'}
+            owner={managesDealer(dealer.role)}
             section={section}
             id={known ? p1 : ''}
           />
@@ -187,7 +187,7 @@ function Home({ session }: { session: Session }) {
           {tr.auth.signedInAs(name)}
           {data?.profile ? <div className="meta">{tr.auth.memberNo(data.profile.memberNo)}</div> : null}
         </div>
-        {dealer && dealer.role === 'employee' && dealerView ? (
+        {dealer && dealer.role !== 'owner' && dealerView ? (
           <LeaveDealer dealerName={dealer.dealerName} onLeft={reload} />
         ) : null}
         <button type="button" className="big secondary" onClick={() => signOut(getSupabase())}>

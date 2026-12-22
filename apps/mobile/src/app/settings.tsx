@@ -1,3 +1,4 @@
+import { managesDealer } from '@savran/shared';
 import { tr } from '@savran/i18n';
 import { getFrequentSettings } from '@savran/supabase-client';
 import { colors, fontFamily, shadow, sizes } from '@savran/theme';
@@ -47,7 +48,7 @@ export default function SettingsScreen() {
       hint: t.frequentHint(freq?.days ?? 30, freq?.limit ?? 3),
       href: '/frequent-settings',
     },
-    ...(membership.role === 'owner'
+    ...(managesDealer(membership.role)
       ? [{ icon: 'map' as const, title: t.mapColors, hint: t.mapColorsHint, href: '/map-colors' as Href }]
       : []),
   ];

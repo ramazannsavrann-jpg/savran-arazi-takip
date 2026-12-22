@@ -3,7 +3,7 @@ import { colors, fontFamily, shadow, sizes, typography } from '@savran/theme';
 import type { ReactNode } from 'react';
 import { Image, Pressable, StyleSheet, View, type PressableProps } from 'react-native';
 import { Text } from '@/components/Text';
-import { formatDateTr, subscriptionNeededFrom, subscriptionView } from '@savran/shared';
+import { managesDealer, formatDateTr, subscriptionNeededFrom, subscriptionView } from '@savran/shared';
 import { router, usePathname } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useDealerStatus } from '@/lib/dealer-status';
@@ -23,7 +23,7 @@ function DealerStatusStrip() {
   else if (subscription) {
     const v = subscriptionView(subscription);
     const needed = subscriptionNeededFrom(subscription);
-    const canBuy = membership?.role === 'owner';
+    const canBuy = managesDealer(membership?.role);
     if (v.state === 'expired')
       text = canBuy ? tr.subscription.expiredBanner : tr.subscription.expiredBannerEmployee;
     else if (needed && canBuy) {

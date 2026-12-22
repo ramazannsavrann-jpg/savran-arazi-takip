@@ -20,7 +20,16 @@
             "Siz Diğer → Çalışanlar'a girip numarayı yazın, \"Çalışan ekle\"ye basın.",
             "Çalışanınız uygulamayı açıp \"Onayla\"ya basar."
           ],
-          "note": "Çalışanı yalnız bayi sahibi/zirai danışman ekler. Davet 7 gün geçerlidir."
+          "note": "Çalışanı bayi sahibi/zirai danışman ya da ortağı ekler. Davet 7 gün geçerlidir."
+        },
+        {
+          "q": "Ortağımı nasıl eklerim?",
+          "steps": [
+            "Önce ortağınızı çalışan gibi ekleyin; üye numarasını yazın, o da \"Onayla\"ya bassın.",
+            "Diğer → Çalışanlar'da adının altındaki \"Ortak yap\"a basın.",
+            "\"Evet, ortak yap\" ile onaylayın."
+          ],
+          "note": "Ortak sizin gibi çalışan ekler, bilgileri değiştirir ve abone olabilir. Sizi çıkaramaz, başkasını ortak yapamaz."
         },
         {
           "q": "Gübreleme planı nasıl yazarım?",
@@ -98,7 +107,7 @@
         {
           "q": "Haritadaki renkler ne demek?",
           "text": "Araziye ne kadar süredir gidilmediğini gösterir. Renkleri değiştirmediyseniz: mavi yakın zamanda gidildi, sarı ziyaret sınırını aştı, kırmızı uzun süredir gidilmedi, siyah hiç gidilmedi.",
-          "note": "Gün sınırlarını ve renkleri bayi sahibi/zirai danışman Diğer → Ayarlar → Harita renkleri'nden değiştirir. Bir araziye gübreleme planı yazınca ziyaret de sayılır."
+          "note": "Gün sınırlarını ve renkleri bayi sahibi/zirai danışman ya da ortağı Diğer → Ayarlar → Harita renkleri'nden değiştirir. Bir araziye gübreleme planı yazınca ziyaret de sayılır."
         }
       ]
     },
@@ -121,7 +130,7 @@
         {
           "q": "Hesabımı nasıl silerim?",
           "text": "Diğer → Hesabım → \"Hesabımı sil\"e basın ve onaylayın.",
-          "note": "Geri alınamaz. Bayi sahibi/zirai danışman hesabını silerse bütün çiftçi, arazi, plan ve ziyaret kayıtları da silinir."
+          "note": "Geri alınamaz. Bayi sahibi/zirai danışman hesabını silerse bütün çiftçi, arazi, plan ve ziyaret kayıtları da silinir. Ortağı varsa kayıtlar silinmez, ortağına geçer."
         }
       ]
     }

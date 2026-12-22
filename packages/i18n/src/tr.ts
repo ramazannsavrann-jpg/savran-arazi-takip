@@ -389,7 +389,8 @@ export const tr = {
     frequent: 'Sık kullanılanlar',
     frequentHint: (days: number, limit: number) => `Son ${days} gün · ${limit} gübre`,
     mapColors: 'Harita renkleri',
-    mapColorsHint: 'Bütün çalışanlar için geçerli (yalnız bayi sahibi/zirai danışman değiştirir)',
+    mapColorsHint:
+      'Bütün çalışanlar için geçerli (yalnız bayi sahibi/zirai danışman ya da ortağı değiştirir)',
   },
   frequentSettings: {
     title: 'Sık kullanılanlar',
@@ -698,7 +699,17 @@ export const tr = {
     leaveYes: 'Evet, ayrıl',
     left: 'Bayi/zirai danışmandan ayrıldınız.',
     owner: 'Sahip',
+    partner: 'Ortak',
     employee: 'Çalışan',
+    makePartner: 'Ortak yap',
+    makePartnerConfirm: (name: string) =>
+      `${name} ortağınız olsun mu? Sizin gibi çalışan ekleyip çıkarabilir, bayi/zirai danışman bilgilerini değiştirebilir ve abone olabilir. Sizi çıkaramaz.`,
+    makePartnerYes: 'Evet, ortak yap',
+    madePartner: (name: string) => `${name} artık ortağınız.`,
+    makeEmployee: 'Çalışana çevir',
+    makeEmployeeConfirm: (name: string) => `${name} ortaklıktan çıkıp yeniden çalışan olsun mu?`,
+    makeEmployeeYes: 'Evet, çalışana çevir',
+    madeEmployee: (name: string) => `${name} artık çalışan.`,
     remove: 'Çıkar',
     removeConfirm: (name: string) => `${name} çalışanlarınızdan çıkarılsın mı? Erişimi hemen kapanır.`,
     removeYes: 'Evet, çıkar',
@@ -720,7 +731,8 @@ export const tr = {
       not_admin: 'Bu işlem için yönetici olmalısınız.',
       dealer_not_found: 'Bayi/zirai danışman bulunamadı.',
       not_pending: 'Bu başvuru zaten değerlendirilmiş.',
-      not_owner: 'Bu işlemi yalnız bayi sahibi/zirai danışman yapabilir.',
+      not_owner: 'Bu işlemi yalnız bayi sahibi/zirai danışman ya da ortağı yapabilir.',
+      owner_only: 'Bu işlemi yalnız bayi sahibi/zirai danışman yapabilir, ortak yapamaz.',
       dealer_not_active: 'Bayi/zirai danışman henüz onaylanmadı.',
       member_no_invalid: 'Üye numarası ST ile başlar (ör. ST000012).',
       member_not_found: 'Bu üye numarasıyla kayıtlı kişi yok. Numarayı kontrol edin.',
@@ -926,7 +938,7 @@ export const tr = {
     startsNow: 'Şimdi abone olursanız ödediğiniz süre bugün başlar.',
     writeNeedsPlan: 'Yeni kayıt yapmak için abone olun. Ödeme bitince kaldığınız yere dönersiniz.',
     ownerOnly:
-      'Aboneliği bayi sahibiniz/zirai danışmanınız yenileyebilir. Siz bu arada bütün kayıtları görebilirsiniz.',
+      'Aboneliği bayi sahibiniz/zirai danışmanınız ya da ortağı yenileyebilir. Siz bu arada bütün kayıtları görebilirsiniz.',
     choose: 'Paket seçin',
     perKind: { monthly: 'ayda bir', halfyear: '6 ayda bir', yearly: 'yılda bir' },
     /** Mağazanın o ülkedeki fiyatlarından hesaplanır (storeSaving). */
@@ -957,7 +969,7 @@ export const tr = {
     privacy: 'Gizlilik politikası',
     terms: 'Kullanım koşulları',
     errors: {
-      not_allowed: 'Aboneliği yalnız bayi sahibi/zirai danışman alabilir.',
+      not_allowed: 'Aboneliği yalnız bayi sahibi/zirai danışman ya da ortağı alabilir.',
       other_dealer: 'Bu mağaza hesabındaki abonelik başka bir bayi/zirai danışman hesabına bağlı.',
       not_found: 'Satın alma mağazada bulunamadı. Biraz sonra "Satın alımları geri yükle"ye basın.',
       not_active: 'Ödemeniz bekliyor. Ödeme tamamlanınca aboneliğiniz kendiliğinden başlar.',
@@ -1075,7 +1087,7 @@ export const tr = {
       registered: (date: string) => `Kayıt: ${date}`,
       admin: 'Sistem yöneticisi',
       noDealer: 'Hiçbir bayiye/zirai danışmana bağlı değil.',
-      role: { owner: 'Sahip', employee: 'Çalışan' },
+      role: { owner: 'Sahip', partner: 'Ortak', employee: 'Çalışan' },
       removed: 'çıkarıldı',
     },
     catalog: {
@@ -1181,7 +1193,7 @@ export const tr = {
         subscription_removed: (kind: string, from: string, to: string) =>
           `Abonelik silindi: ${kind}, ${from} – ${to}`,
         account_deleted: (kind: string) =>
-          `Hesap silindi: ${kind === 'owner' ? 'bayi sahibi/zirai danışman (bütün kayıtlarıyla birlikte)' : kind === 'employee' ? 'çalışan' : 'çiftçi ya da bağlantısı olmayan kullanıcı'}`,
+          `Hesap silindi: ${kind === 'owner' ? 'bayi sahibi/zirai danışman (bütün kayıtlarıyla birlikte)' : kind === 'owner_transferred' ? 'bayi sahibi/zirai danışman (kayıtlar ortağa geçti)' : kind === 'employee' ? 'çalışan' : 'çiftçi ya da bağlantısı olmayan kullanıcı'}`,
         subscriptions_on: 'Abonelik kontrolü açıldı',
         subscriptions_off: 'Abonelik kontrolü kapatıldı',
         other: (action: string, table: string) =>
@@ -1286,7 +1298,7 @@ export const tr = {
       saved: 'Harita renkleri kaydedildi.',
       invalidDays: 'Günleri kontrol edin: ikinci sayı birinciden büyük olmalı (1–365).',
       sameColor: 'İki durum aynı renkte olamaz.',
-      ownerOnly: 'Harita renklerini bayi sahibi/zirai danışman değiştirir.',
+      ownerOnly: 'Harita renklerini bayi sahibi/zirai danışman ya da ortağı değiştirir.',
       edit: 'Renkleri ayarla',
     },
     count: (n: number) => `${n} arazi haritada`,
@@ -1442,6 +1454,10 @@ export const tr = {
       `Hesabınız kalıcı olarak silinir ve ${dealer} kaydından ayrılırsınız. Yazdığınız planlar bayide/zirai danışmanda "Silinmiş kullanıcı" adıyla kalır.`,
     owner: (dealer: string) =>
       `Hesabınızla birlikte ${dealer} adına tutulan BÜTÜN kayıtlar (çiftçiler, araziler, gübreleme planları, ziyaretler) kalıcı olarak silinir. Çalışanlarınızın ve çiftçilerinizin hesapları silinmez.`,
+    transfer: (dealer: string, partner: string) =>
+      `Hesabınız kalıcı olarak silinir. ${dealer} adına tutulan kayıtlar silinmez; yeni sahibi ortağınız ${partner} olur.`,
+    storeRenews:
+      'Süren aboneliğiniz var. Hesabı silmek aboneliği durdurmaz; ücret alınmaması için önce mağazanızın Abonelikler sayfasından iptal edin.',
     admin: 'Yönetici hesabı buradan silinemez.',
     irreversible: 'Bu işlem geri alınamaz.',
     confirmLabel: (dealer: string) => `Onaylamak için bayi/zirai danışman adını yazın: ${dealer}`,

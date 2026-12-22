@@ -23,7 +23,7 @@ export function AccountPanel({ dealerRole = false }: { dealerRole?: boolean }) {
   const { membership, reload } = useMyDealer();
   const [confirmLeave, setConfirmLeave] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const canLeave = dealerRole && membership?.role === 'employee';
+  const canLeave = dealerRole && !!membership && membership.role !== 'owner';
   const leave = async () => {
     setError(null);
     const r = await leaveDealer(getSupabase());

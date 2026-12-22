@@ -1,5 +1,5 @@
 import { countryName, tr } from '@savran/i18n';
-import { HOME_COUNTRY, isValidPhone } from '@savran/shared';
+import { managesDealer, HOME_COUNTRY, isValidPhone } from '@savran/shared';
 import { getDealerInfo, updateDealerInfo } from '@savran/supabase-client';
 import { Redirect, router } from 'expo-router';
 import { useEffect, useState } from 'react';
@@ -34,7 +34,7 @@ export default function DealerInfoScreen() {
 
   if (session === undefined || membership === undefined) return null;
   if (!session) return <Redirect href="/auth/sign-in" />;
-  if (!membership || membership.role !== 'owner') return <Redirect href="/dealer/more" />;
+  if (!membership || !managesDealer(membership.role)) return <Redirect href="/dealer/more" />;
   if (!form) return null;
   const abroad = membership.country !== HOME_COUNTRY;
 

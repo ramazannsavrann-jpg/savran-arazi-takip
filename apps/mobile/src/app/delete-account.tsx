@@ -68,12 +68,15 @@ export default function DeleteAccountScreen() {
       {info && info.kind !== 'admin' ? (
         <>
           <Body>
-            {info.kind === 'owner'
-              ? t.owner(dealer)
-              : info.kind === 'employee'
-                ? t.employee(dealer)
-                : t.farmer}
+            {info.successor
+              ? t.transfer(dealer, info.successor)
+              : info.kind === 'owner'
+                ? t.owner(dealer)
+                : info.kind === 'employee'
+                  ? t.employee(dealer)
+                  : t.farmer}
           </Body>
+          {info.storeRenews ? <Notice kind="info">{t.storeRenews}</Notice> : null}
           <Notice kind="error">{t.irreversible}</Notice>
           {info.kind === 'owner' ? (
             <TextField

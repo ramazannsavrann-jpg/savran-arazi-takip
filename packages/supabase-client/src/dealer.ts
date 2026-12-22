@@ -6,6 +6,7 @@ import {
   dealerErrorKey,
   DEFAULT_VISIT_SETTINGS,
   type DealerErrorKey,
+  type DealerRole,
   type VisitSettings,
 } from '@savran/shared';
 import type { SupabaseClient } from '@supabase/supabase-js';
@@ -78,10 +79,12 @@ export type DealerMember = {
   userId: string;
   fullName: string | null;
   memberNo: string | null;
-  role: 'owner' | 'employee';
+  role: DealerRole;
 };
 
-/** Bayinin aktif üyeleri: önce sahip, sonra çalışanlar (ada göre). */
+const RANK: Record<DealerRole, number> = { owner: 0, partner: 1, employee: 2 };
+
+/** Bayinin aktif üyeleri: önce sahip, sonra ortaklar, sonra çalışanlar (ada göre). */
 export async function listDealerMembers(client: Client, dealerId: string): Promise<DealerMember[]> {
   const { data, error } = await client
     .from('dealer_members')
@@ -98,9 +101,7 @@ export async function listDealerMembers(client: Client, dealerId: string): Promi
     }))
     .sort((a, b) =>
       a.role !== b.role
-        ? a.role === 'owner'
-          ? -1
-          : 1
+        ? RANK[a.role] - RANK[b.role]
         : (a.fullName ?? '').localeCompare(b.fullName ?? '', 'tr'),
     );
 }
@@ -171,6 +172,18 @@ export function respondInvitation(client: Client, invitationId: string, accept: 
 export function leaveDealer(client: Client) {
   return run(async () => {
     const { error } = await client.rpc('leave_dealer');
+    return error ? fail(error) : { ok: true };
+  });
+}
+
+/** Yalnız asıl sahip: çalışanı ortak yapar (true) ya da yeniden çalışana çevirir (false). */
+export function setDealerPartner(client: Client, dealerId: string, userId: string, partner: boolean) {
+  return run(async () => {
+    const { error } = await client.rpc('set_dealer_partner', {
+      p_dealer_id: dealerId,
+      p_user_id: userId,
+      p_partner: partner,
+    });
     return error ? fail(error) : { ok: true };
   });
 }

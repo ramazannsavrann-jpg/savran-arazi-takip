@@ -4,7 +4,7 @@
  * Yönetici bütün çiftçileri yalnız okur; planlar ve ziyaretler yöneticiye kapalıdır (KARARLAR 43). Yönetici değişiklikleri
  * veritabanı tetikleyicisiyle admin_audit_log'a yazılır.
  */
-import { farmerSearch, parseMemberNoInput, trFold } from '@savran/shared';
+import { type DealerRole, farmerSearch, parseMemberNoInput, trFold } from '@savran/shared';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Database, Json } from './database.types';
 import type { Product, ProductInput, ProductResult } from './products';
@@ -103,7 +103,7 @@ export type MemberLookup = {
   fullName: string | null;
   memberNo: string;
   createdAt: string;
-  memberships: { dealerName: string; role: 'owner' | 'employee'; isActive: boolean }[];
+  memberships: { dealerName: string; role: DealerRole; isActive: boolean }[];
   isAdmin: boolean;
 };
 
@@ -133,7 +133,7 @@ export async function findMemberByNo(client: Client, input: string): Promise<Mem
     createdAt: data.created_at,
     memberships: (members.data ?? []).map((m) => ({
       dealerName: (m.dealers as { name: string } | null)?.name ?? '—',
-      role: m.role as 'owner' | 'employee',
+      role: m.role as DealerRole,
       isActive: m.is_active,
     })),
     isAdmin: (admins.data ?? []).length > 0,

@@ -1,5 +1,6 @@
 import { tr } from '@savran/i18n';
 import {
+  managesDealer,
   DEFAULT_VISIT_SETTINGS,
   VISIT_PALETTE,
   VISIT_TONES,
@@ -48,7 +49,7 @@ export default function MapColorsScreen() {
 
   if (session === undefined || membership === undefined) return null;
   if (!session) return <Redirect href="/auth/sign-in" />;
-  if (!membership || membership.role !== 'owner') return <Redirect href="/dealer/more" />;
+  if (!membership || !managesDealer(membership.role)) return <Redirect href="/dealer/more" />;
   if (!vs) return null;
 
   const r = Number.parseInt(recent, 10);

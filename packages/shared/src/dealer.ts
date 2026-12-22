@@ -18,6 +18,7 @@ export const DEALER_ERROR_KEYS = [
   'already_employee',
   'employee_not_found',
   'cannot_remove_owner',
+  'owner_only',
   'already_invited',
   'too_many_pending',
   'too_many_attempts',

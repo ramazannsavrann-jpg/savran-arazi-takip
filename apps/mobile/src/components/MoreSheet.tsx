@@ -1,5 +1,5 @@
 import { tr } from '@savran/i18n';
-import { HOME_COUNTRY } from '@savran/shared';
+import { managesDealer, HOME_COUNTRY } from '@savran/shared';
 import { colors, fontFamily, sizes } from '@savran/theme';
 import { router, type Href } from 'expo-router';
 import { Modal, Pressable, ScrollView, StyleSheet, View } from 'react-native';
@@ -33,7 +33,7 @@ export function MoreSheet({
 }) {
   const { membership } = useMyDealer();
   const insets = useSafeAreaInsets();
-  const owner = membership?.role === 'owner';
+  const owner = managesDealer(membership?.role);
   // İlaç Bilgisi yalnız Türkiye'deki bayilerde (KARARLAR 84).
   const home = !membership || membership.country === HOME_COUNTRY;
   const m = tr.menu;

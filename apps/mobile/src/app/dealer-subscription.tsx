@@ -1,5 +1,6 @@
 import { tr } from '@savran/i18n';
 import {
+  managesDealer,
   daysBetween,
   formatDateTr,
   formatTry,
@@ -33,7 +34,7 @@ export default function DealerSubscriptionScreen() {
   const { session, membership } = useMyDealer();
   const { subscription, refresh } = useDealerStatus();
   const { returnTo } = useLocalSearchParams<{ returnTo?: string }>();
-  const owner = membership?.role === 'owner';
+  const owner = managesDealer(membership?.role);
   const dealerId = membership?.dealerId;
   const [periods, setPeriods] = useState<SubscriptionPeriod[] | null>(null);
 

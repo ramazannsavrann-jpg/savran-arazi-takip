@@ -1,5 +1,6 @@
 import { tr } from '@savran/i18n';
 import {
+  managesDealer,
   DEFAULT_VISIT_SETTINGS,
   MAX_ROUTE_STOPS,
   orderStops,
@@ -150,7 +151,7 @@ export default function MapScreen() {
             </Text>
           </View>
         ))}
-        {membership?.role === 'owner' ? (
+        {managesDealer(membership?.role) ? (
           <Pressable accessibilityRole="link" onPress={() => router.push('/map-colors')} style={s.legendEdit}>
             <Text style={s.legendEditText}>{tr.map.colors.edit}</Text>
           </Pressable>
