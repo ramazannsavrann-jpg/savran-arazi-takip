@@ -1,6 +1,6 @@
 # Kullanım Koşulları — Savran Arazi Takip
 
-*Son güncelleme: 22.12.2026*
+*Son güncelleme: 23.12.2026*
 
 ## 1. Taraflar ve kapsam
 

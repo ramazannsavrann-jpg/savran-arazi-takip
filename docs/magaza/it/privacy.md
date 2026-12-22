@@ -1,6 +1,6 @@
 # Informativa sulla privacy — Savran Field
 
-*Ultimo aggiornamento: 22 dicembre 2026*
+*Ultimo aggiornamento: 23 dicembre 2026*
 
 Questa informativa spiega come vengono trattati i dati personali nell’app mobile **Savran Field** (in turco: Savran Arazi Takip) e nel sito **arazi.aisaasavran.com** (insieme, l’"App"). È redatta secondo il Regolamento generale sulla protezione dei dati dell’UE (GDPR) e il GDPR del Regno Unito e vale per chiunque usi l’App, ovunque si trovi. Chi si trova in Turchia può leggere anche l’[informativa sulla privacy](../gizlilik-politikasi.md) e l’[avviso KVKK](../kvkk-aydinlatma-metni.md) in turco.
 

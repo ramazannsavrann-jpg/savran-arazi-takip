@@ -1,6 +1,6 @@
 # Privacy Policy — Savran Field
 
-*Last updated: 22 December 2026*
+*Last updated: 23 December 2026*
 
 This policy explains how personal data is processed through the **Savran Field** mobile app (in Turkish: Savran Arazi Takip) and the website **arazi.aisaasavran.com** (together, the "App"). It is written to meet the EU General Data Protection Regulation (GDPR) and the UK GDPR, and applies to everyone who uses the App, wherever they are. People in Türkiye can also read the Turkish [privacy policy](../gizlilik-politikasi.md) and [KVKK notice](../kvkk-aydinlatma-metni.md).
 

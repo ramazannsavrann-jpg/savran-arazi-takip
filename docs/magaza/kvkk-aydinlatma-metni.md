@@ -1,7 +1,7 @@
 # Kişisel Verilerin Korunması Hakkında Aydınlatma Metni
 
 *6698 sayılı Kişisel Verilerin Korunması Kanunu ("KVKK") m.10 ve Aydınlatma Yükümlülüğünün Yerine Getirilmesinde Uyulacak Usul ve Esaslar Hakkında Tebliğ uyarınca hazırlanmıştır.*
-*Son güncelleme: 22.12.2026*
+*Son güncelleme: 23.12.2026*
 
 ## 1. Veri sorumlusu
 

@@ -1,6 +1,6 @@
 # Política de privacidade — Savran Field
 
-*Última atualização: 22 de dezembro de 2026*
+*Última atualização: 23 de dezembro de 2026*
 
 Esta política explica como os dados pessoais são tratados no aplicativo móvel **Savran Field** (em turco: Savran Arazi Takip) e no site **arazi.aisaasavran.com** (juntos, o "Aplicativo"). Foi escrita conforme o Regulamento Geral de Proteção de Dados da UE (RGPD/GDPR) e o GDPR do Reino Unido, e vale para todas as pessoas que usam o Aplicativo, onde quer que estejam. Os direitos que a lei do seu país lhe garante, como a LGPD no Brasil, ficam preservados. Quem está na Turquia pode ler também a [política de privacidade](../gizlilik-politikasi.md) e o [aviso KVKK](../kvkk-aydinlatma-metni.md) em turco.
 

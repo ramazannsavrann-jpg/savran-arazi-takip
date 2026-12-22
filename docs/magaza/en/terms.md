@@ -1,6 +1,6 @@
 # Terms of Use — Savran Field
 
-*Last updated: 22 December 2026*
+*Last updated: 23 December 2026*
 
 ## 1. Parties and scope
 

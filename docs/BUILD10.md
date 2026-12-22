@@ -38,7 +38,7 @@ Ayrıntılı kararlar için önce `docs/KARARLAR.md` madde 82, 89 ve 90'ı oku. 
 - [x] Build 10'un 7 migration'ı canlıda (2026-12-23).
 - [x] **Apple bağlantısını kaldırma (KARARLAR 111):** sır `APPLE_SIGNIN_KEY` girildi, Apple anahtarı (HC3S6L299Y) kabul etti, `hesap-sil` yayında (v3). TestFlight'ta denendi (2026-12-23): hesap silindi, Apple bağlantısı kalktı.
 - [ ] Google bildirim adresi `…/abonelik/google` (Pub/Sub push).
-- [ ] TestFlight'ta gerçek deneme: [x] satın al (2026-12-23, `apple-bayi` hesabı, aylık; Apple bildirimi ve sunucu kaydı doğru); kalan yenileme (24 Aralık 01:42), iptal, geri yükle. Bitince deneme kaydı `store_subscriptions` ve `dealer_subscriptions`tan silinecek (yalnız Deneme Tarım).
+- [ ] TestFlight'ta gerçek deneme: [x] satın al (2026-12-23, `apple-bayi` hesabı, aylık; Apple bildirimi ve sunucu kaydı doğru); [x] geri yükle (2026-12-23); iptal: Mac'te App Store başka hesapla açık olduğundan mağaza sayfasında denenemedi, otomatik testle doğrulandı; kalan yenileme (24 Aralık 01:42). **Yenileme bildirimi örnek bayiye aboneliği yeniden yazar; Apple inceleyicisi satın alma düğmelerini görsün diye göndermeden önce kayıt örnek bayiden ayrılacak.** Bitince deneme kaydı `store_subscriptions` ve `dealer_subscriptions`tan silinecek (yalnız Deneme Tarım).
 - [ ] **Metinler onaylandı (Ramazan, 2026-12-22) ve 6 dile çevrildi;** build 10 ile yayına çıkar, tarih o gün güncellenir. Avukat okuması önerildi. Kalan: mağaza açıklamalarına bağlantılar. Kullanım koşullarına abonelik bölümü ve mağaza açıklamasına koşullar/gizlilik bağlantısı (Apple ister; hukuki metin, Ramazan onaylar).
 
 **Mağaza kuralı denetimi (2026-12-22; Apple 3.1.1, 3.1.2, 2.3.10, abonelik sayfası; Google Play abonelik politikası):** paket adı,

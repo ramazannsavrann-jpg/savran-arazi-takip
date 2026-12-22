@@ -1,6 +1,6 @@
 # Condizioni d’uso — Savran Field
 
-*Ultimo aggiornamento: 22 dicembre 2026*
+*Ultimo aggiornamento: 23 dicembre 2026*
 
 ## 1. Parti e ambito
 
