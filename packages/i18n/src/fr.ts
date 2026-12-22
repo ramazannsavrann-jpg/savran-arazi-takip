@@ -266,7 +266,7 @@ export const fr: Messages = {
     removeItem: 'Retirer cet engrais',
     changeProduct: 'Choisir un autre engrais',
     note: 'Note',
-    notePlaceholder: 'ex. Fertilisez tôt le matin.',
+    notePlaceholder: 'ex. Irriguez pendant 40 minutes.',
     noteHint: 'L’agriculteur voit cette note.',
     save: 'Enregistrer',
     discard: 'Annuler',

@@ -266,7 +266,7 @@ export const pt: Messages = {
     removeItem: 'Remover este adubo',
     changeProduct: 'Escolher outro adubo',
     note: 'Observação',
-    notePlaceholder: 'ex.: Adube bem cedo pela manhã.',
+    notePlaceholder: 'ex.: Irrigue por 40 minutos.',
     noteHint: 'O agricultor vê esta observação.',
     save: 'Salvar',
     discard: 'Descartar',

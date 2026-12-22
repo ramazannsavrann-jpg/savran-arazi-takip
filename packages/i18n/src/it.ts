@@ -268,7 +268,7 @@ export const it: Messages = {
     removeItem: 'Togli questo concime',
     changeProduct: 'Scegli un altro concime',
     note: 'Nota',
-    notePlaceholder: 'es. Concima la mattina presto.',
+    notePlaceholder: 'es. Irriga per 40 minuti.',
     noteHint: 'L’agricoltore vede questa nota.',
     save: 'Salva',
     discard: 'Lascia stare',

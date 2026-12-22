@@ -274,7 +274,7 @@ export const tr = {
     removeItem: 'Bu gübreyi çıkar',
     changeProduct: 'Başka gübre seç',
     note: 'Not',
-    notePlaceholder: 'ör. Gübrelemeyi sabah erken saatlerde yapınız.',
+    notePlaceholder: 'ör. 40 dakika su verin.',
     noteHint: 'Çiftçi bu notu görür.',
     save: 'Kaydet',
     discard: 'Vazgeç',

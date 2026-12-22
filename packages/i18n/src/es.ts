@@ -264,7 +264,7 @@ export const es: Messages = {
     removeItem: 'Quitar este fertilizante',
     changeProduct: 'Elegir otro fertilizante',
     note: 'Nota',
-    notePlaceholder: 'ej. Fertilice por la mañana temprano.',
+    notePlaceholder: 'ej. Riegue durante 40 minutos.',
     noteHint: 'El agricultor verá esta nota.',
     save: 'Guardar',
     discard: 'Cancelar',

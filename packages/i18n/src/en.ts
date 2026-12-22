@@ -255,7 +255,7 @@ export const en: Messages = {
     removeItem: 'Remove this fertilizer',
     changeProduct: 'Choose another fertilizer',
     note: 'Note',
-    notePlaceholder: 'e.g. Please fertilize early in the morning.',
+    notePlaceholder: 'e.g. Irrigate for 40 minutes.',
     noteHint: 'The farmer sees this note.',
     save: 'Save',
     discard: 'Cancel',

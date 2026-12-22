@@ -264,7 +264,7 @@ export const de: Messages = {
     removeItem: 'Diesen Dünger entfernen',
     changeProduct: 'Anderen Dünger wählen',
     note: 'Notiz',
-    notePlaceholder: 'z. B. Bitte früh am Morgen düngen.',
+    notePlaceholder: 'z. B. 40 Minuten bewässern.',
     noteHint: 'Der Landwirt sieht diese Notiz.',
     save: 'Speichern',
     discard: 'Abbrechen',
