@@ -4,17 +4,19 @@ begin;
 select * from no_plan();
 
 -- Sınırlar İstanbul gününe göre: ilk günün 00:00'ı ve son günün 23:59'u içeride, bir dakika dışı dışarıda.
-insert into public.fertilization_plans (id, dealer_id, guest_name, created_by, status, cancelled_at)
+create temp table ornek(n int, t timestamptz);
+insert into ornek values (1, '2025-03-09 23:59+03'), (2, '2025-03-10 00:00+03'), (3, '2025-03-11 12:00+03'),
+  (4, '2025-03-12 23:59+03'), (5, '2025-03-13 00:00+03');
+insert into public.fertilization_plans (id, dealer_id, guest_name, created_by)
 select ('9c000000-0000-0000-0000-00000000000' || n)::uuid, 'da000000-0000-0000-0000-00000000000a', 'Aralık ' || n,
-  'a0000000-0000-0000-0000-000000000001', 'cancelled', t::timestamptz
-from (values (1, '2025-03-09 23:59+03'), (2, '2025-03-10 00:00+03'), (3, '2025-03-11 12:00+03'),
-  (4, '2025-03-12 23:59+03'), (5, '2025-03-13 00:00+03')) x(n, t);
-insert into public.plan_versions (plan_id, dealer_id, version_no, created_by)
-select id, dealer_id, 1, created_by from public.fertilization_plans where guest_name like 'Aralık %';
+  'a0000000-0000-0000-0000-000000000001' from ornek;
+insert into public.plan_versions (plan_id, dealer_id, version_no, created_by, created_at)
+select ('9c000000-0000-0000-0000-00000000000' || n)::uuid, 'da000000-0000-0000-0000-00000000000a', 1,
+  'a0000000-0000-0000-0000-000000000001', t from ornek;
 
 create function pg_temp.adlar(d date, d2 date) returns text language sql as $$
   select string_agg(right(farmer_name, 1), '' order by farmer_name)
-  from public.list_plans('da000000-0000-0000-0000-00000000000a', d, null, true, p_day_to => d2)
+  from public.list_plans('da000000-0000-0000-0000-00000000000a', d, p_day_to => d2)
 $$;
 select tests.as_user('a0000000-0000-0000-0000-000000000001');
 select is(pg_temp.adlar('2025-03-10', '2025-03-12'), '234', 'Aralığın ilk ve son günü dahil, dışı hariç');
