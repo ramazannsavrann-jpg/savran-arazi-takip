@@ -4,6 +4,17 @@ Her oturum sonunda en üste tarihli not ekle: yapılanlar, kalanlar, açık soru
 
 ---
 
+## 2026-12-23 (gece) — 1.1.0 (13) Apple gönderimine hazır, site yayında
+
+- PR #133: build10 → main. Site, 7 dilde kullanım koşulları / gizlilik / yardım yayında (canlıda doğrulandı). OTA bilerek yayınlanmadı.
+- **DİKKAT: 1.1.0 App Store'da yayına çıkana kadar main'e `apps/mobile` veya `packages` kodu GÖNDERME.** runtimeVersion hâlâ "1.0.0"; kod gönderilirse otomatik güncelleme yeni kodu, yerel modülü olmayan eski 1.0 uygulamalarına dağıtır.
+- App Store Connect'te gönderim taslağı: 1.1.0 (13) + abonelik grubu + 3 abonelik. Son düğme "Submit for Review" Ramazan'ın onayını bekliyor. Yayın elle (MANUAL).
+- Mac'te TestFlight ile denendi: satın alma, geri yükleme (artık önce cihazdaki kayda bakar, şifre sormaz), Apple ile hesap silme, Google hesap seçimi.
+- Denenmeyenler: gerçek iPhone'da QR; Apple sayfasından iptal (yalnız otomatik test); yenileme (24 Aralık 01:42).
+- Deneme aboneliği örnek bayiden ayrıldı: "Deneme (abonelik testi, üyesi yok)" (…00d9). Yenileme bildirimi oraya yazılır. İş bitince bu bayi silinebilir.
+- Yayın günü: App Privacy'ye "Purchases → Purchase History" ekle; ülkeleri aç (Çin hariç; Çin ek belge istiyor); örnek hesapların şifresini değiştir.
+- Sonra (Ramazan onayıyla): canlıdaki `yedek_20261223` şemasını sil; Google Play (~31 Aralık).
+
 ## 2026-12-23 — build 10: yeni tasarım (KARARLAR 112, 113)
 
 - Yapıldı: ürün resimleri, ziyaret listesi, plan ekranı, eşit iki düğme, aynı gün gelen planların hepsi açık; mobil ve web birlikte. Harita yuvarlaklarında gün sayısı. Mağaza görüntüleri yeni tasarımla yenilendi (49 adet).
