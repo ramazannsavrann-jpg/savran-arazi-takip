@@ -1457,7 +1457,7 @@ export const tr = {
     transfer: (dealer: string, partner: string) =>
       `Hesabınız kalıcı olarak silinir. ${dealer} adına tutulan kayıtlar silinmez; yeni sahibi ortağınız ${partner} olur.`,
     storeRenews:
-      'Süren aboneliğiniz var. Hesabı silmek aboneliği durdurmaz; ücret alınmaması için önce mağazanızın Abonelikler sayfasından iptal edin.',
+      'Süren bir abonelik var. Aboneliği siz aldıysanız hesabı silmek onu durdurmaz; yeniden ücret alınmaması için önce mağazanızın Abonelikler sayfasından iptal edin.',
     admin: 'Yönetici hesabı buradan silinemez.',
     irreversible: 'Bu işlem geri alınamaz.',
     confirmLabel: (dealer: string) => `Onaylamak için bayi/zirai danışman adını yazın: ${dealer}`,

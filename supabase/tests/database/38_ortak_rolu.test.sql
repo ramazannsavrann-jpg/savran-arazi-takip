@@ -11,7 +11,10 @@ select * from no_plan();
 create function tests.rol(u uuid) returns text language sql as $$
   select role from public.dealer_members where dealer_id = 'da000000-0000-0000-0000-00000000000a' and user_id = u
 $$;
+-- Gerçekte bayiyi sahip açar (created_by): silinince boş kalmalı, devri engellememeli.
+alter table public.dealers disable trigger user;
 update public.dealers set created_by = :a_owner where id = :a;
+alter table public.dealers enable trigger user;
 update public.dealer_members set is_active = true, removed_at = null where user_id = :a_old;
 
 -- Çalışan yönetemez, kendini ortak yapamaz; başka bayinin sahibi karışamaz
@@ -65,6 +68,7 @@ select results_eq($$select j ->> 'kind', j ->> 'successor' is not null, (j ->> '
 select lives_ok('select public.delete_my_account()', 'Sahip, ortağı varken ad yazmadan silebilir');
 reset role;
 select is(tests.rol(:a_emp), 'owner', 'En eski ortak sahip oldu');
+select is((select created_by from public.dealers where id = :a), null, 'Bayiyi açan kişi bilgisi boş kaldı');
 select is(tests.rol(:a_old), 'partner', 'Diğer ortak ortak kaldı');
 select is((select count(*)::int from public.farmers where dealer_id = :a), 1, 'Çiftçi kaydı silinmedi');
 select ok((select count(*) from public.fertilization_plans where dealer_id = :a) = 2, 'Planlar silinmedi');
