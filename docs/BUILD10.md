@@ -7,7 +7,7 @@ Ramazan "başla" deyince yapılacak. Bu bir **mağaza sürümüdür** (yeni yere
 > Aşağıda bununla çelişen eski tarih olursa KARARLAR 101 geçerlidir. Hedef: ocak ortasında Apple'a göndermek.
 
 > **Çalışma dalı: `build10`.** main'e ancak sürüm hazır olunca birleşir (main'e giden kod otomatik güncellemeyle hemen
-> telefonlara gider). Migration'lar da canlıya o zaman uygulanır. Durum: [x] ülke + 1 hafta deneme kuralı (sunucu); [x] abonelik ekranı ve mağaza doğrulaması.
+> telefonlara gider). Migration'lar da canlıya o zaman uygulanır. Durum: [x] ülke + 1 hafta deneme kuralı (sunucu); [x] abonelik ekranı ve mağaza doğrulaması; [x] ülke seçimi (KARARLAR 104); [x] Ortak (103). Kalan yurt dışı ayarları: ülkeye göre sponsor, dekar/hektar/akre, Yardım'da İlaç sorusunun yurt dışında gizlenmesi.
 
 Ayrıntılı kararlar için önce `docs/KARARLAR.md` madde 82, 89 ve 90'ı oku. Bu liste onların özetidir; çelişki olursa KARARLAR geçerlidir.
 
@@ -35,7 +35,7 @@ Ayrıntılı kararlar için önce `docs/KARARLAR.md` madde 82, 89 ve 90'ı oku. 
 - [x] Supabase sırrı `APPLE_IAP_KEY` (Ramazan girdi; Apple anahtarı kabul etti). Kimlikler kodda, sır değil.
 - [ ] Supabase sırrı `GOOGLE_PLAY_SERVICE_ACCOUNT` (kapalı testten sonra).
 - [x] İşlev yayında; Apple bildirim adresi (gerçek ve deneme) `…/functions/v1/abonelik/apple`.
-- [ ] **TestFlight denemesinden önce** `ulke_ve_deneme` ve `magaza_aboneligi` migration'ları canlıya uygulanacak.
+- [ ] **TestFlight denemesinden önce** `ulke_ve_deneme`, `magaza_aboneligi` ve `ortak_rolu` migration'ları canlıya uygulanacak.
 - [ ] Google bildirim adresi `…/abonelik/google` (Pub/Sub push).
 - [ ] TestFlight'ta gerçek deneme: satın al, geri yükle, yenileme, iptal.
 - [ ] Kullanım koşullarına abonelik bölümü ve mağaza açıklamasına koşullar/gizlilik bağlantısı (Apple ister; hukuki metin, Ramazan onaylar).
@@ -116,7 +116,9 @@ girdiği için **build 10 ile birlikte** değişecek. Terim: **zirai danışman*
       şimdi değiştirilmedi; ilk ikisinde "Bayi" tanımı danışmanı zaten kapsıyor, kullanım koşullarına tanım eklenmeli.
 - [ ] Tanıtım videosu: "Gübre bayileri ve zirai danışmanlar".
 
-## 9. "Ortak" rolü (`docs/ISTEKLER.md` madde 42)
+## 9. "Ortak" rolü (`docs/ISTEKLER.md` madde 42) — kod hazır (2026-12-22)
+
+Kalan: gizlilik / hesap silme sayfasındaki hukuki metin (Ramazan onaylar).
 
 Bugün ortak yalnız çalışan olarak eklenebiliyor (`dealer_members.role`: `owner` / `employee`).
 

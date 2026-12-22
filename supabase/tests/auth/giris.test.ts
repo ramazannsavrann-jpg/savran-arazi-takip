@@ -121,7 +121,13 @@ describe('Kayıt → e-posta kodu → giriş', () => {
       .single();
     await admin.from('dealer_members').insert({ dealer_id: dealer!.id, user_id: userId, role: 'employee' });
     expect(await getMyDealerMemberships(client, userId)).toEqual([
-      { dealerId: dealer!.id, dealerName: `A Tarım ${run}`, dealerStatus: 'active', role: 'employee' },
+      {
+        dealerId: dealer!.id,
+        dealerName: `A Tarım ${run}`,
+        dealerStatus: 'active',
+        role: 'employee',
+        country: 'TR',
+      },
     ]);
   });
 

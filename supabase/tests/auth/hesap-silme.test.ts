@@ -44,7 +44,11 @@ it('silinen hesapla giriş olmaz; aynı e-posta yeni üye numarası alır', asyn
   const first = await create();
   expect((await signInWithPassword(client, email, password)).ok).toBe(true);
   const oldNo = (await getMyProfile(client, first))!.memberNo;
-  expect(await getAccountDeletionInfo(client)).toEqual({ kind: 'farmer', dealerName: null });
+  expect(await getAccountDeletionInfo(client)).toMatchObject({
+    kind: 'farmer',
+    dealerName: null,
+    successor: null,
+  });
   expect(await deleteMyAccount(client)).toEqual({ ok: true });
   await clearLocalSession(client);
   expect((await client.auth.getSession()).data.session).toBeNull();

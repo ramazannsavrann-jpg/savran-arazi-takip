@@ -81,7 +81,13 @@ describe('Bayi başvurusu → onay → çalışan', () => {
 
   it('başvuru: eksik telefon reddedilir, doğru başvuru "inceleniyor" açılır', async () => {
     expect(
-      await applyForDealer(owner.client, { name: 'Öz Tarım', phone: '12', city: '', district: '' }),
+      await applyForDealer(owner.client, {
+        name: 'Öz Tarım',
+        phone: '12',
+        city: '',
+        district: '',
+        country: 'TR',
+      }),
     ).toEqual({
       ok: false,
       error: 'phone_required',
@@ -91,11 +97,12 @@ describe('Bayi başvurusu → onay → çalışan', () => {
       phone: '0555 111 22 33',
       city: 'Antalya',
       district: 'Kumluca',
+      country: 'TR',
     });
     expect(r.ok).toBe(true);
     if (r.ok) dealerId = r.dealerId;
     expect(await getMyDealerMemberships(owner.client, owner.id)).toEqual([
-      { dealerId, dealerName: `Öz Tarım ${run}`, dealerStatus: 'pending', role: 'owner' },
+      { dealerId, dealerName: `Öz Tarım ${run}`, dealerStatus: 'pending', role: 'owner', country: 'TR' },
     ]);
   });
 

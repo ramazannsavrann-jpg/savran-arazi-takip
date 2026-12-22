@@ -4,6 +4,13 @@ Her oturum sonunda en üste tarihli not ekle: yapılanlar, kalanlar, açık soru
 
 ---
 
+## 2026-12-22 (9) — Build 10: ülke seçimi ve Ortak rolü (`build10`; canlıda değil)
+
+- Ülke: `components/CountryField.tsx`, `packages/i18n/src/countries.json` (7 dilde ad), `shared/country.ts`. Web başvurusu ve yönetici paneli de.
+- Ortak: migration `20261222210000_ortak_rolu`, pgTAP 38; `managesDealer()` ile sahip/ortak ekranları; hesap silmede devir.
+- `getFarmer` telefonu artık okurken biçimlemez; eski 10 haneli kayıtları `ulke_ve_deneme` migration'ı düzeltir (canlıda 2 kayıt).
+- **Sıradaki adım:** 7 dil; sonra ülkeye göre sponsor ve alan birimi, iPhone QR.
+
 ## 2026-12-22 (8) — App Store abonelikleri kuruldu; tarih aralığı canlıda
 
 - App Store Connect'te 3 abonelik (taslak), bildirim adresleri, Supabase'de Apple anahtarı ve `abonelik` işlevi hazır. Uydurma
