@@ -125,6 +125,7 @@ as $$
 declare
   v_uid uuid := auth.uid();
   v_country text := upper(trim(coalesce(p_country, '')));
+  v_min_phone integer := 6;
   v_dealer uuid;
 begin
   if v_uid is null then perform private.fail('not_signed_in'); end if;
@@ -133,8 +134,10 @@ begin
   end if;
   if char_length(trim(coalesce(p_name, ''))) < 2 then perform private.fail('name_required'); end if;
   -- Yurt dışında telefonlar daha kısa olabilir (ör. 8 hane).
-  if char_length(regexp_replace(coalesce(p_phone, ''), '\D', '', 'g'))
-     < case when v_country = 'TR' then 10 else 6 end then
+  if v_country = 'TR' then
+    v_min_phone := 10;
+  end if;
+  if char_length(regexp_replace(coalesce(p_phone, ''), '\D', '', 'g')) < v_min_phone then
     perform private.fail('phone_required');
   end if;
   if v_country !~ '^[A-Z]{2}$' then perform private.fail('country_required'); end if;
