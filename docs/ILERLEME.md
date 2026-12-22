@@ -12,7 +12,7 @@ Her oturum sonunda en üste tarihli not ekle: yapılanlar, kalanlar, açık soru
 - Mac'te TestFlight ile denendi: satın alma, geri yükleme (artık önce cihazdaki kayda bakar, şifre sormaz), Apple ile hesap silme, Google hesap seçimi.
 - Denenmeyenler: gerçek iPhone'da QR; Apple sayfasından iptal (yalnız otomatik test); yenileme (24 Aralık 01:42).
 - Deneme aboneliği örnek bayiden ayrıldı: "Deneme (abonelik testi, üyesi yok)" (…00d9). Yenileme bildirimi oraya yazılır. İş bitince bu bayi silinebilir.
-- Onay gelince: ülkeleri aç (Çin hariç; Çin ek belge istiyor; onaydan önce açılırsa yurt dışı eski 1.0'ı indirir); örnek hesapların şifresini değiştir; Apple reklam kredisi için TR / yurt dışı kararı.
+- Onay gelince: ülkeleri aç (Çin hariç; Çin ek belge istiyor; onaydan önce açılırsa yurt dışı eski 1.0'ı indirir); örnek hesapların şifresini değiştir; Apple reklam kredisi (100 $) **yurt dışında** kullanılacak (Ramazan, 2026-12-23), yurt dışı açıldıktan sonra.
 - Sonra (Ramazan onayıyla): canlıdaki `yedek_20261223` şemasını sil; Google Play (~31 Aralık).
 
 ## 2026-12-23 — build 10: yeni tasarım (KARARLAR 112, 113)
