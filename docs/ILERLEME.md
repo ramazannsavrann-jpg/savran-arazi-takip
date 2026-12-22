@@ -14,7 +14,8 @@ Her oturum sonunda en üste tarihli not ekle: yapılanlar, kalanlar, açık soru
 - Ülkeye göre sponsor (migration `20261222240000`, KARARLAR 108).
 - ABD'de kilo yerine lb (KARARLAR 109).
 - iPhone QR'ı uygulamayı doğrudan açar (KARARLAR 110); gerçek iPhone'da yeni derlemeyle denenecek.
-- **Sıradaki adım:** /destek ve hukuki sayfaların dilleri (hukuki metin Ramazan onayı), mağaza yazıları.
+- Kullanım koşulları (abonelik, ortak), gizlilik ve destek 7 dilde; bağlantılar ekrandaki dile gider. Satışlarım'da lb.
+- **Sıradaki adım:** hesap silmede Apple bağlantısını iptal, mağaza yazıları, TestFlight.
 
 ## 2026-12-22 (10) — Build 10: dil altyapısı ve İngilizce (`build10`; canlıda değil)
 

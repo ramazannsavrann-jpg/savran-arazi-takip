@@ -1,4 +1,5 @@
 import { lang, langName, LANGS, tr, type Lang } from '@savran/i18n';
+import { legalPath } from '@savran/shared';
 import {
   clearLocalSession,
   deleteMyAccount,
@@ -142,10 +143,10 @@ export function LegalFooter() {
           ))}
         </select>
       </label>
-      <a href="/destek">{tr.legal.support}</a>
-      <a href="/gizlilik">{tr.legal.privacy}</a>
-      <a href="/kvkk">{tr.legal.kvkk}</a>
-      <a href="/kosullar">{tr.legal.terms}</a>
+      <a href={legalPath('support', lang())}>{tr.legal.support}</a>
+      <a href={legalPath('privacy', lang())}>{tr.legal.privacy}</a>
+      {lang() === 'tr' ? <a href="/kvkk">{tr.legal.kvkk}</a> : null}
+      <a href={legalPath('terms', lang())}>{tr.legal.terms}</a>
       <a href="/hesap-sil">{t.title}</a>
     </footer>
   );

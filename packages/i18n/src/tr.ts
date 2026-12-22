@@ -131,7 +131,10 @@ export const tr = {
     date: 'Satış tarihi',
     quantity: 'Miktar',
     unit: 'Birim',
-    units: { kg: 'kg', kasa: 'kasa', adet: 'adet' } as Record<'kg' | 'kasa' | 'adet', string>,
+    units: { kg: 'kg', lb: 'lb', kasa: 'kasa', adet: 'adet' } as Record<
+      'kg' | 'lb' | 'kasa' | 'adet',
+      string
+    >,
     unitPriceOf: (unit: string) => `1 ${unit} fiyatı`,
     channel: 'Nasıl sattınız?',
     channels: { broker: 'Komisyoncu', direct: 'Direkt satış' } as Record<'broker' | 'direct', string>,

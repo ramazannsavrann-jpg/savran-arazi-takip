@@ -131,7 +131,7 @@ export const es: Messages = {
     date: 'Fecha de venta',
     quantity: 'Cantidad',
     unit: 'Unidad',
-    units: { kg: 'kg', kasa: 'caja', adet: 'pieza' },
+    units: { kg: 'kg', lb: 'lb', kasa: 'caja', adet: 'pieza' },
     unitPriceOf: (unit) => `Precio por ${unit}`,
     channel: '¿Cómo vendió?',
     channels: { broker: 'Con intermediario', direct: 'Venta directa' },

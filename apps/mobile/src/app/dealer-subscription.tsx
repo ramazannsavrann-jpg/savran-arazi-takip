@@ -1,4 +1,4 @@
-import { tr } from '@savran/i18n';
+import { lang, tr } from '@savran/i18n';
 import {
   managesDealer,
   daysBetween,
@@ -6,7 +6,7 @@ import {
   formatTry,
   isSubscriptionReadOnly,
   isUnlimitedFree,
-  LEGAL_URLS,
+  legalUrl,
   subscriptionView,
 } from '@savran/shared';
 import { listSubscriptionPeriods, type SubscriptionPeriod } from '@savran/supabase-client';
@@ -198,8 +198,8 @@ function Plans({ store, startsNow }: { store: StoreHook; startsNow: boolean }) {
         disabled={store.busy !== null || store.state === 'loading'}
       />
       <View style={s.links}>
-        <TextLink title={t.terms} onPress={() => void openBrowserAsync(LEGAL_URLS.terms)} />
-        <TextLink title={t.privacy} onPress={() => void openBrowserAsync(LEGAL_URLS.privacy)} />
+        <TextLink title={t.terms} onPress={() => void openBrowserAsync(legalUrl('terms', lang()))} />
+        <TextLink title={t.privacy} onPress={() => void openBrowserAsync(legalUrl('privacy', lang()))} />
       </View>
     </View>
   );

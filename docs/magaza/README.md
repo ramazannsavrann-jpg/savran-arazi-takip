@@ -11,7 +11,7 @@ Hazırlayan: Claude, 2026-12-15 (Ramazan'ın isteği: "gizlilik, hesap silme, KV
 | Dosya | Ne işe yarar | Nerede kullanılır |
 |---|---|---|
 | [gizlilik-politikasi.md](gizlilik-politikasi.md) | Gizlilik politikası (herkese açık) | Play Console + App Store Connect "Privacy Policy URL", web sitesi `/gizlilik`, uygulama Hesabım |
-| [privacy-policy-en.md](privacy-policy-en.md) | GDPR'ye uygun İngilizce gizlilik politikası (AB/İngiltere kullanıcıları, KARARLAR 84) | Web `/privacy`; yurt dışı mağaza sayfalarında Privacy Policy URL |
+| `en/ es/ de/ fr/ pt/ it/` (`privacy.md`, `terms.md`, `support.md`) | Gizlilik (GDPR), kullanım koşulları ve destek, 6 dilde. Türkçe değişince hepsi birlikte değişir (test denetler) | Web `/privacy`, `/terms`, `/support` (İngilizce) ve `/es/privacy` gibi; o dildeki mağaza sayfaları |
 | [kvkk-aydinlatma-metni.md](kvkk-aydinlatma-metni.md) | 6698 sayılı KVKK m.10 aydınlatma metni | Kayıt ekranında bağlantı, web `/kvkk` |
 | [kullanim-kosullari.md](kullanim-kosullari.md) | Kullanım koşulları + bayi ile veri işleme ilişkisi | Kayıt ekranı, web `/kosullar` |
 | [bayi-ciftci-aydinlatma-sablonu.md](bayi-ciftci-aydinlatma-sablonu.md) | Bayinin kendi çiftçilerine vereceği kısa aydınlatma şablonu | Bayiye verilir (uygulamada "Çiftçilerinize bilgilendirme" metni) |

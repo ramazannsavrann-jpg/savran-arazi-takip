@@ -1,8 +1,11 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it } from 'vitest';
+import { formats, setFormats } from './locale';
 import {
   cleanSeasonName,
   currencyForRegion,
+  defaultSaleUnit,
   formatMoney,
+  saleUnits,
   isSeasonActive,
   needsSeasonQuestion,
   parseCommissionPct,
@@ -135,5 +138,24 @@ describe('para birimi', () => {
       { currency: 'TRY', net: 0.3 },
       { currency: 'EUR', net: 5 },
     ]);
+  });
+});
+
+describe('ABD: libre ve dolar', () => {
+  const base = formats();
+  afterEach(() => setFormats(base));
+  it("Türkiye'de lb hiç görünmez", () => {
+    expect(saleUnits()).toEqual(['kg', 'kasa', 'adet']);
+    expect(defaultSaleUnit('lb')).toBe('kg');
+  });
+  it('libre kullanan ülkede kg yerine lb; eski kg kaydı düzenlenirken kendi birimiyle kalır', () => {
+    setFormats({ ...base, pounds: true, decimal: '.', group: ',' });
+    expect(saleUnits()).toEqual(['lb', 'kasa', 'adet']);
+    expect(saleUnits('kg')).toEqual(['kg', 'lb', 'kasa', 'adet']);
+    expect(defaultSaleUnit('kg')).toBe('lb');
+    expect(defaultSaleUnit('kasa')).toBe('kasa');
+    expect(formatMoney(1250.75, 'USD')).toBe('$1,250.75');
+    expect(formatMoney(12.5, 'USD')).toBe('$12.50');
+    expect(formatMoney(12.5, 'CAD')).toBe('12.50 CAD');
   });
 });

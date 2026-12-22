@@ -122,7 +122,7 @@ export const en: Messages = {
     date: 'Sale date',
     quantity: 'Quantity',
     unit: 'Unit',
-    units: { kg: 'kg', kasa: 'crate', adet: 'piece' },
+    units: { kg: 'kg', lb: 'lb', kasa: 'crate', adet: 'piece' },
     unitPriceOf: (unit) => `Price per ${unit}`,
     channel: 'How did you sell it?',
     channels: { broker: 'Through a broker', direct: 'Direct sale' },

@@ -2,7 +2,7 @@
 
 *Son güncelleme: 22.12.2026*
 
-Bu politika, **Savran Arazi Takip** mobil uygulaması ve **arazi.aisaasavran.com** web sitesi (birlikte "Uygulama") üzerinden işlenen kişisel verileri anlatır. Kişisel verilerin korunmasına ilişkin ayrıntılı bilgi için [KVKK Aydınlatma Metni](kvkk-aydinlatma-metni.md)'ne bakınız. Avrupa Birliği ve Birleşik Krallık'taki kullanıcılar için GDPR'ye uygun İngilizce sürüm: [Privacy Policy](privacy-policy-en.md).
+Bu politika, **Savran Arazi Takip** mobil uygulaması ve **arazi.aisaasavran.com** web sitesi (birlikte "Uygulama") üzerinden işlenen kişisel verileri anlatır. Kişisel verilerin korunmasına ilişkin ayrıntılı bilgi için [KVKK Aydınlatma Metni](kvkk-aydinlatma-metni.md)'ne bakınız. Avrupa Birliği ve Birleşik Krallık'taki kullanıcılar için GDPR'ye uygun İngilizce sürüm: [Privacy Policy](en/privacy.md).
 
 ## 1. Biz kimiz
 

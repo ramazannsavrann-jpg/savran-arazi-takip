@@ -1,23 +1,24 @@
-# Privacy Policy — Savran Arazi Takip
+# Privacy Policy — Savran Field
 
-*Last updated: 20 December 2026*
+*Last updated: 22 December 2026*
 
-This policy explains how personal data is processed through the **Savran Arazi Takip** mobile app and the website **arazi.aisaasavran.com** (together, the "App"). It is written to meet the EU General Data Protection Regulation (GDPR) and the UK GDPR, and applies to everyone who uses the App, wherever they are. People in Türkiye can also read the Turkish [privacy policy](gizlilik-politikasi.md) and [KVKK notice](kvkk-aydinlatma-metni.md).
+This policy explains how personal data is processed through the **Savran Field** mobile app (in Turkish: Savran Arazi Takip) and the website **arazi.aisaasavran.com** (together, the "App"). It is written to meet the EU General Data Protection Regulation (GDPR) and the UK GDPR, and applies to everyone who uses the App, wherever they are. People in Türkiye can also read the Turkish [privacy policy](../gizlilik-politikasi.md) and [KVKK notice](../kvkk-aydinlatma-metni.md).
 
 ## 1. Who we are (controller)
 
 The controller for user account data is:
-**Ramazan Savran** (individual; founder of Savran Arazi Takip), Bağlık Mahallesi, Sarıcasu Caddesi No 79, 07350 Kumluca / Antalya, Türkiye.
+**Ramazan Savran** (individual; founder of Savran Field), Bağlık Mahallesi, Sarıcasu Caddesi No 79, 07350 Kumluca / Antalya, Türkiye.
 Contact for all privacy matters: **kvkk@aisaasavran.com**
 
-The App is a business tool for fertilizer dealers and agricultural advisers ("Dealers") and the farmers they work with. **For the farmer, field and plan records a Dealer enters, the Dealer is the controller and we act as its processor (Article 28 GDPR):** we process those records only on the Dealer's instructions and to provide the App. The terms between us and Dealers are in our [Terms of Use](kullanim-kosullari.md).
+The App is a business tool for fertilizer dealers and agricultural advisers ("Dealers") and the farmers they work with. **For the farmer, field and plan records a Dealer enters, the Dealer is the controller and we act as its processor (Article 28 GDPR):** we process those records only on the Dealer's instructions and to provide the App. The terms between us and Dealers are in our [Terms of Use](terms.md).
 
 ## 2. What data we process
 
 **When you create and use an account**
 - Name, email address, password (stored only as a salted hash), your member number, optional phone number.
 - If you choose "Sign in with Google" or "Sign in with Apple": the name and email address that provider sends us.
-- For a Dealer application: business name, phone number, province/region, town.
+- For a Dealer application: business name, phone number, country, city/province, district/region.
+- The language you use in the App, so that notifications and emails reach you in that language. Outside Türkiye, your phone's time zone is also sent to the server so that "today" lists are correct; it is not stored.
 
 **What Dealers and their staff enter**
 - Farmer's name, phone number, village/town.
@@ -27,7 +28,7 @@ The App is a business tool for fertilizer dealers and agricultural advisers ("De
 - For plans written for an unregistered customer: the customer's name and crop.
 
 **Subscriptions**
-- Dealer subscriptions are bought through Google Play or the App Store. We receive the purchase status, product, dates and the store's transaction identifiers so we can activate the subscription. **We never receive your card or bank details;** the store handles payment.
+- Dealer subscriptions are bought through Google Play or the App Store. We receive the purchase status, product, dates and the store's transaction identifiers so we can activate the subscription. To link the subscription to the right account, the technical ID of your Dealer account (not your name or phone number) is sent to the store. **We never receive your card or bank details;** the store handles payment.
 
 **If a farmer uses "My sales"**
 - The crop seasons (name, end date) and sale records (date, quantity, unit, unit price, how it was sold, commission rate) the farmer enters. **Only that farmer can see them;** the Dealer, the Dealer's staff and the platform administrator cannot. They are deleted when the account is deleted.
@@ -55,7 +56,7 @@ We **do not sell** your data, do not use it for advertising and do not share it 
 
 ## 4. Who can see your data
 
-- **Dealer and its staff:** only their own Dealer's farmers, fields and plans. One Dealer can never see another Dealer's data.
+- **Dealer, its partners and staff:** only their own Dealer's farmers, fields and plans. One Dealer can never see another Dealer's data.
 - **Farmer:** only the plans their Dealer sent them and their own fields; never a Dealer's drafts.
 - **"My sales"** records are visible only to the farmer who entered them; nobody else, including the Dealer and the platform administrator.
 - **Platform administrator:** Dealer applications and the records needed for support and security; these actions are logged.
@@ -79,8 +80,8 @@ We are based in Türkiye, which does not have an EU adequacy decision. If you us
 
 - **If you delete your account in the App or on the website,** your account and personal data are deleted **immediately**; any copies in backups disappear automatically within **7 days**.
 - **If you ask by email,** we complete your request within **one month** (we may extend this by up to two more months for complex requests and will tell you if we do).
-- Account data: while your account exists. Deletion rules: [delete account page](hesap-silme.md).
-- A Dealer's farmer, field and plan records: while the Dealer's account exists; if the Dealer's owner deletes the account, they are all deleted. If a staff member or farmer deletes their own account, the Dealer's records stay with the Dealer, and a deleted staff member's name is removed from them.
+- Account data: while your account exists. Deletion rules: [delete account page](../hesap-silme.md).
+- A Dealer's farmer, field and plan records: while the Dealer's account exists; if the Dealer's owner deletes the account, they are all deleted. If the Dealer has a partner, the records are not deleted and pass to the partner. If a staff member or farmer deletes their own account, the Dealer's records stay with the Dealer, and a deleted staff member's name is removed from them.
 - Security logs: 1 year.
 - Records we must keep by law (for example invoices): for the period the law sets.
 
@@ -115,4 +116,4 @@ When we update this policy, we change the date at the top. For important changes
 
 ## 11. Contact
 
-Ramazan Savran (individual; founder of Savran Arazi Takip) · Bağlık Mahallesi, Sarıcasu Caddesi No 79, 07350 Kumluca / Antalya, Türkiye · kvkk@aisaasavran.com
+Ramazan Savran (individual; founder of Savran Field) · Bağlık Mahallesi, Sarıcasu Caddesi No 79, 07350 Kumluca / Antalya, Türkiye · kvkk@aisaasavran.com

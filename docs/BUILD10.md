@@ -7,7 +7,7 @@ Ramazan "başla" deyince yapılacak. Bu bir **mağaza sürümüdür** (yeni yere
 > Aşağıda bununla çelişen eski tarih olursa KARARLAR 101 geçerlidir. Hedef: ocak ortasında Apple'a göndermek.
 
 > **Çalışma dalı: `build10`.** main'e ancak sürüm hazır olunca birleşir (main'e giden kod otomatik güncellemeyle hemen
-> telefonlara gider). Migration'lar da canlıya o zaman uygulanır. Durum: [x] ülke + 1 hafta deneme kuralı (sunucu); [x] abonelik ekranı ve mağaza doğrulaması; [x] ülke seçimi (KARARLAR 104); [x] Ortak (103). [x] 7 dil (105). [x] bildirim ve kod e-postası dili (**canlıda e-posta şablonu ve konusu Supabase ayarlarına ayrıca yazılacak**: `supabase/templates`, `config.jsonc`); [x] saat dilimi (106); [x] dekar/hektar/akre (107). Dilde kalan: /destek ve hukuki sayfalar. [x] ülkeye göre sponsor ve Yardım'da İlaç bölümü (108). Yurt dışı ayarları bitti; ABD'de lb (109).
+> telefonlara gider). Migration'lar da canlıya o zaman uygulanır. Durum: [x] ülke + 1 hafta deneme kuralı (sunucu); [x] abonelik ekranı ve mağaza doğrulaması; [x] ülke seçimi (KARARLAR 104); [x] Ortak (103). [x] 7 dil (105). [x] bildirim ve kod e-postası dili (**canlıda e-posta şablonu ve konusu Supabase ayarlarına ayrıca yazılacak**: `supabase/templates`, `config.jsonc`); [x] saat dilimi (106); [x] dekar/hektar/akre (107). [x] ülkeye göre sponsor ve Yardım'da İlaç bölümü (108). Yurt dışı ayarları bitti; ABD'de lb (109).
 
 Ayrıntılı kararlar için önce `docs/KARARLAR.md` madde 82, 89 ve 90'ı oku. Bu liste onların özetidir; çelişki olursa KARARLAR geçerlidir.
 
@@ -38,7 +38,7 @@ Ayrıntılı kararlar için önce `docs/KARARLAR.md` madde 82, 89 ve 90'ı oku. 
 - [ ] **TestFlight denemesinden önce** `ulke_ve_deneme`, `magaza_aboneligi` ve `ortak_rolu` migration'ları canlıya uygulanacak.
 - [ ] Google bildirim adresi `…/abonelik/google` (Pub/Sub push).
 - [ ] TestFlight'ta gerçek deneme: satın al, geri yükle, yenileme, iptal.
-- [ ] **Metinler yazıldı, Ramazan'ın onayını bekliyor (2026-12-22):** kullanım koşulları, gizlilik, KVKK. Onaydan sonra 6 dile çevrilecek. Kullanım koşullarına abonelik bölümü ve mağaza açıklamasına koşullar/gizlilik bağlantısı (Apple ister; hukuki metin, Ramazan onaylar).
+- [ ] **Metinler onaylandı (Ramazan, 2026-12-22) ve 6 dile çevrildi;** build 10 ile yayına çıkar, tarih o gün güncellenir. Avukat okuması önerildi. Kalan: mağaza açıklamalarına bağlantılar. Kullanım koşullarına abonelik bölümü ve mağaza açıklamasına koşullar/gizlilik bağlantısı (Apple ister; hukuki metin, Ramazan onaylar).
 
 **Mağaza kuralı denetimi (2026-12-22; Apple 3.1.1, 3.1.2, 2.3.10, abonelik sayfası; Google Play abonelik politikası):** paket adı,
 süresi, tam fiyat en büyük yazı, neyin dahil olduğu, kendiliğinden yenilenme, iptal yolu, geri yükle, koşullar ve gizlilik

@@ -1,28 +1,47 @@
 #!/usr/bin/env node
 // Gizlilik politikası, KVKK metni ve kullanım koşullarını docs/magaza/*.md'den düz HTML sayfaya çevirir:
-// dist/gizlilik.html → arazi.aisaasavran.com/gizlilik (Cloudflare Pages uzantısız sunar). JavaScript gerekmez;
+// dist/gizlilik.html → arazi.aisaasavran.com/gizlilik (Cloudflare Pages uzantısız sunar). Öteki diller docs/magaza/<dil>/ klasöründe:
+// İngilizce /privacy, /terms, /support; diğerleri /es/privacy gibi. JavaScript gerekmez;
 // mağaza denetçileri ve arama motorları doğrudan okur. Metin tek yerde (docs) değişir.
-import { readFileSync, writeFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { dirname, join, posix } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { marked } from 'marked';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+export const LEGAL_LANGS = ['tr', 'en', 'es', 'de', 'fr', 'pt', 'it'];
+const KINDS = ['privacy', 'terms', 'support'];
+const TR = { privacy: 'gizlilik', terms: 'kosullar', support: 'destek' };
+const pathOf = (l, kind) => (l === 'tr' ? TR[kind] : l === 'en' ? kind : `${l}/${kind}`);
+
+/** docs/magaza'daki dosya → sitedeki yol. */
 export const PAGES = {
   'gizlilik-politikasi.md': 'gizlilik',
   'kvkk-aydinlatma-metni.md': 'kvkk',
   'kullanim-kosullari.md': 'kosullar',
-  'privacy-policy-en.md': 'privacy',
   'destek.md': 'destek',
+  ...Object.fromEntries(
+    LEGAL_LANGS.slice(1).flatMap((l) => KINDS.map((k) => [`${l}/${k}.md`, pathOf(l, k)])),
+  ),
 };
-// İngilizce sayfalar (AB/İngiltere kullanıcıları için GDPR sürümü, KARARLAR 84).
-const EN = new Set(['privacy-policy-en.md']);
 const LINKS = { ...PAGES, 'hesap-silme.md': 'hesap-sil' };
 
 const esc = (t) => t.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 
-/** Uygulamadaki Yardım soruları (packages/i18n/src/help.json) → /destek sayfasında dokununca açılan sorular. */
-export function renderHelp(help) {
+/** Uygulamanın o dildeki metinleri (packages/i18n): sayfa altı bağlantı adları ve Yardım soruları. */
+export async function loadTexts() {
+  const { runnerImport } = await import('vite');
+  const { module: m } = await runnerImport(join(root, 'packages/i18n/src/index.ts'));
+  const out = {};
+  for (const l of LEGAL_LANGS) {
+    m.setLang(l);
+    out[l] = { ...m.tr, langName: m.langName(l) };
+  }
+  return out;
+}
+
+/** Uygulamadaki Yardım soruları → destek sayfasında dokununca açılan sorular. */
+export function renderHelp(t) {
   const item = ({ q, text, steps, note }) =>
     `<details><summary>${esc(q)}</summary>` +
     (text ? `<p>${esc(text)}</p>` : '') +
@@ -30,32 +49,45 @@ export function renderHelp(help) {
     (note ? `<p class="n">${esc(note)}</p>` : '') +
     '</details>';
   const role = (title, sections) =>
-    `<h2>${title}</h2>` +
+    `<h2>${esc(title)}</h2>` +
     sections.map((s) => `<h3>${esc(s.title)}</h3>${s.items.map(item).join('')}`).join('');
-  return role('Bayiler/zirai danışmanlar için', help.dealer) + role('Çiftçiler için', help.farmer);
+  return role(t.roleSelect.dealer, t.help.dealer) + role(t.roleSelect.farmer, t.help.farmer);
 }
 
-export function renderLegal(md, file = '') {
-  const en = EN.has(file);
+export function renderLegal(md, file, texts) {
+  const lang = file.includes('/') ? file.split('/')[0] : 'tr';
+  const t = texts[lang];
   // Doldurulmamış ya da taslak metin yayına çıkmasın.
   if (/DOLDURULACAK|Taslak/.test(md)) throw new Error('Metinde doldurulmamış/taslak bölüm var');
-  const linked = md.replace(/\]\(([\w-]+\.md)\)/g, (_, f) => {
-    if (!LINKS[f]) throw new Error(`Yayınlanmayan sayfaya bağlantı: ${f}`);
-    return `](/${LINKS[f]})`;
+  const linked = md.replace(/\]\(([\w./-]+\.md)\)/g, (_, f) => {
+    const target = LINKS[posix.join(posix.dirname(file), f)];
+    if (!target) throw new Error(`Yayınlanmayan sayfaya bağlantı: ${f}`);
+    return `](/${target})`;
   });
-  const title = /^# (.+)$/m.exec(md)?.[1] ?? 'Savran Arazi Takip';
-  const help = () => JSON.parse(readFileSync(join(root, 'packages/i18n/src/help.json'), 'utf8'));
+  const title = /^# (.+)$/m.exec(md)?.[1] ?? t.appName;
   const body = marked
     .parse(linked)
-    .replace('<p>{{YARDIM}}</p>', () => renderHelp(help()))
+    .replace('<p>{{YARDIM}}</p>', () => renderHelp(t))
     .replaceAll('<table>', '<div class="t"><table>')
     .replaceAll('</table>', '</table></div>');
+  const link = (href, text) => `<a href="/${href}">${esc(text)}</a>`;
+  const kind = lang === 'tr' ? KINDS.find((k) => TR[k] === PAGES[file]) : /(\w+)\.md$/.exec(file)[1];
+  const nav = [
+    link(pathOf(lang, 'privacy'), t.legal.privacy),
+    ...(lang === 'tr' ? [link('kvkk', t.legal.kvkk)] : []),
+    link(pathOf(lang, 'terms'), t.legal.terms),
+    link(pathOf(lang, 'support'), t.legal.support),
+    link('hesap-sil', t.deleteAccount.title),
+  ];
+  const langs = LEGAL_LANGS.filter((l) => l !== lang).map(
+    (l) => `<a href="/${pathOf(l, kind ?? 'privacy')}" lang="${l}">${texts[l].langName}</a>`,
+  );
   return `<!doctype html>
-<html lang="${en ? 'en' : 'tr'}">
+<html lang="${lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${title.includes('Savran') ? title : `${title} — Savran Arazi Takip`}</title>
+<title>${title.includes('Savran') ? title : `${title} — ${t.appName}`}</title>
 <link rel="icon" href="/logo.png">
 <style>
 body{margin:0;font:18px/1.6 Inter,system-ui,sans-serif;color:#16202c;background:#f4f6f9}
@@ -66,27 +98,25 @@ th,td{border:1px solid #cfd8e3;padding:8px 10px;text-align:left;vertical-align:t
 details{background:#fff;border:1px solid #cfd8e3;border-radius:14px;margin:10px 0;padding:0 16px}
 summary{cursor:pointer;font-weight:700;padding:14px 0}.n{background:#e8f1fd;border-radius:10px;padding:10px 12px}
 nav{display:flex;flex-wrap:wrap;gap:8px 18px;border-top:1px solid #cfd8e3;margin-top:40px;padding-top:16px}
+nav.l{margin-top:16px}
 </style>
 </head>
 <body><main>
-<p><a href="/">← Savran Arazi Takip</a></p>
+<p><a href="/">← ${t.appName}</a></p>
 ${body}
-${
-  en
-    ? '<nav><a href="/privacy">Privacy policy</a><a href="/gizlilik">Gizlilik politikası (Türkçe)</a><a href="/kosullar">Terms of use (Turkish)</a><a href="/hesap-sil">Delete my account</a></nav>'
-    : '<nav><a href="/gizlilik">Gizlilik politikası</a><a href="/kvkk">KVKK aydınlatma metni</a><a href="/kosullar">Kullanım koşulları</a><a href="/privacy">Privacy policy (English)</a><a href="/hesap-sil">Hesabımı sil</a><a href="/destek">Yardım ve destek</a></nav>'
-}
+<nav>${nav.join('')}</nav>
+<nav class="l">${langs.join('')}</nav>
 </main></body>
 </html>
 `;
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
+  const texts = await loadTexts();
   for (const [file, out] of Object.entries(PAGES)) {
-    writeFileSync(
-      join(root, 'apps/web/dist', `${out}.html`),
-      renderLegal(readFileSync(join(root, 'docs/magaza', file), 'utf8'), file),
-    );
+    const target = join(root, 'apps/web/dist', `${out}.html`);
+    mkdirSync(dirname(target), { recursive: true });
+    writeFileSync(target, renderLegal(readFileSync(join(root, 'docs/magaza', file), 'utf8'), file, texts));
   }
   console.log(`Bilgi sayfaları hazır: ${Object.values(PAGES).join(', ')}`);
 }
