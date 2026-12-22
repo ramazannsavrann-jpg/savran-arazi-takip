@@ -558,6 +558,37 @@ export const it: Messages = {
         ],
       },
       {
+        title: 'Abbonamento',
+        items: [
+          faq(
+            'Come mi abbono?',
+            [
+              'Apri Altro → Abbonamento.',
+              'Scegli il pacchetto: mensile, 6 mesi o annuale.',
+              'Premi il pulsante per abbonarti e conferma il pagamento nello store del telefono.',
+            ],
+            'Si abbona il titolare o un socio; per i dipendenti non si paga nulla in più.',
+          ),
+          faq(
+            'Cosa succede quando finisce il periodo gratuito?',
+            'Non viene addebitato nulla in automatico e nessun dato viene eliminato. Puoi continuare a vedere i tuoi dati; per aggiungerne di nuovi devi abbonarti. Il tuo ultimo giorno gratuito è indicato in Altro → Abbonamento.',
+          ),
+          faq(
+            'Come disdico l’abbonamento?',
+            [
+              'Apri Altro → Abbonamento.',
+              'Premi "Gestisci / disdici abbonamento".',
+              'Disdici l’abbonamento nella pagina dello store che si apre.',
+            ],
+            'Disdici almeno 24 ore prima della data di rinnovo. Puoi usare l’app fino alla fine del periodo pagato. Eliminare l’app o l’account non interrompe l’abbonamento.',
+          ),
+          faq(
+            'Ho pagato, ma l’abbonamento non compare. Cosa faccio?',
+            'In Altro → Abbonamento premi "Ripristina acquisti". Sul telefono deve essere attivo l’account dello store usato per l’acquisto.',
+          ),
+        ],
+      },
+      {
         title: 'Account e impostazioni',
         items: [
           faq('Ho dimenticato la password. Cosa faccio?', PASSWORD_STEPS, PASSWORD_NOTE),

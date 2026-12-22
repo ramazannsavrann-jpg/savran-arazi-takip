@@ -52,7 +52,7 @@ platformun adı yazılmaz.
 
 ## 3. Yardım bölümü — yapıldı (2026-12-21, ISTEKLER 41)
 
-- [ ] Kalan: abonelik soruları (`packages/i18n/src/help.json`).
+- [x] Abonelik soruları (4 soru, 7 dil; 2026-12-22).
 
 - Yalnız menüde: bayide sol menü, çiftçide Profil. Ekranlarda "?" düğmesi yok.
 - En üstte "En çok sorulanlar". Bayide ilk sorular: "Çiftçi nasıl eklerim / bağlarım?" ve "Çalışan nasıl eklerim?".
@@ -109,7 +109,7 @@ girdiği için **build 10 ile birlikte** değişecek. Terim: **zirai danışman*
 **Bu sürümde yazılacak yeni ekranlar** (baştan yeni terimle)
 
 - [ ] Abonelik ekranı: "Aboneliği bayi sahibiniz/zirai danışmanınız yenileyebilir" (madde 1).
-- [x] Yardım bölümünün soru ve cevapları (madde 3; abonelik soruları kaldı).
+- [x] Yardım bölümünün soru ve cevapları (madde 3).
 
 **Ayrıca, Ramazan onaylayınca**
 

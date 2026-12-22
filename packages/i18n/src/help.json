@@ -112,6 +112,37 @@
       ]
     },
     {
+      "title": "Abonelik",
+      "items": [
+        {
+          "q": "Nasıl abone olurum?",
+          "steps": [
+            "Diğer → Abonelik'e girin.",
+            "Paketinizi seçin: aylık, 6 aylık ya da yıllık.",
+            "Abone ol düğmesine basıp ödemeyi telefonunuzun mağazasında onaylayın."
+          ],
+          "note": "Aboneliği bayi sahibi/zirai danışman ya da ortağı alır; çalışanlar için ayrıca ödenmez."
+        },
+        {
+          "q": "Ücretsiz süre bitince ne olur?",
+          "text": "Kendiliğinden ücret alınmaz ve hiçbir kaydınız silinmez. Kayıtlarınızı görmeye devam edersiniz; yeni kayıt yapmak için abone olmanız gerekir. Son gününüz Diğer → Abonelik'te yazar."
+        },
+        {
+          "q": "Aboneliğimi nasıl iptal ederim?",
+          "steps": [
+            "Diğer → Abonelik'e girin.",
+            "\"Aboneliği yönet / iptal et\"e basın.",
+            "Açılan mağaza sayfasında aboneliği iptal edin."
+          ],
+          "note": "Yenileme gününden en az 24 saat önce iptal edin. Ödediğiniz sürenin sonuna kadar kullanırsınız. Uygulamayı ya da hesabınızı silmek aboneliği durdurmaz."
+        },
+        {
+          "q": "Ödedim ama aboneliğim görünmüyor, ne yapayım?",
+          "text": "Diğer → Abonelik'te \"Satın alımları geri yükle\"ye basın. Telefonunuzda satın alırken kullandığınız mağaza hesabı açık olmalı."
+        }
+      ]
+    },
+    {
       "title": "Hesap ve ayarlar",
       "items": [
         {

@@ -548,6 +548,37 @@ export const es: Messages = {
         ],
       },
       {
+        title: 'Suscripción',
+        items: [
+          faq(
+            '¿Cómo me suscribo?',
+            [
+              'Entre en Más → Suscripción.',
+              'Elija su plan: mensual, de 6 meses o anual.',
+              'Pulse el botón para suscribirse y confirme el pago en la tienda de su teléfono.',
+            ],
+            'Se suscribe el propietario o un socio; no se paga aparte por los empleados.',
+          ),
+          faq(
+            '¿Qué pasa cuando termina el periodo gratuito?',
+            'No se le cobra automáticamente y no se borra ningún registro. Puede seguir viendo sus registros; para añadir nuevos tiene que suscribirse. Su último día gratis aparece en Más → Suscripción.',
+          ),
+          faq(
+            '¿Cómo cancelo mi suscripción?',
+            [
+              'Entre en Más → Suscripción.',
+              'Pulse "Gestionar / cancelar suscripción".',
+              'Cancele la suscripción en la página de la tienda que se abre.',
+            ],
+            'Cancele al menos 24 horas antes de la fecha de renovación. Podrá usar la aplicación hasta el final del periodo pagado. Eliminar la aplicación o su cuenta no detiene la suscripción.',
+          ),
+          faq(
+            'He pagado, pero mi suscripción no aparece. ¿Qué hago?',
+            'En Más → Suscripción pulse "Restaurar compras". En su teléfono debe estar abierta la cuenta de la tienda con la que compró.',
+          ),
+        ],
+      },
+      {
         title: 'Cuenta y ajustes',
         items: [
           faq('He olvidado mi contraseña. ¿Qué hago?', PASSWORD_STEPS, PASSWORD_NOTE),

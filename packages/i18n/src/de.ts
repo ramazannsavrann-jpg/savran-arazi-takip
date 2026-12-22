@@ -557,6 +557,37 @@ export const de: Messages = {
         ],
       },
       {
+        title: 'Abo',
+        items: [
+          faq(
+            'Wie schließe ich ein Abo ab?',
+            [
+              'Öffnen Sie Mehr → Abo.',
+              'Wählen Sie Ihr Paket: monatlich, 6 Monate oder jährlich.',
+              'Tippen Sie auf die Abo-Taste und bestätigen Sie die Zahlung im Store Ihres Telefons.',
+            ],
+            'Das Abo schließt der Inhaber oder ein Partner ab; für Mitarbeiter zahlen Sie nichts extra.',
+          ),
+          faq(
+            'Was passiert, wenn die kostenlose Zeit endet?',
+            'Es wird nichts automatisch abgebucht und keiner Ihrer Einträge wird gelöscht. Sie können Ihre Daten weiter ansehen; für neue Einträge brauchen Sie ein Abo. Ihr letzter kostenloser Tag steht unter Mehr → Abo.',
+          ),
+          faq(
+            'Wie kündige ich mein Abo?',
+            [
+              'Öffnen Sie Mehr → Abo.',
+              'Tippen Sie auf "Abo verwalten / kündigen".',
+              'Kündigen Sie das Abo auf der Store-Seite, die sich öffnet.',
+            ],
+            'Kündigen Sie mindestens 24 Stunden vor dem Verlängerungstag. Sie können die App bis zum Ende der bezahlten Zeit nutzen. Das Löschen der App oder Ihres Kontos beendet das Abo nicht.',
+          ),
+          faq(
+            'Ich habe bezahlt, aber mein Abo wird nicht angezeigt. Was tun?',
+            'Tippen Sie unter Mehr → Abo auf "Käufe wiederherstellen". Auf dem Telefon muss das Store-Konto angemeldet sein, mit dem Sie gekauft haben.',
+          ),
+        ],
+      },
+      {
         title: 'Konto und Einstellungen',
         items: [
           faq('Ich habe mein Passwort vergessen. Was tun?', PASSWORD_STEPS, PASSWORD_NOTE),

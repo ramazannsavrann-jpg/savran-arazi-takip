@@ -551,6 +551,37 @@ export const pt: Messages = {
         ],
       },
       {
+        title: 'Assinatura',
+        items: [
+          faq(
+            'Como faço a assinatura?',
+            [
+              'Entre em Mais → Assinatura.',
+              'Escolha seu pacote: mensal, 6 meses ou anual.',
+              'Toque no botão de assinar e confirme o pagamento na loja do seu celular.',
+            ],
+            'Quem assina é o proprietário ou um sócio; não se paga à parte pelos funcionários.',
+          ),
+          faq(
+            'O que acontece quando termina o período grátis?',
+            'Nada é cobrado automaticamente e nenhum registro é apagado. Você continua vendo seus dados; para adicionar novos é preciso assinar. Seu último dia grátis aparece em Mais → Assinatura.',
+          ),
+          faq(
+            'Como cancelo minha assinatura?',
+            [
+              'Entre em Mais → Assinatura.',
+              'Toque em "Gerenciar / cancelar assinatura".',
+              'Cancele a assinatura na página da loja que se abre.',
+            ],
+            'Cancele pelo menos 24 horas antes da data de renovação. Você usa o aplicativo até o fim do período pago. Excluir o aplicativo ou a conta não encerra a assinatura.',
+          ),
+          faq(
+            'Paguei, mas minha assinatura não aparece. O que faço?',
+            'Em Mais → Assinatura toque em "Restaurar compras". O celular precisa estar com a conta da loja usada na compra.',
+          ),
+        ],
+      },
+      {
         title: 'Conta e ajustes',
         items: [
           faq('Esqueci minha senha. O que faço?', PASSWORD_STEPS, PASSWORD_NOTE),

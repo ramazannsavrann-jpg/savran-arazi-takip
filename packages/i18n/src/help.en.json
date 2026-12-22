@@ -118,6 +118,37 @@
       ]
     },
     {
+      "title": "Subscription",
+      "items": [
+        {
+          "q": "How do I subscribe?",
+          "steps": [
+            "Go to More → Subscription.",
+            "Choose your plan: monthly, 6-month or yearly.",
+            "Press the subscribe button and confirm the payment in your phone’s store."
+          ],
+          "note": "The owner or a partner subscribes; you do not pay extra for employees."
+        },
+        {
+          "q": "What happens when the free period ends?",
+          "text": "You are not charged automatically and none of your records are deleted. You can still see your records; to add new ones you need to subscribe. Your last free day is shown under More → Subscription."
+        },
+        {
+          "q": "How do I cancel my subscription?",
+          "steps": [
+            "Go to More → Subscription.",
+            "Press \"Manage / cancel subscription\".",
+            "Cancel the subscription on the store page that opens."
+          ],
+          "note": "Cancel at least 24 hours before the renewal date. You can use the app until the end of the period you paid for. Deleting the app or your account does not stop the subscription."
+        },
+        {
+          "q": "I paid but my subscription does not show. What should I do?",
+          "text": "Under More → Subscription press \"Restore purchases\". Your phone must be signed in to the store account you used to buy it."
+        }
+      ]
+    },
+    {
       "title": "Account and settings",
       "items": [
         {
@@ -176,7 +207,12 @@
     },
     {
       "title": "Sales",
-      "items": [{ "q": "Who can see my sales?", "text": "Only you. Your dealer/agronomist cannot see them." }]
+      "items": [
+        {
+          "q": "Who can see my sales?",
+          "text": "Only you. Your dealer/agronomist cannot see them."
+        }
+      ]
     },
     {
       "title": "Account and settings",

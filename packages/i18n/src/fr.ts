@@ -559,6 +559,37 @@ export const fr: Messages = {
         ],
       },
       {
+        title: 'Abonnement',
+        items: [
+          faq(
+            'Comment m’abonner ?',
+            [
+              'Ouvrez Plus → Abonnement.',
+              'Choisissez votre formule : mensuelle, 6 mois ou annuelle.',
+              'Appuyez sur le bouton d’abonnement et confirmez le paiement dans la boutique de votre téléphone.',
+            ],
+            'C’est le propriétaire ou un associé qui s’abonne ; rien n’est à payer en plus pour les employés.',
+          ),
+          faq(
+            'Que se passe-t-il à la fin de la période gratuite ?',
+            'Rien n’est prélevé automatiquement et aucune de vos données n’est supprimée. Vous pouvez toujours voir vos données ; pour en ajouter, il faut vous abonner. Votre dernier jour gratuit est indiqué dans Plus → Abonnement.',
+          ),
+          faq(
+            'Comment annuler mon abonnement ?',
+            [
+              'Ouvrez Plus → Abonnement.',
+              'Appuyez sur "Gérer / annuler l’abonnement".',
+              'Annulez l’abonnement sur la page de la boutique qui s’ouvre.',
+            ],
+            'Annulez au moins 24 heures avant la date de renouvellement. Vous pouvez utiliser l’application jusqu’à la fin de la période payée. Supprimer l’application ou votre compte n’arrête pas l’abonnement.',
+          ),
+          faq(
+            'J’ai payé, mais mon abonnement ne s’affiche pas. Que faire ?',
+            'Dans Plus → Abonnement, appuyez sur "Restaurer les achats". Votre téléphone doit être connecté au compte de la boutique utilisé pour l’achat.',
+          ),
+        ],
+      },
+      {
         title: 'Compte et réglages',
         items: [
           faq('J’ai oublié mon mot de passe. Que faire ?', PASSWORD_STEPS, PASSWORD_NOTE),
