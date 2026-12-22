@@ -610,10 +610,26 @@ try {
   });
 
   // ------------------------------------------------------------------ 9b. Geri (Ramazan, 2026-12-22)
-  const back = () =>
-    v(owner.getByRole('button', { name: 'Geri', exact: true }))
-      .last()
-      .click();
+  /** Alt menünün arkada duran sekmeleri de "görünür" sayılıyor: gerçekten en üstte olana dokun. */
+  const tap = async (loc, timeout = 15000) => {
+    const end = Date.now() + timeout;
+    while (Date.now() < end) {
+      for (const el of await v(loc).all()) {
+        const onTop = await el
+          .evaluate((e) => {
+            e.scrollIntoView({ block: 'center' });
+            const r = e.getBoundingClientRect();
+            const hit = e.ownerDocument.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
+            return !!hit && (e.contains(hit) || hit.contains(e));
+          })
+          .catch(() => false);
+        if (onTop) return el.click({ timeout: 5000 });
+      }
+      await owner.waitForTimeout(200);
+    }
+    throw new Error(`dokunulamadı: ${loc}`);
+  };
+  const back = () => tap(owner.getByRole('button', { name: 'Geri', exact: true }));
   const tile = (name) => v(owner.getByRole('button', { name, exact: true })).last();
   await step('Diğer → Ayarlar / Harita → Geri: "Diğer" paneli yeniden açılır', owner, async () => {
     await owner.goto(`${APP}/dealer/plans`);
@@ -640,22 +656,18 @@ try {
       await owner.context().grantPermissions(['geolocation']);
       await owner.context().setGeolocation({ latitude: 36.37, longitude: 30.29 });
       await openMenu(owner, 'Ziyaret');
-      await v(owner.getByText('Domates Serası')).last().click();
-      await v(owner.getByRole('button', { name: /Konumu belirle/ }))
-        .last()
-        .click({ timeout: 10000 });
+      await tap(owner.getByText('Domates Serası'));
+      await tap(owner.getByRole('button', { name: /Konumu belirle/ }));
       await owner.waitForURL('**/locate', { timeout: 10000 });
-      await v(owner.getByRole('button', { name: /Kaydet|kaydet/ }))
-        .last()
-        .click({ timeout: 15000 });
+      await tap(owner.getByRole('button', { name: /Kaydet|kaydet/ }));
       await owner.waitForURL(/\/fields\/[^/]+\?.*located=1/, { timeout: 10000 });
       await back();
       await owner.waitForURL('**/dealer/visits**', { timeout: 10000 });
       // Çiftçi → arazi → Geri → çiftçi → Geri → liste.
       await openMenu(owner, 'Çiftçiler');
-      await v(owner.getByText('Mehmet Yılmaz')).last().click();
+      await tap(owner.getByText('Mehmet Yılmaz'));
       await owner.waitForURL('**/farmers/*', { timeout: 10000 });
-      await v(owner.getByText('Domates Serası')).last().click();
+      await tap(owner.getByText('Domates Serası'));
       await owner.waitForURL('**/fields/*', { timeout: 10000 });
       await back();
       await owner.waitForURL('**/farmers/*', { timeout: 10000 });
@@ -667,15 +679,15 @@ try {
     'Plan yazarken gübre seçimi ve "kendim yazayım" → Geri: plan ekranına döner',
     owner,
     async () => {
-      await v(owner.getByText('Mehmet Yılmaz')).last().click();
-      await v(owner.getByText('Domates Serası')).last().click({ timeout: 10000 });
-      await v(owner.getByText('Gübreleme planı yaz')).last().click({ timeout: 10000 });
-      await tile('Gübre ekle').click({ timeout: 10000 });
+      await tap(owner.getByText('Mehmet Yılmaz'));
+      await tap(owner.getByText('Domates Serası'));
+      await tap(owner.getByText('Gübreleme planı yaz'));
+      await tap(owner.getByRole('button', { name: 'Gübre ekle', exact: true }));
       await v(owner.getByText(/1\. Sulama için gübre seçin/))
         .first()
         .waitFor({ timeout: 10000 });
       await back();
-      await tile('Listede yoksa kendim yazayım').click({ timeout: 10000 });
+      await tap(owner.getByRole('button', { name: 'Listede yoksa kendim yazayım', exact: true }));
       await v(owner.getByLabel(/Ürün adı/)).waitFor({ timeout: 10000 });
       await back();
       await tile('Gübre ekle').waitFor({ timeout: 10000 });
