@@ -1,0 +1,3 @@
+# iPhone'da QR'ın uygulamayı doğrudan açması için Apple bu dosyayı JSON olarak ister (KARARLAR 110).
+/.well-known/apple-app-site-association
+  Content-Type: application/json

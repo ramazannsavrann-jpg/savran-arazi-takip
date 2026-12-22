@@ -20,7 +20,8 @@
         "ITSAppUsesNonExemptEncryption": false,
         "CFBundleAllowMixedLocalizations": true
       },
-      "usesAppleSignIn": true
+      "usesAppleSignIn": true,
+      "associatedDomains": ["applinks:arazi.aisaasavran.com"]
     },
     "locales": {
       "tr": "./locales/tr.json",

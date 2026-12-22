@@ -61,7 +61,7 @@ platformun adı yazılmaz.
 ## 4. iPhone'da QR uygulamayı doğrudan açsın (Universal Links)
 
 - Şu an iPhone'da QR → arazi.aisaasavran.com/baglan sayfası → "Uygulamada aç" düğmesi ile açılıyor. Android'de PR 110 ile doğrudan açılıyor.
-- iPhone için Associated Domains (Universal Links) eklenecek: `applinks:arazi.aisaasavran.com` ve sitede `apple-app-site-association` dosyası. Uygulama yüklü değilse sayfadaki App Store bağlantısı kalır.
+- [x] Kod hazır (KARARLAR 110); telefonda denenmedi. TestFlight'tan önce site dosyası canlıya alınmalı ve `ios.yml`'nin yetenek adımı çalışmalı. iPhone için Associated Domains (Universal Links): `applinks:arazi.aisaasavran.com` ve sitede `apple-app-site-association` dosyası. Uygulama yüklü değilse sayfadaki App Store bağlantısı kalır.
 
 ## 5. Hesap silmede Apple bağlantısını iptal et (Apple kuralı 5.1.1(v))
 

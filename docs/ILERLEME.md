@@ -13,7 +13,8 @@ Her oturum sonunda en üste tarihli not ekle: yapılanlar, kalanlar, açık soru
 - Alan birimi: yurt dışında hektar/akre, Türkiye'de yalnız dekar (KARARLAR 107; migration yok).
 - Ülkeye göre sponsor (migration `20261222240000`, KARARLAR 108).
 - ABD'de kilo yerine lb (KARARLAR 109).
-- **Sıradaki adım:** iPhone QR.
+- iPhone QR'ı uygulamayı doğrudan açar (KARARLAR 110); gerçek iPhone'da yeni derlemeyle denenecek.
+- **Sıradaki adım:** /destek ve hukuki sayfaların dilleri (hukuki metin Ramazan onayı), mağaza yazıları.
 
 ## 2026-12-22 (10) — Build 10: dil altyapısı ve İngilizce (`build10`; canlıda değil)
 

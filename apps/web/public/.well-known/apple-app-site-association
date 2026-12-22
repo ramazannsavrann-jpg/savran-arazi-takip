@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["6V4TJ97D8Q.com.aisaasavran.arazitakip"],
+        "components": [
+          { "/": "/baglan", "?": { "uygulama": "yok" }, "exclude": true },
+          { "/": "/baglan", "?": { "kod": "?*" } }
+        ]
+      }
+    ]
+  }
+}

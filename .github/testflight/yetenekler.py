@@ -1,4 +1,4 @@
-"""Uygulama kimliğinde (com.aisaasavran.arazitakip) gereken Apple yeteneklerini açar: Apple ile giriş, bildirim.
+"""Uygulama kimliğinde (com.aisaasavran.arazitakip) gereken Apple yeteneklerini açar: Apple ile giriş, bildirim, bağlantılar.
 
 EAS 28.x, Apple'ın yeni alan adları yüzünden "Sign in with Apple"ı açarken hata veriyor (TIBURON_APP_CONSENT);
 bu yüzden derlemeden önce App Store Connect API ile biz açıyoruz. Zaten açıksa bir şey yapmaz.
@@ -35,6 +35,7 @@ print("Açık yetenekler:", sorted(have), flush=True)
 want = {
     "APPLE_ID_AUTH": [{"key": "APPLE_ID_AUTH_APP_CONSENT", "options": [{"key": "PRIMARY_APP_CONSENT"}]}],
     "PUSH_NOTIFICATIONS": None,
+    "ASSOCIATED_DOMAINS": None,  # QR uygulamayı doğrudan açar (KARARLAR 110)
 }
 for cap, settings in want.items():
     if cap in have:
