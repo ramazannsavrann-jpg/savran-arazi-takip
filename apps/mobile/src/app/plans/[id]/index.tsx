@@ -193,7 +193,7 @@ export default function PlanDetailScreen() {
   const openVersion = (n: number | null) => router.setParams({ v: n === null ? '' : String(n), saved: '' });
 
   const edit = () => router.push({ pathname: '/plans/[id]/edit', params: { id: plan.id } });
-  // Plan henüz uygulamadan gönderilmediyse alttaki sabit ikinci düğme "Çiftçiye gönder" olur; unutulmasın.
+  // Plan henüz uygulamadan gönderilmediyse alttaki sabit ilk düğme "Çiftçiye gönder" olur; unutulmasın.
   const canSend = !shown.sentAt && !!plan.farmerId && linked === true;
   const status = active ? statusText(shown) : tr.plan.status.cancelled;
   const facts = [
@@ -327,25 +327,25 @@ export default function PlanDetailScreen() {
       </ScrollView>
       {asDealer && active && isLatest ? (
         <View style={[s.bar, { paddingBottom: Math.max(insets.bottom, 12) }]}>
-          <BigButton
-            title={tr.plan.shareWhatsApp}
-            onPress={share}
-            busy={busy === 'share'}
-            disabled={busy !== null}
-            style={s.barMain}
-          />
           {canSend ? (
             <BigButton
-              variant="secondary"
               title={tr.plan.sendToFarmer}
               onPress={send}
               busy={busy === 'send'}
               disabled={busy !== null}
-              style={s.barSide}
+              style={s.barButton}
             />
           ) : (
-            <BigButton variant="secondary" title={tr.plan.edit} onPress={edit} style={s.barSide} />
+            <BigButton variant="secondary" title={tr.plan.edit} onPress={edit} style={s.barButton} />
           )}
+          <BigButton
+            variant="whatsapp"
+            title={tr.plan.shareWhatsApp}
+            onPress={share}
+            busy={busy === 'share'}
+            disabled={busy !== null}
+            style={s.barButton}
+          />
         </View>
       ) : null}
       <Toast text={message?.kind === 'info' ? message.text : null} onHide={hideToast} />
@@ -362,8 +362,7 @@ const s = StyleSheet.create({
     gap: 8,
   },
   bar: {
-    flexDirection: 'row-reverse',
-    flexWrap: 'wrap',
+    flexDirection: 'row',
     gap: 10,
     paddingHorizontal: 16,
     paddingTop: 12,
@@ -371,9 +370,8 @@ const s = StyleSheet.create({
     borderTopWidth: 1,
     borderTopColor: colors.line,
   },
-  // Yazı büyükse düğmeler alt alta iner.
-  barMain: { flexGrow: 1, flexBasis: 224, paddingHorizontal: 10 },
-  barSide: { flexGrow: 1, flexBasis: 100, paddingHorizontal: 10 },
+  // İki düğme aynı boyda (Ramazan, 2026-12-23): biri diğerinden önemli sanılmasın.
+  barButton: { flex: 1, paddingHorizontal: 8 },
   heading: { fontFamily, fontSize: 19, fontWeight: '800', color: colors.text },
   body: { fontFamily, fontSize: 18, color: colors.text, lineHeight: 26 },
   meta: { fontFamily, fontSize: 16, color: colors.textSecondary },

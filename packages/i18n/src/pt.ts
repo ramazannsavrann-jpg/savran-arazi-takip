@@ -339,6 +339,12 @@ export const pt: Messages = {
     },
     mine: {
       sentAgo: (n) => (n === 0 ? 'Enviado hoje' : n === 1 ? 'Enviado ontem' : `Enviado há ${n} dias`),
+      arrived: (n, days) =>
+        days === 0
+          ? `Hoje chegaram ${n} planos`
+          : days === 1
+            ? `Ontem chegaram ${n} planos`
+            : `Há ${days} dias chegaram ${n} planos`,
       open: 'Abrir',
       close: 'Fechar',
       earlier: 'Ver a versão anterior deste plano',

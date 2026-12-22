@@ -1,5 +1,5 @@
 import { tr } from '@savran/i18n';
-import { colors, fontFamily, shadow, sizes, typography } from '@savran/theme';
+import { colors, fontFamily, shadow, sizes, typography, entryColors } from '@savran/theme';
 import type { ReactNode } from 'react';
 import { Image, Pressable, StyleSheet, View, type PressableProps } from 'react-native';
 import { Text } from '@/components/Text';
@@ -122,7 +122,7 @@ type ButtonProps = Omit<PressableProps, 'children'> & {
   title: string;
   hint?: string;
   /** cancel: Vazgeç / iptal — beyaz zemin, kırmızı çerçeve ve yazı (Ramazan, 2026-12-14). */
-  variant?: 'primary' | 'secondary' | 'cancel';
+  variant?: 'primary' | 'secondary' | 'cancel' | 'whatsapp';
   icon?: ReactNode;
   /** Sağda ok (›): "buna dokun, bir yere gider" hissi (rol seçimi, ekran geçişi). */
   chevron?: boolean;
@@ -142,7 +142,7 @@ export function BigButton({
   disabled,
   ...rest
 }: ButtonProps) {
-  const primary = variant === 'primary';
+  const primary = variant === 'primary' || variant === 'whatsapp';
   const shown = busy ? tr.common.loading : title;
   return (
     <Pressable
@@ -154,6 +154,7 @@ export function BigButton({
         styles.button,
         !hint && !icon && { justifyContent: 'center' },
         primary ? styles.buttonPrimary : styles.buttonSecondary,
+        variant === 'whatsapp' && { backgroundColor: entryColors.farmer },
         variant === 'cancel' && { borderColor: colors.danger, borderWidth: 2 },
         (state.pressed || busy) && { opacity: 0.75 },
         // Pasif düğme gri: "Önce gübre seçin" basılabilir sanılıyordu (müşteri gözüyle inceleme, 2026-12-15).

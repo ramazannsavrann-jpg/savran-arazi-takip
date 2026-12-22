@@ -340,6 +340,12 @@ export const de: Messages = {
     },
     mine: {
       sentAgo: (n) => (n === 0 ? 'Heute gesendet' : n === 1 ? 'Gestern gesendet' : `Vor ${n} Tagen gesendet`),
+      arrived: (n, days) =>
+        days === 0
+          ? `Heute sind ${n} Pläne gekommen`
+          : days === 1
+            ? `Gestern sind ${n} Pläne gekommen`
+            : `Vor ${days} Tagen sind ${n} Pläne gekommen`,
       open: 'Öffnen',
       close: 'Schließen',
       earlier: 'Frühere Fassung dieses Plans ansehen',

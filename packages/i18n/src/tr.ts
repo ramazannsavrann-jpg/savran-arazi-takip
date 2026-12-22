@@ -354,6 +354,12 @@ export const tr = {
     mine: {
       sentAgo: (n: number) =>
         n === 0 ? 'Bugün gönderildi' : n === 1 ? 'Dün gönderildi' : `${n} gün önce gönderildi`,
+      arrived: (n: number, days: number) =>
+        days === 0
+          ? `Bugün ${n} plan geldi`
+          : days === 1
+            ? `Dün ${n} plan geldi`
+            : `${days} gün önce ${n} plan geldi`,
       open: 'Aç',
       close: 'Kapat',
       earlier: 'Bu planın eski hâlini gör',
