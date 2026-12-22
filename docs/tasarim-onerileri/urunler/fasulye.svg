@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>Fasulye</title>
+  <defs><linearGradient id="fasulye-renk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8FD36B" /><stop offset="1" stop-color="#3B8A3A" /></linearGradient></defs>
+  <path d="M9 50C11 30 24 13 46 9c3.2-.5 4.3 3 1.7 4.6C31 23 21 34 15 51c-1.6 3.5-6.4 2.5-6-1z" fill="#2F7D3B" />
+  <path d="M20 56c5-19 17-31 34-36 3-.8 4.3 2.7 1.8 4.4C43 33 34 43 26 57.5c-1.8 3.2-6.9 2.2-6-1.5z" fill="url(#fasulye-renk)" />
+  <g fill="#D7F2BE" fill-opacity=".85">
+  <circle cx="30" cy="46" r="2.6" />
+  <circle cx="37" cy="37.5" r="2.6" />
+  <circle cx="45.5" cy="30" r="2.6" /></g>
+  <path d="M47 9l5-4" stroke="#2F6E22" stroke-width="3.4" stroke-linecap="round" />
+</svg>

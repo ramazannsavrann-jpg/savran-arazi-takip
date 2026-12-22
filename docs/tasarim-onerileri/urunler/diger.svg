@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>Diğer ürün</title>
+  <defs><linearGradient id="diger-renk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6CC06A" /><stop offset="1" stop-color="#1F6E3C" /></linearGradient></defs>
+  <path d="M31 58c0-9 0-14 1-22" stroke="#1F6E3C" stroke-width="4" stroke-linecap="round" fill="none" />
+  <path d="M31 41C16 41 8 32 7 18c14 0 23 7 24 23z" fill="#2E8240" />
+  <path d="M31 36C31 20 41 10 58 9c0 17-10 27-27 27z" fill="url(#diger-renk)" />
+  <path d="M13 23c6 3 12 8 16 15M52 14c-8 4-15 11-19 19" stroke="#C9EBC0" stroke-opacity=".7" stroke-width="1.8" stroke-linecap="round" fill="none" />
+</svg>
