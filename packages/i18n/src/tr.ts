@@ -919,8 +919,8 @@ export const tr = {
     choose: 'Paket seçin',
     perKind: { monthly: 'ayda bir', halfyear: '6 ayda bir', yearly: 'yılda bir' },
     /** Mağazanın o ülkedeki fiyatlarından hesaplanır (storeSaving). */
-    saving: (s: { freeMonths: number } | { percent: number }) =>
-      'freeMonths' in s ? `${s.freeMonths} ay bedava` : `%${s.percent} indirimli`,
+    freeMonths: (n: number) => `${n} ay bedava`,
+    percentOff: (n: number) => `%${n} indirimli`,
     buy: (kind: string) => `${kind} abone ol`,
     renewNote:
       'Abonelik, siz iptal edene kadar kendiliğinden yenilenir ve ücret mağaza hesabınızdan alınır. İptal için yenileme gününden en az 24 saat önce mağazanızın Abonelikler sayfasına girin. İptal ederseniz ödediğiniz sürenin sonuna kadar kullanmaya devam edersiniz.',
