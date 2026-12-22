@@ -565,7 +565,7 @@ export const en: Messages = {
     infoName: 'Dealer/agronomist name',
     infoPhone: 'Dealer/agronomist phone',
     phonePlaceholder: '0555 123 45 67',
-    phonePlaceholderAbroad: 'With country code, e.g. +49 151 2345678',
+    phonePlaceholderAbroad: 'With country code, e.g. +1 555 123 4567',
     city: 'Province',
     district: 'District',
     cityAbroad: 'City',
@@ -616,7 +616,7 @@ export const en: Messages = {
     validation: {
       nameRequired: 'Enter the dealer/agronomist name.',
       phoneInvalid: 'Enter a 10-digit phone number (e.g. 0555 123 45 67).',
-      phoneInvalidAbroad: 'Enter the phone number with country code (e.g. +49 151 2345678).',
+      phoneInvalidAbroad: 'Enter the phone number with country code (e.g. +1 555 123 4567).',
       memberNoInvalid: 'A member number starts with ST (e.g. ST000012).',
     },
     errors: {
