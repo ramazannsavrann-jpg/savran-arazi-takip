@@ -2,21 +2,23 @@
  * Gübreleme planlaması — saf yardımcılar (mobil, web ve testler ortak kullanır).
  * Kural: yalnızca DEKAR BAŞINA miktar; toplam miktar hesaplanmaz.
  */
-import { isAmountUnit, parseNumberTr, type AmountUnit } from './format';
+import { doseInUnit, doseToDecare } from './area';
+import { localTime } from './day';
+import { isAmountUnit, parseLooseNumber, type AmountUnit } from './format';
 
 /** Dekara miktar üst sınırı (veritabanı numeric(10,3)). */
 export const MAX_DOSE = 9_999_999;
 
 /**
- * Dekara miktarı okur: "2", "2,5", "0,25", "1.250" (Türkçe binlik) ve yaşlı kullanıcının sık yazdığı
+ * Ekrandaki birim başına yazılan miktarı okur, dekar başına döner (KARARLAR 107): "2", "2,5", "0,25", "1.250" (Türkçe binlik) ve yaşlı kullanıcının sık yazdığı
  * "2.5" (nokta ondalık). 0, eksi veya geçersiz → null. En fazla 3 ondalık (yuvarlanır).
  */
-export function parseDose(input: string): number | null {
+export function parseDose(input: string, unit: AmountUnit = 'kg'): number | null {
   const s = input.trim().replace(/\s/g, '');
   if (!s) return null;
-  const n = /^\d+\.\d{1,2}$/.test(s) ? Number(s) : parseNumberTr(s);
+  const n = parseLooseNumber(s);
   if (n === null || !Number.isFinite(n)) return null;
-  const rounded = Math.round(n * 1000) / 1000;
+  const rounded = Math.round(doseToDecare(n, unit) * 1000) / 1000;
   if (rounded <= 0 || rounded > MAX_DOSE) return null;
   return rounded;
 }
@@ -101,18 +103,6 @@ export function toUnit(value: string): AmountUnit {
   return value;
 }
 
-const ISTANBUL_OFFSET_MS = 3 * 3600 * 1000;
-
-/** İstanbul'da bugünün tarihi "YYYY-MM-DD" (Türkiye 2016'dan beri sabit UTC+3). */
-export function istanbulToday(now: Date = new Date()): string {
-  return new Date(now.getTime() + ISTANBUL_OFFSET_MS).toISOString().slice(0, 10);
-}
-
-/** Bir zaman damgasının İstanbul günü "YYYY-MM-DD". */
-export function istanbulDayOf(ts: string): string {
-  return istanbulToday(new Date(ts));
-}
-
 /**
  * Çiftçi Planlarım (Ramazan, 2026-12-09): her arazinin en yeni planı üstte; aynı arazinin daha eski planları
  * "Eski planlar"a ayrılır (silinmez, süre dolmaz). Sıra: en yeni önce (activityAt azalan).
@@ -145,12 +135,12 @@ export function addDays(isoDate: string, days: number): string {
   return d.toISOString().slice(0, 10);
 }
 
-/** Zaman damgası → İstanbul saati "14:05". */
+/** Zaman damgası → yerel saat "14:05" (KARARLAR 106). */
 export function formatTrTimeOfTimestamp(ts: string | null | undefined): string {
   if (!ts) return '';
   const ms = Date.parse(ts);
   if (!Number.isFinite(ms)) return '';
-  return new Date(ms + ISTANBUL_OFFSET_MS).toISOString().slice(11, 16);
+  return localTime(ms).toISOString().slice(11, 16);
 }
 
 /**
@@ -177,7 +167,7 @@ export function toEditStages(
       key: newKey(),
       productId: i.productId,
       productName: i.productName,
-      doseText: format(i.dose),
+      doseText: format(doseInUnit(i.dose, i.unit)),
       unit: i.unit,
       brand: i.brand ?? '',
     })),
@@ -207,7 +197,7 @@ export function fromEditStages(stages: EditStage[]): { stages: DraftStage[]; inv
   const invalidKeys: string[] = [];
   const out = stages.map((s) => ({
     items: s.items.flatMap((it) => {
-      const dose = parseDose(it.doseText);
+      const dose = parseDose(it.doseText, it.unit);
       if (dose === null) {
         invalidKeys.push(it.key);
         return [];

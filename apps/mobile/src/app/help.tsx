@@ -7,6 +7,7 @@ import { Icon } from '@/components/Icon';
 import { Text } from '@/components/Text';
 import { BigButton, TopBand } from '@/components/ui';
 import { useAuth } from '@/lib/auth';
+import { usePesticidesShown } from '@/lib/pesticides-shown';
 import { HOME } from '@/lib/routes';
 
 /**
@@ -16,11 +17,12 @@ import { HOME } from '@/lib/routes';
 export default function HelpScreen() {
   const { session, role } = useAuth();
   const [open, setOpen] = useState<string | null>(null);
+  const pesticides = usePesticidesShown();
   if (session === undefined) return null;
   if (!session) return <Redirect href="/" />;
   const t = tr.help;
   const farmer = role === 'farmer';
-  const sections = farmer ? t.farmer : t.dealer;
+  const sections = (farmer ? t.farmer : t.dealer).filter((x) => !x.homeOnly || pesticides);
   return (
     <View style={{ flex: 1, backgroundColor: colors.page }}>
       <TopBand

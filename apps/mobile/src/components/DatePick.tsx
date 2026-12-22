@@ -1,5 +1,5 @@
 import DateTimePicker, { DateTimePickerAndroid } from '@react-native-community/datetimepicker';
-import { tr } from '@savran/i18n';
+import { lang, tr } from '@savran/i18n';
 import { colors, sizes } from '@savran/theme';
 import { useState, type ReactNode } from 'react';
 import { Modal, Platform, View } from 'react-native';
@@ -54,7 +54,7 @@ export function DatePick({
                 value={iosDate}
                 mode="date"
                 display="inline"
-                locale="tr-TR"
+                locale={lang()}
                 maximumDate={max ? dateOf(max) : undefined}
                 onChange={(_e, d) => d && setIosDate(d)}
               />

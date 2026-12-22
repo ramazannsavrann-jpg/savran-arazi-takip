@@ -3,7 +3,7 @@ import {
   addProductsToStage,
   AMOUNT_UNITS,
   DEFAULT_UNIT,
-  UNIT_LABELS,
+  unitLabel,
   formatNumberTr,
   fromEditStages,
   toEditStages,
@@ -23,7 +23,14 @@ import { colors, fontFamily, sizes } from '@savran/theme';
 import * as Crypto from 'expo-crypto';
 import { router, useNavigation, usePreventRemove } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { KeyboardAvoidingView, Platform, Pressable, StyleSheet, View } from 'react-native';
+import {
+  KeyboardAvoidingView,
+  Platform,
+  Pressable,
+  StyleSheet,
+  View,
+  useWindowDimensions,
+} from 'react-native';
 import { Text, TextInput } from '@/components/Text';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { CatalogList, type OpenKey } from './CatalogList';
@@ -34,6 +41,7 @@ import { StageCard } from './PlanView';
 import { BigButton, TopBand } from './ui';
 import { KEYBOARD_BAR } from '@/lib/keyboard';
 import { getSupabase } from '@/lib/supabase';
+import { useTextSize } from '@/lib/text-size';
 import { clearFrequentCache } from '@/lib/frequent';
 import { goBack } from '@/lib/back';
 
@@ -534,6 +542,10 @@ function ItemRow({
   onDetails: () => void;
   onRemove: () => void;
 }) {
+  // Miktar kutusu ve üç birim tek satırda durur; çok dar ekranda ya da çok büyük yazıda birimler hep birlikte alta iner.
+  const { width } = useWindowDimensions();
+  const { scale } = useTextSize();
+  const narrow = width / scale < 385;
   return (
     <View style={[s.item, invalid && s.itemInvalid]}>
       <View style={{ flexDirection: 'row', alignItems: 'flex-start', gap: 10 }}>
@@ -553,7 +565,7 @@ function ItemRow({
       </View>
       {/* Kutu boş durur; soluk "2,5" yazılmış sanılıyordu (müşteri gözüyle inceleme, 2026-12-15). */}
       <Text style={s.doseLabel}>{tr.plan.dosePerDecare}</Text>
-      <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 8 }}>
+      <View style={narrow ? { gap: 8 } : s.doseRow}>
         <TextInput
           accessibilityLabel={`${item.productName}: ${tr.plan.dose}`}
           placeholder={tr.plan.dosePlaceholder}
@@ -562,20 +574,22 @@ function ItemRow({
           onChangeText={onDose}
           keyboardType="decimal-pad"
           inputMode="decimal"
-          style={[s.dose, invalid && { borderColor: '#B42318' }]}
+          style={[s.dose, !narrow && s.doseInRow, invalid && { borderColor: '#B42318' }]}
         />
-        {AMOUNT_UNITS.map((u) => (
-          <Pressable
-            key={u}
-            accessibilityRole="button"
-            accessibilityState={{ selected: item.unit === u }}
-            accessibilityLabel={`${item.productName}: ${tr.plan.unit} ${UNIT_LABELS[u]}`}
-            onPress={() => onUnit(u)}
-            style={[s.unit, item.unit === u && s.unitOn]}
-          >
-            <Text style={[s.unitText, item.unit === u && { color: colors.white }]}>{UNIT_LABELS[u]}</Text>
-          </Pressable>
-        ))}
+        <View style={s.units}>
+          {AMOUNT_UNITS.map((u) => (
+            <Pressable
+              key={u}
+              accessibilityRole="button"
+              accessibilityState={{ selected: item.unit === u }}
+              accessibilityLabel={`${item.productName}: ${tr.plan.unit} ${unitLabel(u)}`}
+              onPress={() => onUnit(u)}
+              style={[s.unit, narrow && { flex: 1 }, item.unit === u && s.unitOn]}
+            >
+              <Text style={[s.unitText, item.unit === u && { color: colors.white }]}>{unitLabel(u)}</Text>
+            </Pressable>
+          ))}
+        </View>
       </View>
       {item.doseText.trim() === '' ? <Text style={s.doseExample}>{tr.plan.doseExample}</Text> : null}
       <TextLink title={tr.plan.itemDetails} onPress={onDetails} align="left" />
@@ -632,9 +646,11 @@ const s = StyleSheet.create({
     color: '#B42318',
     textDecorationLine: 'underline',
   },
+  doseRow: { flexDirection: 'row', alignItems: 'center', gap: 6 },
+  // iPhone kutuyu içindeki yazıya göre genişletip son birimi alta düşürüyordu; genişlik yalnız kalan yerdir.
+  doseInRow: { flexGrow: 1, flexShrink: 1, flexBasis: 0, minWidth: 0, paddingHorizontal: 10 },
+  units: { flexDirection: 'row', gap: 6 },
   dose: {
-    flex: 1,
-    minWidth: 90,
     minHeight: 60,
     borderWidth: sizes.cardBorder,
     borderColor: colors.border,
@@ -647,7 +663,7 @@ const s = StyleSheet.create({
     backgroundColor: colors.card,
   },
   unit: {
-    minWidth: 56,
+    minWidth: 52,
     minHeight: 56,
     alignItems: 'center',
     justifyContent: 'center',

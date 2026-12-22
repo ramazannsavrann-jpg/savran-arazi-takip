@@ -1,4 +1,5 @@
-import { tr } from '@savran/i18n';
+import { managesDealer } from '@savran/shared';
+import { lang, langName, tr } from '@savran/i18n';
 import { getFrequentSettings } from '@savran/supabase-client';
 import { colors, fontFamily, shadow, sizes } from '@savran/theme';
 import { Redirect, router, useFocusEffect, type Href } from 'expo-router';
@@ -8,6 +9,7 @@ import { Icon, type IconName } from '@/components/Icon';
 import { Text } from '@/components/Text';
 import { TopBand } from '@/components/ui';
 import { useMyDealer } from '@/lib/auth';
+import { useLanguage } from '@/lib/language';
 import { getSupabase } from '@/lib/supabase';
 import { useTextSize } from '@/lib/text-size';
 import { goBack } from '@/lib/back';
@@ -19,6 +21,7 @@ import { goBack } from '@/lib/back';
 export default function SettingsScreen() {
   const { session, membership } = useMyDealer();
   const { level } = useTextSize();
+  const { unit, unitChoice } = useLanguage();
   const [freq, setFreq] = useState<{ days: number; limit: number } | null>(null);
   const userId = session?.user.id;
 
@@ -42,12 +45,28 @@ export default function SettingsScreen() {
       href: '/text-size',
     },
     {
+      icon: 'language',
+      title: t.language,
+      hint: `${langName(lang())} · ${t.languageHint}`,
+      href: '/language',
+    },
+    ...(unitChoice
+      ? [
+          {
+            icon: 'leaf' as const,
+            title: tr.areaUnit.title,
+            hint: `${tr.areaUnit.names[unit]} · ${t.languageHint}`,
+            href: '/area-unit' as Href,
+          },
+        ]
+      : []),
+    {
       icon: 'clock',
       title: t.frequent,
       hint: t.frequentHint(freq?.days ?? 30, freq?.limit ?? 3),
       href: '/frequent-settings',
     },
-    ...(membership.role === 'owner'
+    ...(managesDealer(membership.role)
       ? [{ icon: 'map' as const, title: t.mapColors, hint: t.mapColorsHint, href: '/map-colors' as Href }]
       : []),
   ];

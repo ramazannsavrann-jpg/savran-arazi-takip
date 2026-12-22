@@ -13,18 +13,6 @@ export type PesticideCropGroup = (typeof PESTICIDE_CROP_GROUPS)[number];
 export const isPesticideCropGroup = (v: unknown): v is PesticideCropGroup =>
   (PESTICIDE_CROP_GROUPS as readonly unknown[]).includes(v);
 
-/**
- * Bitki düğmesindeki küçük simge (Ramazan'ın isteği, 2026-12-12). Kabak için standart emoji
- * olmadığından null: uygulama ve web kendi çizdiği küçük kabak simgesini gösterir.
- */
-export const PESTICIDE_CROP_EMOJI: Record<PesticideCropGroup, string | null> = {
-  domates: '🍅',
-  biber: '🌶️',
-  salatalik: '🥒',
-  patlican: '🍆',
-  kabak: null,
-};
-
 /** Bombus kutusunun başındaki simge. */
 export const BUMBLEBEE_EMOJI = '🐝';
 

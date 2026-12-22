@@ -1,5 +1,5 @@
-<!doctype html>
-<html lang="tr">
+{{ $l := printf "%v" .Data.lang }}<!doctype html>
+<html>
   <body
     style="
       margin: 0;
@@ -20,16 +20,35 @@
       "
     >
       <div style="background: #102a43; color: #ffffff; padding: 20px 24px; font-size: 22px; font-weight: 800">
-        Savran Arazi Takip
+        {{ if or (eq $l "en") (eq $l "es") (eq $l "de") (eq $l "fr") (eq $l "pt") (eq $l "it") }}Savran
+        Field{{ else }}Savran Arazi Takip{{ end }}
       </div>
       <div style="padding: 24px; font-size: 18px; line-height: 1.5">
-        <p style="margin: 0 0 16px">Merhaba,</p>
-        <p style="margin: 0 0 16px">Hesabınızı doğrulamak için bu kodu uygulamaya yazın:</p>
+        <p style="margin: 0 0 16px">
+          {{ if eq $l "en" }}Hello,{{ else if eq $l "es" }}Hola:{{ else if eq $l "de" }}Guten Tag,{{ else if
+          eq $l "fr" }}Bonjour,{{ else if eq $l "pt" }}Olá,{{ else if eq $l "it" }}Ciao,{{ else }}Merhaba,{{
+          end }}
+        </p>
+        <p style="margin: 0 0 16px">
+          {{ if eq $l "en" }}Enter this code in the app to verify your account:{{ else if eq $l "es" }}Escriba
+          este código en la app para verificar su cuenta:{{ else if eq $l "de" }}Geben Sie diesen Code in der
+          App ein, um Ihr Konto zu bestätigen:{{ else if eq $l "fr" }}Saisissez ce code dans l’app pour
+          vérifier votre compte :{{ else if eq $l "pt" }}Digite este código no app para confirmar sua conta:{{
+          else if eq $l "it" }}Scrivi questo codice nell’app per confermare il tuo account:{{ else
+          }}Hesabınızı doğrulamak için bu kodu uygulamaya yazın:{{ end }}
+        </p>
         <p style="margin: 0 0 16px; font-size: 40px; font-weight: 800; letter-spacing: 8px; color: #1769d2">
           {{ .Token }}
         </p>
         <p style="margin: 0; color: #334e68; font-size: 16px">
-          Kod 1 saat geçerlidir. Bu isteği siz yapmadıysanız bu e-postayı silebilirsiniz.
+          {{ if eq $l "en" }}The code is valid for 1 hour. If you did not request this, you can delete this
+          email.{{ else if eq $l "es" }}El código es válido durante 1 hora. Si no lo ha pedido usted, puede
+          borrar este correo.{{ else if eq $l "de" }}Der Code gilt 1 Stunde. Wenn Sie ihn nicht angefordert
+          haben, können Sie diese E-Mail löschen.{{ else if eq $l "fr" }}Le code est valable 1 heure. Si vous
+          n’avez rien demandé, vous pouvez supprimer cet e-mail.{{ else if eq $l "pt" }}O código vale por 1
+          hora. Se você não fez este pedido, pode apagar este e-mail.{{ else if eq $l "it" }}Il codice vale 1
+          ora. Se non l’hai richiesto tu, puoi eliminare questa e-mail.{{ else }}Kod 1 saat geçerlidir. Bu
+          isteği siz yapmadıysanız bu e-postayı silebilirsiniz.{{ end }}
         </p>
       </div>
     </div>

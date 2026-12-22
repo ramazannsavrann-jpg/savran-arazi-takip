@@ -4,9 +4,9 @@ import {
   buildReportText,
   daysBetween,
   formatDateTr,
-  formatNumberTr,
+  formatAreaNumber,
   formatTrDateOfTimestamp,
-  istanbulToday,
+  todayYmd,
   reportRange,
   type ReportData,
   type ReportField,
@@ -18,11 +18,10 @@ import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { href } from './route';
 import { getSupabase } from './supabase';
 
-const t = tr.reports;
-
 /** Raporlar (web; mobildekiyle aynı hesap — KARARLAR 76): satıra dokununca ayrıntı listesi altında açılır. */
 export function ReportsPage({ dealerId, dealerName }: { dealerId: string; dealerName: string }) {
-  const today = istanbulToday();
+  const t = tr.reports;
+  const today = todayYmd();
   const [period, setPeriod] = useState<ReportPeriod>('week');
   const [range, setRange] = useState<[string, string]>([today, today]);
   const [person, setPerson] = useState<string | null>(null);
@@ -62,7 +61,7 @@ export function ReportsPage({ dealerId, dealerName }: { dealerId: string; dealer
     <a key={f.id} className="card plan-row" href={href('araziler', f.id)}>
       <strong>{f.farmer}</strong>
       <span>
-        {[f.name, f.crop, f.area ? tr.whatsapp.area(formatNumberTr(f.area)) : null]
+        {[f.name, f.crop, f.area ? tr.whatsapp.area(formatAreaNumber(f.area)) : null]
           .filter(Boolean)
           .join(' · ')}
       </span>
@@ -189,7 +188,7 @@ export function ReportsPage({ dealerId, dealerName }: { dealerId: string; dealer
                 <Line
                   key={c.crop ?? '-'}
                   label={c.crop ?? t.noCrop}
-                  value={t.cropLine(c.fields.length, formatNumberTr(c.area))}
+                  value={t.cropLine(c.fields.length, formatAreaNumber(c.area))}
                 >
                   {c.fields.map(field)}
                 </Line>
@@ -205,7 +204,7 @@ export function ReportsPage({ dealerId, dealerName }: { dealerId: string; dealer
                 r,
                 { dealerName, period: periodText, person: person ? name(person) : null },
                 t,
-                (n) => formatNumberTr(n),
+                formatAreaNumber,
               ),
             )}`}
           >
@@ -227,6 +226,7 @@ function Group({ title, children }: { title: string; children: ReactNode }) {
 }
 
 function Line({ label, value, children }: { label: string; value: string | number; children?: ReactNode }) {
+  const t = tr.reports;
   return (
     <details className="report-line">
       <summary>

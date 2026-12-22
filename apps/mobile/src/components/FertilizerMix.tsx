@@ -5,6 +5,7 @@ import {
   fertMixGroups,
   fertMixRows,
   fertMixSide,
+  productLabel,
   searchFertMix,
   type FertMixItem,
   type FertMixLevel,
@@ -16,8 +17,6 @@ import { Text } from '@/components/Text';
 import { Notice, TextField } from './form';
 import { Body } from './ui';
 import { keyboardList } from '@/lib/keyboard';
-
-const t = tr.fertMix;
 
 const TONE: Record<FertMixLevel, { bg: string; fg: string; line: string }> = {
   no: { bg: colors.noBg, fg: colors.noText, line: colors.noLine },
@@ -32,6 +31,7 @@ const ORDER: FertMixLevel[] = ['no', 'caution', 'unknown', 'ok'];
  * Planlama ekranına bağlı değildir.
  */
 export function FertilizerMix() {
+  const t = tr.fertMix;
   const [query, setQuery] = useState('');
   const [selected, setSelected] = useState<FertMixItem | null>(null);
   const found = useMemo(() => searchFertMix(query), [query]);
@@ -52,7 +52,7 @@ export function FertilizerMix() {
       {selected && groups ? (
         <>
           <View style={s.selected}>
-            <Text style={s.selectedTitle}>{t.selectedTitle(selected.name)}</Text>
+            <Text style={s.selectedTitle}>{t.selectedTitle(productLabel(selected.name))}</Text>
             <Pressable
               accessibilityRole="button"
               onPress={() => choose(null)}
@@ -75,7 +75,9 @@ export function FertilizerMix() {
                   onPress={() => item && choose(item)}
                   style={({ pressed }) => [s.rowBox, pressed && { opacity: 0.7 }]}
                 >
-                  <Text style={s.rowName}>{item ? item.name : `${t.npkGroup}: ${names.join(', ')}`}</Text>
+                  <Text style={s.rowName}>
+                    {item ? productLabel(item.name) : `${t.npkGroup}: ${names.join(', ')}`}
+                  </Text>
                   {reason && lv !== 'ok' ? (
                     <Text style={[s.reason, { color: TONE[lv].fg }]}>{t.reasons[reason]}</Text>
                   ) : null}
@@ -111,11 +113,11 @@ export function FertilizerMix() {
                     <Pressable
                       key={i.id}
                       accessibilityRole="button"
-                      accessibilityLabel={i.name}
+                      accessibilityLabel={productLabel(i.name)}
                       onPress={() => choose(i)}
                       style={({ pressed }) => [s.tile, pressed && { opacity: 0.7 }]}
                     >
-                      <Text style={s.tileText}>{i.name}</Text>
+                      <Text style={s.tileText}>{productLabel(i.name)}</Text>
                     </Pressable>
                   ))}
                 </View>
@@ -134,9 +136,12 @@ export function FertilizerMix() {
 
 /** İki bidonu olanlar için A / B listesi (veriden türetilir). */
 function TwoTanks() {
-  const a = FERT_MIX_ITEMS.filter((i) => fertMixSide(i) === 'A').map((i) => i.name);
-  const b = FERT_MIX_ITEMS.filter((i) => fertMixSide(i) === 'B' && i.category !== 'npk').map((i) => i.name);
-  const both = FERT_MIX_ITEMS.filter((i) => fertMixSide(i) === 'both').map((i) => i.name);
+  const t = tr.fertMix;
+  const a = FERT_MIX_ITEMS.filter((i) => fertMixSide(i) === 'A').map((i) => productLabel(i.name));
+  const b = FERT_MIX_ITEMS.filter((i) => fertMixSide(i) === 'B' && i.category !== 'npk').map((i) =>
+    productLabel(i.name),
+  );
+  const both = FERT_MIX_ITEMS.filter((i) => fertMixSide(i) === 'both').map((i) => productLabel(i.name));
   return (
     <View style={s.card}>
       <Text style={s.cardTitle}>{t.twoTanks}</Text>

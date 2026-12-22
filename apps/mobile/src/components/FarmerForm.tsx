@@ -1,5 +1,5 @@
 import { tr } from '@savran/i18n';
-import { isValidPhone, phoneKey } from '@savran/shared';
+import { HOME_COUNTRY, isValidPhone, phoneKey } from '@savran/shared';
 import { findFarmersByPhone, type FarmerInput } from '@savran/supabase-client';
 import { useRef, useState } from 'react';
 import { View } from 'react-native';
@@ -10,6 +10,8 @@ import { BigButton } from './ui';
 
 type Props = {
   dealerId: string;
+  /** Bayinin ülkesi: telefon kuralı ve yer adları. */
+  country: string;
   initial?: FarmerInput;
   /** Düzenlenen çiftçi (mükerrer kontrolünde kendisi sayılmaz). */
   farmerId?: string;
@@ -17,7 +19,7 @@ type Props = {
 };
 
 /** Çiftçi ekle/düzenle formu. Aynı telefonla kayıtlı çiftçi varsa önce uyarır. */
-export function FarmerForm({ dealerId, initial, farmerId, onSave }: Props) {
+export function FarmerForm({ dealerId, country, initial, farmerId, onSave }: Props) {
   const [form, setForm] = useState<FarmerInput>(
     initial ?? { fullName: '', phone: '', village: '', district: '' },
   );
@@ -27,6 +29,7 @@ export function FarmerForm({ dealerId, initial, farmerId, onSave }: Props) {
   const [busy, setBusy] = useState(false);
   const saving = useRef(false);
 
+  const abroad = country !== HOME_COUNTRY;
   const set = (k: keyof FarmerInput) => (v: string) => {
     setForm({ ...form, [k]: v });
     if (k === 'phone') setDuplicate(null);
@@ -35,7 +38,11 @@ export function FarmerForm({ dealerId, initial, farmerId, onSave }: Props) {
   const save = async (skipDuplicateCheck = false) => {
     const next = {
       fullName: form.fullName.trim().length >= 2 ? undefined : tr.farmers.validation.nameRequired,
-      phone: isValidPhone(form.phone) ? undefined : tr.farmers.validation.phoneInvalid,
+      phone: isValidPhone(form.phone, country)
+        ? undefined
+        : abroad
+          ? tr.dealer.validation.phoneInvalidAbroad
+          : tr.farmers.validation.phoneInvalid,
     };
     setErrs(next);
     setError(null);
@@ -52,7 +59,7 @@ export function FarmerForm({ dealerId, initial, farmerId, onSave }: Props) {
       }
     }
     saving.current = true;
-    const failure = await onSave(form);
+    const failure = await onSave({ ...form, country });
     setBusy(false);
     setDuplicate(null);
     if (failure) {
@@ -83,20 +90,20 @@ export function FarmerForm({ dealerId, initial, farmerId, onSave }: Props) {
         value={form.phone}
         onChangeText={set('phone')}
         error={errs.phone}
-        placeholder={tr.farmers.phonePlaceholder}
+        placeholder={abroad ? tr.dealer.phonePlaceholderAbroad : tr.farmers.phonePlaceholder}
         keyboardType="phone-pad"
         inputMode="tel"
         autoComplete="tel"
       />
       <TextField
-        label={tr.farmers.village}
+        label={abroad ? tr.dealer.cityAbroad : tr.farmers.village}
         hint={tr.farmers.optional}
         value={form.village}
         onChangeText={set('village')}
         autoCapitalize="words"
       />
       <TextField
-        label={tr.farmers.district}
+        label={abroad ? tr.dealer.districtAbroad : tr.farmers.district}
         hint={tr.farmers.optional}
         value={form.district}
         onChangeText={set('district')}

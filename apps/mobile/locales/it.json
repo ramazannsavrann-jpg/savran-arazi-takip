@@ -1,0 +1,9 @@
+{
+  "ios": {
+    "CFBundleDisplayName": "Savran Field",
+    "NSLocationWhenInUseUsageDescription": "La tua posizione serve a salvare la posizione di un campo e ad avviare un percorso da dove ti trovi. Viene rilevata solo quando tocchi il pulsante per impostare la posizione di un campo o per aprire un percorso."
+  },
+  "android": {
+    "app_name": "Savran Field"
+  }
+}

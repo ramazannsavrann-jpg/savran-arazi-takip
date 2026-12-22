@@ -1,14 +1,15 @@
-import { tr } from '@savran/i18n';
+import { lang, langName, LANGS, tr, type Lang } from '@savran/i18n';
+import { legalPath } from '@savran/shared';
 import {
   clearLocalSession,
   deleteMyAccount,
   getAccountDeletionInfo,
+  hasAppleSignIn,
   type AccountDeletionInfo,
 } from '@savran/supabase-client';
 import { useEffect, useState } from 'react';
+import { changeLanguage } from './language';
 import { getSupabase } from './supabase';
-
-const t = tr.deleteAccount;
 
 /** arazi.aisaasavran.com/hesap-sil — Google Play'in istediği web silme sayfası (giriş gerekmeden açılır; KARARLAR 75). */
 export function DeleteAccountPage({
@@ -20,7 +21,8 @@ export function DeleteAccountPage({
   onSignIn: () => void;
   onDeleted: () => void;
 }) {
-  const [done, setDone] = useState(false);
+  const t = tr.deleteAccount;
+  const [done, setDone] = useState<{ apple: boolean } | null>(null);
   return (
     <main>
       <header className="band">
@@ -34,6 +36,7 @@ export function DeleteAccountPage({
         {done ? (
           <div className="notice info" role="status">
             {t.done}
+            {done.apple ? ` ${t.appleManual}` : ''}
           </div>
         ) : (
           <>
@@ -45,8 +48,8 @@ export function DeleteAccountPage({
             </div>
             {signedIn ? (
               <DeleteForm
-                onDone={() => {
-                  setDone(true);
+                onDone={(apple) => {
+                  setDone({ apple });
                   onDeleted();
                   void clearLocalSession(getSupabase());
                 }}
@@ -66,7 +69,8 @@ export function DeleteAccountPage({
   );
 }
 
-function DeleteForm({ onDone }: { onDone: () => void }) {
+function DeleteForm({ onDone }: { onDone: (apple: boolean) => void }) {
+  const t = tr.deleteAccount;
   const [info, setInfo] = useState<AccountDeletionInfo | null>(null);
   const [name, setName] = useState('');
   const [error, setError] = useState<string | null>(null);
@@ -75,15 +79,16 @@ function DeleteForm({ onDone }: { onDone: () => void }) {
     getAccountDeletionInfo(getSupabase())
       .then(setInfo)
       .catch(() => setError(t.errors.network));
-  }, []);
+  }, [t]);
   const dealer = info?.dealerName ?? '';
   const remove = async () => {
     setError(null);
     setBusy(true);
+    const { data } = await getSupabase().auth.getSession();
     const r = await deleteMyAccount(getSupabase(), info?.kind === 'owner' ? name : undefined);
     setBusy(false);
     if (!r.ok) return setError(t.errors[r.error]);
-    onDone();
+    onDone(hasAppleSignIn(data.session?.user));
   };
   return (
     <>
@@ -96,13 +101,16 @@ function DeleteForm({ onDone }: { onDone: () => void }) {
       {info && info.kind !== 'admin' ? (
         <>
           <div className="notice error">
-            {info.kind === 'owner'
-              ? t.owner(dealer)
-              : info.kind === 'employee'
-                ? t.employee(dealer)
-                : t.farmer}{' '}
+            {info.successor
+              ? t.transfer(dealer, info.successor)
+              : info.kind === 'owner'
+                ? t.owner(dealer)
+                : info.kind === 'employee'
+                  ? t.employee(dealer)
+                  : t.farmer}{' '}
             {t.irreversible}
           </div>
+          {info.storeRenews ? <div className="notice info">{t.storeRenews}</div> : null}
           {info.kind === 'owner' ? (
             <label className="field">
               {t.confirmLabel(dealer)}
@@ -125,12 +133,23 @@ function DeleteForm({ onDone }: { onDone: () => void }) {
 
 /** Sayfa altı bağlantıları. */
 export function LegalFooter() {
+  const t = tr.deleteAccount;
   return (
     <footer className="legal-links">
-      <a href="/destek">{tr.legal.support}</a>
-      <a href="/gizlilik">{tr.legal.privacy}</a>
-      <a href="/kvkk">{tr.legal.kvkk}</a>
-      <a href="/kosullar">{tr.legal.terms}</a>
+      <label>
+        <span className="sr-only">{tr.language.title}</span>
+        <select value={lang()} onChange={(e) => changeLanguage(e.target.value as Lang)}>
+          {LANGS.map((l) => (
+            <option key={l} value={l}>
+              {langName(l)}
+            </option>
+          ))}
+        </select>
+      </label>
+      <a href={legalPath('support', lang())}>{tr.legal.support}</a>
+      <a href={legalPath('privacy', lang())}>{tr.legal.privacy}</a>
+      {lang() === 'tr' ? <a href="/kvkk">{tr.legal.kvkk}</a> : null}
+      <a href={legalPath('terms', lang())}>{tr.legal.terms}</a>
       <a href="/hesap-sil">{t.title}</a>
     </footer>
   );

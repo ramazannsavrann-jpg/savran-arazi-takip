@@ -6,7 +6,7 @@ Durum: **Seçildi (2026-12-07).** Ramazan'ın seçimi: **B'nin lacivert üst ban
 - Karşılaştırma: [`tasarim/oneriler-A-B-C.png`](tasarim/oneriler-A-B-C.png)
 - Kaynak HTML: [`tasarim/secilen-tasarim.dc.html`](tasarim/secilen-tasarim.dc.html)
 
-Bütün ekranlar bu dille yapılır.
+Bütün ekranlar bu dille yapılır. Liste, ziyaret ve plan ekranlarının güncel hâli: KARARLAR 113.
 
 ## Renkler
 

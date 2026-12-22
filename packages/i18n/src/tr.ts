@@ -1,13 +1,18 @@
 import help from './help.json';
-
-/** Yardım sorusu: ya adımlar (steps) ya düz cevap (text); note = altta küçük ek bilgi. */
-export type HelpItem = { q: string; steps?: string[]; text?: string; note?: string };
-export type HelpSection = { title: string; items: HelpItem[] };
+import type { HelpSection } from './messages';
+import { areaUnit } from './units';
 
 /**
  * Bütün arayüz metinleri burada (Türkçe). Ekranlara doğrudan metin yazılmaz.
  * Kural (CLAUDE.md §3): yasaklı terim kullanılmaz; doğru terim "Gübreleme Planlaması".
  */
+const WORDS = {
+  decare: { one: 'dekar', One: 'Dekar', to: 'dekara', To: 'Dekara' },
+  hectare: { one: 'hektar', One: 'Hektar', to: 'hektara', To: 'Hektara' },
+  acre: { one: 'akre', One: 'Akre', to: 'akreye', To: 'Akreye' },
+};
+const u = () => WORDS[areaUnit()];
+
 export const tr = {
   appName: 'Savran Arazi Takip',
   roleSelect: {
@@ -19,9 +24,6 @@ export const tr = {
     employeeHint: 'Bir bayinin/zirai danışmanın yanında çalışıyorum',
     farmer: 'Çiftçi girişi',
     farmerHint: 'Gübreleme planlamalarınızı görün',
-    /** Rol geçişi (Ramazan, 2026-12-19; KARARLAR 86): "Rol" kelimesi yerine gidilecek ekran yazılır. */
-    signingInAsDealer: 'Bayi/zirai danışman girişi yapıyorsunuz',
-    signingInAsFarmer: 'Çiftçi girişi yapıyorsunuz',
     areYouFarmer: 'Çiftçi misiniz?',
     areYouDealer: 'Bayi/zirai danışman mısınız?',
     toFarmerSignIn: 'Çiftçi girişi',
@@ -57,6 +59,8 @@ export const tr = {
     linked: 'Uygulamada',
     stale: (days: number) => `${days}+ gün gidilmedi`,
     authorsTitle: 'Çalışanlar · bugün',
+    showAll: (n: number) => `Hepsini gör (${n})`,
+    showLess: 'Kısalt',
     authorPlans: (n: number) => `${n} plan`,
     filtered: {
       today: 'Bugün yazılan planlar',
@@ -71,21 +75,16 @@ export const tr = {
     more: 'Diğer',
     close: 'Kapat',
     newPlan: 'Yeni plan',
-    plans: 'Gübreleme Planlaması',
-    farmers: 'Çiftçiler',
-    visits: 'Ziyaret',
     map: 'Harita',
     cancelled: 'İptal Edilenler',
     catalog: 'Gübre kataloğu',
     employees: 'Çalışanlar',
     dealerInfo: 'Bayi/zirai danışman bilgileri',
     subscription: 'Abonelik',
-    textSize: 'Yazı boyutu',
     settings: 'Ayarlar',
     reports: 'Raporlar',
     account: 'Hesabım',
     pesticides: 'İlaç Bilgisi',
-    mapColors: 'Harita renkleri',
     fertMix: 'Gübre Karışımı',
     inactiveFarmers: 'Pasif çiftçiler',
     help: 'Yardım',
@@ -134,8 +133,10 @@ export const tr = {
     date: 'Satış tarihi',
     quantity: 'Miktar',
     unit: 'Birim',
-    units: { kg: 'kg', kasa: 'kasa', adet: 'adet' } as Record<'kg' | 'kasa' | 'adet', string>,
-    unitPrice: 'Birim fiyat',
+    units: { kg: 'kg', lb: 'lb', kasa: 'kasa', adet: 'adet' } as Record<
+      'kg' | 'lb' | 'kasa' | 'adet',
+      string
+    >,
     unitPriceOf: (unit: string) => `1 ${unit} fiyatı`,
     channel: 'Nasıl sattınız?',
     channels: { broker: 'Komisyoncu', direct: 'Direkt satış' } as Record<'broker' | 'direct', string>,
@@ -144,7 +145,6 @@ export const tr = {
     preview: (gross: string, commission: string, net: string) =>
       `Tutar ${gross} − komisyon ${commission} = net ${net}`,
     save: 'Kaydet',
-    saved: 'Satış kaydedildi',
     deleted: 'Satış silindi',
     moved: 'Satış taşındı',
     // Kart içi
@@ -171,7 +171,6 @@ export const tr = {
     toNewSeason: 'Yeni sezon aç',
     extendEnd: 'Bitiş tarihini uzat',
     extendTitle: 'Yeni bitiş tarihi',
-    newSeasonTitle: 'Yeni sezon',
     newSeasonText: 'Bu satış yeni sezona yazılır. Adını değiştirebilirsiniz.',
     validation: {
       seasonName: 'Sezon adı yazın (en fazla 80 harf).',
@@ -192,9 +191,10 @@ export const tr = {
   },
   plan: {
     title: 'Gübreleme Planlaması',
-    single: 'gübreleme planı',
     stage: (n: number) => `${n}. Sulama`,
-    perDecare: '/dekar',
+    get perDecare(): string {
+      return `/${u().one}`;
+    },
     shareWhatsApp: 'WhatsApp ile Paylaş',
     shareHint: 'WhatsApp açılır, kişiyi rehberinizden seçersiniz.',
     shareNoWhatsApp: 'WhatsApp açılamadı. Başka bir uygulamayla paylaşabilirsiniz.',
@@ -213,9 +213,6 @@ export const tr = {
     /** Ekranda "Sürüm N" gösterilmez; güncellenmiş planda yalnız bu yazar (KARARLAR 36). */
     updated: 'Güncellendi',
     write: 'Gübreleme planı yaz',
-    /** Planlar ve Özet'ten yeni plan (Ramazan, 2026-12-08): önce müşteri, sonra (gerekirse) arazi. */
-    newPlan: 'Yeni gübreleme planı',
-    newPlanHint: 'Müşteriyi seçin, planı yazın',
     pickFarmer: 'Hangi müşteri?',
     pickFarmerHint: 'Çiftçiye dokunun. Birden çok arazisi varsa sonra araziyi seçersiniz.',
     /** Kayıtsız çiftçi planı (Ramazan, 2026-12-13): kayıt yok, isim ve ürün isteğe bağlı, yalnız WhatsApp. */
@@ -229,7 +226,9 @@ export const tr = {
     },
     pickField: 'Hangi arazi?',
     pickFieldHint: 'Gübreleme planı yazılacak araziye dokunun.',
-    writeHint: 'Her sulamaya gübre ve dekar başına miktar',
+    get writeHint(): string {
+      return `Her sulamaya gübre ve ${u().one} başına miktar`;
+    },
     fieldPlans: 'Gübreleme planları',
     fieldPlansEmpty: 'Bu araziye henüz plan yazılmadı.',
     newTitle: 'Yeni gübreleme planı',
@@ -243,8 +242,6 @@ export const tr = {
     addItem: 'Gübre ekle',
     stageEmpty: 'Bu sulamaya henüz gübre eklenmedi.',
     pickTitle: (n: number) => `${n}. Sulama için gübre seçin`,
-    /** Toplu seçim (Ramazan, 2026-12-08): önce gübreler seçilir, miktar sonra satırlara yazılır. */
-    pickHint: 'Gübrelere dokunarak seçin. Bitince alttaki düğmeye basın.',
     chosenTitle: 'Seçtikleriniz (çıkarmak için dokunun)',
     chosenRemove: (name: string) => `${name} seçimini kaldır`,
     writeOwnInStage: 'Listede yoksa kendim yazayım',
@@ -258,23 +255,28 @@ export const tr = {
     addSelected: (n: number, stage: number) =>
       n === 0 ? 'Önce gübre seçin' : `${n} gübreyi ${stage}. Sulamaya ekle`,
     selected: 'Seçildi',
-    doseMissing: 'Kırmızı çerçeveli gübrelerin dekara miktarını yazın (ör. 2 veya 2,5).',
+    get doseMissing(): string {
+      return `Kırmızı çerçeveli gübrelerin ${u().to} miktarını yazın (ör. 2 veya 2,5).`;
+    },
     itemDetails: 'Marka ekle / gübreyi değiştir',
     removeShort: 'Çıkar',
     itemTitle: 'Gübre ayrıntısı',
-    dose: 'Dekara miktar',
+    get dose(): string {
+      return `${u().To} miktar`;
+    },
     dosePlaceholder: '',
     doseExample: 'ör. 2,5',
-    dosePerDecare: 'Dekar başına miktar',
+    get dosePerDecare(): string {
+      return `${u().One} başına miktar`;
+    },
     unit: 'Birim',
     brand: 'Marka',
     optional: 'İsteğe bağlı',
-    addToStage: (n: number) => `${n}. Sulamaya ekle`,
     updateItem: 'Değişikliği kaydet',
     removeItem: 'Bu gübreyi çıkar',
     changeProduct: 'Başka gübre seç',
     note: 'Not',
-    notePlaceholder: 'ör. Gübrelemeyi sabah erken saatlerde yapınız.',
+    notePlaceholder: 'ör. 40 dakika su verin.',
     noteHint: 'Çiftçi bu notu görür.',
     save: 'Kaydet',
     discard: 'Vazgeç',
@@ -285,7 +287,6 @@ export const tr = {
       'Bu çiftçi uygulamaya bağlı değil. Planı WhatsApp ile paylaşın ya da çiftçiye bağlantı kodu verin; bağlanınca "Çiftçiye gönder" çıkar.',
     giveLinkCode: 'Çiftçiye bağlantı kodu ver',
     giveLinkCodeHint: 'Çiftçi sayfası açılır, kodu oradan verirsiniz',
-    sendAgainHint: 'Bu plan zaten gönderildi.',
     sentDone: 'Plan çiftçiye gönderildi.',
     draftNotice: 'Bu plan henüz çiftçiye gönderilmedi.',
     draftNewerNotice: 'Bu değişiklik henüz gönderilmedi. Çiftçi önceki gönderilen planı görüyor.',
@@ -311,11 +312,12 @@ export const tr = {
     versionLine: (date: string, time: string, status: string) => `${date} ${time} · ${status}`,
     area: 'Alan',
     date: 'Tarih',
-    perDecareStrip: 'dekar başına',
+    get perDecareStrip(): string {
+      return `${u().one} başına`;
+    },
     multiStage: (n: number) => `Bu planda ${n} sulama var. Hepsini görmek için aşağı kaydırın ↓`,
     planEnd: 'Planın sonu',
     statusLabel: 'Durum',
-    farmer: 'Çiftçi',
     writtenBy: (name: string) => `Yazan: ${name}`,
     /** Yazan kişi hesabını sildiyse (KARARLAR 75). */
     deletedUser: 'Silinmiş kullanıcı',
@@ -329,10 +331,6 @@ export const tr = {
       rangeHint: 'Tek gün için ikisinde de aynı günü seçin.',
       range: (from: string, to: string) => `${from} – ${to}`,
       emptyRange: (range: string) => `${range} arasında yazılan plan yok.`,
-      dateLabel: 'Tarih (gün.ay.yıl)',
-      datePlaceholder: 'ör. 7.12.2026',
-      dateInvalid: 'Tarihi gün.ay.yıl biçiminde yazın (ör. 7.12.2026).',
-      show: 'Göster',
       search: 'Çiftçi adıyla ara',
       searchPlaceholder: 'ör. Ahmet',
       emptyDay: (day: string) =>
@@ -341,7 +339,6 @@ export const tr = {
       dayTitle: (label: string, n: number) => `${label} · ${n} plan`,
       searchTitle: (n: number) => `${n} plan bulundu`,
       tooMany: 'Çok fazla plan var; yalnız en yeni 200 plan gösteriliyor.',
-      howTo: 'Plan yazmak için: Çiftçiler → çiftçi → arazi → "Gübreleme planı yaz".',
     },
     cancelledList: {
       empty: 'İptal edilen plan yok.',
@@ -355,12 +352,21 @@ export const tr = {
       all: 'Tümü',
     },
     mine: {
+      sentAgo: (n: number) =>
+        n === 0 ? 'Bugün gönderildi' : n === 1 ? 'Dün gönderildi' : `${n} gün önce gönderildi`,
+      arrived: (n: number, days: number) =>
+        days === 0
+          ? `Bugün ${n} plan geldi`
+          : days === 1
+            ? `Dün ${n} plan geldi`
+            : `${days} gün önce ${n} plan geldi`,
+      open: 'Aç',
+      close: 'Kapat',
+      earlier: 'Bu planın eski hâlini gör',
       empty: 'Size gönderilmiş gübreleme planı henüz yok.',
-      sentOn: (date: string) => `Gönderildi: ${date}`,
       updated: 'Güncellendi',
       older: (n: number) => `Eski planlar (${n})`,
       newest: (date: string) => `En yeni planınız · ${date}`,
-      openPlan: 'Planı aç',
       otherFields: 'Diğer arazilerim',
       olderTitle: 'Eski planlar',
       olderEmpty: 'Eski plan yok.',
@@ -389,7 +395,18 @@ export const tr = {
     frequent: 'Sık kullanılanlar',
     frequentHint: (days: number, limit: number) => `Son ${days} gün · ${limit} gübre`,
     mapColors: 'Harita renkleri',
-    mapColorsHint: 'Bütün çalışanlar için geçerli (yalnız bayi sahibi/zirai danışman değiştirir)',
+    mapColorsHint:
+      'Bütün çalışanlar için geçerli (yalnız bayi sahibi/zirai danışman ya da ortağı değiştirir)',
+    language: 'Dil',
+    languageHint: 'Bu telefonda saklanır',
+  },
+  language: { title: 'Dil', intro: 'Uygulamanın dilini seçin.' },
+  /** Yalnız yurt dışında görünür (KARARLAR 107); Türkiye'de birim her zaman dekar. */
+  areaUnit: {
+    title: 'Alan birimi',
+    intro:
+      'Arazi alanı ve gübre miktarı için birim seçin. Kayıtlı bilgiler çevrilir; verilen miktar değişmez.',
+    names: { decare: 'Dekar', hectare: 'Hektar', acre: 'Akre' },
   },
   frequentSettings: {
     title: 'Sık kullanılanlar',
@@ -408,7 +425,6 @@ export const tr = {
     intro: 'Yazılar size küçük geliyorsa büyütün. Seçim bu telefonda saklanır.',
     levels: { normal: 'Normal', large: 'Büyük', xlarge: 'Çok büyük' },
     sample: 'Örnek: 1. Sulama — Üre 2 KG',
-    selected: 'Seçili',
   },
   /** İlaç Bilgisi: Bakanlık BKÜ hasat arası süresi + bombus. Doz ve ruhsat durumu yok; bombus kaynağı firma adı yazılmaz. */
   pesticides: {
@@ -480,16 +496,16 @@ export const tr = {
       network: 'İnternet bağlantısı yok gibi görünüyor. Bağlantınızı kontrol edin.',
     },
   },
-  /** Gübre Karışımı (Ramazan, 2026-12-13): tek bidonda hangi gübre hangisiyle karışmaz. Salt okunur. */
+  /** Gübre Karışımı (Ramazan, 2026-12-13): tek tankta hangi gübre hangisiyle karışmaz. Salt okunur. */
   fertMix: {
     title: 'Gübre Karışımı',
-    subtitle: 'Aynı bidona konur mu?',
-    rule: 'Kalsiyumlu gübreler; fosforlu ve sülfatlı gübrelerle aynı bidona konmaz. Çöker, damlatıcıları tıkar. Ayrı bidonda hazırlayın ya da ayrı sulamada verin.',
+    subtitle: 'Aynı tanka konur mu?',
+    rule: 'Kalsiyumlu gübreler; fosforlu ve sülfatlı gübrelerle aynı tanka konmaz. Çöker, damlatıcıları tıkar. Ayrı tankta hazırlayın ya da ayrı sulamada verin.',
     search: 'Gübre ara (ad veya formül)',
     pick: 'Bir gübreye dokunun',
-    pickHint: 'Seçtiğiniz gübreyle aynı bidona hangilerinin konmayacağını gösteririz.',
+    pickHint: 'Seçtiğiniz gübreyle aynı tanka hangilerinin konmayacağını gösteririz.',
     change: 'Başka gübre seç',
-    selectedTitle: (name: string) => `${name} ile aynı bidona`,
+    selectedTitle: (name: string) => `${name} ile aynı tanka`,
     groups: {
       no: 'Koymayın',
       caution: 'Dikkat',
@@ -501,7 +517,7 @@ export const tr = {
       caPhosphate: 'Kalsiyum fosfat çöker.',
       caSulfate: 'Alçı (kalsiyum sülfat) çöker.',
       caMaybeSulfate: 'Kükürtlü türü kalsiyumla karışmaz; etiketine bakın.',
-      mgPhosphate: 'Suyun pH değeri 5’in altında değilse çökebilir. Ayrı bidon daha güvenli.',
+      mgPhosphate: 'Suyun pH değeri 5’in altında değilse çökebilir. Ayrı tank daha güvenli.',
       metalPhosphate: 'Mikro element fosfat olarak çöker. Şelatlı türünü kullanın.',
       unknown: 'Ürün etiketine bakın.',
     },
@@ -515,12 +531,12 @@ export const tr = {
     },
     /** Aynı gerekçeli NPK formülleri tek satırda yazılırken baştaki kısa ad. */
     npkGroup: 'NPK',
-    twoTanks: 'İki bidonunuz varsa',
-    tankA: 'A bidonu',
-    tankB: 'B bidonu',
+    twoTanks: 'İki tankınız varsa',
+    tankA: 'A tankı',
+    tankB: 'B tankı',
     tankBoth: 'İkisine de konabilir',
     jarTest:
-      'Emin değilseniz önce bir kavanozda deneyin: gübreleri sulamadaki oranda karıştırıp bir gece bekletin. Dipte tortu ya da bulanıklık olursa aynı bidona koymayın.',
+      'Emin değilseniz önce bir kavanozda deneyin: gübreleri sulamadaki oranda karıştırıp bir gece bekletin. Dipte tortu ya da bulanıklık olursa aynı tanka koymayın.',
     source:
       'Kaynak: gübre üreticilerinin ve üniversitelerin karışım tabloları. Bu bilgi yol göstermek içindir.',
     empty: 'Aramanıza uyan gübre bulunamadı.',
@@ -592,7 +608,6 @@ export const tr = {
     resetTitle: 'Yeni şifre',
     resetSubtitle: (email: string) => `${email} adresine gelen kodu ve yeni şifrenizi yazın`,
     savePassword: 'Şifreyi kaydet',
-    passwordSaved: 'Şifreniz değiştirildi.',
     checkSpam: 'Kod gelmediyse "Gereksiz / Spam" klasörüne bakın.',
     signOut: 'Çıkış yap',
     signedInAs: (name: string) => `Giriş yapan: ${name}`,
@@ -625,7 +640,6 @@ export const tr = {
     employeeHint: (memberNo: string) =>
       `Bir bayi/zirai danışman yanında çalışıyorsanız bu üye numarasını ona iletin: ${memberNo}. Sizi eklediğinde burada "Onayla" düğmesi çıkar.`,
     applyTitle: 'Bayi/zirai danışman başvurusu',
-    applyHint: 'Kendi bayiniz/zirai danışmanlık büronuz için başvuru yapın. Onaylanınca menüler açılır.',
     retry: 'Tekrar kontrol et',
     /** "Bayide çalışanım" (ISTEKLER 30): bayi açmaz, üye numarasını gösterir. */
     employeeScreenTitle: 'Çalışan kaydı',
@@ -638,9 +652,6 @@ export const tr = {
     employeeNoBayi: 'Kendi bayi/zirai danışman kaydınızı açmanız gerekmez.',
     reviewTitle: 'Başvurunuz inceleniyor',
     reviewBody: (name: string) => `"${name}" başvurunuz alındı. Onaylanınca menüler açılacak.`,
-    suspendedTitle: 'Bayi/zirai danışman hesabı askıda',
-    suspendedBody:
-      'Bayi/zirai danışman hesabınız askıya alındı. Bilgilerinizi görebilirsiniz ama yeni kayıt yapamazsınız.',
   },
   /** Çalışan daveti (KARARLAR 73). */
   invite: {
@@ -663,8 +674,17 @@ export const tr = {
     infoName: 'Bayi/zirai danışman adı',
     infoPhone: 'Bayi/zirai danışman telefonu',
     phonePlaceholder: '0555 123 45 67',
+    phonePlaceholderAbroad: 'Ülke koduyla, ör. +49 151 2345678',
     city: 'İl',
     district: 'İlçe',
+    /** Türkiye dışında (KARARLAR 84). */
+    cityAbroad: 'Şehir',
+    districtAbroad: 'Bölge',
+    country: 'Ülke',
+    countryChange: 'Değiştir',
+    countryChoose: 'Ülkenizi seçin',
+    countrySearch: 'Ülke ara',
+    countryNone: 'Bu adla ülke bulunamadı.',
     apply: 'Başvuruyu gönder',
     info: 'Bayi/zirai danışman bilgileri',
     save: 'Kaydet',
@@ -675,7 +695,6 @@ export const tr = {
     addEmployee: 'Çalışan ekle',
     memberNo: 'Çalışanın üye numarası',
     memberNoPlaceholder: 'ST000012',
-    added: (name: string) => `${name} çalışan olarak eklendi.`,
     invited: (memberNo: string) =>
       `${memberNo} numaralı kişiye davet gönderildi. Uygulamayı açıp "Onayla"ya basınca çalışanınız olur.`,
     pendingTitle: 'Onay bekleyenler',
@@ -687,9 +706,18 @@ export const tr = {
     leaveConfirm: (dealer: string) =>
       `${dealer} kaydından ayrılmak istiyor musunuz? Bu bayinin/zirai danışmanın bilgilerini artık göremezsiniz.`,
     leaveYes: 'Evet, ayrıl',
-    left: 'Bayi/zirai danışmandan ayrıldınız.',
     owner: 'Sahip',
+    partner: 'Ortak',
     employee: 'Çalışan',
+    makePartner: 'Ortak yap',
+    makePartnerConfirm: (name: string) =>
+      `${name} ortağınız olsun mu? Sizin gibi çalışan ekleyip çıkarabilir, bayi/zirai danışman bilgilerini değiştirebilir ve abone olabilir. Sizi çıkaramaz.`,
+    makePartnerYes: 'Evet, ortak yap',
+    madePartner: (name: string) => `${name} artık ortağınız.`,
+    makeEmployee: 'Çalışana çevir',
+    makeEmployeeConfirm: (name: string) => `${name} ortaklıktan çıkıp yeniden çalışan olsun mu?`,
+    makeEmployeeYes: 'Evet, çalışana çevir',
+    madeEmployee: (name: string) => `${name} artık çalışan.`,
     remove: 'Çıkar',
     removeConfirm: (name: string) => `${name} çalışanlarınızdan çıkarılsın mı? Erişimi hemen kapanır.`,
     removeYes: 'Evet, çıkar',
@@ -699,17 +727,20 @@ export const tr = {
     validation: {
       nameRequired: 'Bayi/zirai danışman adını yazın.',
       phoneInvalid: 'Telefonu 10 haneli yazın (ör. 0555 123 45 67).',
+      phoneInvalidAbroad: 'Telefonu ülke koduyla yazın (ör. +49 151 2345678).',
       memberNoInvalid: 'Üye numarası ST ile başlar (ör. ST000012).',
     },
     errors: {
       not_signed_in: 'Önce giriş yapın.',
       already_member: 'Bu hesap zaten bir bayiye/zirai danışmana bağlı.',
       name_required: 'Bayi/zirai danışman adını yazın.',
-      phone_required: 'Telefonu 10 haneli yazın.',
+      phone_required: 'Telefon numarasını eksiksiz yazın.',
+      country_required: 'Ülkenizi seçin.',
       not_admin: 'Bu işlem için yönetici olmalısınız.',
       dealer_not_found: 'Bayi/zirai danışman bulunamadı.',
       not_pending: 'Bu başvuru zaten değerlendirilmiş.',
-      not_owner: 'Bu işlemi yalnız bayi sahibi/zirai danışman yapabilir.',
+      not_owner: 'Bu işlemi yalnız bayi sahibi/zirai danışman ya da ortağı yapabilir.',
+      owner_only: 'Bu işlemi yalnız bayi sahibi/zirai danışman yapabilir, ortak yapamaz.',
       dealer_not_active: 'Bayi/zirai danışman henüz onaylanmadı.',
       member_no_invalid: 'Üye numarası ST ile başlar (ör. ST000012).',
       member_not_found: 'Bu üye numarasıyla kayıtlı kişi yok. Numarayı kontrol edin.',
@@ -746,7 +777,6 @@ export const tr = {
     district: 'İlçe',
     optional: 'İsteğe bağlı',
     save: 'Kaydet',
-    saved: 'Çiftçi kaydedildi.',
     edit: 'Düzenle',
     duplicate: (names: string) => `Bu telefonla kayıtlı çiftçi var: ${names}. Yine de kaydedilsin mi?`,
     saveAnyway: 'Yine de kaydet',
@@ -760,7 +790,6 @@ export const tr = {
       'Çiftçi listeden ve haritadan kalkar, ona yeni plan yazılmaz. Eski planlar ve ziyaretler silinmez; çiftçi eski planlarını görmeye devam eder. "Pasif çiftçiler" bölümünden geri alabilirsiniz.',
     deactivated: 'Çiftçi pasife alındı.',
     activated: 'Çiftçi yeniden aktif.',
-    inactiveBadge: 'Pasif',
     inactiveNotice: 'Bu çiftçi pasif. Yeni plan yazmak için önce "Aktif yap"a basın.',
     inactiveTitle: 'Pasif çiftçiler',
     inactiveEmpty: 'Pasif çiftçi yok.',
@@ -784,21 +813,22 @@ export const tr = {
     editTitle: 'Araziyi düzenle',
     name: 'Arazi / sera adı',
     namePlaceholder: 'ör. Domates Serası',
-    area: 'Alan (dekar)',
+    get area(): string {
+      return `Alan (${u().one})`;
+    },
     areaPlaceholder: 'ör. 5 veya 5,5',
     crop: 'Ekili ürün',
+    cropSuggestions: ['Domates', 'Biber', 'Hıyar', 'Patlıcan', 'Kabak', 'Fasulye'],
     cropOther: 'Diğer ürün',
     cropMultiHint: 'Birden çok ürün seçebilirsiniz.',
     cropOtherHint: 'Listede yoksa yazın. Birden çoksa virgülle ayırın.',
     variety: 'Tohum / çeşit',
     plantedOn: 'Ekim tarihi',
-    datePlaceholder: 'gün.ay.yıl (ör. 15.9.2026)',
     notes: 'Notlar',
     optional: 'İsteğe bağlı',
     save: 'Kaydet',
-    edit: 'Düzenle',
     notFound: 'Arazi bulunamadı.',
-    areaShort: (v: string) => `${v} dekar`,
+    areaShort: (v: string) => `${v} ${u().one}`,
     location: 'Konum',
     noLocation: 'Konum henüz belirlenmedi. Araziye gidince "Konumu belirle"ye basın.',
     locationSet: 'Konum kayıtlı.',
@@ -820,9 +850,10 @@ export const tr = {
     dealerLine: (name: string) => `Bayi/zirai danışman: ${name}`,
     validation: {
       nameRequired: 'Arazi adını yazın.',
-      areaInvalid: 'Alanı dekar olarak yazın (ör. 5 veya 5,5).',
+      get areaInvalid(): string {
+        return `Alanı ${u().one} olarak yazın (ör. 5 veya 5,5).`;
+      },
       cropsTooLong: 'Ürün adları çok uzun oldu. Kısaltın ya da birini çıkarın.',
-      dateInvalid: 'Tarihi gün.ay.yıl olarak yazın (ör. 15.9.2026).',
       seasonNameRequired: 'Sezon adını yazın.',
     },
     locationErrors: {
@@ -894,8 +925,10 @@ export const tr = {
   /** Abonelik (Faz 15, KARARLAR 47). Süresi biten bayiye iletişim/yenileme bilgisi yazılmaz (Ramazan). */
   subscription: {
     title: 'Abonelik',
-    kinds: { monthly: 'Aylık', yearly: 'Yıllık', free: 'Ücretsiz' },
-    expiredBanner: 'Aboneliğiniz bitti. Kayıtlarınızı görebilirsiniz, yeni kayıt yapılamaz.',
+    kinds: { monthly: 'Aylık', halfyear: '6 aylık', yearly: 'Yıllık', free: 'Ücretsiz' },
+    expiredBanner: 'Aboneliğiniz bitti. Kayıtlarınızı görebilirsiniz · Abone ol',
+    expiredBannerEmployee: 'Abonelik bitti. Kayıtları görebilirsiniz, yeni kayıt yapılamaz.',
+    neededBanner: (date: string) => `${date} tarihinden itibaren abonelik gerekecek · Abone ol`,
     suspendedBanner:
       'Bayi/zirai danışman hesabınız askıda. Kayıtlarınızı görebilirsiniz, yeni kayıt yapılamaz.',
     endingBanner: (days: number) =>
@@ -907,6 +940,57 @@ export const tr = {
     expired: 'Aboneliğiniz bitti. Kayıtlarınızı görebilirsiniz, yeni kayıt yapılamaz.',
     lastEnded: (date: string) => `Son abonelik ${date} tarihinde bitti.`,
     nextStarts: (date: string) => `Yeni abonelik ${date} tarihinde başlayacak.`,
+    trial: (date: string) => `Ücretsiz kullanıyorsunuz: ${date} dahil. Kendiliğinden ücret alınmaz.`,
+    freeUntil: (date: string) =>
+      `${date} dahil ücretsiz. Kendiliğinden ücret alınmaz; sonra devam etmek için abone olmanız gerekir.`,
+    freeUntilStaff: (date: string) =>
+      `${date} dahil ücretsiz. Sonrasında aboneliği bayi sahibiniz/zirai danışmanınız ya da ortağı alır; sizden ücret alınmaz.`,
+    startsNow: 'Şimdi abone olursanız ödediğiniz süre bugün başlar.',
+    writeNeedsPlan: 'Yeni kayıt yapmak için abone olun. Ödeme bitince kaldığınız yere dönersiniz.',
+    ownerOnly:
+      'Aboneliği bayi sahibiniz/zirai danışmanınız ya da ortağı yenileyebilir. Siz bu arada bütün kayıtları görebilirsiniz.',
+    choose: 'Paket seçin',
+    perKind: { monthly: 'ayda bir', halfyear: '6 ayda bir', yearly: 'yılda bir' },
+    /** Mağazanın o ülkedeki fiyatlarından hesaplanır (storeSaving). */
+    freeMonths: (n: number) => `${n} ay bedava`,
+    percentOff: (n: number) => `%${n} indirimli`,
+    buy: (kind: string) => `${kind} abone ol`,
+    renewNote:
+      'Abonelik, siz iptal edene kadar kendiliğinden yenilenir ve ücret mağaza hesabınızdan alınır. İptal için yenileme gününden en az 24 saat önce mağazanızın Abonelikler sayfasına girin. İptal ederseniz ödediğiniz sürenin sonuna kadar kullanmaya devam edersiniz.',
+    includes: [
+      'Sınırsız gübreleme planı yazma ve gönderme',
+      'Yeni çiftçi, arazi ve ziyaret kaydı',
+      'Harita, raporlar ve çalışanlarla ortak kullanım',
+    ],
+    covers: 'Bir abonelik siz ve çalışanlarınız içindir; hesabınızla girdiğiniz bütün cihazlarda geçerlidir.',
+    restore: 'Satın alımları geri yükle',
+    restoreNone: 'Bu mağaza hesabında geçerli abonelik bulunamadı.',
+    restored: 'Aboneliğiniz geri yüklendi.',
+    bought: 'Aboneliğiniz başladı. Teşekkür ederiz.',
+    manage: 'Aboneliği yönet / iptal et',
+    storeRenews: 'Kendiliğinden yenilenir; istediğiniz zaman iptal edebilirsiniz.',
+    storeEnds: 'Yenilenmeyecek. Süre bitince yeniden abone olabilirsiniz.',
+    manageElsewhere:
+      'Bu abonelik başka bir telefondan alındı. Değiştirmek veya iptal etmek için satın aldığınız telefonun mağaza hesabını kullanın.',
+    loadingPlans: 'Paketler yükleniyor…',
+    plansFailed: 'Paketler mağazadan alınamadı. İnternetinizi kontrol edip yeniden deneyin.',
+    updateNeeded: 'Abone olmak için uygulamanın yeni sürümünü mağazadan yükleyin.',
+    webOnly: 'Abonelik telefondaki uygulamadan alınır. Buradan yalnız durumu görebilirsiniz.',
+    privacy: 'Gizlilik politikası',
+    terms: 'Kullanım koşulları',
+    errors: {
+      not_allowed: 'Aboneliği yalnız bayi sahibi/zirai danışman ya da ortağı alabilir.',
+      other_dealer: 'Bu mağaza hesabındaki abonelik başka bir bayi/zirai danışman hesabına bağlı.',
+      not_found: 'Satın alma mağazada bulunamadı. Biraz sonra "Satın alımları geri yükle"ye basın.',
+      not_active: 'Ödemeniz bekliyor. Ödeme tamamlanınca aboneliğiniz kendiliğinden başlar.',
+      store_unavailable:
+        'Mağaza şu an yanıt vermiyor. Ödeme yaptıysanız kaybolmaz; biraz sonra "Satın alımları geri yükle"ye basın.',
+      not_configured: 'Abonelik henüz açılmadı. Lütfen daha sonra deneyin.',
+      network:
+        'İnternet bağlantısı yok. Ödeme yaptıysanız kaybolmaz; bağlantı gelince "Satın alımları geri yükle"ye basın.',
+      unknown: 'Bir sorun oluştu. Ödeme yaptıysanız kaybolmaz; "Satın alımları geri yükle"ye basın.',
+      purchase: 'Satın alma tamamlanamadı. Ücret alınmadı; yeniden deneyebilirsiniz.',
+    },
     history: 'Abonelik geçmişi',
     period: (from: string, to: string) => `${from} – ${to}`,
     amount: (text: string) => `Tutar: ${text}`,
@@ -1013,7 +1097,7 @@ export const tr = {
       registered: (date: string) => `Kayıt: ${date}`,
       admin: 'Sistem yöneticisi',
       noDealer: 'Hiçbir bayiye/zirai danışmana bağlı değil.',
-      role: { owner: 'Sahip', employee: 'Çalışan' },
+      role: { owner: 'Sahip', partner: 'Ortak', employee: 'Çalışan' },
       removed: 'çıkarıldı',
     },
     catalog: {
@@ -1043,6 +1127,11 @@ export const tr = {
       turnOff: 'Sponsoru kapat',
       turnedOn: 'Sponsor açıldı: ürünleri katalogda görünüyor.',
       turnedOff: 'Sponsor kapatıldı: katalogda görünmüyor.',
+      countries: 'Gösterileceği ülkeler',
+      countriesHint: 'Yalnız bu ülkelerde kayıtlı bayiler/zirai danışmanlar görür. En az bir ülke kalmalı.',
+      addCountry: 'Ülke ekle…',
+      removeCountry: (name: string) => `${name}: çıkar`,
+      countriesSaved: 'Ülkeler kaydedildi.',
       noProducts: 'Bu firmanın ürünü yok.',
       productName: 'Ürün adı',
       productPlaceholder: 'ör. Örnek Jel',
@@ -1119,7 +1208,7 @@ export const tr = {
         subscription_removed: (kind: string, from: string, to: string) =>
           `Abonelik silindi: ${kind}, ${from} – ${to}`,
         account_deleted: (kind: string) =>
-          `Hesap silindi: ${kind === 'owner' ? 'bayi sahibi/zirai danışman (bütün kayıtlarıyla birlikte)' : kind === 'employee' ? 'çalışan' : 'çiftçi ya da bağlantısı olmayan kullanıcı'}`,
+          `Hesap silindi: ${kind === 'owner' ? 'bayi sahibi/zirai danışman (bütün kayıtlarıyla birlikte)' : kind === 'owner_transferred' ? 'bayi sahibi/zirai danışman (kayıtlar ortağa geçti)' : kind === 'employee' ? 'çalışan' : 'çiftçi ya da bağlantısı olmayan kullanıcı'}`,
         subscriptions_on: 'Abonelik kontrolü açıldı',
         subscriptions_off: 'Abonelik kontrolü kapatıldı',
         other: (action: string, table: string) =>
@@ -1195,6 +1284,8 @@ export const tr = {
     title: 'Harita',
     loading: 'Harita yükleniyor…',
     loadError: 'Harita açılamadı. İnternet bağlantınızı kontrol edin.',
+    /** Haritadaki yuvarlağın içinde (kısa olmalı). */
+    neverShort: 'Hiç',
     /** 4 durum (Ramazan, 2026-12-13); gün sınırları bayinin ayarından. */
     tones: {
       recent: 'Yakın zamanda ziyaret edildi',
@@ -1207,6 +1298,7 @@ export const tr = {
     colors: {
       title: 'Harita renkleri',
       subtitle: 'Araziye kaç gündür gidilmediğine göre',
+      days: 'gün',
       recentDays: 'Yakın zamanda ziyaret edildi: kaç güne kadar?',
       warnDays: 'Ziyaret sınırını aştı: kaç güne kadar?',
       hint: 'Sonraki rengin başlangıç günü kendiliğinden ayarlanır. Rengi değiştirmek için renkli noktaya dokunun.',
@@ -1224,7 +1316,7 @@ export const tr = {
       saved: 'Harita renkleri kaydedildi.',
       invalidDays: 'Günleri kontrol edin: ikinci sayı birinciden büyük olmalı (1–365).',
       sameColor: 'İki durum aynı renkte olamaz.',
-      ownerOnly: 'Harita renklerini bayi sahibi/zirai danışman değiştirir.',
+      ownerOnly: 'Harita renklerini bayi sahibi/zirai danışman ya da ortağı değiştirir.',
       edit: 'Renkleri ayarla',
     },
     count: (n: number) => `${n} arazi haritada`,
@@ -1307,14 +1399,17 @@ export const tr = {
     title: 'Ziyaret',
     search: 'Çiftçi veya arazi adıyla ara',
     searchPlaceholder: 'ör. Ahmet',
-    filters: { all: 'Tümü', never: 'Hiç gidilmeyen', stale: (days: number) => `${days}+ gün gidilmedi` },
     /** Haritayla aynı 4 durum (Ramazan, 2026-12-13); günler Harita renkleri ayarından. */
-    toneFilters: { all: 'Tümü', over: 'Sınırı aşan', long: 'Uzun süredir', never: 'Hiç gidilmeyen' },
-    toneHint: (recent: number, warn: number) =>
-      `Sınırı aşan: ${recent + 1} gün ve üstü · Uzun süredir: ${warn + 1} gün ve üstü (günleri bayi sahibi/zirai danışman Ayarlar'dan değiştirir)`,
-    staleDays: 'Kaç günden uzun?',
-    staleDaysHint: 'Gün sayısını seçin ya da yazın.',
-    staleDaysOther: 'Başka',
+    firstTitle: 'Önce bunlara gidin',
+    recentTitle: 'Yeni gidilenler',
+    /** Sol kutu: büyük sayı/yazı ve altındaki küçük yazı. */
+    box: {
+      days: (n: number) => (n === 1 ? 'gün' : 'gün'),
+      never: ['Hiç', 'gidilmedi'],
+      today: ['Bugün', 'gidildi'],
+    },
+    cells: { long: 'Uzun süre', warn: 'Sınırı aşan', never: 'Hiç gidilmeyen' },
+    toneFilters: { all: 'Tümü' },
     count: (n: number) => `${n} arazi`,
     empty: 'Henüz arazi yok. Çiftçiler sekmesinden arazi ekleyin.',
     emptyFilter: 'Bu listede arazi yok.',
@@ -1361,7 +1456,7 @@ export const tr = {
     cropsHint: 'Kayıtlı bütün araziler; seçilen kişiye göre değişmez.',
     /** Alanı yazılmamış arazilerde dekar gösterilmez. */
     cropLine: (fields: number, area: string) =>
-      area === '0' ? `${fields} arazi` : `${fields} arazi · ${area} dekar`,
+      area === '0' ? `${fields} arazi` : `${fields} arazi · ${area} ${u().one}`,
     noCrop: 'Ürün yazılmamış',
     never: 'Hiç gidilmedi',
     lastVisit: (date: string) => `Son ziyaret: ${date}`,
@@ -1380,6 +1475,16 @@ export const tr = {
       `Hesabınız kalıcı olarak silinir ve ${dealer} kaydından ayrılırsınız. Yazdığınız planlar bayide/zirai danışmanda "Silinmiş kullanıcı" adıyla kalır.`,
     owner: (dealer: string) =>
       `Hesabınızla birlikte ${dealer} adına tutulan BÜTÜN kayıtlar (çiftçiler, araziler, gübreleme planları, ziyaretler) kalıcı olarak silinir. Çalışanlarınızın ve çiftçilerinizin hesapları silinmez.`,
+    transfer: (dealer: string, partner: string) =>
+      `Hesabınız kalıcı olarak silinir. ${dealer} adına tutulan kayıtlar silinmez; yeni sahibi ortağınız ${partner} olur.`,
+    storeRenews:
+      'Süren bir abonelik var. Aboneliği siz aldıysanız hesabı silmek onu durdurmaz; yeniden ücret alınmaması için önce mağazanızın Abonelikler sayfasından iptal edin.',
+    appleAsk:
+      'Devam edince Apple kim olduğunuzu bir kez daha sorar; böylece Apple ile bağlantınız da kaldırılır.',
+    appleManual:
+      'Apple ile Giriş bağlantınız duruyor. Kaldırmak için iPhone’da Ayarlar → adınız → Apple ile Giriş Yap bölümünde uygulamamızı seçip kullanmayı durdurun.',
+    appleCancelled:
+      'Apple onayı verilmedi, hesabınız silinmedi. Düğmeye yeniden basarsanız hesabınız Apple’a sorulmadan silinir.',
     admin: 'Yönetici hesabı buradan silinemez.',
     irreversible: 'Bu işlem geri alınamaz.',
     confirmLabel: (dealer: string) => `Onaylamak için bayi/zirai danışman adını yazın: ${dealer}`,
@@ -1416,6 +1521,7 @@ export const tr = {
   /** Uygulama içi güncelleme (Android APK, KARARLAR 46). */
   /** Bildirim izni kapalı uyarısı (ISTEKLER 35). */
   push: {
+    channel: 'Gübreleme planları',
     offWarning: 'Bildirimler kapalı, plan gelince haber alamazsınız.',
     open: 'Aç',
   },
@@ -1438,9 +1544,7 @@ export const tr = {
     greeting: (farmerName: string) => `Merhaba ${farmerName},`,
     intro: (fieldLabel: string) => `${fieldLabel} için gübreleme planlamanız hazırlanmıştır.`,
     introNoField: 'Gübreleme planlamanız hazırlanmıştır.',
-    area: (area: string) => `${area} dekar`,
+    area: (area: string) => `${area} ${u().one}`,
     note: (note: string) => `Not: ${note}`,
   },
 } as const;
-
-export type Messages = typeof tr;

@@ -16,6 +16,7 @@ export default function NewFarmer() {
     <FormScreen onBack={goBack} label={membership.dealerName} title={tr.farmers.newTitle}>
       <FarmerForm
         dealerId={membership.dealerId}
+        country={membership.country}
         onSave={async (input) => {
           const r = await createFarmer(getSupabase(), membership.dealerId, input);
           if (!r.ok) return tr.farmers.errors[r.error];

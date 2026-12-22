@@ -143,5 +143,26 @@ select is(public.check_push_dispatch_secret('yanlis'), false, 'Yanlış sır red
 select is(public.check_push_dispatch_secret(''), false, 'Boş sır reddedilir');
 reset role;
 
+-- ---------------------------------------------------------------------------
+-- Bildirim dili: hesabın dili; bilinmeyen dilde Türkçe (KARARLAR 105)
+-- ---------------------------------------------------------------------------
+delete from public.notifications;
+update auth.users set raw_user_meta_data = coalesce(raw_user_meta_data, '{}') || '{"lang":"de"}'
+where id = 'f0000000-0000-0000-0000-000000000001';
+select tests.as_user('a0000000-0000-0000-0000-000000000002');
+update p set j = public.save_plan_draft('da000000-0000-0000-0000-00000000000a', '1a000000-0000-0000-0000-00000000000a', null, null, null,
+  '[{"items":[{"product_id":"9c000000-0000-0000-0000-000000000001","dose":2,"unit":"kg"}]}]');
+insert into public.plan_shares (dealer_id, plan_id, version_id, channel)
+select 'da000000-0000-0000-0000-00000000000a', (j ->> 'plan_id')::uuid, (j ->> 'version_id')::uuid, 'app' from p;
+reset role;
+select is((select body from public.notifications where user_id = 'f0000000-0000-0000-0000-000000000001'),
+  'Ihr neuer Düngeplan ist fertig. Domates Serası', 'Almanca kullanan çiftçiye bildirim Almanca');
+update auth.users set raw_user_meta_data = raw_user_meta_data || '{"lang":"xx"}'
+where id = 'f0000000-0000-0000-0000-000000000001';
+select is(private.user_lang('f0000000-0000-0000-0000-000000000001'), 'tr', 'Tanınmayan dil: Türkçe');
+select is((select count(*)::int from unnest(array['plan_new', 'plan_updated', 'dealer_invite']) k,
+    unnest(array['tr', 'en', 'es', 'de', 'fr', 'pt', 'it']) l where private.push_text(k, l) is null), 0,
+  'Her bildirim yazısı 7 dilde var');
+
 select * from finish();
 rollback;

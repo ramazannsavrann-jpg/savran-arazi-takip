@@ -5,6 +5,7 @@
  */
 import {
   planErrorKey,
+  productLabel,
   stagesPayload,
   toUnit,
   type AmountUnit,
@@ -222,7 +223,7 @@ export async function getPlanDetail(
         .map((i) => ({
           id: i.id,
           productId: i.product_id,
-          productName: i.product_name,
+          productName: productLabel(i.product_name),
           productFormula: i.product_formula,
           brand: i.brand,
           dose: Number(i.dose_per_decare),

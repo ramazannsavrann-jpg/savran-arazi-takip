@@ -16,7 +16,7 @@ export type StageLine = {
 };
 
 /**
- * Sulama adımı (KARARLAR 56): renkli numaralı yuvarlak + "1. Sulama" (her sulama ayrı renk), sağda bir kez
+ * Sulama adımı (KARARLAR 56): "1. Sulama" başlığı (her sulama ayrı renk; numara ayrıca yazılmaz), sağda bir kez
  * "dekar başına"; altında beyaz kartta gübre adı ve büyük miktar ("2 KG"). Formül gösterilmez. Toplam miktar YOK.
  */
 export function StageCard({
@@ -37,9 +37,6 @@ export function StageCard({
   return (
     <View style={{ gap: 8 }}>
       <View style={s.stepHead}>
-        <View style={[s.stepNo, { backgroundColor: col }]}>
-          <Text style={s.stepNoText}>{stageNo}</Text>
-        </View>
         <Text style={[s.stepTitle, { color: col }]} accessibilityRole="header">
           {tr.plan.stage(stageNo)}
         </Text>
@@ -144,10 +141,22 @@ const s = StyleSheet.create({
   },
   alertText: { fontFamily, fontSize: 17, fontWeight: '800', color: colors.alert, lineHeight: 24 },
   stepHead: { flexDirection: 'row', alignItems: 'center', gap: 10 },
-  stepNo: { width: 30, height: 30, borderRadius: 15, alignItems: 'center', justifyContent: 'center' },
-  stepNoText: { fontFamily, fontSize: 15, fontWeight: '800', color: colors.white },
   stepTitle: { flex: 1, fontFamily, fontSize: 19, fontWeight: '800' },
   stepNote: { fontFamily, fontSize: 14, fontWeight: '600', color: colors.textSecondary },
+  tStage: { borderLeftWidth: 5, paddingLeft: 14 },
+  tHead: { flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 34, flexWrap: 'wrap' },
+  tRow: { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 54, paddingVertical: 6 },
+  note: {
+    marginTop: 14,
+    padding: 14,
+    gap: 2,
+    borderRadius: 14,
+    backgroundColor: '#FFF4DB',
+    borderWidth: 1,
+    borderColor: '#F0D79A',
+  },
+  noteTitle: { fontFamily, fontSize: 15, fontWeight: '800', color: '#6B4A00' },
+  noteText: { fontFamily, fontSize: 18, lineHeight: 25, color: colors.text },
   endRow: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 4 },
   endLine: { flex: 1, height: 1, backgroundColor: colors.border },
   endText: { fontFamily, fontSize: 15, fontWeight: '600', color: colors.textSecondary },
@@ -170,6 +179,64 @@ export function PlanEnd() {
       <View style={s.endLine} />
       <Text style={s.endText}>{tr.plan.planEnd}</Text>
       <View style={s.endLine} />
+    </View>
+  );
+}
+
+/**
+ * Planı okuma görünümü: her sulamanın solunda kendi renginde çizgi, altında sarı not kutusu.
+ * Bayinin plan ayrıntısı ve çiftçinin Planlarım kartı aynı görünümü kullanır.
+ */
+export function PlanTimeline({
+  stages,
+  note,
+}: {
+  stages: {
+    id: string;
+    stageNo: number;
+    items: { id: string; productName: string; brand: string | null; dose: number; unit: AmountUnit }[];
+  }[];
+  note?: string | null;
+}) {
+  return (
+    <View>
+      {stages.map((st, i) => {
+        const col = stageColor(st.stageNo);
+        const last = i === stages.length - 1;
+        return (
+          <View key={st.id} style={[s.tStage, { borderLeftColor: col, marginBottom: last ? 0 : 18 }]}>
+            <View style={s.tHead}>
+              <Text style={[s.stepTitle, { color: col }]} accessibilityRole="header">
+                {tr.plan.stage(st.stageNo)}
+              </Text>
+              <Text style={s.stepNote}>{tr.plan.perDecareStrip}</Text>
+            </View>
+            {st.items.map((it, k) => {
+              const amount = amountPerDecareParts(it.dose, it.unit);
+              return (
+                <View
+                  key={it.id}
+                  style={[s.tRow, k > 0 && s.rowDivider]}
+                  accessible
+                  accessibilityLabel={`${it.productName}, ${amount.main}${amount.suffix}`}
+                >
+                  <View style={{ flex: 1 }}>
+                    <Text style={s.name}>{it.productName}</Text>
+                    {it.brand ? <Text style={s.meta}>{it.brand}</Text> : null}
+                  </View>
+                  <Text style={s.amount}>{amount.main}</Text>
+                </View>
+              );
+            })}
+          </View>
+        );
+      })}
+      {note ? (
+        <View style={s.note}>
+          <Text style={s.noteTitle}>{tr.plan.note}</Text>
+          <Text style={s.noteText}>{note}</Text>
+        </View>
+      ) : null}
     </View>
   );
 }

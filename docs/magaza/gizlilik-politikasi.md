@@ -1,22 +1,25 @@
 # Gizlilik Politikası — Savran Arazi Takip
 
-*Son güncelleme: 20.12.2026*
+*Son güncelleme: 23.12.2026*
 
-Bu politika, **Savran Arazi Takip** mobil uygulaması ve **arazi.aisaasavran.com** web sitesi (birlikte "Uygulama") üzerinden işlenen kişisel verileri anlatır. Kişisel verilerin korunmasına ilişkin ayrıntılı bilgi için [KVKK Aydınlatma Metni](kvkk-aydinlatma-metni.md)'ne bakınız. Avrupa Birliği ve Birleşik Krallık'taki kullanıcılar için GDPR'ye uygun İngilizce sürüm: [Privacy Policy](privacy-policy-en.md).
+Bu politika, **Savran Arazi Takip** mobil uygulaması ve **arazi.aisaasavran.com** web sitesi (birlikte "Uygulama") üzerinden işlenen kişisel verileri anlatır. Kişisel verilerin korunmasına ilişkin ayrıntılı bilgi için [KVKK Aydınlatma Metni](kvkk-aydinlatma-metni.md)'ne bakınız. Avrupa Birliği ve Birleşik Krallık'taki kullanıcılar için GDPR'ye uygun İngilizce sürüm: [Privacy Policy](en/privacy.md).
 
 ## 1. Biz kimiz
 
 Uygulamanın sahibi ve kullanıcı hesaplarına ilişkin verilerin **veri sorumlusu**:
 Ramazan Savran (gerçek kişi; Savran Arazi Takip kurucusu), Bağlık Mahallesi, Sarıcasu Caddesi, 07350 Kumluca / Antalya, e-posta: kvkk@aisaasavran.com.
 
-Uygulama gübre bayileri ve ziraat danışmanları ("Bayi") ile onların çiftçileri için bir iş aracıdır. **Bayinin uygulamaya girdiği çiftçi, arazi ve plan bilgileri bakımından veri sorumlusu Bayi'dir; biz bu verileri Bayi adına, onun talimatıyla işleriz (veri işleyen).**
+Uygulama gübre bayileri ve zirai danışmanlar ("Bayi") ile onların çiftçileri için bir iş aracıdır. **Bayinin uygulamaya girdiği çiftçi, arazi ve plan bilgileri bakımından veri sorumlusu Bayi'dir; biz bu verileri Bayi adına, onun talimatıyla işleriz (veri işleyen).**
 
 ## 2. Hangi bilgileri topluyoruz
 
 **Hesabınızı açarken ve kullanırken:**
 - Ad soyad, e-posta adresi, şifre (şifre yalnız şifrelenmiş/karma hâlde saklanır), size verilen üye numarası, isteğe bağlı telefon.
 - "Google ile giriş" veya "Apple ile giriş" seçerseniz Google'ın ya da Apple'ın bize ilettiği ad ve e-posta.
-- Bayi başvurusunda: bayi/büro adı, telefon, il, ilçe.
+- Bayi başvurusunda: bayi/büro adı, telefon, ülke, il/şehir, ilçe/bölge.
+- Uygulamada kullandığınız dil (bildirim ve e-postaları o dilde göndermek için). Türkiye dışında telefonunuzun saat dilimi de "bugün" listelerini doğru göstermek için sunucuya iletilir, saklanmaz.
+
+**Abonelik satın alırsanız:** App Store ya da Google Play bize aldığınız paketi, başlangıç ve bitiş tarihini, yenilenme durumunu ve mağazanın işlem numarasını iletir. Aboneliği doğru hesaba bağlamak için mağazaya Bayi hesabınızın teknik kimliği gönderilir (ad ya da telefon değil). **Kart ve banka bilginiz bize gelmez;** ödemeyi mağaza alır.
 
 **Bayi ve çalışanları uygulamayı kullanırken girdiği bilgiler:**
 - Çiftçi adı soyadı, telefonu, köyü, ilçesi.
@@ -47,7 +50,7 @@ Verilerinizi **satmıyoruz**, reklam için kullanmıyoruz ve reklamcılarla payl
 
 ## 4. Kimler görebilir
 
-- **Bayi ve çalışanları:** yalnız kendi bayilerinin çiftçilerini, arazilerini ve planlarını görür. Bir bayi başka bir bayinin hiçbir verisini göremez.
+- **Bayi, ortakları ve çalışanları:** yalnız kendi bayilerinin çiftçilerini, arazilerini ve planlarını görür. Bir bayi başka bir bayinin hiçbir verisini göremez.
 - **Çiftçi:** yalnız bayisinin kendisine gönderdiği planları ve kendi arazilerini görür; bayinin taslaklarını göremez.
 - **Satışlarım** kayıtlarını yalnız kaydı yazan çiftçi görür; bayi ve platform yöneticisi dahil başka kimse göremez.
 - **Platform yöneticisi:** destek ve güvenlik için bayi başvurularını ve gerekli kayıtları görebilir; işlemleri kayıt altına alınır.
@@ -56,6 +59,7 @@ Verilerinizi **satmıyoruz**, reklam için kullanmıyoruz ve reklamcılarla payl
   - Resend — doğrulama ve şifre e-postalarının gönderimi,
   - Expo, Google (Firebase Cloud Messaging) ve Apple (APNs) — bildirimlerin telefonunuza iletilmesi,
   - Cloudflare — web sitesinin barındırılması,
+  - Apple App Store ve Google Play — uygulamanın dağıtımı ve abonelik ödemeleri,
   - GitHub — yalnız Android uygulamasını Google Play dışından (web sitemizdeki dosyadan) kurduysanız, uygulama dosyasının ve güncellemelerin indirilmesi,
   - OpenFreeMap ve unpkg — harita görüntüleri ve harita kütüphanesinin indirilmesi,
   - Google ve Apple — yalnız onlarla giriş yapmayı seçerseniz.
@@ -69,7 +73,7 @@ Bu hizmet sağlayıcıların bir kısmı Türkiye dışındadır. Hangi verinin 
 - **Hesabınızı uygulamadan veya web sayfasından silerseniz:** hesabınız ve kişisel verileriniz **hemen** silinir; varsa yedeklerdeki kopyalar en geç **7 gün** içinde kendiliğinden kalkar.
 - **E-postayla silme / KVKK başvurusu yaparsanız:** talebiniz en geç **30 gün** içinde sonuçlandırılır.
 - Hesap bilgileri: hesabınız açık olduğu sürece. Silme kuralları: [hesap silme sayfası](hesap-silme.md).
-- Bayinin çiftçi, arazi ve plan kayıtları: bayi hesabı açık olduğu sürece; bayi sahibi hesabını silerse hepsi silinir. Çalışan veya çiftçi hesabını silerse bayinin tuttuğu kayıtlar bayide kalır; silinen çalışanın adı kayıtlardan kalkar.
+- Bayinin çiftçi, arazi ve plan kayıtları: bayi hesabı açık olduğu sürece; bayi sahibi hesabını silerse hepsi silinir. Bayinin ortağı varsa kayıtlar silinmez, ortağa geçer. Çalışan veya çiftçi hesabını silerse bayinin tuttuğu kayıtlar bayide kalır; silinen çalışanın adı kayıtlardan kalkar.
 - Güvenlik kayıtları: 1 yıl.
 - Yasal saklama zorunluluğu olan kayıtlar (ör. fatura) ilgili mevzuattaki süre kadar saklanır.
 

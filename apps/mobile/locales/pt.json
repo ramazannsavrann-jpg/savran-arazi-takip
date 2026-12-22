@@ -1,5 +1,9 @@
 {
   "ios": {
+    "CFBundleDisplayName": "Savran Field",
     "NSLocationWhenInUseUsageDescription": "A sua localização é usada para guardar a posição de um terreno e para iniciar uma rota a partir de onde você está. Ela só é obtida quando você toca no botão para definir a localização de um terreno ou para abrir uma rota."
+  },
+  "android": {
+    "app_name": "Savran Field"
   }
 }

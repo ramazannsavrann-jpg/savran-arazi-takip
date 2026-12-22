@@ -1,7 +1,6 @@
-import { parseNumberTr } from './format';
-
-/** Ekili ürün önerileri (sebze seracılığı); serbest yazı da olur. */
-export const CROP_SUGGESTIONS = ['Domates', 'Biber', 'Hıyar', 'Patlıcan', 'Kabak', 'Fasulye'] as const;
+import { localTime } from './day';
+import { parseLooseNumber } from './format';
+import { formats } from './locale';
 
 /**
  * Arazide birden çok ürün (ISTEKLER 28, 36): sayı sınırı yok. Ürün başına ayrı dekar yok; tek "Ekili ürün" alanında
@@ -25,15 +24,16 @@ export function joinCrops(crops: string[]): string {
 }
 
 /**
- * Dekar okur: "5", "5,5", "1.250,5" (Türkçe) ve yaşlı kullanıcının sık yazdığı "5.5" (nokta ondalık).
+ * Ekrandaki birimde yazılan alanı okur, dekar olarak döner (KARARLAR 107): "5", "5,5", "1.250,5" (Türkçe) ve yaşlı kullanıcının sık yazdığı "5.5" (nokta ondalık).
  * 0 veya geçersiz → null. En fazla 99.999.999,99.
  */
 export function parseDecare(input: string): number | null {
   const s = input.trim().replace(/\s/g, '');
   if (!s) return null;
-  const n = /^\d+\.\d{1,2}$/.test(s) ? Number(s) : parseNumberTr(s);
-  if (n === null || !Number.isFinite(n) || n <= 0 || n >= 1e8) return null;
-  return Math.round(n * 100) / 100;
+  const n = parseLooseNumber(s);
+  if (n === null || !Number.isFinite(n)) return null;
+  const decares = Math.round(n * formats().decaresPerUnit * 100) / 100;
+  return decares > 0 && decares < 1e8 ? decares : null;
 }
 
 /** "7.12.2026", "07/12/2026", "7-12-2026" → "2026-12-07"; geçersiz/gerçek dışı tarih → null. */
@@ -51,13 +51,18 @@ export function parseTrDate(input: string): string | null {
 export function formatTrDate(iso: string | null | undefined): string {
   if (!iso) return '';
   const m = iso.match(/^(\d{4})-(\d{2})-(\d{2})/);
-  return m ? `${Number(m[3])}.${Number(m[2])}.${m[1]}` : '';
+  if (!m) return '';
+  const f = formats();
+  if (f.date === 'words') return `${Number(m[3])} ${f.months[Number(m[2]) - 1]} ${m[1]}`;
+  if (f.date === 'slash') return `${m[3]}/${m[2]}/${m[1]}`;
+  return `${Number(m[3])}.${Number(m[2])}.${m[1]}`;
 }
 
 /** GPS doğruluğu: 7.6 → "± 8 m"; 1 km üstü "± 1,2 km". */
 export function formatAccuracy(meters: number | null | undefined): string {
   if (meters === null || meters === undefined || !Number.isFinite(meters)) return '';
-  if (meters >= 1000) return `± ${(Math.round(meters / 100) / 10).toString().replace('.', ',')} km`;
+  if (meters >= 1000)
+    return `± ${(Math.round(meters / 100) / 10).toString().replace('.', formats().decimal)} km`;
   return `± ${Math.max(1, Math.round(meters))} m`;
 }
 
@@ -91,12 +96,31 @@ export function isValidLocation(lat: number, lng: number): boolean {
 }
 
 /**
- * Zaman damgasını (UTC) İstanbul takvim gününe çevirir: "2026-12-07T22:30:00Z" → "8.12.2026".
- * Türkiye 2016'dan beri sabit UTC+3 (yaz saati yok). Tarih sütunları (date) için formatTrDate kullanın.
+ * Zaman damgasını (UTC) yerel takvim gününe çevirir (KARARLAR 106): "2026-12-07T22:30:00Z" → "8.12.2026".
+ * Tarih sütunları (date) için formatTrDate kullanın.
  */
 export function formatTrDateOfTimestamp(ts: string | null | undefined): string {
   if (!ts) return '';
   const ms = Date.parse(ts);
   if (!Number.isFinite(ms)) return '';
-  return formatTrDate(new Date(ms + 3 * 3600 * 1000).toISOString());
+  return formatTrDate(localTime(ms).toISOString());
+}
+
+export type CropKind = 'tomato' | 'pepper' | 'cucumber' | 'eggplant' | 'zucchini' | 'bean' | 'other';
+/** Ürün adı serbest yazıdır; 7 dildeki yaygın adların kökü aranır. Tanınmayan ürün 'other' (yaprak resmi). */
+const CROP_ROOTS: [Exclude<CropKind, 'other'>, string[]][] = [
+  ['tomato', ['domates', 'tomat', 'pomodor']],
+  ['eggplant', ['patlican', 'eggplant', 'aubergin', 'berenjen', 'berinjel', 'melanzan']],
+  ['cucumber', ['hiyar', 'salatalik', 'cucumber', 'pepino', 'gurke', 'concombre', 'cetriol']],
+  ['zucchini', ['kabak', 'zucchin', 'courgette', 'squash', 'calabac', 'abobrinha']],
+  ['bean', ['fasulye', 'bean', 'judia', 'bohne', 'haricot', 'feijao', 'fagiol']],
+  ['pepper', ['biber', 'pepper', 'pimient', 'paprika', 'poivron', 'pimentao', 'peperon']],
+];
+export function cropKind(crop: string | null | undefined): CropKind {
+  const t = (crop ?? '')
+    .toLocaleLowerCase('tr-TR')
+    .replace(/ı/g, 'i')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '');
+  return CROP_ROOTS.find(([, roots]) => roots.some((r) => t.includes(r)))?.[0] ?? 'other';
 }

@@ -18,13 +18,13 @@ import { clearFrequentCache } from '@/lib/frequent';
 import { getSupabase } from '@/lib/supabase';
 import { goBack } from '@/lib/back';
 
-const t = tr.frequentSettings;
 const DEFAULTS: FrequentSettings = { days: 30, limit: 3 };
 
 /**
  * Ayarlar → Sık kullanılanlar (KARARLAR 70): her çalışan kendisi seçer; dokununca kaydedilir (hesapta saklanır).
  */
 export default function FrequentSettingsScreen() {
+  const t = tr.frequentSettings;
   const { session, membership } = useMyDealer();
   const userId = session?.user.id;
   const [value, setValue] = useState<FrequentSettings | null>(null);

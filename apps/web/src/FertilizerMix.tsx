@@ -5,13 +5,13 @@ import {
   fertMixGroups,
   fertMixRows,
   fertMixSide,
+  productLabel,
   searchFertMix,
   type FertMixItem,
   type FertMixLevel,
 } from '@savran/shared';
 import { useMemo, useState } from 'react';
 
-const t = tr.fertMix;
 const ORDER: FertMixLevel[] = ['no', 'caution', 'unknown', 'ok'];
 
 /**
@@ -19,14 +19,15 @@ const ORDER: FertMixLevel[] = ['no', 'caution', 'unknown', 'ok'];
  * Planlama ekranına bağlı değildir.
  */
 export function FertilizerMixPage() {
+  const t = tr.fertMix;
   const [query, setQuery] = useState('');
   const [selected, setSelected] = useState<FertMixItem | null>(null);
   const found = useMemo(() => searchFertMix(query), [query]);
   const picks = fertMixPickList(found, query.trim() !== '');
   const groups = useMemo(() => (selected ? fertMixGroups(selected) : null), [selected]);
   const side = (s: string) =>
-    FERT_MIX_ITEMS.filter((i) => fertMixSide(i) === s && !(s === 'B' && i.category === 'npk')).map(
-      (i) => i.name,
+    FERT_MIX_ITEMS.filter((i) => fertMixSide(i) === s && !(s === 'B' && i.category === 'npk')).map((i) =>
+      productLabel(i.name),
     );
 
   return (
@@ -62,7 +63,7 @@ export function FertilizerMixPage() {
                       aria-pressed={selected?.id === i.id}
                       onClick={() => setSelected(i)}
                     >
-                      {i.name}
+                      {productLabel(i.name)}
                     </button>
                   ))}
                 </div>
@@ -73,7 +74,7 @@ export function FertilizerMixPage() {
         <div className="fert-mix-result">
           {selected && groups ? (
             <>
-              <h3>{t.selectedTitle(selected.name)}</h3>
+              <h3>{t.selectedTitle(productLabel(selected.name))}</h3>
               {ORDER.filter((lv) => lv !== 'unknown' || groups.unknown.length > 0).map((lv) => (
                 <div key={lv} className={`fert-mix-group ${lv}`}>
                   <div className="fert-mix-head">{t.groups[lv]}</div>
@@ -86,7 +87,7 @@ export function FertilizerMixPage() {
                       disabled={!item}
                       onClick={() => item && setSelected(item)}
                     >
-                      <strong>{item ? item.name : `${t.npkGroup}: ${names.join(', ')}`}</strong>
+                      <strong>{item ? productLabel(item.name) : `${t.npkGroup}: ${names.join(', ')}`}</strong>
                       {reason && lv !== 'ok' ? (
                         <span className="fert-mix-reason">{t.reasons[reason]}</span>
                       ) : null}

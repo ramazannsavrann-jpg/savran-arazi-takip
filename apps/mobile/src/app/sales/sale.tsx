@@ -10,7 +10,8 @@ import {
   parseSaleNumber,
   saleAmounts,
   SALE_CHANNELS,
-  SALE_UNITS,
+  defaultSaleUnit,
+  saleUnits,
   suggestNextSeasonName,
   type SaleChannel,
   type SaleUnit,
@@ -57,7 +58,7 @@ export default function SaleForm() {
   const [seasonId, setSeasonId] = useState<string | null>(null);
   const [soldOn, setSoldOn] = useState<string | null>(localToday());
   const [quantity, setQuantity] = useState('');
-  const [unit, setUnit] = useState<SaleUnit>('kg');
+  const [unit, setUnit] = useState<SaleUnit>(defaultSaleUnit());
   const [price, setPrice] = useState('');
   const [channel, setChannel] = useState<SaleChannel>('broker');
   const [pct, setPct] = useState('');
@@ -107,7 +108,7 @@ export default function SaleForm() {
           data.seasons[0]?.id ??
           null,
       );
-      if (d.unit) setUnit(d.unit);
+      setUnit(defaultSaleUnit(d.unit));
       if (d.channel) setChannel(d.channel);
       if (d.commissionPct !== undefined) setPct(formatNumberTr(d.commissionPct));
       setReady(true);
@@ -284,7 +285,7 @@ export default function SaleForm() {
       <View style={{ gap: 8 }}>
         <Text style={s.label}>{tr.sales.unit}</Text>
         <Chips>
-          {SALE_UNITS.map((u) => (
+          {saleUnits(editing?.unit).map((u) => (
             <Chip key={u} label={tr.sales.units[u]} on={unit === u} onPress={() => setUnit(u)} />
           ))}
         </Chips>

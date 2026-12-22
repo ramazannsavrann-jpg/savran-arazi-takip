@@ -21,7 +21,7 @@ export type SaleRecord = {
   seasonId: string;
   soldOn: string;
   quantity: number;
-  unit: 'kg' | 'kasa' | 'adet';
+  unit: 'kg' | 'lb' | 'kasa' | 'adet';
   unitPrice: number;
   channel: 'broker' | 'direct';
   commissionPct: number;

@@ -1,8 +1,22 @@
-import type { SubscriptionStatus } from '@savran/shared';
-import { getDealerSubscription, type DealerMembership } from '@savran/supabase-client';
-import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react';
+import { isSubscriptionReadOnly, type SubscriptionStatus } from '@savran/shared';
+import {
+  getDealerSubscription,
+  refreshStoreSubscription,
+  type DealerMembership,
+} from '@savran/supabase-client';
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ReactNode,
+} from 'react';
 import { AppState } from 'react-native';
 import { useAuth } from './auth';
+import { useLanguage } from './language';
 import { useLiveTables } from './live';
 import { dealerMemberships } from './memberships';
 import { getSupabase } from './supabase';
@@ -13,8 +27,10 @@ import { getSupabase } from './supabase';
  * Uygulama öne gelince ve abonelik/ayar değişince (Realtime) yenilenir.
  */
 type DealerStatus = { membership: DealerMembership | null; subscription: SubscriptionStatus | null };
+type DealerStatusValue = DealerStatus & { refresh: () => void };
 
-const Ctx = createContext<DealerStatus>({ membership: null, subscription: null });
+const EMPTY: DealerStatus = { membership: null, subscription: null };
+const Ctx = createContext<DealerStatusValue>({ ...EMPTY, refresh: () => {} });
 
 export function DealerStatusProvider({ children }: { children: ReactNode }) {
   const { session, role } = useAuth();
@@ -25,6 +41,13 @@ export function DealerStatusProvider({ children }: { children: ReactNode }) {
   });
   const [tick, setTick] = useState(0);
   const refresh = useCallback(() => setTick((n) => n + 1), []);
+  const asked = useRef<string | undefined>(undefined);
+
+  const { setCountry } = useLanguage();
+  const country = state.userId === userId ? state.membership?.country : undefined;
+  useEffect(() => {
+    if (userId && country) setCountry(country);
+  }, [userId, country, setCountry]);
 
   useEffect(() => {
     if (!userId) return;
@@ -38,6 +61,12 @@ export function DealerStatusProvider({ children }: { children: ReactNode }) {
             ? await getDealerSubscription(supabase, membership.dealerId)
             : null;
         if (alive) setState({ userId, membership, subscription });
+        // Süre bitmiş görünüyorsa mağazadan bir kez yeniden sorulur (yenileme bildirimi gecikmiş olabilir).
+        if (membership && isSubscriptionReadOnly(subscription) && asked.current !== subscription?.today) {
+          asked.current = subscription?.today;
+          await refreshStoreSubscription(supabase, membership.dealerId);
+          if (alive) refresh();
+        }
       } catch {
         // Ağ hatası: önceki durum kalır (uyarı yanlışlıkla kaybolmasın / çıkmasın).
       }
@@ -45,7 +74,7 @@ export function DealerStatusProvider({ children }: { children: ReactNode }) {
     return () => {
       alive = false;
     };
-  }, [userId, tick]);
+  }, [userId, tick, refresh]);
 
   useEffect(() => {
     const sub = AppState.addEventListener('change', (s) => {
@@ -65,11 +94,14 @@ export function DealerStatusProvider({ children }: { children: ReactNode }) {
     refresh,
   );
 
-  const value: DealerStatus =
-    userId && state.userId === userId ? state : { membership: null, subscription: null };
+  const current = userId && state.userId === userId ? state : EMPTY;
+  const value = useMemo(
+    () => ({ membership: current.membership, subscription: current.subscription, refresh }),
+    [current.membership, current.subscription, refresh],
+  );
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }
 
-export function useDealerStatus(): DealerStatus {
+export function useDealerStatus(): DealerStatusValue {
   return useContext(Ctx);
 }

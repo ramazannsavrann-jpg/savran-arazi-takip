@@ -1,4 +1,4 @@
-import { tr } from '@savran/i18n';
+import { lang, tr } from '@savran/i18n';
 import { isValidEmail, passwordProblem } from '@savran/shared';
 import { signUpWithPassword } from '@savran/supabase-client';
 import { Redirect, router } from 'expo-router';
@@ -49,7 +49,7 @@ export default function SignUp() {
     setError(null);
     if (next.name || next.email || next.password) return;
     setBusy(true);
-    const r = await signUpWithPassword(getSupabase(), { fullName, email, password });
+    const r = await signUpWithPassword(getSupabase(), { fullName, email, password, lang: lang() });
     setBusy(false);
     if (!r.ok) return setError(errorText(r.error));
     if (r.needsCode) router.replace({ pathname: '/auth/verify', params: { email } });

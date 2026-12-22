@@ -1,4 +1,5 @@
-import { formatNumberTr, parseNumberTr } from './format';
+import { formatNumberTr, parseLooseNumber } from './format';
+import { formats } from './locale';
 
 /**
  * Çiftçi satış takibi — "Satışlarım" (ISTEKLER 32, KARARLAR 90). Yalnız çiftçinin kendi bilgisi; bayi ve yönetici görmez.
@@ -6,8 +7,18 @@ import { formatNumberTr, parseNumberTr } from './format';
  * Hesaplar kuruş (1/100) tamsayısıyla yapılır: kayan nokta hatası birikmez.
  */
 
-export const SALE_UNITS = ['kg', 'kasa', 'adet'] as const;
+export const SALE_UNITS = ['kg', 'lb', 'kasa', 'adet'] as const;
 export type SaleUnit = (typeof SALE_UNITS)[number];
+/** Seçilebilen birimler: planda lb görülen ülkede kg yerine lb (KARARLAR 109). Eski kayıt kendi birimiyle kalır. */
+export function saleUnits(current?: SaleUnit): SaleUnit[] {
+  const hidden = formats().pounds ? 'kg' : 'lb';
+  return SALE_UNITS.filter((u) => u !== hidden || u === current);
+}
+/** Son kullanılan birim bu ülkede seçilemiyorsa karşılığı (kg ↔ lb). */
+export function defaultSaleUnit(last?: SaleUnit): SaleUnit {
+  const weight = formats().pounds ? 'lb' : 'kg';
+  return last && saleUnits().includes(last) ? last : weight;
+}
 export const SALE_CHANNELS = ['broker', 'direct'] as const;
 export type SaleChannel = (typeof SALE_CHANNELS)[number];
 
@@ -40,7 +51,7 @@ export function saleAmounts(s: Omit<SaleCore, 'unit'>): SaleAmounts {
 }
 
 export type SeasonTotals = {
-  /** Birime göre toplam miktar (kg, kasa, adet ayrı). Yalnız satış olan birimler. */
+  /** Birime göre toplam miktar (kg, lb, kasa, adet ayrı). Yalnız satış olan birimler. */
   quantities: { unit: SaleUnit; quantity: number; averagePrice: number }[];
   gross: number;
   commission: number;
@@ -113,7 +124,7 @@ export function cleanSeasonName(input: string): string | null {
 export function parseSaleNumber(input: string, { allowZero = false } = {}): number | null {
   const s = input.trim().replace(/\s/g, '');
   if (!s) return null;
-  const n = /^\d+\.\d{1,2}$/.test(s) ? Number(s) : parseNumberTr(s);
+  const n = parseLooseNumber(s);
   if (n === null || !Number.isFinite(n) || n < 0 || (!allowZero && n === 0) || n >= 1e9) return null;
   return Math.round(n * 100) / 100;
 }
@@ -204,8 +215,10 @@ export function formatMoney(amount: number, currency: string): string {
   const rounded = Math.round(amount * 100 * (1 + Number.EPSILON)) / 100;
   const hasCents = Math.round(Math.abs(rounded) * 100) % 100 !== 0;
   let text = formatNumberTr(rounded, 2);
-  if (hasCents && !/,\d{2}$/.test(text)) text += '0';
-  return `${text} ${SYMBOL[currency] ?? currency}`;
+  if (hasCents && !/[.,]\d{2}$/.test(text)) text += '0';
+  const symbol = SYMBOL[currency];
+  // İngilizcede simge önde: "$12.50".
+  return symbol && formats().decimal === '.' ? `${symbol}${text}` : `${text} ${symbol ?? currency}`;
 }
 
 /** Toplam net, para birimine göre ayrı (bir çiftçinin farklı para birimli sezonu olabilir). */

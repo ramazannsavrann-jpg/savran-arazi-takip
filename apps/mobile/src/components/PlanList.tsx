@@ -1,5 +1,5 @@
 import { tr } from '@savran/i18n';
-import { formatTrDate, istanbulDayOf, splitLatestPerField } from '@savran/shared';
+import { dayOfTimestamp, splitCrops, splitLatestPerField, visitAge } from '@savran/shared';
 import {
   listMyFarmerLinkIds,
   listPlans,
@@ -10,8 +10,8 @@ import {
 } from '@savran/supabase-client';
 import { colors, fontFamily, shadow, sizes } from '@savran/theme';
 import { router, useFocusEffect } from 'expo-router';
-import { useCallback, useEffect, useMemo, useState, type ReactElement } from 'react';
-import { FlatList, StyleSheet, View } from 'react-native';
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactElement } from 'react';
+import { FlatList, Pressable, StyleSheet, View } from 'react-native';
 import { Text } from '@/components/Text';
 import { useLatest } from '@/lib/latest';
 import { useLiveTables } from '@/lib/live';
@@ -20,12 +20,19 @@ import { getSupabase } from '@/lib/supabase';
 import { Chip, Chips } from './Chip';
 import { DateField } from './DateField';
 import { Notice, TextField } from './form';
-import { BigButton } from './ui';
+import { CropBox } from './CropImage';
+import { Icon } from './Icon';
+import { FarmerPlanCard } from './FarmerPlanCard';
 import { PlanRow } from './PlanRow';
 import { EmptyState } from './EmptyState';
 import { PullRefresh } from './PullRefresh';
 import { keyboardList } from '@/lib/keyboard';
 import { useRetryWhile } from '@/lib/retry';
+
+const daysSince = (at: string) => {
+  const a = visitAge(at);
+  return a.kind === 'days' ? a.days : a.kind === 'yesterday' ? 1 : 0;
+};
 
 type Mode = 'dealer' | 'cancelled' | 'farmer' | 'farmer_old' | 'farmer_cancelled';
 
@@ -230,20 +237,32 @@ export function PlanList({
   const split = mode === 'farmer' || mode === 'farmer_old' ? splitLatestPerField(plans ?? []) : null;
   const data = split ? (mode === 'farmer' ? split.latest : split.older) : (plans ?? []);
   const foot = typeof footer === 'function' ? footer(split?.older.length ?? 0) : footer;
-  // Çiftçi Planlarım (KARARLAR 56): en yeni plan büyük kartta, diğer arazilerin planları altında.
-  // İki ya da daha çok bayisi olan çiftçi: planlar bayiye göre gruplanır, her bayinin adı kalın başlık
-  // (aynı arazi adlı iki bayinin planı karışıyordu — müşteri gözüyle inceleme, 2026-12-15; KARARLAR 74).
-  const dealerCount = mode === 'farmer' ? new Set(data.map((p) => p.dealerId)).size : 0;
-  const grouped = dealerCount > 1;
-  const sorted = grouped
-    ? [...data].sort(
-        (a, b) =>
-          (a.dealerName ?? '').localeCompare(b.dealerName ?? '', 'tr') ||
-          b.activityAt.localeCompare(a.activityAt),
-      )
-    : data;
-  const hero = mode === 'farmer' && !grouped ? data[0] : undefined;
-  const rest = hero ? data.slice(1) : sorted;
+  // Çiftçi Planlarım: her arazinin en yeni planı; en son gönderilen açık gelir, diğerleri dokununca açılır.
+  // İki ya da daha çok bayisi olan çiftçide planlar bayiye göre gruplanır (KARARLAR 74); en son plan gönderen bayi üstte.
+  const grouped = mode === 'farmer' && new Set(data.map((p) => p.dealerId)).size > 1;
+  const newestOf = new Map<string, string>();
+  for (const p of data) {
+    const at = newestOf.get(p.dealerId);
+    if (!at || p.activityAt > at) newestOf.set(p.dealerId, p.activityAt);
+  }
+  const rest =
+    mode === 'farmer'
+      ? [...data].sort(
+          (a, b) =>
+            newestOf.get(b.dealerId)!.localeCompare(newestOf.get(a.dealerId)!) ||
+            a.dealerId.localeCompare(b.dealerId) ||
+            b.activityAt.localeCompare(a.activityAt),
+        )
+      : data;
+  // En son plan hangi gün geldiyse o gün gelenlerin hepsi açık (Ramazan, 2026-12-23): çiftçi hiçbirini kaçırmasın.
+  const newestDay =
+    mode === 'farmer' && rest.length > 0
+      ? dayOfTimestamp(rest.reduce((m, p) => (p.activityAt > m ? p.activityAt : m), ''))
+      : null;
+  const fresh = newestDay ? rest.filter((p) => dayOfTimestamp(p.activityAt) === newestDay) : [];
+  const listRef = useRef<FlatList<PlanListItem>>(null);
+  /** Çiftçinin elle açtığı / kapattığı kartlar; dokunulmamışsa o gün gelenler açıktır. */
+  const [toggled, setToggled] = useState<Record<string, boolean>>({});
   const open = (id: string) => router.push({ pathname: '/plans/[id]', params: { id } });
 
   return (
@@ -251,36 +270,57 @@ export function PlanList({
       refreshControl={<PullRefresh onRefresh={load} />}
       data={rest}
       keyExtractor={(p) => p.planId}
+      ref={listRef}
+      onScrollToIndexFailed={({ index, averageItemLength }) => {
+        listRef.current?.scrollToOffset({ offset: index * averageItemLength, animated: false });
+        setTimeout(() => listRef.current?.scrollToIndex({ index, animated: true }), 120);
+      }}
       ListHeaderComponent={
-        hero ? (
+        fresh.length > 1 ? (
           <View style={{ gap: 12 }}>
             {top}
-            <View style={s.hero}>
-              <Text style={s.heroLabel}>
-                {tr.plan.mine.newest(formatTrDate(istanbulDayOf(hero.activityAt)))}
+            <View style={s.fresh}>
+              <Text style={s.freshTitle} accessibilityRole="header">
+                {tr.plan.mine.arrived(fresh.length, daysSince(fresh[0]!.activityAt))}
               </Text>
-              <Text style={s.heroTitle}>{[hero.fieldName, hero.crop].filter(Boolean).join(' · ')}</Text>
-              {hero.dealerName ? <Text style={s.heroMeta}>{hero.dealerName}</Text> : null}
-              {hero.versionNo > 1 ? <Text style={s.heroUpdated}>{tr.plan.mine.updated}</Text> : null}
-              <BigButton title={tr.plan.mine.openPlan} onPress={() => open(hero.planId)} />
+              {fresh.map((p) => (
+                <Pressable
+                  key={p.planId}
+                  accessibilityRole="button"
+                  accessibilityLabel={p.fieldName ?? p.crop ?? tr.plan.title}
+                  onPress={() => listRef.current?.scrollToIndex({ index: rest.indexOf(p), animated: true })}
+                  style={({ pressed }) => [s.freshRow, pressed && { backgroundColor: colors.blueSoft }]}
+                >
+                  <CropBox crop={splitCrops(p.crop)[0]} size={28} style={s.freshCrop} />
+                  <Text style={s.freshName}>{p.fieldName ?? p.crop ?? tr.plan.title}</Text>
+                  <Icon name="chevron" size={22} color={colors.blue} />
+                </Pressable>
+              ))}
             </View>
-            {rest.length > 0 ? <Text style={s.section}>{tr.plan.mine.otherFields}</Text> : null}
           </View>
         ) : (
           top
         )
       }
       ListFooterComponent={foot}
-      ListEmptyComponent={plans && !hero ? <EmptyState icon="plan" text={empty} /> : undefined}
+      ListEmptyComponent={plans ? <EmptyState icon="plan" text={empty} /> : undefined}
       renderItem={({ item, index }) => {
-        const row = (
-          <PlanRow
-            plan={item}
-            mode={farmer ? (cancelled ? 'farmer_cancelled' : 'farmer') : cancelled ? 'cancelled' : 'dealer'}
-            showDate={!!debounced || from === null || from !== to || farmer}
-            onPress={() => open(item.planId)}
-          />
-        );
+        const isOpen = toggled[item.planId] ?? fresh.includes(item);
+        const row =
+          mode === 'farmer' ? (
+            <FarmerPlanCard
+              plan={item}
+              open={isOpen}
+              onToggle={() => setToggled((t) => ({ ...t, [item.planId]: !isOpen }))}
+            />
+          ) : (
+            <PlanRow
+              plan={item}
+              mode={farmer ? (cancelled ? 'farmer_cancelled' : 'farmer') : cancelled ? 'cancelled' : 'dealer'}
+              showDate={!!debounced || from === null || from !== to || farmer}
+              onPress={() => open(item.planId)}
+            />
+          );
         if (!grouped || (index > 0 && rest[index - 1]?.dealerId === item.dealerId)) return row;
         return (
           <View style={{ gap: 10 }}>
@@ -303,19 +343,19 @@ const s = StyleSheet.create({
   // Yazı büyütülünce iki kutu sığmazsa alt alta iner.
   rangeCell: { flexGrow: 1, minWidth: 140 },
   rangeHint: { fontFamily, fontSize: 16, color: colors.textSecondary },
-  hero: {
-    backgroundColor: colors.card,
-    borderRadius: sizes.radiusLg,
-    padding: 18,
-    gap: 6,
-    borderLeftWidth: 6,
-    borderLeftColor: colors.blue,
-    ...shadow,
+  fresh: { backgroundColor: colors.card, borderRadius: sizes.radius, overflow: 'hidden', ...shadow },
+  freshTitle: { fontFamily, fontSize: 20, fontWeight: '800', color: colors.text, padding: 14 },
+  freshRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+    minHeight: 54,
+    paddingHorizontal: 14,
+    paddingVertical: 8,
+    borderTopWidth: 1,
+    borderTopColor: colors.line,
   },
-  heroLabel: { fontFamily, fontSize: 14, fontWeight: '700', color: colors.textSecondary },
-  heroTitle: { fontFamily, fontSize: 22, fontWeight: '800', color: colors.text },
-  heroMeta: { fontFamily, fontSize: 15, color: colors.textSecondary, marginBottom: 6 },
-  heroUpdated: { fontFamily, fontSize: 14, fontWeight: '800', color: colors.blue },
+  freshCrop: { width: 38, height: 38, borderRadius: 10 },
+  freshName: { flex: 1, fontFamily, fontSize: 18, fontWeight: '700', color: colors.blue },
   dealerHead: { fontFamily, fontSize: 20, fontWeight: '800', color: colors.text, marginTop: 8 },
-  section: { fontFamily, fontSize: 15, fontWeight: '700', color: colors.textSecondary, marginTop: 6 },
 });

@@ -3,7 +3,7 @@ import { tr } from '@savran/i18n';
 import {
   amountPerDecareParts,
   buildWhatsAppText,
-  formatNumberTr,
+  formatAreaNumber,
   formatTrDateOfTimestamp,
   formatTrTimeOfTimestamp,
   planFarmerLabel,
@@ -20,6 +20,7 @@ import {
   getFarmerLink,
 } from '@savran/supabase-client';
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { CropBox, RowArrow } from './CropImage';
 import { usePlanDays } from './plan-days';
 import { useDebounced, useLive } from './live';
 import { go, href } from './route';
@@ -36,26 +37,37 @@ export function PlanRow({
   showFarmer?: boolean;
 }) {
   const cancelled = !!p.cancelledAt;
+  const status = planStatus(p);
+  const draft = !cancelled && status === 'draft';
   return (
-    <a className="card plan-row" href={href('planlar', p.planId)}>
-      <span className="plan-top">
-        <strong>{showFarmer ? planFarmerLabel(p, tr.plan.guest.label) : p.fieldName}</strong>
-        <span>
-          {showDate || cancelled ? `${formatTrDateOfTimestamp(p.activityAt)} ` : ''}
-          {formatTrTimeOfTimestamp(p.activityAt)}
+    <a className={`card plan-row with-crop${draft ? ' draft' : ''}`} href={href('planlar', p.planId)}>
+      <CropBox crop={p.crop} />
+      <span className="row-body">
+        <span className="plan-top">
+          <strong>{showFarmer ? planFarmerLabel(p, tr.plan.guest.label) : p.fieldName}</strong>
+          <span>
+            {showDate || cancelled ? `${formatTrDateOfTimestamp(p.activityAt)} ` : ''}
+            {formatTrTimeOfTimestamp(p.activityAt)}
+          </span>
         </span>
-      </span>
-      <span>{[showFarmer ? p.fieldName : null, p.crop].filter(Boolean).join(' · ')}</span>
-      <span className="meta">{tr.plan.writtenBy(p.authorName ?? tr.plan.deletedUser)}</span>
-      <span className="meta">
-        {cancelled
-          ? tr.plan.cancelledList.line(
+        <span>{[showFarmer ? p.fieldName : null, p.crop].filter(Boolean).join(' · ')}</span>
+        {cancelled ? null : (
+          <span className={`plan-status ${status}`}>
+            {`${tr.plan.status[status]}${p.versionNo > 1 ? ` · ${tr.plan.updated}` : ''}`}
+          </span>
+        )}
+        <span className="meta">{tr.plan.writtenBy(p.authorName ?? tr.plan.deletedUser)}</span>
+        {cancelled ? (
+          <span className="meta">
+            {tr.plan.cancelledList.line(
               formatTrDateOfTimestamp(p.cancelledAt),
               formatTrTimeOfTimestamp(p.cancelledAt),
               p.cancelledByName,
-            )
-          : `${tr.plan.status[planStatus(p)]}${p.versionNo > 1 ? ` · ${tr.plan.updated}` : ''}`}
+            )}
+          </span>
+        ) : null}
       </span>
+      <RowArrow />
     </a>
   );
 }
@@ -280,12 +292,15 @@ export function WebPlanDetail({ planId }: { planId: string }) {
   return (
     <section className="plans" aria-label={tr.plan.title}>
       {back}
-      <h2>{planFarmerLabel(plan, tr.plan.guest.label)}</h2>
+      <div className="plan-head">
+        <h2>{planFarmerLabel(plan, tr.plan.guest.label)}</h2>
+        <CropBox crop={plan.crop} size={48} className="tile" />
+      </div>
       <p className="meta">
         {[
           plan.fieldName,
           plan.crop,
-          plan.areaDecare ? tr.fields.areaShort(formatNumberTr(plan.areaDecare)) : null,
+          plan.areaDecare ? tr.fields.areaShort(formatAreaNumber(plan.areaDecare)) : null,
         ]
           .filter(Boolean)
           .join(' · ')}
@@ -302,32 +317,34 @@ export function WebPlanDetail({ planId }: { planId: string }) {
       {plan.stages.length > 1 ? (
         <div className="multi-stage">{tr.plan.multiStage(plan.stages.length)}</div>
       ) : null}
-      {plan.stages.map((st) => (
-        <div className="stage" key={st.id}>
-          <div className="stage-strip" style={{ background: stageColor(st.stageNo) }}>
-            <span>{tr.plan.stage(st.stageNo)}</span>
-            <small>{tr.plan.perDecareStrip}</small>
+      <div className="card plan-stages">
+        {plan.stages.map((st) => (
+          <div className="stage" key={st.id} style={{ borderLeftColor: stageColor(st.stageNo) }}>
+            <div className="stage-head">
+              <strong style={{ color: stageColor(st.stageNo) }}>{tr.plan.stage(st.stageNo)}</strong>
+              <small>{tr.plan.perDecareStrip}</small>
+            </div>
+            {st.items.map((it) => {
+              const a = amountPerDecareParts(it.dose, it.unit);
+              return (
+                <div className="stage-row" key={it.id}>
+                  <span>
+                    <strong>{it.productName}</strong>
+                    {it.brand ? <span className="meta"> · {it.brand}</span> : null}
+                  </span>
+                  <span className="amount">{a.main}</span>
+                </div>
+              );
+            })}
           </div>
-          {st.items.map((it) => {
-            const a = amountPerDecareParts(it.dose, it.unit);
-            return (
-              <div className="stage-row" key={it.id}>
-                <span>
-                  <strong>{it.productName}</strong>
-                  {it.brand ? <span className="meta"> · {it.brand}</span> : null}
-                </span>
-                <span className="amount">{a.main}</span>
-              </div>
-            );
-          })}
-        </div>
-      ))}
-      {v.note ? (
-        <div className="card">
-          <strong>{tr.plan.note}</strong>
-          <div>{v.note}</div>
-        </div>
-      ) : null}
+        ))}
+        {v.note ? (
+          <div className="plan-note">
+            <strong>{tr.plan.note}</strong>
+            <div>{v.note}</div>
+          </div>
+        ) : null}
+      </div>
       {message ? (
         <div className={`notice ${message.kind}`} role={message.kind === 'error' ? 'alert' : 'status'}>
           {message.text}
@@ -335,9 +352,6 @@ export function WebPlanDetail({ planId }: { planId: string }) {
       ) : null}
       {canAct ? (
         <>
-          <button type="button" className="big primary" disabled={busy !== null} onClick={() => void share()}>
-            {busy === 'share' ? tr.common.loading : tr.plan.shareWhatsApp}
-          </button>
           {!v.sentAt && plan.farmerId && linked === false ? (
             <>
               <div className="notice info">{tr.plan.notLinkedNotice}</div>
@@ -346,16 +360,27 @@ export function WebPlanDetail({ planId }: { planId: string }) {
               </button>
             </>
           ) : null}
-          {!v.sentAt && plan.farmerId && linked === true ? (
+          {/* İki düğme aynı boyda ve ikisi de renkli (KARARLAR 113). */}
+          <div className="plan-actions">
+            {!v.sentAt && plan.farmerId && linked === true ? (
+              <button
+                type="button"
+                className="big primary"
+                disabled={busy !== null}
+                onClick={() => void send()}
+              >
+                {busy === 'send' ? tr.common.loading : tr.plan.sendToFarmer}
+              </button>
+            ) : null}
             <button
               type="button"
-              className="big secondary"
+              className="big whatsapp"
               disabled={busy !== null}
-              onClick={() => void send()}
+              onClick={() => void share()}
             >
-              {busy === 'send' ? tr.common.loading : tr.plan.sendToFarmer}
+              {busy === 'share' ? tr.common.loading : tr.plan.shareWhatsApp}
             </button>
-          ) : null}
+          </div>
           {v.lockedAt ? <p className="meta">{tr.plan.lockedNotice}</p> : null}
           {!plan.farmerId ? <p className="meta">{tr.plan.guest.notice}</p> : null}
         </>

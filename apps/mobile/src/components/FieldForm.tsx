@@ -1,12 +1,5 @@
 import { tr } from '@savran/i18n';
-import {
-  CROP_SUGGESTIONS,
-  formatNumberTr,
-  joinCrops,
-  MAX_CROP_TEXT,
-  parseDecare,
-  splitCrops,
-} from '@savran/shared';
+import { formatAreaNumber, joinCrops, MAX_CROP_TEXT, parseDecare, splitCrops } from '@savran/shared';
 import type { FieldInput } from '@savran/supabase-client';
 import { colors, fontFamily, sizes } from '@savran/theme';
 import { useRef, useState } from 'react';
@@ -38,16 +31,16 @@ export function FieldForm({
   onSave: (input: FieldInput) => Promise<string | null>;
 }) {
   const [name, setName] = useState(initial?.name ?? '');
-  const [area, setArea] = useState(initial?.areaDecare ? formatNumberTr(initial.areaDecare) : '');
+  const [area, setArea] = useState(initial?.areaDecare ? formatAreaNumber(initial.areaDecare) : '');
   const initialCrops = splitCrops(initial?.crop);
   const isSuggestion = (c: string) =>
-    CROP_SUGGESTIONS.some((x) => x.toLocaleLowerCase('tr-TR') === c.toLocaleLowerCase('tr-TR'));
+    tr.fields.cropSuggestions.some((x) => x.toLocaleLowerCase('tr-TR') === c.toLocaleLowerCase('tr-TR'));
   // Hızlı seçimdeki ürünler düğmeyle, listede olmayanlar "Diğer ürün" kutusunda (virgülle) durur.
   const [picked, setPicked] = useState<string[]>(
     initialCrops
       .filter(isSuggestion)
       .map((c) =>
-        CROP_SUGGESTIONS.find((x) => x.toLocaleLowerCase('tr-TR') === c.toLocaleLowerCase('tr-TR'))!,
+        tr.fields.cropSuggestions.find((x) => x.toLocaleLowerCase('tr-TR') === c.toLocaleLowerCase('tr-TR'))!,
       ),
   );
   const [other, setOther] = useState(initialCrops.filter((c) => !isSuggestion(c)).join(', '));
@@ -117,7 +110,7 @@ export function FieldForm({
         <Text style={s.label}>{tr.fields.crop}</Text>
         <Text style={s.hint}>{tr.fields.cropMultiHint}</Text>
         <View style={s.chips}>
-          {CROP_SUGGESTIONS.map((c) => {
+          {tr.fields.cropSuggestions.map((c) => {
             const on = picked.includes(c);
             return (
               <Pressable

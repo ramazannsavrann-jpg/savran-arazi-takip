@@ -1,5 +1,5 @@
 import { tr } from '@savran/i18n';
-import { formatNumberTr, formatTrDateOfTimestamp } from '@savran/shared';
+import { formatAreaNumber, formatTrDateOfTimestamp } from '@savran/shared';
 import {
   getFarmer,
   getField,
@@ -105,7 +105,7 @@ export default function NewPlan() {
       dealerId={membership.dealerId}
       label={data.farmer?.fullName ?? membership.dealerName}
       title={tr.plan.newTitle}
-      subtitle={[f.name, f.crop, f.areaDecare ? tr.fields.areaShort(formatNumberTr(f.areaDecare)) : null]
+      subtitle={[f.name, f.crop, f.areaDecare ? tr.fields.areaShort(formatAreaNumber(f.areaDecare)) : null]
         .filter(Boolean)
         .join(' · ')}
       fieldId={f.id}

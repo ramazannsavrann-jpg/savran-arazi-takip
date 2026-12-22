@@ -1,7 +1,7 @@
 import { tr } from '@savran/i18n';
 import {
   buildWhatsAppText,
-  formatNumberTr,
+  formatAreaNumber,
   formatTrDateOfTimestamp,
   formatTrTimeOfTimestamp,
   planFarmerLabel,
@@ -18,10 +18,12 @@ import {
 import { colors, fontFamily, shadow, sizes } from '@savran/theme';
 import { Redirect, router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { Text } from '@/components/Text';
 import { Notice, TextLink } from '@/components/form';
-import { MultiStageAlert, PlanEnd, StageCard, statusText } from '@/components/PlanView';
+import { CropBox } from '@/components/CropImage';
+import { MultiStageAlert, PlanEnd, PlanTimeline, statusText } from '@/components/PlanView';
 import { BigButton, TopBand } from '@/components/ui';
 import { useAuth, useMyDealer } from '@/lib/auth';
 import { useLatest } from '@/lib/latest';
@@ -38,6 +40,7 @@ import { ConfirmDialog, Toast } from '@/components/Overlay';
 export default function PlanDetailScreen() {
   const { id, v, saved } = useLocalSearchParams<{ id: string; v?: string; saved?: string }>();
   const { role } = useAuth();
+  const insets = useSafeAreaInsets();
   const { session, membership } = useMyDealer();
   const versionNo = v ? Number(v) : undefined;
   const [plan, setPlan] = useState<PlanDetail | null | undefined>(undefined);
@@ -189,11 +192,14 @@ export default function PlanDetailScreen() {
   };
   const openVersion = (n: number | null) => router.setParams({ v: n === null ? '' : String(n), saved: '' });
 
+  const edit = () => router.push({ pathname: '/plans/[id]/edit', params: { id: plan.id } });
+  // Plan henüz uygulamadan gönderilmediyse alttaki sabit ilk düğme "Çiftçiye gönder" olur; unutulmasın.
+  const canSend = !shown.sentAt && !!plan.farmerId && linked === true;
   const status = active ? statusText(shown) : tr.plan.status.cancelled;
   const facts = [
     { label: tr.plan.date, value: formatTrDateOfTimestamp(shown.createdAt) },
     ...(plan.areaDecare
-      ? [{ label: tr.plan.area, value: tr.fields.areaShort(formatNumberTr(plan.areaDecare)) }]
+      ? [{ label: tr.plan.area, value: tr.fields.areaShort(formatAreaNumber(plan.areaDecare)) }]
       : []),
     ...(asDealer ? [{ label: tr.plan.statusLabel, value: status }] : []),
   ];
@@ -204,13 +210,14 @@ export default function PlanDetailScreen() {
         onBack={() =>
           router.canGoBack() ? router.back() : router.replace(asDealer ? '/dealer/plans' : '/farmer/plans')
         }
-        label={
+        label={asDealer ? tr.plan.title : (plan.dealerName ?? tr.plan.title)}
+        title={
           asDealer
             ? planFarmerLabel(plan, tr.plan.guest.label) || tr.plan.title
-            : (plan.dealerName ?? tr.plan.title)
+            : (plan.fieldName ?? tr.plan.title)
         }
-        title={tr.plan.title}
-        subtitle={[plan.fieldName, plan.crop].filter(Boolean).join(' · ')}
+        subtitle={[asDealer ? plan.fieldName : null, plan.crop].filter(Boolean).join(' · ')}
+        right={<CropBox crop={plan.crop} size={46} style={{ width: 64, height: 64, borderRadius: 16 }} />}
         facts={facts}
       />
       <ScrollView contentContainerStyle={{ padding: sizes.screenPadding, gap: 16, paddingBottom: 48 }}>
@@ -238,37 +245,13 @@ export default function PlanDetailScreen() {
         ) : null}
 
         <MultiStageAlert count={plan.stages.length} />
-        {plan.stages.map((st) => (
-          <StageCard
-            key={st.id}
-            stageNo={st.stageNo}
-            lines={st.items.map((it) => ({
-              key: it.id,
-              name: it.productName,
-              // Formül gösterilmez (Ramazan, 2026-12-09); yalnız marka.
-              meta: it.brand,
-              dose: it.dose,
-              unit: it.unit,
-            }))}
-          />
-        ))}
-        {shown.note ? (
-          <View style={s.card}>
-            <Text style={s.heading}>{tr.plan.note}</Text>
-            <Text style={s.body}>{shown.note}</Text>
-          </View>
-        ) : null}
+        <View style={s.card}>
+          <PlanTimeline stages={plan.stages} note={shown.note} />
+        </View>
         {plan.stages.length > 1 ? <PlanEnd /> : null}
 
         {asDealer && active && isLatest ? (
           <>
-            <BigButton
-              title={tr.plan.shareWhatsApp}
-              hint={tr.plan.shareHint}
-              onPress={share}
-              busy={busy === 'share'}
-              disabled={busy !== null}
-            />
             {!plan.farmerId ? <Notice kind="info">{tr.plan.guest.notice}</Notice> : null}
             {!shown.sentAt && plan.farmerId && linked === false ? (
               <>
@@ -281,22 +264,8 @@ export default function PlanDetailScreen() {
                 />
               </>
             ) : null}
-            {!shown.sentAt && plan.farmerId && linked === true ? (
-              <BigButton
-                variant="secondary"
-                title={tr.plan.sendToFarmer}
-                hint={tr.plan.sendHint}
-                onPress={send}
-                busy={busy === 'send'}
-                disabled={busy !== null}
-              />
-            ) : null}
             {shown.lockedAt ? <Notice kind="info">{tr.plan.lockedNotice}</Notice> : null}
-            <BigButton
-              variant="secondary"
-              title={tr.plan.edit}
-              onPress={() => router.push({ pathname: '/plans/[id]/edit', params: { id: plan.id } })}
-            />
+            {canSend ? <BigButton variant="secondary" title={tr.plan.edit} onPress={edit} /> : null}
             <TextLink title={tr.plan.cancelPlan} onPress={() => setConfirmCancel(true)} align="left" danger />
             <ConfirmDialog
               visible={confirmCancel}
@@ -356,6 +325,29 @@ export default function PlanDetailScreen() {
           </View>
         ) : null}
       </ScrollView>
+      {asDealer && active && isLatest ? (
+        <View style={[s.bar, { paddingBottom: Math.max(insets.bottom, 12) }]}>
+          {canSend ? (
+            <BigButton
+              title={tr.plan.sendToFarmer}
+              onPress={send}
+              busy={busy === 'send'}
+              disabled={busy !== null}
+              style={s.barButton}
+            />
+          ) : (
+            <BigButton variant="secondary" title={tr.plan.edit} onPress={edit} style={s.barButton} />
+          )}
+          <BigButton
+            variant="whatsapp"
+            title={tr.plan.shareWhatsApp}
+            onPress={share}
+            busy={busy === 'share'}
+            disabled={busy !== null}
+            style={s.barButton}
+          />
+        </View>
+      ) : null}
       <Toast text={message?.kind === 'info' ? message.text : null} onHide={hideToast} />
     </View>
   );
@@ -369,6 +361,17 @@ const s = StyleSheet.create({
     padding: 16,
     gap: 8,
   },
+  bar: {
+    flexDirection: 'row',
+    gap: 10,
+    paddingHorizontal: 16,
+    paddingTop: 12,
+    backgroundColor: colors.card,
+    borderTopWidth: 1,
+    borderTopColor: colors.line,
+  },
+  // İki düğme aynı boyda (Ramazan, 2026-12-23): biri diğerinden önemli sanılmasın.
+  barButton: { flex: 1, paddingHorizontal: 8 },
   heading: { fontFamily, fontSize: 19, fontWeight: '800', color: colors.text },
   body: { fontFamily, fontSize: 18, color: colors.text, lineHeight: 26 },
   meta: { fontFamily, fontSize: 16, color: colors.textSecondary },

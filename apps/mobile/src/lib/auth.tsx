@@ -1,5 +1,12 @@
+import { lang } from '@savran/i18n';
 import type { AppRole } from '@savran/shared';
-import { getMyProfile, type DealerMembership, type MyProfile, type Session } from '@savran/supabase-client';
+import {
+  getMyProfile,
+  saveUserLang,
+  type DealerMembership,
+  type MyProfile,
+  type Session,
+} from '@savran/supabase-client';
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react';
 import { AppState } from 'react-native';
 import { dealerMemberships } from './memberships';
@@ -64,6 +71,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return () => {
       alive = false;
     };
+  }, [userId]);
+  // Dil değişince bu bileşen baştan kurulur (LanguageProvider), yani yeni dil de buradan yazılır.
+  useEffect(() => {
+    if (session) void saveUserLang(getSupabase(), session, lang());
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- oturum her yenilendiğinde değil, kullanıcı değişince
   }, [userId]);
   const profile = userId && loadedProfile?.userId === userId ? loadedProfile.profile : null;
 

@@ -290,14 +290,15 @@
       //   "sender_name": "Admin"
       // },
 
-      // Savran: Türkçe e-posta şablonları (6 haneli kod). Uzak projeye de aynısı uygulanır.
+      // Savran: 7 dilde e-posta şablonları (6 haneli kod; dil .Data.lang, yoksa Türkçe). Uzak projeye de aynısı uygulanır.
+      // Konu Supabase'de en çok 255 karakter; yurt dışında kısa, gövde her dilde tam.
       "template": {
         "confirmation": {
-          "subject": "Savran Arazi Takip doğrulama kodunuz",
+          "subject": "{{$l:=print .Data.lang}}Savran {{if eq $l `en`}}Field code{{else if eq $l `es` `pt`}}Field: código{{else if eq $l `it`}}Field: codice{{else if eq $l `de`}}Field-Code{{else if eq $l `fr`}}Field : code{{else}}Arazi Takip doğrulama kodunuz{{end}}",
           "content_path": "./supabase/templates/dogrulama.html"
         },
         "recovery": {
-          "subject": "Savran Arazi Takip şifre yenileme kodunuz",
+          "subject": "{{$l:=print .Data.lang}}Savran {{if eq $l `en`}}Field code{{else if eq $l `es` `pt`}}Field: código{{else if eq $l `it`}}Field: codice{{else if eq $l `de`}}Field-Code{{else if eq $l `fr`}}Field : code{{else}}Arazi Takip şifre yenileme kodunuz{{end}}",
           "content_path": "./supabase/templates/sifre-yenileme.html"
         }
       },
@@ -510,6 +511,14 @@
   // Faz 11: veritabanı tetikleyicisi çağırır; yetki x-dispatch-secret başlığıyla (JWT yok).
   "functions": {
     "push-dispatch": {
+      "verify_jwt": false
+    },
+    // Mağaza aboneliği: uygulama isteğinde oturum işlevin içinde denetlenir; mağaza bildirimi JWT taşımaz.
+    "abonelik": {
+      "verify_jwt": false
+    },
+    // Apple ile giriş yapanın hesabını siler ve Apple bağlantısını kaldırır; oturum işlevin içinde denetlenir.
+    "hesap-sil": {
       "verify_jwt": false
     }
   }

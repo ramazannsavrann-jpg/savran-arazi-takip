@@ -11,6 +11,7 @@
  * - Biyostimülan/organik ürünler → bilgi yok (etiket ve kavanoz testi).
  * Planlama ekranına bağlı değildir (Ramazan: "planlama yazmaya eklemeyelim").
  */
+import { productLabel } from './locale';
 import { trFold } from './search';
 
 export const FERT_MIX_CATEGORIES = ['npk', 'single', 'micro', 'acid', 'bio'] as const;
@@ -345,14 +346,16 @@ export function fertMixPickList(
     singles: all
       .filter((s) => s.items.length === 1)
       .flatMap((s) => s.items)
-      .sort((a, b) => a.name.localeCompare(b.name, 'tr')),
+      .sort((a, b) => productLabel(a.name).localeCompare(productLabel(b.name), 'tr')),
   };
 }
 
 export function searchFertMix(query: string, items: readonly FertMixItem[] = FERT_MIX_ITEMS): FertMixItem[] {
   const q = trFold(query);
   if (!q) return [...items];
-  return items.filter((i) => [i.name, ...(i.aliases ?? [])].some((t) => (trFold(t) ?? '').includes(q)));
+  return items.filter((i) =>
+    [i.name, productLabel(i.name), ...(i.aliases ?? [])].some((t) => (trFold(t) ?? '').includes(q)),
+  );
 }
 
 export const getFertMixItem = (id: string | null | undefined): FertMixItem | null =>

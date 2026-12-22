@@ -5,7 +5,7 @@ import { NativeModules, Platform } from 'react-native';
  * Telefonun ülke ayarı (GPS değil). expo-localization yeni derlemeyle (build 9) geldiği için eski derlemelerde
  * olmayabilir; bu yüzden React Native'in kendi bilgisi ve Intl kullanılır, hiçbiri yoksa Türkiye.
  */
-function deviceLocale(): string | null {
+export function deviceLocale(): string | null {
   try {
     if (Platform.OS === 'web' && typeof navigator !== 'undefined') return navigator.language ?? null;
     if (Platform.OS === 'ios') {
@@ -26,6 +26,11 @@ function deviceLocale(): string | null {
   } catch {
     return null;
   }
+}
+
+/** Telefonun bölge ayarındaki ülke (ör. TR, DE); bilinmiyorsa null. */
+export function deviceCountry(): string | null {
+  return regionOfLocale(deviceLocale());
 }
 
 /** Telefonun ülkesinin para birimi (ör. TRY, EUR). */

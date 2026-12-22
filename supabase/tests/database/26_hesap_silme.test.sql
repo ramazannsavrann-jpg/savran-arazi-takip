@@ -24,7 +24,7 @@ select tests.as_anon();
 select throws_ok('select public.delete_my_account()', '42501', null, 'Giriş yapmamış kişi çağıramaz');
 reset role;
 select tests.as_user('ad000000-0000-0000-0000-000000000001');
-select is(public.account_deletion_info() ->> 'kind', 'admin', 'Yönetici türü');
+select is((public.account_deletion_info() - 'successor' - 'store_renews') ->> 'kind', 'admin', 'Yönetici türü');
 select is(tests.del(), 'admin_cannot_delete', 'Yönetici silinemez');
 reset role;
 
@@ -52,7 +52,7 @@ insert into public.plan_items (dealer_id, version_id, stage_id, product_id, dose
 insert into public.plan_shares (dealer_id, plan_id, version_id, channel) values
   ('da000000-0000-0000-0000-00000000000a', '7a000000-0000-0000-0000-0000000000e1', '8a000000-0000-0000-0000-0000000000e1', 'whatsapp');
 update public.fertilization_plans set status = 'cancelled' where id = '7a000000-0000-0000-0000-0000000000e2';
-select is(public.account_deletion_info(), '{"kind":"employee","dealer_name":"A Tarım"}'::jsonb, 'Çalışan türü ve bayi adı');
+select is((public.account_deletion_info() - 'successor' - 'store_renews'), '{"kind":"employee","dealer_name":"A Tarım"}'::jsonb, 'Çalışan türü ve bayi adı');
 select is(tests.del(), 'ok', 'Çalışan hesabını siler');
 reset role;
 select is((select count(*)::int from auth.users where id = 'a0000000-0000-0000-0000-000000000002'), 0, 'Giriş hesabı gitti');
@@ -68,7 +68,7 @@ select is(current_setting('app.account_erasure', true), '', 'Silme kipi kapandı
 -- ÇİFTÇİ: bağ kopar, bayinin defteri durur.
 update public.link_codes set used_at = now(), used_by = 'f0000000-0000-0000-0000-000000000001' where code_hash = 'hash-a';
 select tests.as_user('f0000000-0000-0000-0000-000000000001');
-select is(public.account_deletion_info() ->> 'kind', 'farmer', 'Çiftçi türü');
+select is((public.account_deletion_info() - 'successor' - 'store_renews') ->> 'kind', 'farmer', 'Çiftçi türü');
 select is(tests.del(), 'ok', 'Çiftçi hesabını siler');
 reset role;
 select is((select count(*)::int from public.farmer_links where user_id = 'f0000000-0000-0000-0000-000000000001'), 0, 'Bağlantı koptu');
@@ -84,7 +84,7 @@ insert into public.dealer_subscriptions (dealer_id, kind, starts_on, ends_on, am
 insert into public.admin_audit_log (action, target_table, target_id, details) values
   ('update', 'dealers', 'da000000-0000-0000-0000-00000000000a', '{"new":{"name":"A Tarım"}}');
 select tests.as_user('a0000000-0000-0000-0000-000000000001');
-select is(public.account_deletion_info(), '{"kind":"owner","dealer_name":"A Tarım"}'::jsonb, 'Sahip türü ve bayi adı');
+select is((public.account_deletion_info() - 'successor' - 'store_renews'), '{"kind":"owner","dealer_name":"A Tarım"}'::jsonb, 'Sahip türü ve bayi adı');
 select is(tests.del(), 'confirm_name_mismatch', 'Ad yazılmadan silinmez');
 select is(tests.del('B Tarım'), 'confirm_name_mismatch', 'Yanlış adla silinmez');
 reset role;

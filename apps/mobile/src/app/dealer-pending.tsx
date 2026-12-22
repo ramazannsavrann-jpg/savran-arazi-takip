@@ -1,5 +1,5 @@
 import { tr } from '@savran/i18n';
-import { isValidPhone } from '@savran/shared';
+import { HOME_COUNTRY, isValidPhone } from '@savran/shared';
 import { applyForDealer, type DealerKind } from '@savran/supabase-client';
 import { colors, fontFamily } from '@savran/theme';
 import { Chip, Chips } from '@/components/Chip';
@@ -8,6 +8,7 @@ import { Redirect, router } from 'expo-router';
 import { useState } from 'react';
 import { ScrollView, View } from 'react-native';
 import { AccountPanel } from '@/components/AccountPanel';
+import { CountryField } from '@/components/CountryField';
 import { InvitationCards } from '@/components/InvitationCards';
 import { FormScreen, Notice, TextField, TextLink } from '@/components/form';
 import { BigButton, TopBand } from '@/components/ui';
@@ -17,6 +18,7 @@ import { useMyDealers } from '@/lib/dealers';
 import { Icon } from '@/components/Icon';
 import { useSwitchRole } from '@/components/RoleSwitch';
 import { dealerErrorText } from '@/lib/messages';
+import { deviceCountry } from '@/lib/device-region';
 import { getSupabase } from '@/lib/supabase';
 
 /**
@@ -155,6 +157,9 @@ function ApplyForm({ memberNo, onApplied }: { memberNo?: string; onApplied: () =
   const [kind, setKind] = useState<ApplyKind>('dealer');
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
+  // Telefonun bölge ayarından önceden seçili gelir (GPS değil), değiştirilebilir (KARARLAR 89).
+  const [country, setCountry] = useState(() => deviceCountry() ?? HOME_COUNTRY);
+  const abroad = country !== HOME_COUNTRY;
   const [city, setCity] = useState('');
   const [district, setDistrict] = useState('');
   const [errs, setErrs] = useState<{ name?: string; phone?: string }>({});
@@ -164,13 +169,24 @@ function ApplyForm({ memberNo, onApplied }: { memberNo?: string; onApplied: () =
   const submit = async () => {
     const next = {
       name: name.trim().length >= 2 ? undefined : tr.dealer.validation.nameRequired,
-      phone: isValidPhone(phone) ? undefined : tr.dealer.validation.phoneInvalid,
+      phone: isValidPhone(phone, country)
+        ? undefined
+        : abroad
+          ? tr.dealer.validation.phoneInvalidAbroad
+          : tr.dealer.validation.phoneInvalid,
     };
     setErrs(next);
     setError(null);
     if (next.name || next.phone || kind === 'employee') return;
     setBusy(true);
-    const r = await applyForDealer(getSupabase(), { name, phone, city, district, kind: kind as DealerKind });
+    const r = await applyForDealer(getSupabase(), {
+      name,
+      phone,
+      city,
+      district,
+      kind: kind as DealerKind,
+      country,
+    });
     setBusy(false);
     if (!r.ok) return setError(dealerErrorText(r.error));
     onApplied();
@@ -207,19 +223,25 @@ function ApplyForm({ memberNo, onApplied }: { memberNo?: string; onApplied: () =
             error={errs.name}
             autoCapitalize="words"
           />
+          <CountryField value={country} onChange={setCountry} />
           <TextField
             label={kind === 'consultant' ? tr.dealer.consultantPhone : tr.dealer.phone}
             value={phone}
             onChangeText={setPhone}
             error={errs.phone}
-            placeholder={tr.dealer.phonePlaceholder}
+            placeholder={abroad ? tr.dealer.phonePlaceholderAbroad : tr.dealer.phonePlaceholder}
             keyboardType="phone-pad"
             inputMode="tel"
             autoComplete="tel"
           />
-          <TextField label={tr.dealer.city} value={city} onChangeText={setCity} autoCapitalize="words" />
           <TextField
-            label={tr.dealer.district}
+            label={abroad ? tr.dealer.cityAbroad : tr.dealer.city}
+            value={city}
+            onChangeText={setCity}
+            autoCapitalize="words"
+          />
+          <TextField
+            label={abroad ? tr.dealer.districtAbroad : tr.dealer.district}
             value={district}
             onChangeText={setDistrict}
             autoCapitalize="words"

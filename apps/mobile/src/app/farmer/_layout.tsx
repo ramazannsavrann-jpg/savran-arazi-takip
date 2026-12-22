@@ -2,6 +2,7 @@ import { tr } from '@savran/i18n';
 import { Redirect, Tabs } from 'expo-router';
 import { BottomBar } from '@/components/BottomBar';
 import type { IconName } from '@/components/Icon';
+import { usePesticidesShown } from '@/lib/pesticides-shown';
 import { useAuth } from '@/lib/auth';
 import { usePushForFarmer } from '@/lib/push';
 
@@ -19,6 +20,8 @@ export default function FarmerLayout() {
   const t = tr.farmerTabs;
   usePushForFarmer(session?.user.id);
 
+  const pesticides = usePesticidesShown();
+
   if (session === undefined) return null;
   if (!session) return <Redirect href="/auth/sign-in" />;
 
@@ -28,13 +31,16 @@ export default function FarmerLayout() {
       screenOptions={{ headerShown: false }}
       tabBar={({ state, descriptors, navigateToTab }) => (
         <BottomBar
-          items={state.routes.map((r, i) => ({
-            key: r.key,
-            label: descriptors[r.key]?.options.title ?? r.name,
-            icon: ICONS[r.name] ?? 'home',
-            selected: state.index === i,
-            onPress: () => state.index !== i && navigateToTab(r.key),
-          }))}
+          items={state.routes
+            .map((r, i) => ({
+              name: r.name,
+              key: r.key,
+              label: descriptors[r.key]?.options.title ?? r.name,
+              icon: ICONS[r.name] ?? 'home',
+              selected: state.index === i,
+              onPress: () => state.index !== i && navigateToTab(r.key),
+            }))
+            .filter((x) => x.name !== 'pesticides' || pesticides)}
         />
       )}
     >

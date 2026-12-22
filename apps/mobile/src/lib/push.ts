@@ -1,3 +1,4 @@
+import { tr } from '@savran/i18n';
 import { registerPushToken, unregisterPushToken } from '@savran/supabase-client';
 import Constants from 'expo-constants';
 import * as Device from 'expo-device';
@@ -42,7 +43,7 @@ export async function registerForPush(): Promise<PushSetup> {
   try {
     if (Platform.OS === 'android') {
       await Notifications.setNotificationChannelAsync('default', {
-        name: 'Gübreleme planları',
+        name: tr.push.channel,
         importance: Notifications.AndroidImportance.HIGH,
       });
     }

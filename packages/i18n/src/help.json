@@ -20,7 +20,16 @@
             "Siz Diğer → Çalışanlar'a girip numarayı yazın, \"Çalışan ekle\"ye basın.",
             "Çalışanınız uygulamayı açıp \"Onayla\"ya basar."
           ],
-          "note": "Çalışanı yalnız bayi sahibi/zirai danışman ekler. Davet 7 gün geçerlidir."
+          "note": "Çalışanı bayi sahibi/zirai danışman ya da ortağı ekler. Davet 7 gün geçerlidir."
+        },
+        {
+          "q": "Ortağımı nasıl eklerim?",
+          "steps": [
+            "Önce ortağınızı çalışan gibi ekleyin; üye numarasını yazın, o da \"Onayla\"ya bassın.",
+            "Diğer → Çalışanlar'da adının altındaki \"Ortak yap\"a basın.",
+            "\"Evet, ortak yap\" ile onaylayın."
+          ],
+          "note": "Ortak sizin gibi çalışan ekler, bilgileri değiştirir ve abone olabilir. Sizi çıkaramaz, başkasını ortak yapamaz."
         },
         {
           "q": "Gübreleme planı nasıl yazarım?",
@@ -28,7 +37,7 @@
             "Alttaki mavi \"Yeni plan\" düğmesine basın.",
             "Çiftçiyi seçin. Birden çok arazisi varsa araziyi de seçin.",
             "\"Gübre ekle\"ye basıp gübreleri işaretleyin.",
-            "Her gübrenin dekar başına miktarını yazın. Başka sulama varsa \"Sulama ekle\"ye basın.",
+            "Her gübrenin miktarını yazın. Başka sulama varsa \"Sulama ekle\"ye basın.",
             "\"Kaydet\"e basın."
           ],
           "note": "Çiftçinin arazisi yoksa önce çiftçinin sayfasında \"Arazi ekle\"ye basın."
@@ -98,7 +107,38 @@
         {
           "q": "Haritadaki renkler ne demek?",
           "text": "Araziye ne kadar süredir gidilmediğini gösterir. Renkleri değiştirmediyseniz: mavi yakın zamanda gidildi, sarı ziyaret sınırını aştı, kırmızı uzun süredir gidilmedi, siyah hiç gidilmedi.",
-          "note": "Gün sınırlarını ve renkleri bayi sahibi/zirai danışman Diğer → Ayarlar → Harita renkleri'nden değiştirir. Bir araziye gübreleme planı yazınca ziyaret de sayılır."
+          "note": "Gün sınırlarını ve renkleri bayi sahibi/zirai danışman ya da ortağı Diğer → Ayarlar → Harita renkleri'nden değiştirir. Bir araziye gübreleme planı yazınca ziyaret de sayılır."
+        }
+      ]
+    },
+    {
+      "title": "Abonelik",
+      "items": [
+        {
+          "q": "Nasıl abone olurum?",
+          "steps": [
+            "Diğer → Abonelik'e girin.",
+            "Paketinizi seçin: aylık, 6 aylık ya da yıllık.",
+            "Abone ol düğmesine basıp ödemeyi telefonunuzun mağazasında onaylayın."
+          ],
+          "note": "Aboneliği bayi sahibi/zirai danışman ya da ortağı alır; çalışanlar için ayrıca ödenmez."
+        },
+        {
+          "q": "Ücretsiz süre bitince ne olur?",
+          "text": "Kendiliğinden ücret alınmaz ve hiçbir kaydınız silinmez. Kayıtlarınızı görmeye devam edersiniz; yeni kayıt yapmak için abone olmanız gerekir. Son gününüz Diğer → Abonelik'te yazar."
+        },
+        {
+          "q": "Aboneliğimi nasıl iptal ederim?",
+          "steps": [
+            "Diğer → Abonelik'e girin.",
+            "\"Aboneliği yönet / iptal et\"e basın.",
+            "Açılan mağaza sayfasında aboneliği iptal edin."
+          ],
+          "note": "Yenileme gününden en az 24 saat önce iptal edin. Ödediğiniz sürenin sonuna kadar kullanırsınız. Uygulamayı ya da hesabınızı silmek aboneliği durdurmaz."
+        },
+        {
+          "q": "Ödedim ama aboneliğim görünmüyor, ne yapayım?",
+          "text": "Diğer → Abonelik'te \"Satın alımları geri yükle\"ye basın. Telefonunuzda satın alırken kullandığınız mağaza hesabı açık olmalı."
         }
       ]
     },
@@ -119,9 +159,13 @@
           "text": "Diğer → Ayarlar → Yazı boyutu'na girin. \"Büyük\" ya da \"Çok büyük\"ü seçin."
         },
         {
+          "q": "Uygulamanın dilini nasıl değiştiririm?",
+          "text": "Diğer → Ayarlar → Dil'e girin, dilinizi seçin."
+        },
+        {
           "q": "Hesabımı nasıl silerim?",
           "text": "Diğer → Hesabım → \"Hesabımı sil\"e basın ve onaylayın.",
-          "note": "Geri alınamaz. Bayi sahibi/zirai danışman hesabını silerse bütün çiftçi, arazi, plan ve ziyaret kayıtları da silinir."
+          "note": "Geri alınamaz. Bayi sahibi/zirai danışman hesabını silerse bütün çiftçi, arazi, plan ve ziyaret kayıtları da silinir. Ortağı varsa kayıtlar silinmez, ortağına geçer."
         }
       ]
     }
@@ -156,12 +200,18 @@
       ]
     },
     {
-      "title": "Satış ve ilaç",
+      "title": "Satışlar",
       "items": [
         {
           "q": "Satışlarımı kim görür?",
           "text": "Yalnız siz görürsünüz. Bayiniz/zirai danışmanınız göremez."
-        },
+        }
+      ]
+    },
+    {
+      "title": "İlaç Bilgisi",
+      "homeOnly": true,
+      "items": [
         {
           "q": "İlaç Bilgisi'ndeki gün sayıları ne demek?",
           "text": "\"Son ilaçlama ile hasat arası: 7 gün\" yazıyorsa, son ilaçlamadan sonra hasat için en az 7 gün beklenir. \"Bombus\" satırı, kovanın kaç gün kapalı tutulacağını ya da seradan çıkarılacağını gösterir.",
@@ -184,6 +234,10 @@
         {
           "q": "Yazıları nasıl büyütürüm?",
           "text": "Profil → Yazı boyutu'na girin. \"Büyük\" ya da \"Çok büyük\"ü seçin."
+        },
+        {
+          "q": "Uygulamanın dilini nasıl değiştiririm?",
+          "text": "Profil → Dil'e girin, dilinizi seçin."
         },
         {
           "q": "Hesabımı nasıl silerim?",

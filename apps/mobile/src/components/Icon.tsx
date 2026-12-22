@@ -24,6 +24,7 @@ export type IconName =
   | 'search'
   | 'send'
   | 'clock'
+  | 'language'
   | 'edit'
   | 'settings'
   | 'report'
@@ -105,6 +106,12 @@ const P: Record<IconName, React.ReactNode> = {
     </>
   ),
   send: <Path d="M22 2L11 13M22 2l-7 20-4-9-9-4z" />,
+  language: (
+    <>
+      <Circle cx={12} cy={12} r={9} />
+      <Path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" />
+    </>
+  ),
   clock: (
     <>
       <Circle cx={12} cy={12} r={9} />

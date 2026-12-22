@@ -7,9 +7,7 @@ import {
   toEditStages,
   type EditStage,
   formatTrTimeOfTimestamp,
-  istanbulDayOf,
   splitLatestPerField,
-  istanbulToday,
   parseDose,
   planErrorKey,
   planStatus,
@@ -17,6 +15,7 @@ import {
   toUnit,
   validateStages,
 } from './plan';
+import { dayOfTimestamp, todayYmd } from './day';
 
 describe('parseDose', () => {
   it.each([
@@ -111,8 +110,8 @@ describe('toUnit', () => {
 
 describe('İstanbul günü ve saati', () => {
   it("UTC 22:30 İstanbul'da ertesi gündür", () => {
-    expect(istanbulToday(new Date('2026-12-06T22:30:00Z'))).toBe('2026-12-07');
-    expect(istanbulToday(new Date('2026-12-07T20:59:00Z'))).toBe('2026-12-07');
+    expect(todayYmd(new Date('2026-12-06T22:30:00Z'))).toBe('2026-12-07');
+    expect(todayYmd(new Date('2026-12-07T20:59:00Z'))).toBe('2026-12-07');
   });
   it('gün ekleme ay/yıl sınırında', () => {
     expect(addDays('2026-12-07', -1)).toBe('2026-12-06');
@@ -187,10 +186,10 @@ describe('plan yazma ekranı: toplu seçim + satırda miktar', () => {
   });
 });
 
-describe('istanbulDayOf', () => {
+describe('dayOfTimestamp', () => {
   it('UTC 21:30 → İstanbul ertesi gün', () => {
-    expect(istanbulDayOf('2026-12-08T21:30:00Z')).toBe('2026-12-09');
-    expect(istanbulDayOf('2026-12-08T20:59:00Z')).toBe('2026-12-08');
+    expect(dayOfTimestamp('2026-12-08T21:30:00Z')).toBe('2026-12-09');
+    expect(dayOfTimestamp('2026-12-08T20:59:00Z')).toBe('2026-12-08');
   });
 });
 

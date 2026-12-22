@@ -11,8 +11,8 @@ update public.app_settings set subscriptions_enforced_from = public.istanbul_tod
 select is(private.subscriptions_enforced_now(), false, 'Açılış günü yarınsa kontrol henüz kapalı');
 update public.app_settings set subscriptions_enforced_from = public.istanbul_today();
 select is(private.subscriptions_enforced_now(), true, 'Açılış günü bugünse kontrol açık');
-select is(private.dealer_subscription_ok('da000000-0000-0000-0000-00000000000a'), false,
-  'Açılış gününde dönemi olmayan bayi salt okunur olur');
+select is(private.dealer_subscription_ok('da000000-0000-0000-0000-00000000000a'), true,
+  'Açılış gününde 1 haftalık deneme başlar (KARARLAR 101; ayrıntı 35_ulke_ve_deneme)');
 select tests.as_user('a0000000-0000-0000-0000-000000000002');
 select is((public.my_dealer_subscription('da000000-0000-0000-0000-00000000000a') ->> 'enforced')::boolean, true,
   'Bayi etkin durumu açık görür');

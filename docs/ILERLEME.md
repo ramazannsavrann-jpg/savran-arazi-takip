@@ -4,6 +4,63 @@ Her oturum sonunda en üste tarihli not ekle: yapılanlar, kalanlar, açık soru
 
 ---
 
+## 2026-12-23 — build 10: yeni tasarım (KARARLAR 112, 113)
+
+- Yapıldı: ürün resimleri, ziyaret listesi, plan ekranı, eşit iki düğme, aynı gün gelen planların hepsi açık; mobil ve web birlikte. Harita yuvarlaklarında gün sayısı. Mağaza görüntüleri yeni tasarımla yenilendi (49 adet).
+- **7 migration canlıda** (2026-12-23, Ramazan onayladı). Yedek: canlıda `yedek_20261223` şeması (istemciye kapalı; ilaç kartları hariç bütün tablolar, işlev ve kural tanımları). Kişisel veri içerir: build 10 yayınlanıp sorunsuz çalışınca Ramazan'a sorup silinecek.
+- App Store 1.1.0 **taslağı** yazıldı: `.github/appstore/` + `magaza-bilgileri.yml` (`.github/appstore/is` dosyasına `N: yaz` yazıp gönder; `durum` yalnız okur). Yayın elle, incelemeye gönderilmedi. Abonelik inceleme resmi (`gorsel/ios/abonelik.jpg`) web çiziminden; TestFlight'tan çekilenle değişecek.
+- TestFlight 1.1.0 (10) iç testte (yalnız Ramazan; Mac'te TestFlight). `ios.yml` main dışından basılınca dış gruba/incelemeye göndermez. QR dosyası canlıda (#132).
+- **main'e uygulama kodu göndermeyin:** otomatik güncelleme build 10 deneyenlerin telefonuna eski kodu indirir (runtimeVersion aynı).
+- Kalan: deneme (abonelik, geri yükle, Apple ile hesap silme; QR için gerçek iPhone), e-posta şablonları, hukuki metin tarihi, gizlilik beyanı (satın alma geçmişi), yayın ülkeleri, incelemeye gönderme (Ramazan'a sorulacak).
+
+## 2026-12-22 (gece) — build 10: Apple bağlantısı ve abonelik yardımı
+
+- Yapıldı: hesap silinince Apple bağlantısı da kaldırılır (KARARLAR 111, `supabase/functions/hesap-sil`); Yardım'a 4 abonelik sorusu (7 dil).
+- Apple anahtarı ve sırrı girildi, Apple kabul etti; `hesap-sil` yayında. Kalan: iPhone'da deneme. `abonelik` işlevi artık `_shared/jwt.ts` kullanır, bir sonraki yayında o dosyayla gönder.
+- Yapıldı: bidon→tank; 7 dilde mağaza metinleri (`magaza-metinleri.json`, sınırlar testte) ve iPhone görüntüleri (`gorsel/ios/<dil>/`). App Store Connect'e girilmedi.
+- Uyumluluk denendi (2026-12-22): canlıdaki uygulama (main) + build 10'un 7 migration'ı → uçtan uca, giriş (85) ve senkron testleri geçti; pgTAP'ta yalnız beklenen farklar (3 Şubat'ta 7 gün deneme, hesap silme bilgisine eklenen alanlar). Canlıda 13 bayi, 17 çiftçi; 2 telefon numarasının başına 0 eklenecek. Canlıya almak Ramazan'ın onayını bekliyor.
+- Sıradaki: App Store Connect'e taslak giriş (Mac), 7 migration'ı canlıya alma, TestFlight sürümü. Google Play tanıtım görseli kapalı testten sonra.
+
+## 2026-12-22 (11) — Build 10: 7 dil tamam (`build10`; canlıda değil)
+
+- `packages/i18n`: `es/de/fr/pt/it.ts` (Yardım metin dosyasının içinde, `faq` ile) + `products.*.json`; hepsi `index.ts`'e bağlı.
+- Her dilde 19 ekran telefon boyutunda gezildi: Türkçe kalıntı ve taşma yok. Metinleri ana dili konuşan biri okumadı.
+- Bildirimler ve kod e-postaları kullanıcının dilinde (migration `20261222220000`); "bugün" yurt dışında telefonun saat
+  diliminde (`20261222230000`, KARARLAR 106). E-posta şablonları canlıya henüz yazılmadı.
+- Alan birimi: yurt dışında hektar/akre, Türkiye'de yalnız dekar (KARARLAR 107; migration yok).
+- Ülkeye göre sponsor (migration `20261222240000`, KARARLAR 108).
+- ABD'de kilo yerine lb (KARARLAR 109).
+- iPhone QR'ı uygulamayı doğrudan açar (KARARLAR 110); gerçek iPhone'da yeni derlemeyle denenecek.
+- Kullanım koşulları (abonelik, ortak), gizlilik ve destek 7 dilde; bağlantılar ekrandaki dile gider. Satışlarım'da lb.
+- **Sıradaki adım:** hesap silmede Apple bağlantısını iptal, mağaza yazıları, TestFlight.
+
+## 2026-12-22 (10) — Build 10: dil altyapısı ve İngilizce (`build10`; canlıda değil)
+
+- `packages/i18n`: `en.ts`, `help.en.json`, `products.en.json`, `setLang`; `shared/locale.ts`; mobil `lib/language.tsx` + `app/language.tsx`;
+  web `language.ts` + sayfa altında dil seçimi (yönetici her zaman Türkçe). 20 ekran İngilizce gezildi: Türkçe kalıntı ve taşma yok.
+- **Sıradaki adım:** ES, DE, FR, PT, IT; sonra bildirim/e-posta dili, saat dilimi, alan birimi, ülkeye göre sponsor, iPhone QR.
+
+## 2026-12-22 (9) — Build 10: ülke seçimi ve Ortak rolü (`build10`; canlıda değil)
+
+- Ülke: `components/CountryField.tsx`, `packages/i18n/src/countries.json` (7 dilde ad), `shared/country.ts`. Web başvurusu ve yönetici paneli de.
+- Ortak: migration `20261222210000_ortak_rolu`, pgTAP 38; `managesDealer()` ile sahip/ortak ekranları; hesap silmede devir.
+- `getFarmer` telefonu artık okurken biçimlemez; eski 10 haneli kayıtları `ulke_ve_deneme` migration'ı düzeltir (canlıda 2 kayıt).
+- **Sıradaki adım:** 7 dil; sonra ülkeye göre sponsor ve alan birimi, iPhone QR.
+
+## 2026-12-22 (8) — App Store abonelikleri kuruldu; tarih aralığı canlıda
+
+- App Store Connect'te 3 abonelik (taslak), bildirim adresleri, Supabase'de Apple anahtarı ve `abonelik` işlevi hazır. Uydurma
+  abonelik numarasına Apple "bulunamadı" dedi (anahtar geçerli). **Gerçek satın alma denenmedi**; TestFlight derlemesi gerekir.
+- "2 ay bedava / %8 indirimli" yazıları artık mağazanın o ülkedeki fiyatından hesaplanır (`storeSaving`).
+- PR #131 canlıda: "Tarih aralığı" (ISTEKLER 46); migration `20261222170000_plan_tarih_araligi` canlıya uygulandı.
+- **Sıradaki adım (Mac gerektirmeyen):** ülke alanı, 7 dil, Ortak rolü, iPhone QR.
+
+## 2026-12-22 (7) — Build 10: mağaza aboneliği kodu (`build10` dalı; canlıda değil)
+
+- Migration `magaza_aboneligi`, Edge Function `abonelik`, uygulamada `lib/store.ts` + Abonelik ekranı + `SubscriptionGate`.
+  Birim testleri (sahte Apple/Google), pgTAP 36, tarayıcıda sahte mağazayla ekran. Gerçek mağazada **denenmedi** (anahtar yok).
+- Yurt dışı adı "Savran Field" (simge altı) hazır. Sürüm 1.1.0; `runtimeVersion` "1.0.0" sabit.
+- **Sıradaki adım (Mac gerektirmeyen):** ülke alanı, 7 dil, Ortak rolü, iPhone QR.
 ## 2026-12-22 (6b) — Yavaş internet ve kayan düğme düzeltmesi
 
 - `useRetryWhile`: kopmadan sonra cevabı 5 sn'den uzun süren bağlantıda ekran açılmıyordu; artık bağlantı yoklanır, yükleme beklenir.

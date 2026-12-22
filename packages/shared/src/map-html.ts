@@ -6,7 +6,16 @@
  *     | {type:'focus', lat, lng} (yakınlaştırmadan ortala; alttaki kart açılınca)
  * Kütüphane sürümü sabit ve bütünlük özetiyle (SRI) yüklenir.
  */
-export type MapPoint = { id: string; lat: number; lng: number; color: string; label: string };
+export type MapPoint = {
+  id: string;
+  lat: number;
+  lng: number;
+  color: string;
+  /** Yuvarlağın içindeki yazı: kaç gündür gidilmediği ya da "Hiç" (KARARLAR 112). */
+  text: string;
+  textColor: string;
+  label: string;
+};
 export type MapInit =
   | { mode: 'fields'; points: MapPoint[]; selected: string[] }
   | {
@@ -35,10 +44,14 @@ export function mapHtml(init: MapInit): string {
 <link rel="stylesheet" href="${MAPLIBRE.css}" integrity="${MAPLIBRE.cssSri}" crossorigin="anonymous" />
 <style>
   html, body, #map { margin: 0; padding: 0; width: 100%; height: 100%; background: #E8EEF5; }
-  .pin { width: 34px; height: 34px; border-radius: 50%; border: 4px solid #fff; box-shadow: 0 2px 6px rgba(0,0,0,.45);
-         display: flex; align-items: center; justify-content: center; color: #fff; font: 800 15px system-ui, sans-serif;
-         cursor: pointer; box-sizing: border-box; }
-  .pin.sel { width: 46px; height: 46px; border-color: #102A43; font-size: 18px; }
+  .pin { position: relative; width: 42px; height: 42px; border-radius: 50%; border: 3px solid #fff;
+         box-shadow: 0 2px 6px rgba(0,0,0,.45); display: flex; align-items: center; justify-content: center;
+         font: 800 17px system-ui, sans-serif; white-space: nowrap; cursor: pointer; box-sizing: border-box; }
+  .pin.sel { width: 48px; height: 48px; border-color: #102A43; }
+  .pin.t3 { font-size: 14px; } .pin.t4 { font-size: 11px; } .pin.t6 { font-size: 10px; letter-spacing: -.2px; }
+  .ord { position: absolute; top: -12px; right: -12px; min-width: 24px; height: 24px; border-radius: 12px; background: #102A43;
+         border: 2px solid #fff; color: #fff; font: 800 13px system-ui, sans-serif; display: flex; align-items: center;
+         justify-content: center; box-sizing: border-box; } /* rota sırası */
   .hit { padding: 6px; } /* büyük dokunma alanı */
   .maplibregl-ctrl-attrib { font-size: 11px; }
 </style>
@@ -64,8 +77,11 @@ export function mapHtml(init: MapInit): string {
 
   function pinEl(p, idx) {
     var hit = document.createElement('div'); hit.className = 'hit';
-    var el = document.createElement('div'); el.className = 'pin' + (idx >= 0 ? ' sel' : '');
-    el.style.background = p.color; el.textContent = idx >= 0 ? String(idx + 1) : '';
+    var n = p.text.length;
+    var el = document.createElement('div');
+    el.className = 'pin' + (idx >= 0 ? ' sel' : '') + (n >= 6 ? ' t6' : n >= 4 ? ' t4' : n === 3 ? ' t3' : '');
+    el.style.background = p.color; el.style.color = p.textColor; el.textContent = p.text;
+    if (idx >= 0) { var ord = document.createElement('span'); ord.className = 'ord'; ord.textContent = String(idx + 1); el.appendChild(ord); }
     el.setAttribute('role', 'button'); el.setAttribute('aria-label', p.label);
     el.setAttribute('data-id', p.id);
     hit.appendChild(el);

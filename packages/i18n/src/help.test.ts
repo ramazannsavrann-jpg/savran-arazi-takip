@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { tr } from './tr';
+import { LANGS, setLang, tr, type Lang } from './index';
 
 /** Uygulamadaki bütün yazılar (yardım hariç); fonksiyonlar örnek değerle çağrılır. */
 function texts(o: unknown, out: string[] = []): string[] {
@@ -9,8 +9,10 @@ function texts(o: unknown, out: string[] = []): string[] {
   return out;
 }
 
-describe('Yardım soruları (ISTEKLER 41)', () => {
+describe.each(LANGS)('Yardım soruları (ISTEKLER 41) — %s', (l: Lang) => {
+  setLang(l);
   const { help, ...rest } = tr;
+  setLang('tr');
   const app = texts(rest).join('\n');
   for (const role of ['dealer', 'farmer'] as const) {
     const items = help[role].flatMap((s) => s.items);

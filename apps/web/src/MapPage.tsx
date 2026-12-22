@@ -6,6 +6,7 @@ import {
   VISIT_PALETTE,
   VISIT_TONES,
   visitAge,
+  visitPin,
   visitTone,
   visitToneRange,
   type MapPoint,
@@ -15,6 +16,7 @@ import {
 import { getVisitSettings, listMapFields, updateVisitSettings, type MapField } from '@savran/supabase-client';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { visitAgeText } from './Farmers';
+import { CropBox, RowArrow } from './CropImage';
 import { useLive } from './live';
 import { href } from './route';
 import { getSupabase } from './supabase';
@@ -26,8 +28,8 @@ const toPoints = (fields: MapField[], vs: VisitSettings): MapPoint[] =>
     id: f.fieldId,
     lat: f.lat,
     lng: f.lng,
-    color: vs.colors[visitTone(visitAge(f.lastVisitAt), vs)],
-    label: `${f.farmerName}, ${f.fieldName}`,
+    ...visitPin(f.lastVisitAt, vs, tr.map.neverShort),
+    label: `${f.farmerName}, ${f.fieldName}, ${visitAgeText(visitAge(f.lastVisitAt))}`,
   }));
 
 const rangeText = (tone: VisitTone, vs: VisitSettings) => {
@@ -165,7 +167,11 @@ export function MapPage({ dealerId, owner = false }: { dealerId: string; owner?:
       ) : null}
       {open ? (
         <div className="card map-card">
-          <strong className="row-title">{open.farmerName}</strong>
+          <a className="map-person" href={href('ciftciler', open.farmerId)}>
+            <CropBox crop={open.crop} size={40} className="tile" />
+            <strong className="row-title">{open.farmerName}</strong>
+            <RowArrow />
+          </a>
           <div>{[open.fieldName, open.crop].filter(Boolean).join(' · ')}</div>
           <div
             className="age"
@@ -257,7 +263,7 @@ function MapColorsForm({
                   (tone === 'recent' ? setRecent : setWarn)(e.target.value.replace(/[^0-9]/g, '').slice(0, 3))
                 }
               />
-              gün
+              {tr.map.colors.days}
             </label>
           ) : tone === 'long' ? (
             <span className="meta">{tr.map.rangeUp(shown.warnDays + 1)}</span>

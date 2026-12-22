@@ -5,6 +5,7 @@ export const DEALER_ERROR_KEYS = [
   'already_member',
   'name_required',
   'phone_required',
+  'country_required',
   'not_admin',
   'dealer_not_found',
   'not_pending',
@@ -17,6 +18,7 @@ export const DEALER_ERROR_KEYS = [
   'already_employee',
   'employee_not_found',
   'cannot_remove_owner',
+  'owner_only',
   'already_invited',
   'too_many_pending',
   'too_many_attempts',
@@ -54,9 +56,15 @@ export function formatPhoneTr(input: string): string {
 export function phoneDigits(input: string): string {
   return input.replace(/\D/g, '');
 }
-export function isValidPhone(input: string): boolean {
-  const d = phoneDigits(input);
-  return d.length >= 10 && d.length <= 13;
+/** Yurt dışında kısa numaralar olabilir (sunucudaki kural da 6 hane); çiftçi tablosu en az 7 karakter ister. */
+export function isValidPhone(input: string, country = 'TR'): boolean {
+  const n = phoneDigits(input).length;
+  return country === 'TR' ? n >= 10 && n <= 13 : n >= 7 && n <= 15;
+}
+
+/** Kaydederken: Türk numarası düzenlenir, başka ülkenin numarası yazıldığı gibi kalır. */
+export function cleanPhone(input: string, country = 'TR'): string {
+  return country === 'TR' ? formatPhoneTr(input) : input.trim();
 }
 
 /** " st000012 " → "ST000012"; geçersizse null. */

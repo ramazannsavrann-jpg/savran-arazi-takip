@@ -1,7 +1,7 @@
 import { tr } from '@savran/i18n';
 import { describe, expect, it } from 'vitest';
+import { cropKind } from './field';
 import {
-  PESTICIDE_CROP_EMOJI,
   beneficialLine,
   safeForAll,
   PESTICIDE_CROP_GROUPS,
@@ -85,11 +85,15 @@ describe('cropLabel / pestSummary', () => {
 });
 
 describe('bitki grupları', () => {
-  it('beş sera sebzesi, her birinin simgesi tanımlı (kabak çizim)', () => {
+  it('beş sera sebzesi, her birinin resmi var', () => {
     expect(PESTICIDE_CROP_GROUPS).toEqual(['domates', 'biber', 'salatalik', 'patlican', 'kabak']);
-    expect(PESTICIDE_CROP_EMOJI.domates).toBe('🍅');
-    expect(PESTICIDE_CROP_EMOJI.salatalik).toBe('🥒');
-    expect(PESTICIDE_CROP_EMOJI.kabak).toBeNull();
+    expect(PESTICIDE_CROP_GROUPS.map(cropKind)).toEqual([
+      'tomato',
+      'pepper',
+      'cucumber',
+      'eggplant',
+      'zucchini',
+    ]);
   });
   it('isPesticideCropGroup yalnız bilinen grupları kabul eder', () => {
     expect(isPesticideCropGroup('patlican')).toBe(true);

@@ -1,0 +1,44 @@
+# App Store Connect mağaza bilgileri (yazılar, resimler, abonelik adları). İncelemeye GÖNDERMEZ.
+# .github/appstore/is dosyasındaki adlara göre çalışır (ör. "2: ic yaz"): durum (yalnız okur) | yaz | ic (hesap sahibini iç teste ekler) | bekle (derleme hazır mı) | bagla (derlemeyi taslağa seçer).
+name: App Store bilgileri
+
+on:
+  push:
+    branches: [main, build10]
+    paths:
+      - .github/appstore/is
+  workflow_dispatch:
+
+concurrency:
+  group: appstore-bilgi
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  bilgi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      EXPO_ASC_API_KEY_PATH: ${{ github.workspace }}/asc.p8
+      EXPO_ASC_KEY_ID: DD87T77U63
+      EXPO_ASC_ISSUER_ID: 8f7b6cc1-4ad9-418f-870f-319b222a3070
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q pyjwt cryptography requests
+      - name: Çalıştır
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          printf '%s\n' "$ASC_KEY_P8" > asc.p8
+          export MIN_BUILD=$(sed -n 2p .github/appstore/is)
+          for IS in $(head -1 .github/appstore/is | cut -d: -f2); do
+            case "$IS" in durum|yaz|ic|bekle|bagla) python ".github/appstore/$IS.py" ;; *) echo "bilinmeyen iş: $IS"; exit 1 ;; esac
+          done
+      - name: Temizle
+        if: always()
+        run: rm -f asc.p8

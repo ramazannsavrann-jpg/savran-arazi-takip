@@ -1,5 +1,6 @@
 import { tr } from '@savran/i18n';
 import {
+  managesDealer,
   DEFAULT_VISIT_SETTINGS,
   VISIT_PALETTE,
   VISIT_TONES,
@@ -20,14 +21,13 @@ import { useMyDealer } from '@/lib/auth';
 import { dealerErrorText } from '@/lib/messages';
 import { getSupabase } from '@/lib/supabase';
 
-const t = tr.map.colors;
-
 /**
  * Hesabım → Harita renkleri (yalnız bayi sahibi; Ramazan, 2026-12-13).
  * 4 durum; sahip yalnız iki gün sınırını yazar, sonraki rengin başlangıcı kendiliğinden (sınır + 1).
  * Renk, noktaya dokununca açılan hazır listeden seçilir (yeşil/turuncu yok).
  */
 export default function MapColorsScreen() {
+  const t = tr.map.colors;
   const { session, membership } = useMyDealer();
   const dealerId = membership?.dealerId;
   const [vs, setVs] = useState<VisitSettings | null>(null);
@@ -48,7 +48,7 @@ export default function MapColorsScreen() {
 
   if (session === undefined || membership === undefined) return null;
   if (!session) return <Redirect href="/auth/sign-in" />;
-  if (!membership || membership.role !== 'owner') return <Redirect href="/dealer/more" />;
+  if (!membership || !managesDealer(membership.role)) return <Redirect href="/dealer/more" />;
   if (!vs) return null;
 
   const r = Number.parseInt(recent, 10);
@@ -102,7 +102,7 @@ export default function MapColorsScreen() {
             inputMode="numeric"
             style={s.input}
           />
-          <Text style={s.sub}>gün</Text>
+          <Text style={s.sub}>{t.days}</Text>
         </View>
       );
     }

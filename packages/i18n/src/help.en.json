@@ -1,0 +1,245 @@
+{
+  "dealer": [
+    {
+      "title": "Most asked",
+      "items": [
+        {
+          "q": "How do I add a farmer and connect them to the app?",
+          "steps": [
+            "Farmers → press \"Add farmer\". Enter the name and phone number and save.",
+            "On the farmer’s page press \"Create connection code\".",
+            "Tell the farmer the 4-digit code, let them scan the QR, or press \"Send on WhatsApp\".",
+            "The farmer downloads the app, chooses \"Farmer\", creates an account and enters the code."
+          ],
+          "note": "The code is valid for 30 minutes and can be used once. If it expires, create a new one."
+        },
+        {
+          "q": "How do I add an employee?",
+          "steps": [
+            "Your employee creates an account in the app, chooses \"I work for a dealer/agronomist\" and tells you their member number, which starts with ST.",
+            "Go to More → Employees, enter the number and press \"Add employee\".",
+            "Your employee opens the app and presses \"Accept\"."
+          ],
+          "note": "Employees can be added by the owner or a partner. The invitation is valid for 7 days."
+        },
+        {
+          "q": "How do I add my partner?",
+          "steps": [
+            "First add your partner like an employee: enter their member number and let them press \"Accept\".",
+            "Under More → Employees press \"Make partner\" below their name.",
+            "Confirm with \"Yes, make partner\"."
+          ],
+          "note": "A partner can add employees, change your details and subscribe, just like you. They cannot remove you or make someone else a partner."
+        },
+        {
+          "q": "How do I write a fertilization plan?",
+          "steps": [
+            "Press the blue \"New plan\" button at the bottom.",
+            "Choose the farmer. If they have more than one field, choose the field too.",
+            "Press \"Add fertilizer\" and select the fertilizers.",
+            "Enter the amount for each fertilizer. If there is another irrigation, press \"Add irrigation\".",
+            "Press \"Save\"."
+          ],
+          "note": "If the farmer has no field, first press \"Add field\" on the farmer’s page."
+        }
+      ]
+    },
+    {
+      "title": "Plans",
+      "items": [
+        {
+          "q": "How do I make a new plan from an old one?",
+          "steps": [
+            "Open the old plan.",
+            "Scroll to the bottom and press \"New plan from this plan\".",
+            "Fertilizers and amounts are filled in. Change what you need and press \"Save\"."
+          ],
+          "note": "The old plan does not change."
+        },
+        {
+          "q": "How do I send a plan to the farmer?",
+          "steps": [
+            "Open the plan.",
+            "If the farmer is connected to the app, press \"Send to farmer\". The plan goes to their phone.",
+            "You can also press \"Share on WhatsApp\" and choose the person."
+          ]
+        },
+        {
+          "q": "What if the farmer does not have the app?",
+          "steps": [
+            "Write and save the plan as usual.",
+            "Press \"Share on WhatsApp\" and choose the person."
+          ],
+          "note": "If you do not want to save the farmer, press \"New plan\" and choose \"Unregistered farmer\" at the top."
+        },
+        {
+          "q": "How do I correct a plan I have sent?",
+          "steps": [
+            "Open the plan and press \"Edit\".",
+            "Correct it and press \"Save\".",
+            "Send the plan again. If you do not, the farmer keeps seeing the old version."
+          ]
+        },
+        {
+          "q": "How do I cancel a plan?",
+          "steps": [
+            "Open the plan and press \"Cancel this plan\".",
+            "Confirm with \"Yes, cancel the plan\"."
+          ],
+          "note": "This cannot be undone. The plan is not deleted; it stays under More → Cancelled."
+        },
+        {
+          "q": "How do I add a fertilizer that is not in the list?",
+          "steps": [
+            "While writing a plan press \"Not in the list? Type it yourself\".",
+            "Enter the name and press \"Save\". It is added to that irrigation."
+          ],
+          "note": "It also appears in the list for your next plans. Other dealers/agronomists do not see it."
+        }
+      ]
+    },
+    {
+      "title": "Fields and map",
+      "items": [
+        {
+          "q": "How do I mark the location of a field?",
+          "steps": [
+            "Go to the field and open it in the app.",
+            "Press \"Set location\". Allow location access if asked.",
+            "If the blue pin is not on the field, drag it.",
+            "Press \"Save this location\"."
+          ]
+        },
+        {
+          "q": "What do the colours on the map mean?",
+          "text": "They show how long ago the field was visited. Unless you changed them: blue was visited recently, yellow is overdue, red has not been visited for a long time and black has never been visited.",
+          "note": "The owner or a partner can change the days and colours under More → Settings → Map colours. Writing a fertilization plan for a field also counts as a visit."
+        }
+      ]
+    },
+    {
+      "title": "Subscription",
+      "items": [
+        {
+          "q": "How do I subscribe?",
+          "steps": [
+            "Go to More → Subscription.",
+            "Choose your plan: monthly, 6-month or yearly.",
+            "Press the subscribe button and confirm the payment in your phone’s store."
+          ],
+          "note": "The owner or a partner subscribes; you do not pay extra for employees."
+        },
+        {
+          "q": "What happens when the free period ends?",
+          "text": "You are not charged automatically and none of your records are deleted. You can still see your records; to add new ones you need to subscribe. Your last free day is shown under More → Subscription."
+        },
+        {
+          "q": "How do I cancel my subscription?",
+          "steps": [
+            "Go to More → Subscription.",
+            "Press \"Manage / cancel subscription\".",
+            "Cancel the subscription on the store page that opens."
+          ],
+          "note": "Cancel at least 24 hours before the renewal date. You can use the app until the end of the period you paid for. Deleting the app or your account does not stop the subscription."
+        },
+        {
+          "q": "I paid but my subscription does not show. What should I do?",
+          "text": "Under More → Subscription press \"Restore purchases\". Your phone must be signed in to the store account you used to buy it."
+        }
+      ]
+    },
+    {
+      "title": "Account and settings",
+      "items": [
+        {
+          "q": "I forgot my password. What should I do?",
+          "steps": [
+            "Press \"Forgot my password\" on the sign-in screen.",
+            "Enter your email and press \"Send code\".",
+            "Enter the 6-digit code you receive and your new password."
+          ],
+          "note": "If the code does not arrive, check your \"Spam / Junk\" folder. If you signed up with Google or Apple you do not need a password; sign in with the same button."
+        },
+        {
+          "q": "How do I make the text bigger?",
+          "text": "Go to More → Settings → Text size and choose \"Large\" or \"Very large\"."
+        },
+        {
+          "q": "How do I change the language?",
+          "text": "Go to More → Settings → Language and choose your language."
+        },
+        {
+          "q": "How do I delete my account?",
+          "text": "Go to More → My account, press \"Delete my account\" and confirm.",
+          "note": "This cannot be undone. If the owner deletes their account, all farmers, fields, plans and visits are deleted too. If there is a partner, the records are not deleted and pass to the partner."
+        }
+      ]
+    }
+  ],
+  "farmer": [
+    {
+      "title": "Most asked",
+      "items": [
+        {
+          "q": "How do I see my dealer’s/agronomist’s plan?",
+          "steps": [
+            "Ask your dealer/agronomist for a connection code.",
+            "Go to Profile and press \"Enter dealer/agronomist code\".",
+            "Enter the 4-digit code and press \"Connect\".",
+            "Plans sent to you appear under My plans."
+          ],
+          "note": "To connect to another dealer/agronomist, go to Profile and press \"Add another dealer/agronomist\"."
+        },
+        {
+          "q": "The connection code does not work. What should I do?",
+          "text": "The code is valid for 30 minutes and can be used only once. Ask your dealer/agronomist for a new one.",
+          "note": "If you entered too many wrong codes, wait 15 minutes."
+        },
+        {
+          "q": "I do not get notifications. What should I do?",
+          "steps": [
+            "Go to Profile. If it says \"Notifications are off\", press \"Turn on\" below it.",
+            "If not, check the Savran Field notifications in your phone settings."
+          ],
+          "note": "Even without a notification, plans sent to you are under My plans. There is no notification for plans sent on WhatsApp."
+        }
+      ]
+    },
+    {
+      "title": "Sales",
+      "items": [
+        {
+          "q": "Who can see my sales?",
+          "text": "Only you. Your dealer/agronomist cannot see them."
+        }
+      ]
+    },
+    {
+      "title": "Account and settings",
+      "items": [
+        {
+          "q": "I forgot my password. What should I do?",
+          "steps": [
+            "Press \"Forgot my password\" on the sign-in screen.",
+            "Enter your email and press \"Send code\".",
+            "Enter the 6-digit code you receive and your new password."
+          ],
+          "note": "If the code does not arrive, check your \"Spam / Junk\" folder. If you signed up with Google or Apple you do not need a password; sign in with the same button."
+        },
+        {
+          "q": "How do I make the text bigger?",
+          "text": "Go to Profile → Text size and choose \"Large\" or \"Very large\"."
+        },
+        {
+          "q": "How do I change the language?",
+          "text": "Go to Profile → Language and choose your language."
+        },
+        {
+          "q": "How do I delete my account?",
+          "text": "Go to Profile, press \"Delete my account\" and confirm.",
+          "note": "This cannot be undone. The records your dealer/agronomist keeps about you stay with them."
+        }
+      ]
+    }
+  ]
+}

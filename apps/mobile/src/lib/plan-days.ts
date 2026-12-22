@@ -2,7 +2,7 @@ import { tr } from '@savran/i18n';
 import {
   choosePlanDays,
   formatTrDate,
-  istanbulToday,
+  todayYmd,
   planDayBounds,
   withFrom,
   withTo,
@@ -15,7 +15,7 @@ type EmptyTexts = { emptyDay: (day: string) => string; emptyRange: (range: strin
 
 /** Planlar ve İptal Edilenler'deki tarih seçimi (mobil ve web aynı davranır). */
 export function usePlanDays(startToday: boolean) {
-  const today = istanbulToday();
+  const today = todayYmd();
   const [state, setState] = useState<PlanDays>({
     picked: startToday ? 'today' : 'all',
     from: today,

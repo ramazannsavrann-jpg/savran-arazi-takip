@@ -1,33 +1,56 @@
 import { createRequire } from 'node:module';
 import { readFileSync } from 'node:fs';
 import { afterEach, describe, expect, it } from 'vitest';
-import { PAGES, renderLegal } from './build-legal.mjs';
+import { legalUrl } from '../packages/shared/src/legal.ts';
+import { LEGAL_LANGS, loadTexts, PAGES, renderLegal } from './build-legal.mjs';
 
-describe('Bilgi sayfaları (gizlilik, KVKK, koşullar)', () => {
-  it.each(Object.keys(PAGES))('%s yayına hazır', (file) => {
-    const html = renderLegal(readFileSync(`docs/magaza/${file}`, 'utf8'), file);
+const texts = await loadTexts();
+const read = (file) => readFileSync(`docs/magaza/${file}`, 'utf8');
+const others = LEGAL_LANGS.slice(1);
+
+describe('Bilgi sayfaları (gizlilik, KVKK, koşullar, destek)', () => {
+  it.each(Object.keys(PAGES))('%s yayına hazır, iç bağlantılar var olan sayfalara gider', (file) => {
+    const html = renderLegal(read(file), file, texts);
     expect(html).toContain('kvkk@aisaasavran.com');
-    expect(html).not.toMatch(/\.md|\[DOLDUR|standart sözleşme\W+kullanılır/);
+    expect(html).not.toMatch(/\.md|\{\{|\[DOLDUR|undefined|standart sözleşme\W+kullanılır/);
+    const known = new Set(['', 'hesap-sil', 'logo.png', ...Object.values(PAGES)]);
+    for (const [, path] of html.matchAll(/href="\/([^"]*)"/g)) expect(known, path).toContain(path);
   });
-  it('İngilizce gizlilik sayfası İngilizce ve GDPR haklarını içerir (KARARLAR 84)', () => {
-    const html = renderLegal(
-      readFileSync('docs/magaza/privacy-policy-en.md', 'utf8'),
-      'privacy-policy-en.md',
-    );
+  it('uygulamadaki bağlantılar yayınlanan sayfalara gider', () => {
+    const paths = new Set(Object.values(PAGES).map((p) => `/${p}`));
+    for (const l of LEGAL_LANGS)
+      for (const k of ['privacy', 'terms', 'support'])
+        expect(paths).toContain(new URL(legalUrl(k, l)).pathname);
+  });
+  // Hukuki metin bir dilde değişip ötekilerde unutulmasın.
+  it.each(others)('%s: koşullar Türkçeyle aynı bölüm, madde ve tutarları taşır', (l) => {
+    const shape = (md) => ({
+      headings: md.match(/^## /gm).length,
+      items: md.match(/^- /gm).length,
+      bold: md.match(/^\*\*/gm).length,
+      prices: (md.match(/1[.,\s]199[.,]99|6[.,\s]599[.,]99|11[.,\s]999[.,]99/g) ?? []).length,
+    });
+    expect(shape(read(`${l}/terms.md`))).toEqual(shape(read('kullanim-kosullari.md')));
+  });
+  it.each(others.slice(1))('%s: gizlilik İngilizceyle aynı bölüm, madde ve tabloyu taşır', (l) => {
+    const shape = (md) => [/^## /gm, /^ *- /gm, /^\|/gm].map((r) => md.match(r).length);
+    expect(shape(read(`${l}/privacy.md`))).toEqual(shape(read('en/privacy.md')));
+  });
+  it('İngilizce gizlilik sayfası GDPR haklarını içerir (KARARLAR 84)', () => {
+    const html = renderLegal(read('en/privacy.md'), 'en/privacy.md', texts);
     expect(html).toContain('<html lang="en">');
     expect(html).toMatch(/lodge a complaint/);
     expect(html).toContain('href="/gizlilik"');
   });
-  it('destek sayfası uygulamadaki Yardım sorularının hepsini içerir (ISTEKLER 41)', () => {
-    const html = renderLegal(readFileSync('docs/magaza/destek.md', 'utf8'), 'destek.md');
-    const help = JSON.parse(readFileSync('packages/i18n/src/help.json', 'utf8'));
-    const items = [...help.dealer, ...help.farmer].flatMap((s) => s.items);
-    expect(html).not.toContain('{{');
+  it.each(LEGAL_LANGS)('%s destek sayfası Yardım sorularının hepsini içerir (ISTEKLER 41)', (l) => {
+    const file = l === 'tr' ? 'destek.md' : `${l}/support.md`;
+    const html = renderLegal(read(file), file, texts);
+    const items = [...texts[l].help.dealer, ...texts[l].help.farmer].flatMap((s) => s.items);
     expect(html.match(/<details>/g)).toHaveLength(items.length);
     for (const i of items) expect(html).toContain(`<summary>${i.q}</summary>`);
   });
   it('doldurulmamış metin yayınlanmaz', () => {
-    expect(() => renderLegal('# X\n[DOLDURULACAK: ad]')).toThrow();
+    expect(() => renderLegal('# X\n[DOLDURULACAK: ad]', 'destek.md', texts)).toThrow();
   });
 });
 

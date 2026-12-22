@@ -4,7 +4,7 @@
  * Yönetici bütün çiftçileri yalnız okur; planlar ve ziyaretler yöneticiye kapalıdır (KARARLAR 43). Yönetici değişiklikleri
  * veritabanı tetikleyicisiyle admin_audit_log'a yazılır.
  */
-import { farmerSearch, parseMemberNoInput, trFold } from '@savran/shared';
+import { type DealerRole, farmerSearch, parseMemberNoInput, trFold } from '@savran/shared';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Database, Json } from './database.types';
 import type { Product, ProductInput, ProductResult } from './products';
@@ -19,6 +19,7 @@ export type AdminDealer = {
   phone: string | null;
   city: string | null;
   district: string | null;
+  country: string;
   status: DealerStatus;
   createdAt: string;
   ownerName: string | null;
@@ -40,7 +41,7 @@ export async function listAllDealers(client: Client): Promise<AdminDealer[]> {
   const { data, error } = await client
     .from('dealers')
     .select(
-      'id, name, phone, city, district, status, created_at, farmers(count), dealer_members(role, is_active, profiles!dealer_members_user_id_fkey(full_name, member_no))',
+      'id, name, phone, city, district, country, status, created_at, farmers(count), dealer_members(role, is_active, profiles!dealer_members_user_id_fkey(full_name, member_no))',
     )
     .order('created_at', { ascending: false })
     .limit(500);
@@ -54,6 +55,7 @@ export async function listAllDealers(client: Client): Promise<AdminDealer[]> {
       phone: d.phone,
       city: d.city,
       district: d.district,
+      country: d.country,
       status: d.status as DealerStatus,
       createdAt: d.created_at,
       ownerName: owner?.profiles?.full_name ?? null,
@@ -101,7 +103,7 @@ export type MemberLookup = {
   fullName: string | null;
   memberNo: string;
   createdAt: string;
-  memberships: { dealerName: string; role: 'owner' | 'employee'; isActive: boolean }[];
+  memberships: { dealerName: string; role: DealerRole; isActive: boolean }[];
   isAdmin: boolean;
 };
 
@@ -131,7 +133,7 @@ export async function findMemberByNo(client: Client, input: string): Promise<Mem
     createdAt: data.created_at,
     memberships: (members.data ?? []).map((m) => ({
       dealerName: (m.dealers as { name: string } | null)?.name ?? '—',
-      role: m.role as 'owner' | 'employee',
+      role: m.role as DealerRole,
       isActive: m.is_active,
     })),
     isAdmin: (admins.data ?? []).length > 0,
@@ -338,13 +340,15 @@ export type AdminSponsor = {
   id: string;
   name: string;
   isActive: boolean;
+  /** Gösterileceği ülkeler (ISO, iki harf). */
+  countries: string[];
   products: { id: string; name: string; isActive: boolean }[];
 };
 
 /** Bütün sponsorlar (açık + kapalı) ve ürünleri. */
 export async function listSponsorsAdmin(client: Client): Promise<AdminSponsor[]> {
   const [sp, pr] = await Promise.all([
-    client.from('sponsors').select('id, name, is_active').order('sort_order').order('name'),
+    client.from('sponsors').select('id, name, is_active, countries').order('sort_order').order('name'),
     client
       .from('products')
       .select('id, display_name, is_active, sponsor_id, sort_order')
@@ -358,6 +362,7 @@ export async function listSponsorsAdmin(client: Client): Promise<AdminSponsor[]>
     id: s.id,
     name: s.name,
     isActive: s.is_active,
+    countries: s.countries,
     products: (pr.data ?? [])
       .filter((p) => p.sponsor_id === s.id)
       .map((p) => ({ id: p.id, name: p.display_name, isActive: p.is_active })),
@@ -372,11 +377,12 @@ export async function createSponsor(client: Client, name: string): Promise<Produ
 export async function updateSponsor(
   client: Client,
   id: string,
-  patch: { name?: string; isActive?: boolean },
+  patch: { name?: string; isActive?: boolean; countries?: string[] },
 ): Promise<ProductResult> {
   const row: Database['public']['Tables']['sponsors']['Update'] = {};
   if (patch.name !== undefined) row.name = patch.name.trim().replace(/\s+/g, ' ');
   if (patch.isActive !== undefined) row.is_active = patch.isActive;
+  if (patch.countries !== undefined) row.countries = patch.countries;
   const { data, error } = await client.from('sponsors').update(row).eq('id', id).select('id');
   if (error) return { ok: false, error: productFail(error) };
   return data.length === 1 ? { ok: true } : { ok: false, error: 'not_allowed' };

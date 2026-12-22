@@ -169,7 +169,7 @@ Android bildirim sorunu (kapalı test sonrası, madde 26), yurt dışı dil faz�
     arazide ürün sayısı sınırı ve "En fazla 3 ürün" yazısı kalksın (madde 28'i değiştirir); Satışlarım → Yeni ürün
     sezonu örneği "Örn. Domates" olsun.
 
-37. **Gübre Karışımı'nda "bidon" yerine "tank" (Ramazan, 2026-12-21 — listeye alındı, henüz yapılmadı):** Ekranda görünen
+37. **Gübre Karışımı'nda "bidon" yerine "tank" (Ramazan, 2026-12-21 — build 10'da yapıldı, 2026-12-22):** Ekranda görünen
     bütün "bidon" yazıları "tank" olur: "Aynı tanka konur mu?", kural kutusu, "… ile aynı tanka", "İki tankınız varsa",
     "A tankı / B tankı", kavanoz denemesi notu. Yer: `packages/i18n/src/tr.ts` → `fertMix` (mobil ve web aynı metni kullanır).
     Birlikte güncellenir: `docs/magaza/google-play-girisi.md` (Gübre Karışımı satırı), `docs/GUBRE_KARISIMI.md` ve bu
@@ -200,8 +200,8 @@ Android bildirim sorunu (kapalı test sonrası, madde 26), yurt dışı dil faz�
 44. **Kullanıcı deneyimi denetimi düzeltmeleri (Ramazan, 2026-12-22):** internet yokken doğru uyarı, form uyarıları, Geri,
     küçük ekran. Yapıldı; ayrıntı `ILERLEME.md`.
 
-45. **Yurt dışında farklı uygulama adı (Ramazan, 2026-12-22):** Türkiye'de "Savran Arazi Takip" kalır. Build 10 ile; ad
-    seçilecek.
+45. **Yurt dışında farklı uygulama adı (Ramazan, 2026-12-22):** Türkiye'de "Savran Arazi Takip" kalır. Yurt dışında
+    simge altı ve uygulama içi "Savran Field", mağazada "Savran Field Tracker". Build 10 ile (`BUILD10.md` madde 10).
 
 46. **Tarih aralığı (Ramazan, 2026-12-22 — yapıldı):** Planlar'da (bayi ana ekranı), İptal Edilenler'de ve web sitesinde
     "Tarih seç" yerine "Tarih aralığı": İlk gün ve Son gün takvimden seçilir, liste hemen gelir. İkisi aynıysa tek gün.

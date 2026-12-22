@@ -6,7 +6,7 @@
  * E-posta doğrulama ve şifre yenileme 6 haneli kodla yapılır (link yok): e-posta hangi cihazda
  * açılırsa açılsın kod uygulamaya/siteye yazılır.
  */
-import { authErrorKey, normalizeEmail, type AuthErrorKey } from '@savran/shared';
+import { type DealerRole, authErrorKey, normalizeEmail, type AuthErrorKey } from '@savran/shared';
 import type { Session, SupabaseClient } from '@supabase/supabase-js';
 import { isolatedClientFor } from './client';
 import type { Database } from './database.types';
@@ -37,13 +37,13 @@ export function signInWithPassword(client: Client, email: string, password: stri
 /** Kayıt. E-posta doğrulaması açıksa oturum gelmez; kullanıcıya kod ekranı gösterilir. */
 export function signUpWithPassword(
   client: Client,
-  input: { fullName: string; email: string; password: string },
+  input: { fullName: string; email: string; password: string; lang?: string },
 ) {
   return guard<{ needsCode: boolean }>(async () => {
     const { data, error } = await client.auth.signUp({
       email: normalizeEmail(input.email),
       password: input.password,
-      options: { data: { full_name: input.fullName.trim() } },
+      options: { data: { full_name: input.fullName.trim(), ...(input.lang && { lang: input.lang }) } },
     });
     if (error) return fail(error);
     // Supabase, kayıtlı e-postayı sızdırmamak için hata yerine kimliksiz kullanıcı döndürebilir.
@@ -52,6 +52,12 @@ export function signUpWithPassword(
     }
     return { ok: true, needsCode: !data.session };
   });
+}
+
+/** Bildirim ve kod e-postalarının dili hesapta saklanır (KARARLAR 105). Yazılamazsa bir sonraki açılışta yine denenir. */
+export async function saveUserLang(client: Client, session: Session, lang: string): Promise<void> {
+  if (session.user.user_metadata.lang === lang) return;
+  await client.auth.updateUser({ data: { lang } }).catch(() => {});
 }
 
 export function verifySignUpCode(client: Client, email: string, code: string) {
@@ -113,7 +119,12 @@ export function startGoogleSignIn(
   return guard<{ url: string }>(async () => {
     const { data, error } = await client.auth.signInWithOAuth({
       provider: 'google',
-      options: { redirectTo, skipBrowserRedirect: opts.skipBrowserRedirect },
+      options: {
+        redirectTo,
+        skipBrowserRedirect: opts.skipBrowserRedirect,
+        // Birden çok Google hesabı olan kişi hangisiyle gireceğini her seferinde seçer (Ramazan, 2026-12-23).
+        queryParams: { prompt: 'select_account' },
+      },
     });
     if (error || !data.url) return fail(error);
     return { ok: true, url: data.url };
@@ -146,7 +157,9 @@ export type DealerMembership = {
   dealerId: string;
   dealerName: string;
   dealerStatus: 'pending' | 'active' | 'suspended' | 'rejected';
-  role: 'owner' | 'employee';
+  role: DealerRole;
+  /** Bayinin ülkesi (ISO, iki harf). */
+  country: string;
 };
 
 export async function getMyProfile(client: Client, userId: string): Promise<MyProfile | null> {
@@ -162,7 +175,7 @@ export async function getMyProfile(client: Client, userId: string): Promise<MyPr
 export async function getMyDealerMemberships(client: Client, userId: string): Promise<DealerMembership[]> {
   const { data, error } = await client
     .from('dealer_members')
-    .select('dealer_id, role, dealers(name, status)')
+    .select('dealer_id, role, dealers(name, status, country)')
     .eq('user_id', userId)
     .eq('is_active', true);
   if (error) throw error;
@@ -174,6 +187,7 @@ export async function getMyDealerMemberships(client: Client, userId: string): Pr
             dealerName: m.dealers.name,
             dealerStatus: m.dealers.status as DealerMembership['dealerStatus'],
             role: m.role as DealerMembership['role'],
+            country: m.dealers.country,
           },
         ]
       : [],

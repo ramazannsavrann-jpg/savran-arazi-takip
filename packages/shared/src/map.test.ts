@@ -3,17 +3,28 @@ import {
   boundsOf,
   DEFAULT_VISIT_SETTINGS,
   distanceKm,
-  matchesVisitFilter,
   MAX_ROUTE_STOPS,
   orderStops,
   routeUrl,
+  textColorOn,
   validVisitDays,
+  VISIT_PALETTE,
+  visitPin,
   visitTone,
   visitToneRange,
-  visitToneTextColor,
 } from './map';
 
 describe('harita', () => {
+  it('yuvarlağın içinde gün sayısı; açık renkte koyu yazı', () => {
+    const ago = (d: number) => new Date(Date.now() - d * 864e5).toISOString();
+    const pin = (at: string | null) => visitPin(at, DEFAULT_VISIT_SETTINGS, 'Hiç');
+    expect(pin(ago(0))).toEqual({ color: '#1769D2', text: '0', textColor: '#FFFFFF' });
+    expect(pin(ago(10))).toEqual({ color: '#F2B705', text: '10', textColor: '#102A43' });
+    expect(pin(ago(120))).toEqual({ color: '#D62828', text: '120', textColor: '#FFFFFF' });
+    expect(pin(null)).toEqual({ color: '#2B2B2B', text: 'Hiç', textColor: '#FFFFFF' });
+    expect(VISIT_PALETTE.filter((c) => textColorOn(c) !== '#FFFFFF')).toEqual(['#F2B705']);
+  });
+
   it('ziyaret rengi', () => {
     expect(visitTone({ kind: 'never' })).toBe('never');
     expect(visitTone({ kind: 'today' })).toBe('recent');
@@ -37,16 +48,6 @@ describe('harita', () => {
     expect(visitTone({ kind: 'yesterday' }, { ...DEFAULT_VISIT_SETTINGS, recentDays: 1, warnDays: 2 })).toBe(
       'recent',
     );
-  });
-
-  it('ziyaret süzgeci', () => {
-    expect(matchesVisitFilter('recent', 'over')).toBe(false);
-    expect(matchesVisitFilter('warn', 'over')).toBe(true);
-    expect(matchesVisitFilter('never', 'over')).toBe(true);
-    expect(matchesVisitFilter('warn', 'long')).toBe(false);
-    expect(matchesVisitFilter('long', 'long')).toBe(true);
-    expect(matchesVisitFilter('recent', 'all')).toBe(true);
-    expect(visitToneTextColor('warn', DEFAULT_VISIT_SETTINGS)).toBe('#8A6100');
   });
 
   it('gün sınırı doğrulama', () => {

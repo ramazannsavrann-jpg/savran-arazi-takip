@@ -1,4 +1,4 @@
-import type { VisitAge } from './visit';
+import { visitAge, type VisitAge } from './visit';
 
 /**
  * Harita (Faz 12): ziyaret rengi, rota sıralaması ve çok duraklı yol tarifi bağlantısı.
@@ -40,9 +40,13 @@ export function validVisitDays(recentDays: number, warnDays: number): boolean {
   );
 }
 
+/** Son ziyaretten bu yana gün; hiç gidilmediyse null. */
+const visitDays = (age: VisitAge): number | null =>
+  age.kind === 'never' ? null : age.kind === 'today' ? 0 : age.kind === 'yesterday' ? 1 : age.days;
+
 export function visitTone(age: VisitAge, settings: VisitSettings = DEFAULT_VISIT_SETTINGS): VisitTone {
-  if (age.kind === 'never') return 'never';
-  const days = age.kind === 'today' ? 0 : age.kind === 'yesterday' ? 1 : age.days;
+  const days = visitDays(age);
+  if (days === null) return 'never';
   if (days <= settings.recentDays) return 'recent';
   if (days <= settings.warnDays) return 'warn';
   return 'long';
@@ -125,28 +129,25 @@ export function boundsOf(points: LatLng[]): [[number, number], [number, number]]
 }
 export const TURKEY_CENTER: LatLng = { lat: 39.0, lng: 35.2 };
 
-/**
- * Ziyaret süzgeci (Ramazan, 2026-12-13: haritayla aynı dil). over = sınırı aşan (sarı + kırmızı + hiç gidilmeyen),
- * long = uzun süredir gidilmeyen (kırmızı), never = hiç gidilmeyen. Gün sınırları bayinin harita ayarından.
- */
-export type VisitToneFilter = 'all' | 'over' | 'long' | 'never';
-export const VISIT_TONE_FILTERS: VisitToneFilter[] = ['all', 'over', 'long', 'never'];
-
-export function matchesVisitFilter(tone: VisitTone, filter: VisitToneFilter): boolean {
-  switch (filter) {
-    case 'over':
-      return tone !== 'recent';
-    case 'long':
-      return tone === 'long';
-    case 'never':
-      return tone === 'never';
-    default:
-      return true;
-  }
+/** Zemin rengine göre okunur yazı rengi (WCAG karşıtlığı): sarı gibi açık renkte koyu, diğerlerinde beyaz. */
+export function textColorOn(hex: string): string {
+  const n = parseInt(hex.replace('#', ''), 16);
+  const [r, g, b] = [n >> 16, (n >> 8) & 255, n & 255].map((v) => {
+    const c = v / 255;
+    return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+  }) as [number, number, number];
+  const l = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  const dark = 0.0222; // #102A43
+  return 1.05 / (l + 0.05) >= (l + 0.05) / (dark + 0.05) ? '#FFFFFF' : '#102A43';
 }
 
-/** Açık zeminde okunur yazı rengi (sarı nokta yazıda koyu sarı olur). */
-export function visitToneTextColor(tone: VisitTone, settings: VisitSettings): string {
-  const c = settings.colors[tone];
-  return c === '#F2B705' ? '#8A6100' : c;
+/** Haritadaki yuvarlak: renk, içindeki gün sayısı ("Hiç" = hiç gidilmedi) ve yazı rengi (KARARLAR 112). */
+export function visitPin(
+  lastVisitAt: string | null,
+  settings: VisitSettings,
+  never: string,
+): { color: string; text: string; textColor: string } {
+  const age = visitAge(lastVisitAt);
+  const color = settings.colors[visitTone(age, settings)];
+  return { color, text: String(visitDays(age) ?? never), textColor: textColorOn(color) };
 }

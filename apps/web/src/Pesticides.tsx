@@ -4,7 +4,6 @@ import {
   BUMBLEBEE_EMOJI,
   DEFAULT_BENEFICIALS,
   beneficialLine,
-  PESTICIDE_CROP_EMOJI,
   PESTICIDE_CROP_GROUPS,
   bumblebeeLine,
   cropLabel,
@@ -22,11 +21,10 @@ import {
   searchPesticides,
 } from '@savran/supabase-client';
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { CropBox } from './CropImage';
 import { useDebounced } from './live';
 import { getSupabase } from './supabase';
 
-const t = tr.pesticides;
-const tb = tr.pesticides.beneficial;
 type CropChoice = PesticideCropGroup | 'all';
 const CROPS: CropChoice[] = [...PESTICIDE_CROP_GROUPS, 'all'];
 
@@ -36,6 +34,8 @@ const CROPS: CropChoice[] = [...PESTICIDE_CROP_GROUPS, 'all'];
  * Salt okunur. Doz ve ruhsat durumu yok; bombus bilgisinin kaynağı (firma adı) yazılmaz.
  */
 export function PesticidesPage() {
+  const tb = tr.pesticides.beneficial;
+  const t = tr.pesticides;
   const [crop, setCrop] = useState<CropChoice>('domates');
   const [pest, setPest] = useState('');
   const [query, setQuery] = useState('');
@@ -128,7 +128,7 @@ export function PesticidesPage() {
                 setPest('');
               }}
             >
-              {c === 'all' ? null : <CropIcon crop={c} />}
+              {c === 'all' ? null : <CropBox crop={c} size={24} plain />}
               {t.crops[c]}
             </button>
           ))}
@@ -241,6 +241,8 @@ function PesticideRow({
   card: PesticideCard;
   beneficials: BeneficialSpecies[] | null;
 }) {
+  const tb = tr.pesticides.beneficial;
+  const t = tr.pesticides;
   const bee = card.cropGroup === 'domates' ? bumblebeeLine(card.bumblebee, t) : null;
   const beeText = bee ? `${BUMBLEBEE_EMOJI} ${bee.text}` : '';
   return (
@@ -266,33 +268,5 @@ function PesticideRow({
         <td>{bee ? <span className={bee.tone === 'ok' ? 'bee ok' : 'bee warn'}>{beeText}</span> : null}</td>
       )}
     </tr>
-  );
-}
-
-/**
- * Bitki düğmesindeki küçük renkli simge (Ramazan'ın isteği, 2026-12-12). Kabak için standart emoji
- * yok: küçük yeşil kabak çizimi.
- */
-function CropIcon({ crop }: { crop: PesticideCropGroup }) {
-  const emoji = PESTICIDE_CROP_EMOJI[crop];
-  if (emoji) {
-    return (
-      <span className="crop-icon" aria-hidden="true">
-        {emoji}
-      </span>
-    );
-  }
-  return (
-    <svg className="crop-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
-      <ellipse cx="12" cy="13" rx="10" ry="5.2" fill="#3F8F3A" transform="rotate(-35 12 13)" />
-      <path
-        d="M6 17.5 C9 15 14 11 18.5 8"
-        stroke="#A7D48B"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-        fill="none"
-      />
-      <path d="M18.4 6.2 L21 3.5" stroke="#6B4F2A" strokeWidth="2.2" strokeLinecap="round" />
-    </svg>
   );
 }

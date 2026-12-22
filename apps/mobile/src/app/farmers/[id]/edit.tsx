@@ -31,6 +31,7 @@ export default function EditFarmer() {
       {farmer ? (
         <FarmerForm
           dealerId={membership.dealerId}
+          country={membership.country}
           farmerId={farmer.id}
           initial={{
             fullName: farmer.fullName,

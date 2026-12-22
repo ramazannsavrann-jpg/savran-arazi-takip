@@ -2,7 +2,7 @@
  * Çiftçi kayıtları (bayi) — mobil ve web aynı fonksiyonları kullanır. RLS: yalnız kendi bayisi.
  */
 import { isBadId } from './bad-id';
-import { farmerSearch, formatPhoneTr, phoneKey } from '@savran/shared';
+import { cleanPhone, farmerSearch, phoneKey } from '@savran/shared';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Database } from './database.types';
 
@@ -19,7 +19,13 @@ export type Farmer = {
   /** Pasif çiftçi (ISTEKLER 31): listede/haritada yok, yeni plan yazılmaz. */
   inactive: boolean;
 };
-export type FarmerInput = { fullName: string; phone: string; village: string; district: string };
+export type FarmerInput = {
+  fullName: string;
+  phone: string;
+  village: string;
+  district: string;
+  country?: string;
+};
 export type FarmerResult<T = object> =
   ({ ok: true } & T) | { ok: false; error: 'network' | 'not_allowed' | 'unknown' };
 
@@ -35,7 +41,7 @@ type Row = {
 const toFarmer = (r: Row): Farmer => ({
   id: r.id,
   fullName: r.full_name,
-  phone: formatPhoneTr(r.phone),
+  phone: r.phone,
   village: r.village,
   district: r.district,
   inactive: r.inactive_at !== null,
@@ -97,7 +103,7 @@ export async function findFarmersByPhone(
 
 const clean = (input: FarmerInput) => ({
   full_name: input.fullName.trim().replace(/\s+/g, ' '),
-  phone: formatPhoneTr(input.phone),
+  phone: cleanPhone(input.phone, input.country),
   village: input.village.trim() || null,
   district: input.district.trim() || null,
 });

@@ -51,6 +51,7 @@ export type LinkedDealer = {
   dealerName: string | null;
   farmerName: string | null;
   linkedAt: string;
+  country: string | null;
 };
 
 /** Çiftçi: bağlı olduğu bayiler (Profil). */
@@ -60,7 +61,7 @@ export async function listMyDealers(client: Client): Promise<LinkedDealer[]> {
   if (!uid) return [];
   const { data, error } = await client
     .from('farmer_links')
-    .select('dealer_id, linked_at, farmers(full_name, dealers(name))')
+    .select('dealer_id, linked_at, farmers(full_name, dealers(name, country))')
     .eq('user_id', uid)
     .order('linked_at');
   if (error) throw error;
@@ -68,6 +69,7 @@ export async function listMyDealers(client: Client): Promise<LinkedDealer[]> {
     dealerId: r.dealer_id,
     linkedAt: r.linked_at,
     dealerName: r.farmers?.dealers?.name ?? null,
+    country: r.farmers?.dealers?.country ?? null,
     farmerName: r.farmers?.full_name ?? null,
   }));
 }

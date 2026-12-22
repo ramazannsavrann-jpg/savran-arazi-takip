@@ -1,19 +1,18 @@
 import { tr } from '@savran/i18n';
 import {
   DEFAULT_VISIT_SETTINGS,
-  formatNumberTr,
+  formatAreaNumber,
   formatTrDate,
   formatTrDateOfTimestamp,
   formatTrTimeOfTimestamp,
   isVisitStale,
-  matchesVisitFilter,
-  VISIT_TONE_FILTERS,
+  textColorOn,
   visitAge,
   visitTone,
-  visitToneTextColor,
+  visitToneRange,
   type VisitAge,
   type VisitSettings,
-  type VisitToneFilter,
+  type VisitTone,
 } from '@savran/shared';
 import {
   FARMER_LIST_LIMIT,
@@ -34,7 +33,8 @@ import {
   type Season,
   type Visit,
 } from '@savran/supabase-client';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { Fragment, useCallback, useEffect, useRef, useState } from 'react';
+import { CropBox, RowArrow } from './CropImage';
 import { WebLinkCard } from './LinkCode';
 import { useDebounced, useLive } from './live';
 import { PlanRow } from './Plans';
@@ -48,7 +48,7 @@ export function visitAgeText(age: VisitAge): string {
   return tr.visits.daysAgo(age.days);
 }
 
-/** Ziyaret özeti satırı (Ziyaret sekmesi ve çiftçi detayındaki araziler); renk haritayla aynı. */
+/** Ziyaret özeti satırı (Ziyaret sekmesi ve çiftçi detayındaki araziler): solda haritadaki renkle gün sayısı. */
 export function VisitRow({
   item,
   showFarmer = true,
@@ -59,25 +59,35 @@ export function VisitRow({
   settings?: VisitSettings;
 }) {
   const age = visitAge(item.lastVisitAt);
-  const tone = visitTone(age, settings);
+  const color = settings.colors[visitTone(age, settings)];
+  const b = tr.visits.box;
+  const days = age.kind === 'days' ? age.days : 1;
+  const [big, small] =
+    age.kind === 'never' ? b.never : age.kind === 'today' ? b.today : [String(days), b.days(days)];
   const place = [
     item.fieldName,
     item.crop,
-    item.areaDecare ? tr.fields.areaShort(formatNumberTr(item.areaDecare)) : null,
+    item.areaDecare ? tr.fields.areaShort(formatAreaNumber(item.areaDecare)) : null,
   ]
     .filter(Boolean)
     .join(' · ');
   return (
-    <a className="card plan-row" href={href('araziler', item.fieldId)}>
-      {showFarmer ? <strong className="row-title">{item.farmerName}</strong> : null}
-      <span className={showFarmer ? '' : 'row-title'}>{place}</span>
-      <span
-        className="age"
-        style={tone === 'recent' ? undefined : { color: visitToneTextColor(tone, settings) }}
-      >
-        {visitAgeText(age)}
+    <a
+      className="card plan-row with-crop"
+      href={href('araziler', item.fieldId)}
+      aria-label={[showFarmer ? item.farmerName : null, place, visitAgeText(age)].filter(Boolean).join(', ')}
+    >
+      <span className="visit-days" style={{ background: color, color: textColorOn(color) }}>
+        <strong className={age.kind === 'never' || age.kind === 'today' ? 'word' : ''}>{big}</strong>
+        <span>{small}</span>
       </span>
-      {item.lastVisitorName ? <span className="meta">{tr.visits.lastBy(item.lastVisitorName)}</span> : null}
+      <span className="row-body">
+        {showFarmer ? <strong className="row-title">{item.farmerName}</strong> : null}
+        <span className={showFarmer ? '' : 'row-title'}>{place}</span>
+        {item.lastVisitorName ? <span className="meta">{tr.visits.lastBy(item.lastVisitorName)}</span> : null}
+      </span>
+      <CropBox crop={item.crop} size={38} plain className="small" />
+      <RowArrow />
     </a>
   );
 }
@@ -171,12 +181,15 @@ export function FarmerList({ dealerId }: { dealerId: string }) {
         <p>{q ? tr.farmers.noResult(q) : inactive ? tr.farmers.inactiveEmpty : tr.farmers.empty}</p>
       ) : null}
       {data?.map((f) => (
-        <a key={f.id} className="card plan-row" href={href('ciftciler', f.id)}>
-          <strong className="row-title">{f.fullName}</strong>
-          <span>{f.phone}</span>
-          {f.village || f.district ? (
-            <span className="meta">{[f.village, f.district].filter(Boolean).join(' · ')}</span>
-          ) : null}
+        <a key={f.id} className="card plan-row with-arrow" href={href('ciftciler', f.id)}>
+          <span className="row-body">
+            <strong className="row-title">{f.fullName}</strong>
+            <span>{f.phone}</span>
+            {f.village || f.district ? (
+              <span className="meta">{[f.village, f.district].filter(Boolean).join(' · ')}</span>
+            ) : null}
+          </span>
+          <RowArrow />
         </a>
       ))}
       {data && data.length >= FARMER_LIST_LIMIT ? <p className="meta">{tr.farmers.tooMany}</p> : null}
@@ -362,7 +375,7 @@ export function FieldDetail({ dealerId, fieldId }: { dealerId: string; fieldId: 
       ) : null}
       <div className="card">
         <div>
-          {[field.crop, field.areaDecare ? tr.fields.areaShort(formatNumberTr(field.areaDecare)) : null]
+          {[field.crop, field.areaDecare ? tr.fields.areaShort(formatAreaNumber(field.areaDecare)) : null]
             .filter(Boolean)
             .join(' · ')}
         </div>
@@ -424,11 +437,11 @@ export function FieldDetail({ dealerId, fieldId }: { dealerId: string; fieldId: 
 }
 
 /**
- * Ziyaret sekmesi: Tümü · Sınırı aşan · Uzun süredir · Hiç gidilmeyen (haritayla aynı 4 durum, günler bayinin
- * Harita renkleri ayarından) + çiftçi/arazi araması (hiç gidilmeyen önce).
+ * Ziyaret sekmesi: Tümü · Hiç gidilmeyen · Uzun süre · Sınırı aşan (her arazi tek kutuda; günler ve renkler bayinin
+ * Harita renkleri ayarından) + çiftçi/arazi araması. Liste iki bölüm: önce gidilecekler, yeni gidilenler.
  */
 export function VisitsPage({ dealerId }: { dealerId: string }) {
-  const [filter, setFilter] = useState<VisitToneFilter>('all');
+  const [filter, setFilter] = useState<VisitTone | 'all'>('all');
   const [query, setQuery] = useState('');
   const q = useDebounced(query.trim());
   const fn = useCallback(
@@ -441,7 +454,25 @@ export function VisitsPage({ dealerId }: { dealerId: string }) {
   );
   const { data: raw, failed, load } = useLoad(fn);
   const vs = raw?.[1] ?? DEFAULT_VISIT_SETTINGS;
-  const data = raw?.[0].filter((i) => matchesVisitFilter(visitTone(visitAge(i.lastVisitAt), vs), filter));
+  const toned = raw?.[0].map((item) => ({ item, tone: visitTone(visitAge(item.lastVisitAt), vs) }));
+  const data = toned?.filter((x) => filter === 'all' || x.tone === filter);
+  const first = data?.filter((x) => x.tone !== 'recent') ?? [];
+  const recent = data?.filter((x) => x.tone === 'recent') ?? [];
+  const count = (tone: VisitTone) => toned?.filter((x) => x.tone === tone).length;
+  const range = (tone: VisitTone) => {
+    const r = visitToneRange(tone, vs);
+    return !r ? '' : r[1] === null ? tr.map.rangeUp(r[0]) : tr.map.range(r[0], r[1]);
+  };
+  const cells = [
+    { key: 'all' as const, n: toned?.length, label: tr.visits.toneFilters.all, sub: '', color: '#FFFFFF' },
+    ...(['never', 'long', 'warn'] as const).map((k) => ({
+      key: k,
+      n: count(k),
+      label: tr.visits.cells[k],
+      sub: k === 'never' ? '' : range(k),
+      color: vs.colors[k],
+    })),
+  ];
   useLive(
     `web-ziyaret-${dealerId}`,
     [
@@ -464,32 +495,45 @@ export function VisitsPage({ dealerId }: { dealerId: string }) {
           onChange={(e) => setQuery(e.target.value)}
         />
       </label>
-      <div className="chips">
-        {VISIT_TONE_FILTERS.map((f) => (
+      <div className="card visit-cells" role="group">
+        {cells.map((c) => (
           <button
-            key={f}
+            key={c.key}
             type="button"
-            className={filter === f ? 'chip on' : 'chip'}
-            onClick={() => setFilter(f)}
+            aria-pressed={filter === c.key}
+            className={filter === c.key ? 'on' : ''}
+            onClick={() => setFilter(c.key)}
           >
-            {tr.visits.toneFilters[f]}
+            <span className={`dot ${c.key}`} style={{ background: c.color, color: textColorOn(c.color) }}>
+              {c.n ?? '–'}
+            </span>
+            <strong>{c.label}</strong>
+            {c.sub ? <span className="meta">{c.sub}</span> : null}
           </button>
         ))}
       </div>
-      <p className="meta">{tr.visits.toneHint(vs.recentDays, vs.warnDays)}</p>
       <NetworkError show={failed} />
       {data === undefined && !failed ? <p>{tr.common.loading}</p> : null}
-      {data ? (
-        <p className="count" aria-live="polite">
-          {tr.visits.count(data.length)}
-        </p>
-      ) : null}
       {data?.length === 0 ? (
         <p>{q ? tr.visits.noResult(q) : filter === 'all' ? tr.visits.empty : tr.visits.emptyFilter}</p>
       ) : null}
-      {data?.map((v) => (
-        <VisitRow key={v.fieldId} item={v} settings={vs} />
-      ))}
+      {(
+        [
+          [tr.visits.firstTitle, first],
+          [tr.visits.recentTitle, recent],
+        ] as const
+      ).map(([title, list]) =>
+        list.length > 0 ? (
+          <Fragment key={title}>
+            <h3>
+              {title} · {list.length}
+            </h3>
+            {list.map((x) => (
+              <VisitRow key={x.item.fieldId} item={x.item} settings={vs} />
+            ))}
+          </Fragment>
+        ) : null,
+      )}
     </section>
   );
 }

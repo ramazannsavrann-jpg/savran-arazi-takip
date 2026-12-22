@@ -1,4 +1,4 @@
-import { tr } from '@savran/i18n';
+import { countryList, countryName, tr } from '@savran/i18n';
 import {
   classifyAudit,
   daysBetween,
@@ -149,7 +149,11 @@ function DealersAdmin() {
       (filter === 'all' || d.status === filter) &&
       (!q ||
         (
-          trFold([d.name, d.city, d.district, d.ownerName, d.ownerMemberNo].filter(Boolean).join(' ')) ?? ''
+          trFold(
+            [d.name, d.city, d.district, countryName(d.country), d.ownerName, d.ownerMemberNo]
+              .filter(Boolean)
+              .join(' '),
+          ) ?? ''
         ).includes(q)),
   );
   const filters: DealerFilter[] = ['all', 'active', 'pending', 'suspended', 'rejected'];
@@ -194,7 +198,9 @@ function DealersAdmin() {
             <strong>{d.name}</strong>
             <span className={`status ${d.status}`}>{tr.admin.dealers.status[d.status]}</span>
           </span>
-          <span className="meta">{[d.phone, d.district, d.city].filter(Boolean).join(' · ')}</span>
+          <span className="meta">
+            {[d.phone, d.district, d.city, countryName(d.country)].filter(Boolean).join(' · ')}
+          </span>
           <span className="meta">
             {d.ownerName || d.ownerMemberNo
               ? tr.admin.dealers.owner(d.ownerName ?? '—', d.ownerMemberNo ?? '—')
@@ -810,6 +816,52 @@ function SponsorsAdmin() {
           >
             {sp.isActive ? t.turnOff : t.turnOn}
           </button>
+          <div className="stack">
+            <span className="meta">{t.countries}</span>
+            <div className="chips">
+              {sp.countries.map((c) => (
+                <button
+                  key={c}
+                  type="button"
+                  className="chip"
+                  aria-label={t.removeCountry(countryName(c))}
+                  disabled={busy || sp.countries.length === 1}
+                  onClick={() =>
+                    void run(
+                      updateSponsor(getSupabase(), sp.id, { countries: sp.countries.filter((x) => x !== c) }),
+                      t.countriesSaved,
+                    )
+                  }
+                >
+                  {countryName(c)}
+                  {sp.countries.length > 1 ? ' ×' : ''}
+                </button>
+              ))}
+            </div>
+            <label className="field">
+              <span className="sr-only">{t.addCountry}</span>
+              <select
+                value=""
+                disabled={busy}
+                onChange={(e) =>
+                  void run(
+                    updateSponsor(getSupabase(), sp.id, { countries: [...sp.countries, e.target.value] }),
+                    t.countriesSaved,
+                  )
+                }
+              >
+                <option value="">{t.addCountry}</option>
+                {countryList()
+                  .filter((c) => !sp.countries.includes(c.code))
+                  .map((c) => (
+                    <option key={c.code} value={c.code}>
+                      {c.name}
+                    </option>
+                  ))}
+              </select>
+            </label>
+            <span className="meta">{t.countriesHint}</span>
+          </div>
           <ul className="stack">
             {sp.products.length === 0 ? <li className="meta">{t.noProducts}</li> : null}
             {sp.products.map((p) => (
@@ -992,7 +1044,12 @@ function SubscriptionsAdmin({ dealerId }: { dealerId: string }) {
   const shown = (dealers ?? []).filter(
     (d) =>
       (filter === 'all' || stateOf(d.dealerId) === filter) &&
-      (!q || (trFold([d.name, d.city, d.district, d.ownerName].filter(Boolean).join(' ')) ?? '').includes(q)),
+      (!q ||
+        (
+          trFold(
+            [d.name, d.city, d.district, countryName(d.country), d.ownerName].filter(Boolean).join(' '),
+          ) ?? ''
+        ).includes(q)),
   );
   const filters: SubFilter[] = ['all', 'none', 'soon', 'active'];
 

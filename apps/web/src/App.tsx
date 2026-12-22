@@ -1,4 +1,5 @@
-import { tr } from '@savran/i18n';
+import { areaUnit, lang, tr } from '@savran/i18n';
+import { AREA_UNITS, HOME_COUNTRY, managesDealer, type AreaUnit } from '@savran/shared';
 import {
   getMyDealerMemberships,
   getMyProfile,
@@ -13,6 +14,7 @@ import { AuthScreens } from './Auth';
 import { ADMIN_TABS, AdminPanel, type AdminTab } from './Admin';
 import { DealerApplyForm, InvitationCards, LeaveDealer } from './Dealer';
 import { FarmerDetail, FarmerList, FieldDetail, VisitsPage } from './Farmers';
+import { applyCountryUnit, changeAreaUnit, changeLanguage } from './language';
 import { LinkLanding } from './LinkLanding';
 import { useLive } from './live';
 import { MapPage } from './MapPage';
@@ -78,7 +80,11 @@ function Home({ session }: { session: Session }) {
       getMyDealerMemberships(supabase, userId).catch(() => null),
       isPlatformAdmin(supabase, userId).catch(() => false),
     ])
-      .then(([profile, memberships, admin]) => alive && setData({ profile, memberships, admin }))
+      .then(([profile, memberships, admin]) => {
+        if (!alive) return;
+        applyCountryUnit(memberships?.[0]?.country ?? HOME_COUNTRY);
+        setData({ profile, memberships, admin });
+      })
       .catch(() => alive && setData({ profile: null, memberships: null, admin: false }));
     return () => {
       alive = false;
@@ -99,6 +105,10 @@ function Home({ session }: { session: Session }) {
 
   const dealerView = !!dealer && dealer.dealerStatus !== 'pending' && dealer.dealerStatus !== 'rejected';
   const admin = !!data?.admin;
+  // Yönetici paneli Türkçe; katalogdaki gübre adları da kaydederken Türkçe kalmalı.
+  useEffect(() => {
+    if (admin && lang() !== 'tr') changeLanguage('tr');
+  }, [admin]);
   const path = useHashPath();
 
   let title: string = tr.dealerPending.title;
@@ -115,7 +125,8 @@ function Home({ session }: { session: Session }) {
       ['harita', tr.web.tabs.map],
       ['raporlar', tr.web.tabs.reports],
       ['iptal', tr.web.tabs.cancelled],
-      ['ilac', tr.web.tabs.pesticides],
+      // İlaç Bilgisi yalnız Türkiye'deki bayilerde (KARARLAR 84).
+      ...(dealer.country === HOME_COUNTRY ? ([['ilac', tr.web.tabs.pesticides]] as [string, string][]) : []),
       ['karisim', tr.web.tabs.fertMix],
     );
   if (admin) for (const [t, label] of ADMIN_TABS) tabs.push([`yonetim/${t}`, label]);
@@ -173,7 +184,7 @@ function Home({ session }: { session: Session }) {
           <DealerSection
             dealerId={dealer.dealerId}
             dealerName={dealer.dealerName}
-            owner={dealer.role === 'owner'}
+            owner={managesDealer(dealer.role)}
             section={section}
             id={known ? p1 : ''}
           />
@@ -185,12 +196,24 @@ function Home({ session }: { session: Session }) {
           {tr.auth.signedInAs(name)}
           {data?.profile ? <div className="meta">{tr.auth.memberNo(data.profile.memberNo)}</div> : null}
         </div>
-        {dealer && dealer.role === 'employee' && dealerView ? (
+        {dealer && dealer.role !== 'owner' && dealerView ? (
           <LeaveDealer dealerName={dealer.dealerName} onLeft={reload} />
         ) : null}
         <button type="button" className="big secondary" onClick={() => signOut(getSupabase())}>
           {tr.auth.signOut}
         </button>
+        {dealer && dealer.country !== HOME_COUNTRY ? (
+          <label className="unit-choice">
+            {tr.areaUnit.title}{' '}
+            <select value={areaUnit()} onChange={(e) => changeAreaUnit(e.target.value as AreaUnit)}>
+              {AREA_UNITS.map((u) => (
+                <option key={u} value={u}>
+                  {tr.areaUnit.names[u]}
+                </option>
+              ))}
+            </select>
+          </label>
+        ) : null}
         <LegalFooter />
       </div>
     </main>

@@ -121,7 +121,13 @@ describe('Kayıt → e-posta kodu → giriş', () => {
       .single();
     await admin.from('dealer_members').insert({ dealer_id: dealer!.id, user_id: userId, role: 'employee' });
     expect(await getMyDealerMemberships(client, userId)).toEqual([
-      { dealerId: dealer!.id, dealerName: `A Tarım ${run}`, dealerStatus: 'active', role: 'employee' },
+      {
+        dealerId: dealer!.id,
+        dealerName: `A Tarım ${run}`,
+        dealerStatus: 'active',
+        role: 'employee',
+        country: 'TR',
+      },
     ]);
   });
 
@@ -156,6 +162,15 @@ describe('Kayıt → e-posta kodu → giriş', () => {
       password: '1234',
     });
     expect(r).toEqual({ ok: false, error: 'weak_password' });
+  });
+});
+
+describe('Kod e-postası uygulamanın dilinde (KARARLAR 105)', () => {
+  it('Almanca kayıt: Almanca kod e-postası', async () => {
+    const e = `landwirt-${run}@test.local`;
+    const t0 = Date.now() - 1000;
+    await signUpWithPassword(newClient(), { fullName: 'Hans', email: e, password, lang: 'de' });
+    expect(await latestCode(e, 'Savran Field-Code', t0)).toMatch(/^\d{6}$/);
   });
 });
 
