@@ -131,17 +131,23 @@ export function useStore(dealerId: string | undefined, enabled: boolean, onActiv
     if (!iap) return;
     setMessage(null);
     setBusy('restore');
-    try {
-      await iap.restorePurchases();
+    const find = async (): Promise<StoreMessage> => {
       const owned = (await iap.getAvailablePurchases()).filter((p) => SKUS.includes(p.productId));
       let result: StoreMessage = { kind: 'info', text: 'restoreNone' };
       for (const p of owned) {
         const r = await deliver(p);
-        if (r?.ok && r.active) {
-          result = { kind: 'info', text: 'restored' };
-          break;
-        }
+        if (r?.ok && r.active) return { kind: 'info', text: 'restored' };
         if (r && !r.ok) result = { kind: 'error', text: r.error };
+      }
+      return result;
+    };
+    try {
+      // Önce cihazdaki kayda bakılır. Mağazayla eşitleme Apple hesabı şifresi sorar; yalnız kayıt yoksa yapılır
+      // (TestFlight denemesi, 2026-12-23).
+      let result = await find();
+      if (result.text === 'restoreNone') {
+        await iap.restorePurchases();
+        result = await find();
       }
       setMessage(result);
       if (result.text === 'restored') done.current();
