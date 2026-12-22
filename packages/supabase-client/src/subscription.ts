@@ -1,5 +1,5 @@
 /**
- * Abonelik (Faz 15, KARARLAR 47). Ödeme uygulamada alınmaz; yönetici bayiye dönem tanımlar.
+ * Abonelik (KARARLAR 47, 90). Ödemeyi mağaza alır, sunucu doğrular (Edge Function "abonelik"); yönetici de dönem tanımlayabilir.
  * Yazma yetkisi sunucuda (RLS: private.my_active_dealer_ids) denetlenir; buradaki durum yalnız ekrandaki uyarı içindir.
  */
 import type { SubscriptionKind, SubscriptionStatus } from '@savran/shared';
@@ -17,6 +17,8 @@ type StatusJson = {
   last_ends_on?: string | null;
   next_starts_on?: string | null;
   trial?: boolean;
+  trial_ends_on?: string | null;
+  store?: { store?: string; auto_renew?: boolean } | null;
 };
 
 /** Bayi üyesi (sahip + çalışan) için abonelik durumu. Hata olursa null (uyarı gösterilmez; yetki yine sunucuda). */
@@ -36,7 +38,52 @@ export async function getDealerSubscription(
     lastEndsOn: j.last_ends_on ?? null,
     nextStartsOn: j.next_starts_on ?? null,
     trial: j.trial === true,
+    trialEndsOn: j.trial_ends_on ?? null,
+    store:
+      j.store?.store === 'apple' || j.store?.store === 'google'
+        ? { store: j.store.store, autoRenew: j.store.auto_renew === true }
+        : null,
   };
+}
+
+export type StoreSyncError =
+  | 'not_allowed'
+  | 'other_dealer'
+  | 'not_found'
+  | 'not_active'
+  | 'store_unavailable'
+  | 'not_configured'
+  | 'network'
+  | 'unknown';
+export type StoreSyncResult = { ok: true; active: boolean } | { ok: false; error: StoreSyncError };
+const SYNC_ERRORS: readonly string[] = [
+  'not_allowed',
+  'other_dealer',
+  'not_found',
+  'not_active',
+  'store_unavailable',
+  'not_configured',
+];
+
+/** Mağazada yapılan satın almayı sunucuya doğrulatıp bayiye işletir. id: Apple işlem no / Google satın alma jetonu. */
+export async function syncStorePurchase(
+  client: Client,
+  input: { store: 'apple' | 'google'; id: string; dealerId: string },
+): Promise<StoreSyncResult> {
+  const { data, error } = await client.functions
+    .invoke<{ ok?: boolean; active?: boolean; error?: string }>('abonelik', {
+      body: { action: 'sync', ...input },
+    })
+    .catch((e: unknown) => ({ data: null, error: e as Error }));
+  if (error) return { ok: false, error: error.name === 'FunctionsHttpError' ? 'unknown' : 'network' };
+  if (data?.ok) return { ok: true, active: data.active === true };
+  const code = data?.error ?? '';
+  return { ok: false, error: SYNC_ERRORS.includes(code) ? (code as StoreSyncError) : 'unknown' };
+}
+
+/** Bayinin mağaza aboneliğini mağazadan yeniden sorgulatır (yenileme bildirimi geciktiyse). Hata önemsiz. */
+export async function refreshStoreSubscription(client: Client, dealerId: string): Promise<void> {
+  await client.functions.invoke('abonelik', { body: { action: 'refresh', dealerId } }).catch(() => undefined);
 }
 
 export type SubscriptionPeriod = {

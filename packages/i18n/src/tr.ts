@@ -888,8 +888,10 @@ export const tr = {
   /** Abonelik (Faz 15, KARARLAR 47). Süresi biten bayiye iletişim/yenileme bilgisi yazılmaz (Ramazan). */
   subscription: {
     title: 'Abonelik',
-    kinds: { monthly: 'Aylık', yearly: 'Yıllık', free: 'Ücretsiz' },
-    expiredBanner: 'Aboneliğiniz bitti. Kayıtlarınızı görebilirsiniz, yeni kayıt yapılamaz.',
+    kinds: { monthly: 'Aylık', halfyear: '6 aylık', yearly: 'Yıllık', free: 'Ücretsiz' },
+    expiredBanner: 'Aboneliğiniz bitti. Kayıtlarınızı görebilirsiniz · Abone ol',
+    expiredBannerEmployee: 'Abonelik bitti. Kayıtları görebilirsiniz, yeni kayıt yapılamaz.',
+    neededBanner: (date: string) => `${date} tarihinden itibaren abonelik gerekecek · Abone ol`,
     suspendedBanner:
       'Bayi/zirai danışman hesabınız askıda. Kayıtlarınızı görebilirsiniz, yeni kayıt yapılamaz.',
     endingBanner: (days: number) =>
@@ -901,6 +903,56 @@ export const tr = {
     expired: 'Aboneliğiniz bitti. Kayıtlarınızı görebilirsiniz, yeni kayıt yapılamaz.',
     lastEnded: (date: string) => `Son abonelik ${date} tarihinde bitti.`,
     nextStarts: (date: string) => `Yeni abonelik ${date} tarihinde başlayacak.`,
+    trial: (date: string) => `Ücretsiz kullanıyorsunuz: ${date} dahil. Kendiliğinden ücret alınmaz.`,
+    freeUntil: (date: string) =>
+      `${date} dahil ücretsiz. Kendiliğinden ücret alınmaz; sonra devam etmek için abone olmanız gerekir.`,
+    startsNow: 'Şimdi abone olursanız ödediğiniz süre bugün başlar.',
+    writeNeedsPlan: 'Yeni kayıt yapmak için abone olun. Ödeme bitince kaldığınız yere dönersiniz.',
+    ownerOnly:
+      'Aboneliği bayi sahibiniz/zirai danışmanınız yenileyebilir. Siz bu arada bütün kayıtları görebilirsiniz.',
+    choose: 'Paket seçin',
+    perKind: { monthly: 'ayda bir', halfyear: '6 ayda bir', yearly: 'yılda bir' },
+    offers: { monthly: null, halfyear: '%8 indirimli', yearly: '2 ay bedava' } as Record<
+      'monthly' | 'halfyear' | 'yearly',
+      string | null
+    >,
+    buy: (kind: string) => `${kind} abone ol`,
+    renewNote:
+      'Abonelik, siz iptal edene kadar kendiliğinden yenilenir ve ücret mağaza hesabınızdan alınır. İptal için yenileme gününden en az 24 saat önce mağazanızın Abonelikler sayfasına girin. İptal ederseniz ödediğiniz sürenin sonuna kadar kullanmaya devam edersiniz.',
+    includes: [
+      'Sınırsız gübreleme planı yazma ve gönderme',
+      'Yeni çiftçi, arazi ve ziyaret kaydı',
+      'Harita, raporlar ve çalışanlarla ortak kullanım',
+    ],
+    covers: 'Bir abonelik siz ve çalışanlarınız içindir; hesabınızla girdiğiniz bütün cihazlarda geçerlidir.',
+    restore: 'Satın alımları geri yükle',
+    restoreNone: 'Bu mağaza hesabında geçerli abonelik bulunamadı.',
+    restored: 'Aboneliğiniz geri yüklendi.',
+    bought: 'Aboneliğiniz başladı. Teşekkür ederiz.',
+    manage: 'Aboneliği yönet / iptal et',
+    storeRenews: 'Kendiliğinden yenilenir; istediğiniz zaman iptal edebilirsiniz.',
+    storeEnds: 'Yenilenmeyecek. Süre bitince yeniden abone olabilirsiniz.',
+    manageElsewhere:
+      'Bu abonelik başka bir telefondan alındı. Değiştirmek veya iptal etmek için satın aldığınız telefonun mağaza hesabını kullanın.',
+    loadingPlans: 'Paketler yükleniyor…',
+    plansFailed: 'Paketler mağazadan alınamadı. İnternetinizi kontrol edip yeniden deneyin.',
+    updateNeeded: 'Abone olmak için uygulamanın yeni sürümünü mağazadan yükleyin.',
+    webOnly: 'Abonelik telefondaki uygulamadan alınır. Buradan yalnız durumu görebilirsiniz.',
+    privacy: 'Gizlilik politikası',
+    terms: 'Kullanım koşulları',
+    errors: {
+      not_allowed: 'Aboneliği yalnız bayi sahibi/zirai danışman alabilir.',
+      other_dealer: 'Bu mağaza hesabındaki abonelik başka bir bayi/zirai danışman hesabına bağlı.',
+      not_found: 'Satın alma mağazada bulunamadı. Biraz sonra "Satın alımları geri yükle"ye basın.',
+      not_active: 'Ödemeniz bekliyor. Ödeme tamamlanınca aboneliğiniz kendiliğinden başlar.',
+      store_unavailable:
+        'Mağaza şu an yanıt vermiyor. Ödeme yaptıysanız kaybolmaz; biraz sonra "Satın alımları geri yükle"ye basın.',
+      not_configured: 'Abonelik henüz açılmadı. Lütfen daha sonra deneyin.',
+      network:
+        'İnternet bağlantısı yok. Ödeme yaptıysanız kaybolmaz; bağlantı gelince "Satın alımları geri yükle"ye basın.',
+      unknown: 'Bir sorun oluştu. Ödeme yaptıysanız kaybolmaz; "Satın alımları geri yükle"ye basın.',
+      purchase: 'Satın alma tamamlanamadı. Ücret alınmadı; yeniden deneyebilirsiniz.',
+    },
     history: 'Abonelik geçmişi',
     period: (from: string, to: string) => `${from} – ${to}`,
     amount: (text: string) => `Tutar: ${text}`,

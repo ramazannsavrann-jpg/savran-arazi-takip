@@ -3,8 +3,8 @@ import { colors, fontFamily, shadow, sizes, typography } from '@savran/theme';
 import type { ReactNode } from 'react';
 import { Image, Pressable, StyleSheet, View, type PressableProps } from 'react-native';
 import { Text } from '@/components/Text';
-import { subscriptionView } from '@savran/shared';
-import { router } from 'expo-router';
+import { formatDateTr, subscriptionNeededFrom, subscriptionView } from '@savran/shared';
+import { router, usePathname } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useDealerStatus } from '@/lib/dealer-status';
 import { Icon } from './Icon';
@@ -16,18 +16,26 @@ import logo from '../../assets/logo-sade.png';
  */
 function DealerStatusStrip() {
   const { membership, subscription } = useDealerStatus();
+  const path = usePathname();
   let text: string | null = null;
   let error = true;
   if (membership?.dealerStatus === 'suspended') text = tr.subscription.suspendedBanner;
   else if (subscription) {
     const v = subscriptionView(subscription);
-    if (v.state === 'expired') text = tr.subscription.expiredBanner;
-    else if (v.state === 'active' && v.endingSoon) {
+    const needed = subscriptionNeededFrom(subscription);
+    const canBuy = membership?.role === 'owner';
+    if (v.state === 'expired')
+      text = canBuy ? tr.subscription.expiredBanner : tr.subscription.expiredBannerEmployee;
+    else if (needed && canBuy) {
+      text = tr.subscription.neededBanner(formatDateTr(needed));
+      error = false;
+    } else if (v.state === 'active' && v.endingSoon && !subscription.store?.autoRenew) {
       text = tr.subscription.endingBanner(v.daysLeft);
       error = false;
     }
   }
-  if (!text) return null;
+  // Abonelik ekranında durum zaten yazıyor.
+  if (!text || path === '/dealer-subscription') return null;
   return (
     <Pressable
       accessibilityRole="button"

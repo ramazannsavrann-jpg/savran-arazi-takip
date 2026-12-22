@@ -12,6 +12,7 @@ import { applyOtaUpdateOnLaunch } from '@/lib/ota-update';
 import { TextSizeProvider } from '@/lib/text-size';
 import { EdgeSwipeBack } from '@/components/EdgeSwipeBack';
 import { KeyboardDone } from '@/components/KeyboardDone';
+import { SubscriptionGate } from '@/components/SubscriptionGate';
 import { ConnectionGate } from '@/components/ConnectionGate';
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
@@ -54,6 +55,7 @@ export default function RootLayout() {
         <DealerStatusProvider>
           <StatusBar style="dark" />
           <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.page } }} />
+          <SubscriptionGate />
           <ConnectionGate />
           <EdgeSwipeBack />
           <KeyboardDone />

@@ -9,6 +9,7 @@ import {
   parseDateTr,
   subscriptionEndDate,
   subscriptionView,
+  subscriptionNeededFrom,
   type SubscriptionStatus,
   UNLIMITED_FREE_DAYS,
   isUnlimitedFree,
@@ -110,4 +111,29 @@ describe('süresiz ücretsiz (KARARLAR 79)', () => {
     expect(isUnlimitedFree('free', 364)).toBe(false);
     expect(isUnlimitedFree('yearly', 3000)).toBe(false);
   });
+});
+
+describe('abonelik şeridi (KARARLAR 90, 101)', () => {
+  const tr101 = {
+    ...base,
+    enforced: false,
+    active: false,
+    kind: null,
+    endsOn: null,
+    trialEndsOn: '2027-02-09',
+  };
+  it('Türkiye: 26 Ocak 2027’de başlar, 10 Şubat’ı gösterir', () => {
+    expect(subscriptionNeededFrom({ ...tr101, today: '2027-01-25' })).toBeNull();
+    expect(subscriptionNeededFrom({ ...tr101, today: '2027-01-26' })).toBe('2027-02-10');
+    expect(
+      subscriptionNeededFrom({ ...tr101, enforced: true, trial: true, active: true, today: '2027-02-09' }),
+    ).toBe('2027-02-10');
+    expect(subscriptionNeededFrom({ ...tr101, enforced: true, today: '2027-02-10' })).toBeNull();
+  });
+  it('ücretsiz süreyi aşan dönemi olana çıkmaz', () => {
+    const s = { ...tr101, active: true, kind: 'monthly' as const, today: '2027-01-28' };
+    expect(subscriptionNeededFrom({ ...s, endsOn: '2027-02-27' })).toBeNull();
+    expect(subscriptionNeededFrom({ ...s, endsOn: '2027-02-05' })).toBe('2027-02-10');
+  });
+  it('6 aylık dönem', () => expect(subscriptionEndDate('halfyear', '2027-02-10')).toBe('2027-08-09'));
 });

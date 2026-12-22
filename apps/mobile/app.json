@@ -2,10 +2,8 @@
   "expo": {
     "name": "Savran Field",
     "slug": "savran-arazi-takip",
-    "version": "1.0.0",
-    "runtimeVersion": {
-      "policy": "appVersion"
-    },
+    "version": "1.1.0",
+    "runtimeVersion": "1.0.0",
     "updates": {
       "url": "https://u.expo.dev/5343d6d3-1167-4003-8853-15242e19c64d",
       "checkAutomatically": "NEVER",
@@ -66,6 +64,7 @@
         }
       ],
       "expo-web-browser",
+      ["expo-iap", { "module": "expo-iap" }],
       [
         "expo-location",
         {

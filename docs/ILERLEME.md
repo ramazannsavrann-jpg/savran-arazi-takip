@@ -4,6 +4,13 @@ Her oturum sonunda en üste tarihli not ekle: yapılanlar, kalanlar, açık soru
 
 ---
 
+## 2026-12-22 (7) — Build 10: mağaza aboneliği kodu (`build10` dalı; canlıda değil)
+
+- Migration `magaza_aboneligi`, Edge Function `abonelik`, uygulamada `lib/store.ts` + Abonelik ekranı + `SubscriptionGate`.
+  Birim testleri (sahte Apple/Google), pgTAP 36, tarayıcıda sahte mağazayla ekran. Gerçek mağazada **denenmedi** (anahtar yok).
+- Yurt dışı adı "Savran Field" (simge altı) hazır. Sürüm 1.1.0; `runtimeVersion` "1.0.0" sabit.
+- **Sıradaki adım (Mac gerektirmeyen):** ülke alanı, 7 dil, Ortak rolü, iPhone QR.
+
 ## 2026-12-22 (6) — Kullanıcı deneyimi denetiminin düzeltmeleri (ISTEKLER 44)
 
 - **İnternet hatası "kayıt yok" sayılmaz:** `lib/auth.tsx` (`failed`), `components/ConnectionGate.tsx`, `lib/load.ts` (`useLoad`),

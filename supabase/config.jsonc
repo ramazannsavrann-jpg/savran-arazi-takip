@@ -511,6 +511,10 @@
   "functions": {
     "push-dispatch": {
       "verify_jwt": false
+    },
+    // Mağaza aboneliği: uygulama isteğinde oturum işlevin içinde denetlenir; mağaza bildirimi JWT taşımaz.
+    "abonelik": {
+      "verify_jwt": false
     }
   }
 }

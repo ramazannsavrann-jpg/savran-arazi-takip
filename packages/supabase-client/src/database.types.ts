@@ -123,14 +123,14 @@ isOneToOne: false
                   ]
                 },"dealer_subscriptions": {
                   Row: {
-                    "amount_try": number | null,"created_at": string,"created_by": string | null,"dealer_id": string,"ends_on": string,"id": string,"kind": string,"note": string | null,"starts_on": string
+                    "amount_try": number | null,"created_at": string,"created_by": string | null,"dealer_id": string,"ends_on": string,"id": string,"kind": string,"note": string | null,"starts_on": string,"store": string | null,"store_transaction_id": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "amount_try"?: number | null,"created_at"?: string,"created_by"?: string | null,"dealer_id": string,"ends_on": string,"id"?: string,"kind": string,"note"?: string | null,"starts_on": string
+                    "amount_try"?: number | null,"created_at"?: string,"created_by"?: string | null,"dealer_id": string,"ends_on": string,"id"?: string,"kind": string,"note"?: string | null,"starts_on": string,"store"?: string | null,"store_transaction_id"?: string | null
                   }
                   Update: {
-                    "amount_try"?: number | null,"created_at"?: string,"created_by"?: string | null,"dealer_id"?: string,"ends_on"?: string,"id"?: string,"kind"?: string,"note"?: string | null,"starts_on"?: string
+                    "amount_try"?: number | null,"created_at"?: string,"created_by"?: string | null,"dealer_id"?: string,"ends_on"?: string,"id"?: string,"kind"?: string,"note"?: string | null,"starts_on"?: string,"store"?: string | null,"store_transaction_id"?: string | null
                   }
                   Relationships: [
                     {
@@ -683,6 +683,26 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"store_subscriptions": {
+                  Row: {
+                    "auto_renew": boolean,"checked_at": string,"created_at": string,"dealer_id": string,"expires_at": string,"id": string,"kind": string,"original_id": string,"product_id": string,"revoked": boolean,"sandbox": boolean,"store": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "auto_renew"?: boolean,"checked_at"?: string,"created_at"?: string,"dealer_id": string,"expires_at": string,"id"?: string,"kind": string,"original_id": string,"product_id": string,"revoked"?: boolean,"sandbox"?: boolean,"store": string
+                  }
+                  Update: {
+                    "auto_renew"?: boolean,"checked_at"?: string,"created_at"?: string,"dealer_id"?: string,"expires_at"?: string,"id"?: string,"kind"?: string,"original_id"?: string,"product_id"?: string,"revoked"?: boolean,"sandbox"?: boolean,"store"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "store_subscriptions_dealer_id_fkey"
+      columns: ["dealer_id"]
+isOneToOne: false
+      referencedRelation: "dealers"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"visits": {
                   Row: {
                     "created_at": string,"dealer_id": string,"field_id": string,"id": string,"note": string | null,"visited_at": string,"visited_by": string | null
@@ -740,6 +760,9 @@ isOneToOne: false
 "apply_for_dealer_kind":
 { Args: { "p_city": string,"p_district": string,"p_kind": string,"p_name": string,"p_phone": string }; Returns: string
                            },
+"apply_store_subscription":
+{ Args: { "p_auto_renew": boolean,"p_dealer": string,"p_dealer_hint": string,"p_expires_at": string,"p_kind": string,"p_original_id": string,"p_product_id": string,"p_revoked": boolean,"p_sandbox": boolean,"p_starts_at": string,"p_store": string,"p_transaction_id": string,"p_user": string }; Returns: Json
+                           },
 "cancel_dealer_invitation":
 { Args: { "p_invitation_id": string }; Returns: undefined
                            },
@@ -749,6 +772,11 @@ isOneToOne: false
 "claim_push_notifications":
 { Args: { "p_limit": number,"p_max_attempts": number }; Returns: {
               "attempts": number,"body": string,"id": string,"plan_id": string,"title": string,"user_id": string
+            }[]
+                           },
+"claim_store_refresh":
+{ Args: { "p_dealer": string,"p_user": string }; Returns: {
+              "original_id": string,"store": string
             }[]
                            },
 "create_link_code":

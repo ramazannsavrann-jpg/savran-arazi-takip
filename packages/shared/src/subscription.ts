@@ -4,7 +4,7 @@
  * veritabanındadır (RLS); buradaki hesap yalnız ekrandaki uyarı ve formun varsayılanları içindir.
  */
 
-export const SUBSCRIPTION_KINDS = ['monthly', 'yearly', 'free'] as const;
+export const SUBSCRIPTION_KINDS = ['monthly', 'halfyear', 'yearly', 'free'] as const;
 export type SubscriptionKind = (typeof SUBSCRIPTION_KINDS)[number];
 
 /** Aylık bayi aboneliği, Türkiye (KARARLAR 82). Uygulamada fiyatı mağaza gösterir; bu yalnız yönetici panelinin varsayılanı. */
@@ -15,6 +15,9 @@ export const UNLIMITED_FREE_DAYS = 3650;
 export function isUnlimitedFree(kind: SubscriptionKind | null, startToEndOrLeftDays: number): boolean {
   return kind === 'free' && startToEndOrLeftDays > 5 * 365;
 }
+
+/** Denemenin bitmesine bu kadar gün kala "abone ol" şeridi çıkar (Türkiye: 9 Şubat − 14 = 26 Ocak 2027; KARARLAR 90, 101). */
+export const TRIAL_NOTICE_DAYS = 14;
 
 /** Bitişe bu kadar gün (veya daha az) kalınca bayiye uyarı gösterilir. */
 export const SUBSCRIPTION_WARN_DAYS = 7;
@@ -32,6 +35,10 @@ export type SubscriptionStatus = {
   nextStartsOn: string | null;
   /** Şu an yalnız 1 haftalık deneme sayesinde yazabiliyor (KARARLAR 101). */
   trial?: boolean;
+  /** Ücretsiz sürenin son günü (abonelik ertesi gün gerekir); bilinmiyorsa null. */
+  trialEndsOn?: string | null;
+  /** Süren mağaza aboneliği (yönetici tanımlamasında yok). */
+  store?: { store: 'apple' | 'google'; autoRenew: boolean } | null;
 };
 
 export type SubscriptionView =
@@ -90,6 +97,7 @@ export function addMonths(ymd: string, months: number): string {
  */
 export function subscriptionEndDate(kind: SubscriptionKind, startsOn: string, freeDays = 30): string {
   if (kind === 'monthly') return addDaysYmd(addMonths(startsOn, 1), -1);
+  if (kind === 'halfyear') return addDaysYmd(addMonths(startsOn, 6), -1);
   if (kind === 'yearly') return addDaysYmd(addMonths(startsOn, 12), -1);
   return addDaysYmd(startsOn, Math.max(1, Math.round(freeDays)) - 1);
 }
@@ -118,6 +126,18 @@ export function subscriptionView(s: SubscriptionStatus): SubscriptionView {
   }
   if (!s.enforced) return { state: 'not_enforced' };
   return { state: 'expired', lastEndsOn: s.lastEndsOn, nextStartsOn: s.nextStartsOn };
+}
+
+/**
+ * "…tarihinden itibaren abonelik gerekecek" şeridi: ücretsiz sürenin bitmesine 14 gün veya az kaldıysa aboneliğin
+ * gerekeceği ilk gün. Ücretsiz süreyi aşan dönemi olan bayiye gösterilmez.
+ */
+export function subscriptionNeededFrom(s: SubscriptionStatus): string | null {
+  if (!s.trialEndsOn || !s.today) return null;
+  const left = daysBetween(s.today, s.trialEndsOn);
+  if (left < 0 || left > TRIAL_NOTICE_DAYS) return null;
+  if (!s.trial && s.active && s.endsOn && daysBetween(s.trialEndsOn, s.endsOn) > 0) return null;
+  return addDaysYmd(s.trialEndsOn, 1);
 }
 
 /** Bayi şu an salt okunur mu (abonelik yüzünden). Askı ayrıca denetlenir. */
