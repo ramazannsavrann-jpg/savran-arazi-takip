@@ -1048,6 +1048,8 @@ export const fr: Messages = {
       `Vous utilisez l’app gratuitement jusqu’au ${date} inclus. Rien ne sera prélevé automatiquement.`,
     freeUntil: (date) =>
       `Gratuit jusqu’au ${date} inclus. Rien ne sera prélevé automatiquement ; ensuite, un abonnement sera nécessaire pour continuer.`,
+    freeUntilStaff: (date) =>
+      `Gratuit jusqu’au ${date} inclus. Ensuite, le propriétaire ou un associé prend l’abonnement ; vous ne payez rien.`,
     startsNow: 'Si vous vous abonnez maintenant, la période payée commence aujourd’hui.',
     writeNeedsPlan: 'Abonnez-vous pour ajouter des données. Après le paiement, vous revenez où vous étiez.',
     ownerOnly:

@@ -820,6 +820,8 @@ export const en: Messages = {
       `You are using the app for free until the end of ${date}. You will not be charged automatically.`,
     freeUntil: (date) =>
       `Free until the end of ${date}. You will not be charged automatically; after that you need a subscription to continue.`,
+    freeUntilStaff: (date) =>
+      `Free until the end of ${date}. After that the owner or a partner takes out the subscription; you pay nothing.`,
     startsNow: 'If you subscribe now, your paid period starts today.',
     writeNeedsPlan: 'Subscribe to add new records. After payment you return to where you were.',
     ownerOnly: 'The owner or a partner can renew the subscription. Until then you can still see all records.',

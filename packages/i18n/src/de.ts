@@ -1040,6 +1040,8 @@ export const de: Messages = {
       `Sie nutzen die App kostenlos bis einschließlich ${date}. Es wird nichts automatisch abgebucht.`,
     freeUntil: (date) =>
       `Kostenlos bis einschließlich ${date}. Es wird nichts automatisch abgebucht; danach brauchen Sie ein Abo.`,
+    freeUntilStaff: (date) =>
+      `Kostenlos bis einschließlich ${date}. Danach schließt der Inhaber oder ein Partner das Abo ab; Sie zahlen nichts.`,
     startsNow: 'Wenn Sie jetzt ein Abo abschließen, beginnt der bezahlte Zeitraum heute.',
     writeNeedsPlan:
       'Für neue Einträge brauchen Sie ein Abo. Nach der Zahlung kehren Sie an dieselbe Stelle zurück.',

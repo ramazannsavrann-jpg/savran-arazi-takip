@@ -1042,6 +1042,8 @@ export const it: Messages = {
     trial: (date) => `Usi l’app gratis fino al ${date} compreso. Non viene addebitato nulla in automatico.`,
     freeUntil: (date) =>
       `Gratis fino al ${date} compreso. Non viene addebitato nulla in automatico; poi, per continuare, servirà un abbonamento.`,
+    freeUntilStaff: (date) =>
+      `Gratis fino al ${date} compreso. Poi l’abbonamento lo fa il titolare o un socio; tu non paghi nulla.`,
     startsNow: 'Se ti abboni ora, il periodo pagato inizia oggi.',
     writeNeedsPlan: 'Per aggiungere dati abbonati. Dopo il pagamento torni dove eri rimasto.',
     ownerOnly: 'L’abbonamento può rinnovarlo il titolare o un socio. Nel frattempo puoi vedere tutti i dati.',

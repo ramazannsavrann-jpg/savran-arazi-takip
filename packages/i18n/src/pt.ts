@@ -1029,6 +1029,8 @@ export const pt: Messages = {
     trial: (date) => `Você usa o app grátis até ${date}, inclusive. Nada é cobrado automaticamente.`,
     freeUntil: (date) =>
       `Grátis até ${date}, inclusive. Nada é cobrado automaticamente; depois será preciso assinar para continuar.`,
+    freeUntilStaff: (date) =>
+      `Grátis até ${date}, inclusive. Depois, o proprietário ou um sócio faz a assinatura; você não paga nada.`,
     startsNow: 'Se assinar agora, o período pago começa hoje.',
     writeNeedsPlan: 'Para adicionar registros, assine. Depois do pagamento, você volta para onde estava.',
     ownerOnly:

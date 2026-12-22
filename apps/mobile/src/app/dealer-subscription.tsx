@@ -108,7 +108,9 @@ export default function DealerSubscriptionScreen() {
         </>
       ) : null}
       {view?.state === 'not_enforced' ? (
-        <Notice kind="info">{freeUntil ? t.freeUntil(formatDateTr(freeUntil)) : t.notEnforced}</Notice>
+        <Notice kind="info">
+          {freeUntil ? (owner ? t.freeUntil : t.freeUntilStaff)(formatDateTr(freeUntil)) : t.notEnforced}
+        </Notice>
       ) : null}
 
       {owner && own ? (

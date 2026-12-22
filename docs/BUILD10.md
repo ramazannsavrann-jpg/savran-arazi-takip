@@ -110,7 +110,7 @@ girdiği için **build 10 ile birlikte** değişecek. Terim: **zirai danışman*
 
 **Bu sürümde yazılacak yeni ekranlar** (baştan yeni terimle)
 
-- [ ] Abonelik ekranı: "Aboneliği bayi sahibiniz/zirai danışmanınız yenileyebilir" (madde 1).
+- [x] Abonelik ekranı: "Aboneliği bayi sahibiniz/zirai danışmanınız yenileyebilir" (madde 1).
 - [x] Yardım bölümünün soru ve cevapları (madde 3).
 
 **Ayrıca, Ramazan onaylayınca**

@@ -943,6 +943,8 @@ export const tr = {
     trial: (date: string) => `Ücretsiz kullanıyorsunuz: ${date} dahil. Kendiliğinden ücret alınmaz.`,
     freeUntil: (date: string) =>
       `${date} dahil ücretsiz. Kendiliğinden ücret alınmaz; sonra devam etmek için abone olmanız gerekir.`,
+    freeUntilStaff: (date: string) =>
+      `${date} dahil ücretsiz. Sonrasında aboneliği bayi sahibiniz/zirai danışmanınız ya da ortağı alır; sizden ücret alınmaz.`,
     startsNow: 'Şimdi abone olursanız ödediğiniz süre bugün başlar.',
     writeNeedsPlan: 'Yeni kayıt yapmak için abone olun. Ödeme bitince kaldığınız yere dönersiniz.',
     ownerOnly:
