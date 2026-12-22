@@ -614,21 +614,22 @@ try {
   const tap = async (loc, timeout = 15000) => {
     const end = Date.now() + timeout;
     while (Date.now() < end) {
-      for (const el of await v(loc).all()) {
+      // Öğenin kendisi tutulur (sıra numarası değil): arkadaki sekme yenilenince numara başka öğeye kayıyordu.
+      for (const el of await v(loc).elementHandles()) {
         const onTop = await el
-          .evaluate(
-            (e) => {
-              e.scrollIntoView({ block: 'center' });
-              const r = e.getBoundingClientRect();
-              const hit = e.ownerDocument.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
-              return !!hit && (e.contains(hit) || hit.contains(e));
-            },
-            undefined,
-            // Sayfa değişirken kaybolan öğe varsayılan 30 sn beklenip bütün süreyi yemesin.
-            { timeout: 1000 },
-          )
+          .evaluate((e) => {
+            e.scrollIntoView({ block: 'center' });
+            const r = e.getBoundingClientRect();
+            const hit = e.ownerDocument.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
+            return !!hit && (e.contains(hit) || hit.contains(e));
+          })
           .catch(() => false);
-        if (onTop) return el.click({ timeout: 5000 });
+        if (!onTop) continue;
+        const done = await el.click({ timeout: 2000 }).then(
+          () => true,
+          () => false,
+        );
+        if (done) return;
       }
       await owner.waitForTimeout(200);
     }
