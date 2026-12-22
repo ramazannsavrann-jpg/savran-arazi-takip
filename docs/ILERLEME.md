@@ -4,6 +4,12 @@ Her oturum sonunda en üste tarihli not ekle: yapılanlar, kalanlar, açık soru
 
 ---
 
+## 2026-12-22 (11) — Build 10: 7 dil tamam (`build10`; canlıda değil)
+
+- `packages/i18n`: `es/de/fr/pt/it.ts` (Yardım metin dosyasının içinde, `faq` ile) + `products.*.json`; hepsi `index.ts`'e bağlı.
+- Her dilde 19 ekran telefon boyutunda gezildi: Türkçe kalıntı ve taşma yok. Metinleri ana dili konuşan biri okumadı.
+- **Sıradaki adım:** bildirim/e-posta dili, saat dilimi, alan birimi, ülkeye göre sponsor, iPhone QR.
+
 ## 2026-12-22 (10) — Build 10: dil altyapısı ve İngilizce (`build10`; canlıda değil)
 
 - `packages/i18n`: `en.ts`, `help.en.json`, `products.en.json`, `setLang`; `shared/locale.ts`; mobil `lib/language.tsx` + `app/language.tsx`;

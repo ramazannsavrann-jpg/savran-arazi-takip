@@ -7,7 +7,7 @@ Ramazan "başla" deyince yapılacak. Bu bir **mağaza sürümüdür** (yeni yere
 > Aşağıda bununla çelişen eski tarih olursa KARARLAR 101 geçerlidir. Hedef: ocak ortasında Apple'a göndermek.
 
 > **Çalışma dalı: `build10`.** main'e ancak sürüm hazır olunca birleşir (main'e giden kod otomatik güncellemeyle hemen
-> telefonlara gider). Migration'lar da canlıya o zaman uygulanır. Durum: [x] ülke + 1 hafta deneme kuralı (sunucu); [x] abonelik ekranı ve mağaza doğrulaması; [x] ülke seçimi (KARARLAR 104); [x] Ortak (103). [x] dil altyapısı + İngilizce (105). Kalan diller: ES, DE, FR, PT, IT (`en.ts`, `help.en.json`, `products.en.json` örnek). Dilde kalanlar: sunucudan giden bildirim yazıları, e-posta kodları, /destek ve hukuki sayfalar. **Saat dilimi:** "bugün" her yerde İstanbul gününe göre; yurt dışı bayide kendi günü olmalı. Kalan yurt dışı ayarları: ülkeye göre sponsor, dekar/hektar/akre, Yardım'da İlaç sorusunun yurt dışında gizlenmesi.
+> telefonlara gider). Migration'lar da canlıya o zaman uygulanır. Durum: [x] ülke + 1 hafta deneme kuralı (sunucu); [x] abonelik ekranı ve mağaza doğrulaması; [x] ülke seçimi (KARARLAR 104); [x] Ortak (103). [x] 7 dil (105). Dilde kalanlar: sunucudan giden bildirim yazıları, e-posta kodları, /destek ve hukuki sayfalar. **Saat dilimi:** "bugün" her yerde İstanbul gününe göre; yurt dışı bayide kendi günü olmalı. Kalan yurt dışı ayarları: ülkeye göre sponsor, dekar/hektar/akre, Yardım'da İlaç sorusunun yurt dışında gizlenmesi.
 
 Ayrıntılı kararlar için önce `docs/KARARLAR.md` madde 82, 89 ve 90'ı oku. Bu liste onların özetidir; çelişki olursa KARARLAR geçerlidir.
 
@@ -139,7 +139,7 @@ Bugün ortak yalnız çalışan olarak eklenebiliyor (`dealer_members.role`: `ow
 - Türkçe: her yerde **Savran Arazi Takip**. Diğer dillerde: simgenin altı ve uygulama içi (açılış, giriş, üst başlık)
   **Savran Field**, mağaza adı **Savran Field Tracker** (30 karakter sınırına uyar).
 - [x] Simgenin altındaki ad telefonun diline göre (`apps/mobile/locales/*.json`; desteklenmeyen dilde Savran Field).
-- [ ] Uygulama içi ad: 7 dil işinde `appName` metniyle.
+- [x] Uygulama içi ad: 7 dil işinde `appName` metniyle.
 - [ ] App Store ve Google Play: Türkçe dışındaki mağaza sayfalarında "Savran Field Tracker".
 
 ## Ramazan'ın kendisinin yapması gerekenler (Mac başında)

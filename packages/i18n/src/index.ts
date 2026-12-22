@@ -1,7 +1,17 @@
 import { countryList as listOf, countryName as nameOf } from './countries';
+import { de } from './de';
 import { en } from './en';
+import { es } from './es';
+import { fr } from './fr';
+import { it } from './it';
 import type { Messages } from './messages';
+import productsDe from './products.de.json';
 import productsEn from './products.en.json';
+import productsEs from './products.es.json';
+import productsFr from './products.fr.json';
+import productsIt from './products.it.json';
+import productsPt from './products.pt.json';
+import { pt } from './pt';
 import { tr as turkish } from './tr';
 
 export type { HelpItem, HelpSection, Messages } from './messages';
@@ -35,6 +45,31 @@ const ALL = {
       months: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
       products: productsEn,
     },
+  },
+  es: {
+    name: 'Español',
+    messages: es,
+    formats: { decimal: ',', group: '.', date: 'slash', gram: 'g', months: [], products: productsEs },
+  },
+  de: {
+    name: 'Deutsch',
+    messages: de,
+    formats: { decimal: ',', group: '.', date: 'dots', gram: 'g', months: [], products: productsDe },
+  },
+  fr: {
+    name: 'Français',
+    messages: fr,
+    formats: { decimal: ',', group: ' ', date: 'slash', gram: 'g', months: [], products: productsFr },
+  },
+  pt: {
+    name: 'Português',
+    messages: pt,
+    formats: { decimal: ',', group: '.', date: 'slash', gram: 'g', months: [], products: productsPt },
+  },
+  it: {
+    name: 'Italiano',
+    messages: it,
+    formats: { decimal: ',', group: '.', date: 'slash', gram: 'g', months: [], products: productsIt },
   },
 } as const satisfies Record<string, { name: string; messages: Messages; formats: LangFormats }>;
 export type Lang = keyof typeof ALL;

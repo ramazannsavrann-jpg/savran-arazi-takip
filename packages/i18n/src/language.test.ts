@@ -72,9 +72,20 @@ describe('diller', () => {
     expect(parseDose('1.250')).toBe(1250);
   });
 
+  it('diğer dillerde sayı, tarih ve miktar', () => {
+    use('de');
+    expect(formatNumberTr(1250.5)).toBe('1.250,5');
+    expect(formatTrDate('2026-12-07')).toBe('7.12.2026');
+    expect(formatAmountPerDecare(2.5, 'g')).toBe('2,5 g/Dekar');
+    use('fr');
+    expect(formatNumberTr(1250.5)).toMatch(/^1\s250,5$/);
+    expect(parseDecare('1 250,5')).toBe(1250.5);
+    expect(formatTrDate('2026-12-07')).toBe('07/12/2026');
+  });
+
   it.each(LANGS.filter((l) => l !== 'tr'))('%s: karışım tablosundaki gübre adları çevrilmiş', (l) => {
     use(l);
     for (const i of FERT_MIX_ITEMS)
-      expect(productLabel(i.name), i.name).not.toMatch(/[ğışöüçİĞŞÇÖÜ]|asit|yum/);
+      expect(productLabel(i.name), i.name).not.toMatch(/[ğışİĞŞ]|asit|yum|Çinko/);
   });
 });
