@@ -147,6 +147,8 @@ export type DealerMembership = {
   dealerName: string;
   dealerStatus: 'pending' | 'active' | 'suspended' | 'rejected';
   role: 'owner' | 'employee';
+  /** Bayinin ülkesi (ISO, iki harf). */
+  country: string;
 };
 
 export async function getMyProfile(client: Client, userId: string): Promise<MyProfile | null> {
@@ -162,7 +164,7 @@ export async function getMyProfile(client: Client, userId: string): Promise<MyPr
 export async function getMyDealerMemberships(client: Client, userId: string): Promise<DealerMembership[]> {
   const { data, error } = await client
     .from('dealer_members')
-    .select('dealer_id, role, dealers(name, status)')
+    .select('dealer_id, role, dealers(name, status, country)')
     .eq('user_id', userId)
     .eq('is_active', true);
   if (error) throw error;
@@ -174,6 +176,7 @@ export async function getMyDealerMemberships(client: Client, userId: string): Pr
             dealerName: m.dealers.name,
             dealerStatus: m.dealers.status as DealerMembership['dealerStatus'],
             role: m.role as DealerMembership['role'],
+            country: m.dealers.country,
           },
         ]
       : [],

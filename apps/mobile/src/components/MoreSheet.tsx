@@ -1,4 +1,5 @@
 import { tr } from '@savran/i18n';
+import { HOME_COUNTRY } from '@savran/shared';
 import { colors, fontFamily, sizes } from '@savran/theme';
 import { router, type Href } from 'expo-router';
 import { Modal, Pressable, ScrollView, StyleSheet, View } from 'react-native';
@@ -7,7 +8,14 @@ import { useMyDealer } from '@/lib/auth';
 import { Icon, type IconName } from './Icon';
 import { Text } from './Text';
 
-type Tile = { icon: IconName; label: string; href: Href; tab?: boolean; ownerOnly?: boolean };
+type Tile = {
+  icon: IconName;
+  label: string;
+  href: Href;
+  tab?: boolean;
+  ownerOnly?: boolean;
+  homeOnly?: boolean;
+};
 
 /**
  * Bayi "Diğer" paneli (KARARLAR 56): alt çubuktaki "Diğer"e dokununca alttan açılır; büyük simgeli kutular.
@@ -26,6 +34,8 @@ export function MoreSheet({
   const { membership } = useMyDealer();
   const insets = useSafeAreaInsets();
   const owner = membership?.role === 'owner';
+  // İlaç Bilgisi yalnız Türkiye'deki bayilerde (KARARLAR 84).
+  const home = !membership || membership.country === HOME_COUNTRY;
   const m = tr.menu;
   const tiles: Tile[] = [
     { icon: 'map', label: m.map, href: '/dealer/map', tab: true },
@@ -33,7 +43,7 @@ export function MoreSheet({
     { icon: 'ban', label: m.cancelled, href: '/plans/cancelled' },
     { icon: 'users', label: m.inactiveFarmers, href: '/farmers/inactive' },
     { icon: 'book', label: m.catalog, href: '/catalog' },
-    { icon: 'drop', label: m.pesticides, href: '/pesticides' },
+    { icon: 'drop', label: m.pesticides, href: '/pesticides', homeOnly: true },
     { icon: 'mix', label: m.fertMix, href: '/fertilizer-mix' },
     { icon: 'team', label: m.employees, href: '/dealer-employees', ownerOnly: true },
     { icon: 'shop', label: m.dealerInfo, href: '/dealer-info', ownerOnly: true },
@@ -83,7 +93,7 @@ export function MoreSheet({
           {/* Küçük ekranda son satır taşmasın: kutular kayar. */}
           <ScrollView style={{ flexGrow: 0 }} contentContainerStyle={s.grid}>
             {tiles
-              .filter((t) => !t.ownerOnly || owner)
+              .filter((t) => (!t.ownerOnly || owner) && (!t.homeOnly || home))
               .map((t) => (
                 <Pressable
                   key={t.label}

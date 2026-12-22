@@ -1,5 +1,5 @@
-import { tr } from '@savran/i18n';
-import { isValidPhone } from '@savran/shared';
+import { countryList, countryName, tr } from '@savran/i18n';
+import { HOME_COUNTRY, isValidPhone, regionOfLocale } from '@savran/shared';
 import {
   applyForDealer,
   leaveDealer,
@@ -56,6 +56,8 @@ export function DealerApplyForm({ onApplied, memberNo }: { onApplied: () => void
   const [kind, setKind] = useState<DealerKind | 'employee'>('dealer');
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
+  const [country, setCountry] = useState(() => regionOfLocale(navigator.language) ?? HOME_COUNTRY);
+  const abroad = country !== HOME_COUNTRY;
   const [city, setCity] = useState('');
   const [district, setDistrict] = useState('');
   const [errs, setErrs] = useState<{ name?: string; phone?: string }>({});
@@ -66,13 +68,17 @@ export function DealerApplyForm({ onApplied, memberNo }: { onApplied: () => void
     e.preventDefault();
     const next = {
       name: name.trim().length >= 2 ? undefined : tr.dealer.validation.nameRequired,
-      phone: isValidPhone(phone) ? undefined : tr.dealer.validation.phoneInvalid,
+      phone: isValidPhone(phone, country)
+        ? undefined
+        : abroad
+          ? tr.dealer.validation.phoneInvalidAbroad
+          : tr.dealer.validation.phoneInvalid,
     };
     setErrs(next);
     setError(null);
     if (next.name || next.phone || kind === 'employee') return;
     setBusy(true);
-    const r = await applyForDealer(getSupabase(), { name, phone, city, district, kind });
+    const r = await applyForDealer(getSupabase(), { name, phone, city, district, kind, country });
     setBusy(false);
     if (!r.ok) return setError(dealerErrorText(r.error));
     onApplied();
@@ -124,16 +130,30 @@ export function DealerApplyForm({ onApplied, memberNo }: { onApplied: () => void
             onChange={setName}
             error={errs.name}
           />
+          <label className="field">
+            {tr.dealer.country}
+            <select value={country} onChange={(e) => setCountry(e.target.value)}>
+              {countryList().map((c) => (
+                <option key={c.code} value={c.code}>
+                  {c.name}
+                </option>
+              ))}
+            </select>
+          </label>
           <Input
             label={kind === 'consultant' ? tr.dealer.consultantPhone : tr.dealer.phone}
             type="tel"
             value={phone}
             onChange={setPhone}
             error={errs.phone}
-            placeholder={tr.dealer.phonePlaceholder}
+            placeholder={abroad ? tr.dealer.phonePlaceholderAbroad : tr.dealer.phonePlaceholder}
           />
-          <Input label={tr.dealer.city} value={city} onChange={setCity} />
-          <Input label={tr.dealer.district} value={district} onChange={setDistrict} />
+          <Input label={abroad ? tr.dealer.cityAbroad : tr.dealer.city} value={city} onChange={setCity} />
+          <Input
+            label={abroad ? tr.dealer.districtAbroad : tr.dealer.district}
+            value={district}
+            onChange={setDistrict}
+          />
           <button type="submit" className="big primary" disabled={busy}>
             {busy ? tr.common.loading : tr.dealer.apply}
           </button>
@@ -191,7 +211,7 @@ export function AdminApplications() {
         <div key={a.dealerId} className="card" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
           <strong style={{ fontSize: 20 }}>{a.name}</strong>
           <div className="meta">
-            {[a.phone, a.district, a.city].filter(Boolean).join(' · ')}
+            {[a.phone, a.district, a.city, countryName(a.country)].filter(Boolean).join(' · ')}
             {' · '}
             {new Date(a.createdAt).toLocaleString('tr-TR', { timeZone: 'Europe/Istanbul' })}
           </div>

@@ -1,4 +1,5 @@
 import { tr } from '@savran/i18n';
+import { HOME_COUNTRY } from '@savran/shared';
 import { getFarmer, getFarmerLink, listFieldsByFarmer, setFarmerActive } from '@savran/supabase-client';
 import { colors, fontFamily, shadow, sizes } from '@savran/theme';
 import { Redirect, router, useLocalSearchParams } from 'expo-router';
@@ -45,6 +46,7 @@ export default function FarmerDetail() {
       />
     );
   const { farmer, fields, link } = data;
+  const abroad = membership.country !== HOME_COUNTRY;
 
   const toggle = async (active: boolean) => {
     if (!farmer) return;
@@ -72,8 +74,8 @@ export default function FarmerDetail() {
             {farmer.inactive ? <Notice kind="info">{tr.farmers.inactiveNotice}</Notice> : null}
             <View style={s.card}>
               <Row label={tr.farmers.phone} value={farmer.phone} />
-              <Row label={tr.farmers.village} value={farmer.village} />
-              <Row label={tr.farmers.district} value={farmer.district} />
+              <Row label={abroad ? tr.dealer.cityAbroad : tr.farmers.village} value={farmer.village} />
+              <Row label={abroad ? tr.dealer.districtAbroad : tr.farmers.district} value={farmer.district} />
             </View>
             <LinkCard farmerId={farmer.id} initial={link} />
             <BigButton

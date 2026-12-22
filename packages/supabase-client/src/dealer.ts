@@ -25,15 +25,23 @@ const fail = (error: { message?: string } | null) => ({ ok: false as const, erro
 
 export function applyForDealer(
   client: Client,
-  input: { name: string; phone: string; city: string; district: string; kind?: DealerKind },
+  input: {
+    name: string;
+    phone: string;
+    city: string;
+    district: string;
+    kind?: DealerKind;
+    country: string;
+  },
 ) {
   return run<{ dealerId: string }>(async () => {
-    const { data, error } = await client.rpc('apply_for_dealer_kind', {
+    const { data, error } = await client.rpc('apply_for_dealer_country', {
       p_name: input.name,
       p_phone: input.phone,
       p_city: input.city,
       p_district: input.district,
       p_kind: input.kind ?? 'dealer',
+      p_country: input.country,
     });
     return error || !data ? fail(error) : { ok: true, dealerId: data };
   });
@@ -189,6 +197,7 @@ export type DealerApplication = {
   phone: string | null;
   city: string | null;
   district: string | null;
+  country: string;
   createdAt: string;
   applicantName: string | null;
   applicantMemberNo: string | null;
@@ -199,7 +208,7 @@ export async function listPendingApplications(client: Client): Promise<DealerApp
   const { data, error } = await client
     .from('dealers')
     .select(
-      'id, name, phone, city, district, created_at, profiles!dealers_created_by_fkey(full_name, member_no)',
+      'id, name, phone, city, district, country, created_at, profiles!dealers_created_by_fkey(full_name, member_no)',
     )
     .eq('status', 'pending')
     .order('created_at', { ascending: true });
@@ -210,6 +219,7 @@ export async function listPendingApplications(client: Client): Promise<DealerApp
     phone: d.phone,
     city: d.city,
     district: d.district,
+    country: d.country,
     createdAt: d.created_at,
     applicantName: d.profiles?.full_name ?? null,
     applicantMemberNo: d.profiles?.member_no ?? null,

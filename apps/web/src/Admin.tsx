@@ -1,4 +1,4 @@
-import { tr } from '@savran/i18n';
+import { countryName, tr } from '@savran/i18n';
 import {
   classifyAudit,
   daysBetween,
@@ -149,7 +149,11 @@ function DealersAdmin() {
       (filter === 'all' || d.status === filter) &&
       (!q ||
         (
-          trFold([d.name, d.city, d.district, d.ownerName, d.ownerMemberNo].filter(Boolean).join(' ')) ?? ''
+          trFold(
+            [d.name, d.city, d.district, countryName(d.country), d.ownerName, d.ownerMemberNo]
+              .filter(Boolean)
+              .join(' '),
+          ) ?? ''
         ).includes(q)),
   );
   const filters: DealerFilter[] = ['all', 'active', 'pending', 'suspended', 'rejected'];
@@ -194,7 +198,9 @@ function DealersAdmin() {
             <strong>{d.name}</strong>
             <span className={`status ${d.status}`}>{tr.admin.dealers.status[d.status]}</span>
           </span>
-          <span className="meta">{[d.phone, d.district, d.city].filter(Boolean).join(' · ')}</span>
+          <span className="meta">
+            {[d.phone, d.district, d.city, countryName(d.country)].filter(Boolean).join(' · ')}
+          </span>
           <span className="meta">
             {d.ownerName || d.ownerMemberNo
               ? tr.admin.dealers.owner(d.ownerName ?? '—', d.ownerMemberNo ?? '—')
@@ -992,7 +998,12 @@ function SubscriptionsAdmin({ dealerId }: { dealerId: string }) {
   const shown = (dealers ?? []).filter(
     (d) =>
       (filter === 'all' || stateOf(d.dealerId) === filter) &&
-      (!q || (trFold([d.name, d.city, d.district, d.ownerName].filter(Boolean).join(' ')) ?? '').includes(q)),
+      (!q ||
+        (
+          trFold(
+            [d.name, d.city, d.district, countryName(d.country), d.ownerName].filter(Boolean).join(' '),
+          ) ?? ''
+        ).includes(q)),
   );
   const filters: SubFilter[] = ['all', 'none', 'soon', 'active'];
 

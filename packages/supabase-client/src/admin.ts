@@ -19,6 +19,7 @@ export type AdminDealer = {
   phone: string | null;
   city: string | null;
   district: string | null;
+  country: string;
   status: DealerStatus;
   createdAt: string;
   ownerName: string | null;
@@ -40,7 +41,7 @@ export async function listAllDealers(client: Client): Promise<AdminDealer[]> {
   const { data, error } = await client
     .from('dealers')
     .select(
-      'id, name, phone, city, district, status, created_at, farmers(count), dealer_members(role, is_active, profiles!dealer_members_user_id_fkey(full_name, member_no))',
+      'id, name, phone, city, district, country, status, created_at, farmers(count), dealer_members(role, is_active, profiles!dealer_members_user_id_fkey(full_name, member_no))',
     )
     .order('created_at', { ascending: false })
     .limit(500);
@@ -54,6 +55,7 @@ export async function listAllDealers(client: Client): Promise<AdminDealer[]> {
       phone: d.phone,
       city: d.city,
       district: d.district,
+      country: d.country,
       status: d.status as DealerStatus,
       createdAt: d.created_at,
       ownerName: owner?.profiles?.full_name ?? null,

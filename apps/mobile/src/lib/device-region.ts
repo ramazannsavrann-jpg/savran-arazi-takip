@@ -28,6 +28,11 @@ function deviceLocale(): string | null {
   }
 }
 
+/** Telefonun bölge ayarındaki ülke (ör. TR, DE); bilinmiyorsa null. */
+export function deviceCountry(): string | null {
+  return regionOfLocale(deviceLocale());
+}
+
 /** Telefonun ülkesinin para birimi (ör. TRY, EUR). */
 export function deviceCurrency(): string {
   return currencyForRegion(regionOfLocale(deviceLocale()));

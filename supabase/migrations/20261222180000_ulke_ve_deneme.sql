@@ -11,6 +11,12 @@ alter table public.dealers
 comment on column public.dealers.country is
   'ISO 3166-1 iki harf. Abonelik kuralını belirler; kayıttan sonra yalnız sunucu tarafında değişir (istemciye güncelleme izni yok).';
 
+-- Uygulama telefonu artık okurken değil yalnız kaydederken düzenler (yurt dışı numarası bozulmasın). Bugüne kadarki
+-- bütün bayiler Türkiye'de; başında 0 olmadan kayıtlı eski numaralar ekranda göründüğü biçime getirilir.
+update public.farmers
+set phone = regexp_replace(regexp_replace(phone, '\D', '', 'g'), '^(\d{3})(\d{3})(\d{2})(\d{2})$', '0\1 \2 \3 \4')
+where regexp_replace(phone, '\D', '', 'g') ~ '^\d{10}$' and phone !~ '^\s*0';
+
 alter table public.app_settings
   add column trial_days smallint not null default 7 check (trial_days between 0 and 60);
 

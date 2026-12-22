@@ -1,4 +1,5 @@
 import { tr } from '@savran/i18n';
+import { HOME_COUNTRY } from '@savran/shared';
 import {
   getMyDealerMemberships,
   getMyProfile,
@@ -115,7 +116,8 @@ function Home({ session }: { session: Session }) {
       ['harita', tr.web.tabs.map],
       ['raporlar', tr.web.tabs.reports],
       ['iptal', tr.web.tabs.cancelled],
-      ['ilac', tr.web.tabs.pesticides],
+      // İlaç Bilgisi yalnız Türkiye'deki bayilerde (KARARLAR 84).
+      ...(dealer.country === HOME_COUNTRY ? ([['ilac', tr.web.tabs.pesticides]] as [string, string][]) : []),
       ['karisim', tr.web.tabs.fertMix],
     );
   if (admin) for (const [t, label] of ADMIN_TABS) tabs.push([`yonetim/${t}`, label]);

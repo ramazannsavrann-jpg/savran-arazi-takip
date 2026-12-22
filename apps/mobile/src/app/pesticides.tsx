@@ -1,4 +1,5 @@
 import { tr } from '@savran/i18n';
+import { HOME_COUNTRY } from '@savran/shared';
 import { colors } from '@savran/theme';
 import { Redirect, router } from 'expo-router';
 import { View } from 'react-native';
@@ -13,6 +14,8 @@ export default function DealerPesticides() {
   if (session === undefined || membership === undefined) return null;
   if (!session) return <Redirect href="/auth/sign-in" />;
   if (!membership) return <Redirect href="/dealer-pending" />;
+
+  if (membership.country !== HOME_COUNTRY) return <Redirect href="/dealer/plans" />;
 
   return (
     <View style={{ flex: 1, backgroundColor: colors.page }}>
