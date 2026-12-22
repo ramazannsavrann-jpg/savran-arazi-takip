@@ -1,8 +1,8 @@
 import { tr } from '@savran/i18n';
 import { listFarmers, listFieldsByFarmer, type Farmer, type Field } from '@savran/supabase-client';
 import { colors, fontFamily, shadow, sizes } from '@savran/theme';
-import { Redirect, router, usePreventRemove } from 'expo-router';
-import { useEffect, useState } from 'react';
+import { Redirect, router, useFocusEffect, usePreventRemove } from 'expo-router';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { FlatList, Pressable, StyleSheet, View } from 'react-native';
 import { Text } from '@/components/Text';
 import { FarmerCard } from '@/components/FarmerCard';
@@ -13,6 +13,8 @@ import { useMyDealer } from '@/lib/auth';
 import { useLatest } from '@/lib/latest';
 import { getSupabase } from '@/lib/supabase';
 import { keyboardList } from '@/lib/keyboard';
+import { LoadingBody } from '@/components/LoadingScreen';
+import { useRetryWhile } from '@/lib/retry';
 
 /**
  * Planlar / Özet → "Yeni gübreleme planı" (Ramazan, 2026-12-08): önce müşteri (çiftçi) seçilir; tek arazisi varsa
@@ -27,6 +29,10 @@ export default function NewPlanPicker() {
   const [farmer, setFarmer] = useState<Farmer | null>(null);
   const [fields, setFields] = useState<Field[] | null>(null);
   const [failed, setFailed] = useState(false);
+  const [fieldsFailed, setFieldsFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
+  /** Arazi listesi bu çiftçi için gösterildi (ilk dokunuşta chooseFarmer yükler). */
+  const listed = useRef(false);
   const latest = useLatest();
 
   useEffect(() => {
@@ -42,15 +48,37 @@ export default function NewPlanPicker() {
         setFailed(false);
       })
       .catch(() => setFailed(true));
-  }, [dealerId, debounced, latest]);
+  }, [dealerId, debounced, latest, attempt]);
+  const retryFarmers = useCallback(() => setAttempt((n) => n + 1), []);
+  useRetryWhile(failed && !farmer, retryFarmers);
+
+  // Arazi eklenip dönülünce liste tazelenir ("henüz arazisi yok" yazısı kalıyordu; 2026-12-22).
+  const farmerId = farmer?.id;
+  const loadFields = useCallback(() => {
+    if (!farmerId) return;
+    listFieldsByFarmer(getSupabase(), farmerId)
+      .then((list) => {
+        setFields(list);
+        setFieldsFailed(false);
+      })
+      .catch(() => setFieldsFailed(true));
+  }, [farmerId]);
+  useFocusEffect(
+    useCallback(() => {
+      if (listed.current) loadFields();
+    }, [loadFields]),
+  );
+  useRetryWhile(fieldsFailed && !!farmer, loadFields);
 
   // push (replace değil): plan ekranında geri basınca bu seçime dönülür (Ramazan, 2026-12-14).
   const openPlan = (fieldId: string) =>
     router.push({ pathname: '/plans/new', params: { fieldId, from: 'pick' } });
 
   const chooseFarmer = async (f: Farmer) => {
+    listed.current = false;
     setFarmer(f);
     setFields(null);
+    setFieldsFailed(false);
     try {
       const list = await listFieldsByFarmer(getSupabase(), f.id);
       if (list.length === 1) {
@@ -58,9 +86,11 @@ export default function NewPlanPicker() {
         setFarmer(null);
         return openPlan(list[0]!.id);
       }
+      listed.current = true;
       setFields(list);
     } catch {
-      setFailed(true);
+      listed.current = true;
+      setFieldsFailed(true);
     }
   };
 
@@ -86,6 +116,7 @@ export default function NewPlanPicker() {
             setFields(null);
           }}
         />
+        {fields ? null : <LoadingBody failed={fieldsFailed} onRetry={loadFields} />}
         <FlatList
           data={fields ?? []}
           keyExtractor={(f) => f.id}

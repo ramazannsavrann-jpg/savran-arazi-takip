@@ -9,14 +9,13 @@ import {
   type Field,
   type PlanDetail,
 } from '@savran/supabase-client';
-import { colors, sizes } from '@savran/theme';
 import { Redirect, useLocalSearchParams } from 'expo-router';
-import { useEffect, useState } from 'react';
-import { View } from 'react-native';
-import { Notice } from '@/components/form';
+import { useCallback, useEffect, useState } from 'react';
 import { PlanEditor } from '@/components/PlanEditor';
 import { useMyDealer } from '@/lib/auth';
 import { getSupabase } from '@/lib/supabase';
+import { LoadingScreen, MessageScreen } from '@/components/LoadingScreen';
+import { useRetryWhile } from '@/lib/retry';
 
 /**
  * Yeni gübreleme planı (arazi detayından "Gübreleme planı yaz") veya kayıtsız çiftçi planı (guest=1).
@@ -34,6 +33,9 @@ export default function NewPlan() {
   const { session, membership } = useMyDealer();
   const [data, setData] = useState<{ field: Field | null; farmer: Farmer | null } | undefined>(undefined);
 
+  const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
+  const retry = useCallback(() => setAttempt((n) => n + 1), []);
   const [source, setSource] = useState<PlanDetail | null | undefined>(copy ? undefined : null);
 
   useEffect(() => {
@@ -41,11 +43,11 @@ export default function NewPlan() {
     let alive = true;
     getPlanDetail(getSupabase(), copy, copyV ? Number(copyV) : undefined)
       .then((p) => alive && setSource(p))
-      .catch(() => alive && setSource(null));
+      .catch(() => alive && setFailed(true));
     return () => {
       alive = false;
     };
-  }, [copy, copyV]);
+  }, [copy, copyV, attempt]);
 
   useEffect(() => {
     if (!fieldId) return;
@@ -56,20 +58,19 @@ export default function NewPlan() {
         const farmer = field ? await getFarmer(supabase, field.farmerId) : null;
         if (alive) setData({ field, farmer });
       })
-      .catch(() => alive && setData({ field: null, farmer: null }));
+      .catch(() => alive && setFailed(true));
     return () => {
       alive = false;
     };
-  }, [fieldId]);
+  }, [fieldId, attempt]);
+
+  const waiting = (!!copy && source === undefined) || (!!fieldId && data === undefined);
+  useRetryWhile(failed && waiting, retry);
 
   if (session === undefined || membership === undefined) return null;
-  if (copy && source === undefined) return null;
+  if (waiting) return <LoadingScreen title={tr.plan.newTitle} failed={failed} onRetry={retry} />;
   if (copy && !source) {
-    return (
-      <View style={{ flex: 1, backgroundColor: colors.page, padding: sizes.screenPadding }}>
-        <Notice kind="error">{tr.plan.copyFailed}</Notice>
-      </View>
-    );
+    return <MessageScreen title={tr.plan.newTitle} text={tr.plan.copyFailed} />;
   }
   const initialStages = source ? toDraftStages(source) : [];
   const notice = source ? tr.plan.copyNotice(formatTrDateOfTimestamp(source.version.createdAt)) : undefined;
@@ -92,9 +93,10 @@ export default function NewPlan() {
   if (data === undefined) return null;
   if (!data.field || data.farmer?.inactive) {
     return (
-      <View style={{ flex: 1, backgroundColor: colors.page, padding: sizes.screenPadding }}>
-        <Notice kind="error">{data.field ? tr.farmers.inactiveNotice : tr.fields.notFound}</Notice>
-      </View>
+      <MessageScreen
+        title={tr.plan.newTitle}
+        text={data.field ? tr.farmers.inactiveNotice : tr.fields.notFound}
+      />
     );
   }
   const f = data.field;

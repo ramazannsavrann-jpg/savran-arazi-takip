@@ -13,6 +13,7 @@ import { deviceCurrency } from '@/lib/device-region';
 import { useOnline } from '@/lib/online';
 import { saveSaleDefaults, useMySales } from '@/lib/sales';
 import { getSupabase } from '@/lib/supabase';
+import { goBack } from '@/lib/back';
 
 /** "+ Ürün sezonu ekle" / sezonu düzenle (ISTEKLER 32): serbest ad + bitiş tarihi. Para birimi telefonun ülkesinden. */
 export default function SeasonForm() {
@@ -56,7 +57,7 @@ export default function SeasonForm() {
     setBusy(false);
     if (!r.ok) return setError(tr.sales.errors[r.error]);
     if ('season' in r) await saveSaleDefaults({ seasonId: r.season.id });
-    router.back();
+    goBack();
   };
 
   const remove = async () => {
@@ -71,7 +72,7 @@ export default function SeasonForm() {
 
   return (
     <FormScreen
-      onBack={() => router.back()}
+      onBack={goBack}
       label={tr.sales.title}
       title={existing ? tr.sales.seasonEdit : tr.sales.seasonNew}
     >

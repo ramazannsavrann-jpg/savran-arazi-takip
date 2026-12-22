@@ -7,7 +7,7 @@ import { Text } from '@/components/Text';
 import { Notice, TextField } from './form';
 import { BigButton } from './ui';
 
-/** Bayi ürünü formu: kategori, ad, formül (isteğe bağlı). Birim sorulmaz (planda kg / L seçilir). */
+/** Bayi ürünü formu: ad en üstte (küçük ekranda kategorilerin altında kalıyordu), formül (isteğe bağlı), kategori. Birim sorulmaz (planda kg / L seçilir). */
 export function ProductForm({
   initial,
   onSave,
@@ -35,13 +35,6 @@ export function ProductForm({
 
   return (
     <View style={{ gap: 18 }}>
-      {error ? <Notice kind="error">{error}</Notice> : null}
-      <Options
-        label={tr.catalog.category}
-        options={PRODUCT_CATEGORIES.map((c) => ({ value: c, label: tr.catalog.categories[c] }))}
-        value={category}
-        onChange={setCategory}
-      />
       <TextField
         label={tr.catalog.name}
         placeholder={tr.catalog.namePlaceholder}
@@ -57,6 +50,13 @@ export function ProductForm({
         onChangeText={setFormula}
         autoCapitalize="none"
       />
+      <Options
+        label={tr.catalog.category}
+        options={PRODUCT_CATEGORIES.map((c) => ({ value: c, label: tr.catalog.categories[c] }))}
+        value={category}
+        onChange={setCategory}
+      />
+      {(error ?? nameError) ? <Notice kind="error">{error ?? nameError}</Notice> : null}
       <BigButton title={tr.catalog.save} onPress={save} busy={busy} />
     </View>
   );

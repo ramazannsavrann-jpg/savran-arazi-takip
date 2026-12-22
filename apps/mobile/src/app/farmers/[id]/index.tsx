@@ -1,14 +1,8 @@
 import { tr } from '@savran/i18n';
-import {
-  getFarmer,
-  listFieldsByFarmer,
-  setFarmerActive,
-  type Farmer,
-  type Field,
-} from '@savran/supabase-client';
+import { getFarmer, listFieldsByFarmer, setFarmerActive } from '@savran/supabase-client';
 import { colors, fontFamily, shadow, sizes } from '@savran/theme';
-import { Redirect, router, useFocusEffect, useLocalSearchParams } from 'expo-router';
-import { useCallback, useState } from 'react';
+import { Redirect, router, useLocalSearchParams } from 'expo-router';
+import { useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { Text } from '@/components/Text';
 import { FieldCard } from '@/components/FieldCard';
@@ -18,40 +12,35 @@ import { ConfirmDialog, Toast } from '@/components/Overlay';
 import { BigButton, TopBand } from '@/components/ui';
 import { useMyDealer } from '@/lib/auth';
 import { getSupabase } from '@/lib/supabase';
+import { LoadingScreen } from '@/components/LoadingScreen';
+import { useLoad } from '@/lib/load';
 
 /** Çiftçi detayı: bilgiler, Uygulamaya bağla (kod / QR), Düzenle, araziler, tek düğme Pasife al / Aktif yap (ISTEKLER 31). */
 export default function FarmerDetail() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const { session, membership } = useMyDealer();
-  const [farmer, setFarmer] = useState<Farmer | null | undefined>(undefined);
-  const [fields, setFields] = useState<Field[]>([]);
-  const [tick, setTick] = useState(0);
+  const { data, failed, reload } = useLoad(async () => {
+    const supabase = getSupabase();
+    const [farmer, fields] = await Promise.all([getFarmer(supabase, id), listFieldsByFarmer(supabase, id)]);
+    return { farmer, fields };
+  }, id);
   const [confirm, setConfirm] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [toast, setToast] = useState<string | null>(null);
 
-  useFocusEffect(
-    useCallback(() => {
-      void tick; // Pasife al / Aktif yap sonrası yeniden yükle
-      let alive = true;
-      const supabase = getSupabase();
-      Promise.all([getFarmer(supabase, id), listFieldsByFarmer(supabase, id).catch(() => [])])
-        .then(([f, list]) => {
-          if (!alive) return;
-          setFarmer(f);
-          setFields(list);
-        })
-        .catch(() => alive && setFarmer(null));
-      return () => {
-        alive = false;
-      };
-    }, [id, tick]),
-  );
-
   if (session === undefined || membership === undefined) return null;
   if (!session || !membership) return <Redirect href="/" />;
-  if (farmer === undefined) return null;
+  if (data === undefined)
+    return (
+      <LoadingScreen
+        title={tr.farmers.title}
+        label={membership.dealerName}
+        failed={failed}
+        onRetry={reload}
+      />
+    );
+  const { farmer, fields } = data;
 
   const toggle = async (active: boolean) => {
     if (!farmer) return;
@@ -62,7 +51,7 @@ export default function FarmerDetail() {
     setConfirm(false);
     if (!r.ok) return setError(tr.farmers.errors[r.error]);
     setToast(active ? tr.farmers.activated : tr.farmers.deactivated);
-    setTick((t) => t + 1);
+    reload();
   };
 
   return (

@@ -7,6 +7,7 @@ import { CodeField, FormScreen, Notice, PasswordField, TextLink } from '@/compon
 import { BigButton } from '@/components/ui';
 import { errorText } from '@/lib/messages';
 import { getSupabase } from '@/lib/supabase';
+import { goBack } from '@/lib/back';
 
 /** Şifre yenileme: e-postadaki kod + yeni şifre. Başarılıysa kullanıcı giriş yapmış olur. */
 export default function Reset() {
@@ -50,11 +51,7 @@ export default function Reset() {
   };
 
   return (
-    <FormScreen
-      onBack={() => router.back()}
-      title={tr.auth.resetTitle}
-      subtitle={tr.auth.resetSubtitle(email)}
-    >
+    <FormScreen onBack={goBack} title={tr.auth.resetTitle} subtitle={tr.auth.resetSubtitle(email)}>
       {error ? <Notice kind="error">{error}</Notice> : null}
       {info ? <Notice kind="info">{info}</Notice> : null}
       <CodeField value={code} onChangeText={setCode} error={errs.code} autoFocus />

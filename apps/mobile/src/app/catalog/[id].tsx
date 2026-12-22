@@ -1,12 +1,13 @@
 import { tr } from '@savran/i18n';
 import { listProducts, updateDealerProduct, type Product } from '@savran/supabase-client';
-import { Redirect, router, useLocalSearchParams } from 'expo-router';
+import { Redirect, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { FormScreen, Notice } from '@/components/form';
 import { ProductForm } from '@/components/ProductForm';
 import { BigButton } from '@/components/ui';
 import { useMyDealer } from '@/lib/auth';
 import { getSupabase } from '@/lib/supabase';
+import { goBack } from '@/lib/back';
 
 /** Bayi ürününü düzenle / listeden kaldır (silinmez; eski planlar etkilenmez) / geri al. */
 export default function EditProduct() {
@@ -33,7 +34,7 @@ export default function EditProduct() {
   };
 
   return (
-    <FormScreen onBack={() => router.back()} label={membership.dealerName} title={tr.catalog.ownTitle}>
+    <FormScreen onBack={goBack} label={membership.dealerName} title={tr.catalog.ownTitle}>
       {message ? <Notice kind={message.kind}>{message.text}</Notice> : null}
       <ProductForm
         initial={{

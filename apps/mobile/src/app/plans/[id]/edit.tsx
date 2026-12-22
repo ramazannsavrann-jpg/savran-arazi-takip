@@ -1,14 +1,13 @@
 import { tr } from '@savran/i18n';
 import { formatNumberTr } from '@savran/shared';
 import { getPlanDetail, toDraftStages, type PlanDetail } from '@savran/supabase-client';
-import { colors, sizes } from '@savran/theme';
 import { Redirect, useLocalSearchParams } from 'expo-router';
-import { useEffect, useState } from 'react';
-import { View } from 'react-native';
-import { Notice } from '@/components/form';
+import { useCallback, useEffect, useState } from 'react';
 import { PlanEditor } from '@/components/PlanEditor';
 import { useMyDealer } from '@/lib/auth';
 import { getSupabase } from '@/lib/supabase';
+import { LoadingScreen, MessageScreen } from '@/components/LoadingScreen';
+import { useRetryWhile } from '@/lib/retry';
 
 /**
  * Planı düzenle: son sürümün içeriğiyle açılır. Son sürüm taslaksa o değişir; gönderilmişse kaydedince
@@ -17,26 +16,32 @@ import { getSupabase } from '@/lib/supabase';
 export default function EditPlan() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const { session, membership } = useMyDealer();
+  // Düzenleme açıkken arkada tazelenmez: yazılanlar ilk gelen sürüme göre kalır.
   const [plan, setPlan] = useState<PlanDetail | null | undefined>(undefined);
+  const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
+  const retry = useCallback(() => setAttempt((n) => n + 1), []);
+  useRetryWhile(failed && plan === undefined, retry);
 
   useEffect(() => {
     let alive = true;
     getPlanDetail(getSupabase(), id)
       .then((p) => alive && setPlan(p))
-      .catch(() => alive && setPlan(null));
+      .catch(() => alive && setFailed(true));
     return () => {
       alive = false;
     };
-  }, [id]);
+  }, [id, attempt]);
 
   if (session === undefined || membership === undefined) return null;
   if (!session || !membership) return <Redirect href="/" />;
-  if (plan === undefined) return null;
+  if (plan === undefined) return <LoadingScreen title={tr.plan.editTitle} failed={failed} onRetry={retry} />;
   if (!plan || plan.status === 'cancelled') {
     return (
-      <View style={{ flex: 1, backgroundColor: colors.page, padding: sizes.screenPadding }}>
-        <Notice kind="error">{plan ? tr.plan.errors.plan_cancelled : tr.plan.notFound}</Notice>
-      </View>
+      <MessageScreen
+        title={tr.plan.editTitle}
+        text={plan ? tr.plan.errors.plan_cancelled : tr.plan.notFound}
+      />
     );
   }
   const latest = plan.versions[0]!;

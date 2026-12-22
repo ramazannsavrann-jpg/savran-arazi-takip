@@ -538,6 +538,13 @@ export const tr = {
     choose: 'Seç',
     clear: 'Temizle',
     tryAgain: 'Tekrar dene',
+    noConnectionTitle: 'İnternet yok',
+    noConnection:
+      'İnternet bağlantısı yok. Kayıtlarınız duruyor; bağlantı gelince ekran kendiliğinden açılır.',
+    leaveTitle: 'Kaydedilmedi',
+    leaveText: 'Çıkarsanız yazdıklarınız silinir.',
+    leaveYes: 'Kaydetmeden çık',
+    leaveNo: 'Yazmaya devam et',
     cancel: 'Vazgeç',
     pickDate: 'Tarih seçin',
     clearDate: 'Tarihi sil',

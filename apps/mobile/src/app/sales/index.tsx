@@ -20,6 +20,7 @@ import { BigButton, TopBand } from '@/components/ui';
 import { useAuth } from '@/lib/auth';
 import { useOnline } from '@/lib/online';
 import { localToday, useMySales } from '@/lib/sales';
+import { goBack } from '@/lib/back';
 
 /**
  * Çiftçi → Satışlarım (ISTEKLER 32): en üstte devam eden sezonların toplam NET kazancı, altında her ürün sezonu
@@ -46,7 +47,7 @@ export default function SalesHome() {
 
   return (
     <View style={{ flex: 1, backgroundColor: colors.page }}>
-      <TopBand label={tr.appName} title={tr.sales.title} onBack={() => router.back()} />
+      <TopBand label={tr.appName} title={tr.sales.title} onBack={goBack} />
       <ScrollView contentContainerStyle={{ padding: sizes.screenPadding, gap: 14, paddingBottom: 48 }}>
         {failed ? <Notice kind="error">{tr.sales.errors.network}</Notice> : null}
         <View style={s.hero} accessible accessibilityLabel={tr.sales.activeTotal}>

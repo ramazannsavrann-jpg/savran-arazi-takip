@@ -11,6 +11,7 @@ import { TopBand } from '@/components/ui';
 import { useMyDealer } from '@/lib/auth';
 import { useLiveTable } from '@/lib/live';
 import { getSupabase } from '@/lib/supabase';
+import { goBack } from '@/lib/back';
 
 /** Diğer → Pasif çiftçiler (ISTEKLER 31): pasife alınanlar; dokununca detay, oradan "Aktif yap". */
 export default function InactiveFarmers() {
@@ -37,7 +38,7 @@ export default function InactiveFarmers() {
         label={membership?.dealerName ?? tr.appName}
         title={tr.farmers.inactiveTitle}
         subtitle={tr.farmers.inactiveHint}
-        onBack={() => router.back()}
+        onBack={goBack}
       />
       <FlatList
         data={farmers ?? []}

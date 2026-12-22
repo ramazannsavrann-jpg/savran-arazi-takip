@@ -29,6 +29,7 @@ import { useLiveTables } from '@/lib/live';
 import { captureLocation } from '@/lib/location';
 import { getSupabase } from '@/lib/supabase';
 import { tabBack } from '@/lib/tab-back';
+import { useRetryWhile } from '@/lib/retry';
 
 /**
  * Bayi → Harita (KAPSAM §10): konumu kayıtlı araziler, ziyaret durumuna göre renkli iğneler.
@@ -77,6 +78,7 @@ export default function MapScreen() {
     // ekran durmadan kendini yeniler (2026-12-16'da sunucu kayıtlarında bulundu: 12 dakikada 900 yenileme).
   }, [dealerId]);
   useFocusEffect(load);
+  useRetryWhile(failed, load);
   // Veri, renk ayarı veya rota değişince iğneler yeniden çizilir (sunucuya istek gitmez).
   useEffect(() => {
     if (data && ready.current)
@@ -236,9 +238,9 @@ const s = StyleSheet.create({
     borderBottomWidth: 1,
     borderBottomColor: '#C9D6E2',
   },
-  legendItem: { flexDirection: 'row', alignItems: 'center', gap: 6 },
+  legendItem: { maxWidth: '100%', flexDirection: 'row', alignItems: 'center', gap: 6 },
   dot: { width: 18, height: 18, borderRadius: 9, borderWidth: 2, borderColor: colors.white },
-  legendText: { fontFamily, fontSize: 16, fontWeight: '700', color: colors.text },
+  legendText: { flexShrink: 1, fontFamily, fontSize: 16, fontWeight: '700', color: colors.text },
   legendRange: { fontFamily, fontSize: 15, fontWeight: '400', color: colors.textSecondary },
   legendEdit: { minHeight: sizes.minTouch, justifyContent: 'center' },
   legendEditText: { fontFamily, fontSize: 16, fontWeight: '700', color: colors.blue },

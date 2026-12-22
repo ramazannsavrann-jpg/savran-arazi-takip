@@ -95,7 +95,7 @@ export function MoreSheet({
                   <View style={s.iconBox}>
                     <Icon name={t.icon} size={26} color={colors.blue} />
                   </View>
-                  <Text style={s.tileText} numberOfLines={2}>
+                  <Text style={s.tileText} numberOfLines={3}>
                     {t.label}
                   </Text>
                 </Pressable>
