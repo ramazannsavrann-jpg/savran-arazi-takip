@@ -1282,6 +1282,7 @@ export const tr = {
     colors: {
       title: 'Harita renkleri',
       subtitle: 'Araziye kaç gündür gidilmediğine göre',
+      days: 'gün',
       recentDays: 'Yakın zamanda ziyaret edildi: kaç güne kadar?',
       warnDays: 'Ziyaret sınırını aştı: kaç güne kadar?',
       hint: 'Sonraki rengin başlangıç günü kendiliğinden ayarlanır. Rengi değiştirmek için renkli noktaya dokunun.',

@@ -102,7 +102,7 @@ export default function MapColorsScreen() {
             inputMode="numeric"
             style={s.input}
           />
-          <Text style={s.sub}>gün</Text>
+          <Text style={s.sub}>{t.days}</Text>
         </View>
       );
     }

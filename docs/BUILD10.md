@@ -7,7 +7,7 @@ Ramazan "başla" deyince yapılacak. Bu bir **mağaza sürümüdür** (yeni yere
 > Aşağıda bununla çelişen eski tarih olursa KARARLAR 101 geçerlidir. Hedef: ocak ortasında Apple'a göndermek.
 
 > **Çalışma dalı: `build10`.** main'e ancak sürüm hazır olunca birleşir (main'e giden kod otomatik güncellemeyle hemen
-> telefonlara gider). Migration'lar da canlıya o zaman uygulanır. Durum: [x] ülke + 1 hafta deneme kuralı (sunucu); [x] abonelik ekranı ve mağaza doğrulaması; [x] ülke seçimi (KARARLAR 104); [x] Ortak (103). Kalan yurt dışı ayarları: ülkeye göre sponsor, dekar/hektar/akre, Yardım'da İlaç sorusunun yurt dışında gizlenmesi.
+> telefonlara gider). Migration'lar da canlıya o zaman uygulanır. Durum: [x] ülke + 1 hafta deneme kuralı (sunucu); [x] abonelik ekranı ve mağaza doğrulaması; [x] ülke seçimi (KARARLAR 104); [x] Ortak (103). [x] dil altyapısı + İngilizce (105). Kalan diller: ES, DE, FR, PT, IT (`en.ts`, `help.en.json`, `products.en.json` örnek). Dilde kalanlar: sunucudan giden bildirim yazıları, e-posta kodları, /destek ve hukuki sayfalar. **Saat dilimi:** "bugün" her yerde İstanbul gününe göre; yurt dışı bayide kendi günü olmalı. Kalan yurt dışı ayarları: ülkeye göre sponsor, dekar/hektar/akre, Yardım'da İlaç sorusunun yurt dışında gizlenmesi.
 
 Ayrıntılı kararlar için önce `docs/KARARLAR.md` madde 82, 89 ve 90'ı oku. Bu liste onların özetidir; çelişki olursa KARARLAR geçerlidir.
 

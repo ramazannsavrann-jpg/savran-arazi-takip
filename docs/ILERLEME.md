@@ -4,6 +4,12 @@ Her oturum sonunda en üste tarihli not ekle: yapılanlar, kalanlar, açık soru
 
 ---
 
+## 2026-12-22 (10) — Build 10: dil altyapısı ve İngilizce (`build10`; canlıda değil)
+
+- `packages/i18n`: `en.ts`, `help.en.json`, `products.en.json`, `setLang`; `shared/locale.ts`; mobil `lib/language.tsx` + `app/language.tsx`;
+  web `language.ts` + sayfa altında dil seçimi (yönetici her zaman Türkçe). 20 ekran İngilizce gezildi: Türkçe kalıntı ve taşma yok.
+- **Sıradaki adım:** ES, DE, FR, PT, IT; sonra bildirim/e-posta dili, saat dilimi, alan birimi, ülkeye göre sponsor, iPhone QR.
+
 ## 2026-12-22 (9) — Build 10: ülke seçimi ve Ortak rolü (`build10`; canlıda değil)
 
 - Ülke: `components/CountryField.tsx`, `packages/i18n/src/countries.json` (7 dilde ad), `shared/country.ts`. Web başvurusu ve yönetici paneli de.

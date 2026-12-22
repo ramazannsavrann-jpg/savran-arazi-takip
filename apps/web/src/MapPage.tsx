@@ -257,7 +257,7 @@ function MapColorsForm({
                   (tone === 'recent' ? setRecent : setWarn)(e.target.value.replace(/[^0-9]/g, '').slice(0, 3))
                 }
               />
-              gün
+              {tr.map.colors.days}
             </label>
           ) : tone === 'long' ? (
             <span className="meta">{tr.map.rangeUp(shown.warnDays + 1)}</span>

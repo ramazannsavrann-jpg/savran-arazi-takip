@@ -79,7 +79,7 @@ export const en: Messages = {
     cancelled: 'Cancelled',
     catalog: 'Fertilizer catalogue',
     employees: 'Employees',
-    dealerInfo: 'Dealer/agronomist details',
+    dealerInfo: 'Business details',
     subscription: 'Subscription',
     textSize: 'Text size',
     settings: 'Settings',
@@ -961,6 +961,7 @@ export const en: Messages = {
     colors: {
       title: 'Map colours',
       subtitle: 'By the number of days since the last visit',
+      days: 'days',
       recentDays: 'Visited recently: up to how many days?',
       warnDays: 'Visit overdue: up to how many days?',
       hint: 'The first day of the next colour adjusts by itself. Tap a coloured dot to change its colour.',
