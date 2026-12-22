@@ -4,6 +4,12 @@ Her oturum sonunda en üste tarihli not ekle: yapılanlar, kalanlar, açık soru
 
 ---
 
+## 2026-12-22 (5) — PR #126 canlıda; build 10 kapsamı büyüdü (KARARLAR 101)
+
+- PR #126 (çalışan düğmesi, Geri, klavye) birleşti; otomatik güncelleme ve site yayında. Gerçek iPhone'da denenecek.
+- Ramazan ödemesiz ara sürümden vazgeçti: ödeme, 7 dil, yurt dışı ayarları ve Ortak rolü tek sürümde.
+- **Sıradaki adım:** Ramazan "başla" deyince build 10.
+
 ## 2026-12-22 (4) — Çalışan düğmesi, üç renk, her yerde Geri, klavye (ISTEKLER 43, KARARLAR 100)
 
 - İlk ekranda üç düğme; çalışan hesabını açınca doğrudan üye numarasını görür. Seçim cihazda ayrı anahtarda
