@@ -48,7 +48,7 @@ platformun adı yazılmaz.
 
 ## 2. Web panel abonelik fiyatı
 
-- Web paneldeki abonelik fiyatı **1.200 TL** yapılacak.
+- [x] Yönetici panelinde aylık varsayılan tutar **1.200 TL** (2026-12-22).
 
 ## 3. Yardım bölümü — yapıldı (2026-12-21, ISTEKLER 41)
 
@@ -77,7 +77,7 @@ platformun adı yazılmaz.
 - Ödeme modülüyle birlikte **Purchases → Purchase History** eklenir (kullanıcıya bağlı, App Functionality, takip yok); "Toplanmayan" listesinden Purchases çıkarılır.
 - App Store Connect → App Privacy cevapları build 10 gönderilmeden önce bu tabloya göre güncellenir.
 
-## 7. Gübre Karışımı'nda "bidon" → "tank" (`docs/ISTEKLER.md` madde 37)
+## 7. Gübre Karışımı'nda "bidon" → "tank" — yapıldı (`docs/ISTEKLER.md` madde 37)
 
 - Uygulama metni ve App Store ekran görüntüleri **aynı sürümde** değişir (Ramazan, 2026-12-21): uygulama ile mağaza görselleri
   aynı görünsün. Metin önceden OTA ile gönderilmez.

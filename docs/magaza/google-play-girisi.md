@@ -27,7 +27,7 @@ Savran Arazi Takip, gübre bayileri ve ziraat danışmanları için hazırlanmı
 
 BAYİ VE DANIŞMAN İÇİN
 • Gübreleme planlaması: 1. Sulama, 2. Sulama… her gübre için dekar başına miktar
-• Gübre kataloğu ve aynı bidona konmayan gübreleri gösteren Gübre Karışımı
+• Gübre kataloğu ve aynı tanka konmayan gübreleri gösteren Gübre Karışımı
 • Çiftçi ve arazi kayıtları: alan, ekili ürün, köy
 • Ziyaret takibi: hangi araziye kaç gündür gidilmediğini görün
 • Harita: araziye gittiğinizde "Konumu belirle" ile yerini kaydedin

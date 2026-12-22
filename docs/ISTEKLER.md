@@ -169,7 +169,7 @@ Android bildirim sorunu (kapalı test sonrası, madde 26), yurt dışı dil faz�
     arazide ürün sayısı sınırı ve "En fazla 3 ürün" yazısı kalksın (madde 28'i değiştirir); Satışlarım → Yeni ürün
     sezonu örneği "Örn. Domates" olsun.
 
-37. **Gübre Karışımı'nda "bidon" yerine "tank" (Ramazan, 2026-12-21 — listeye alındı, henüz yapılmadı):** Ekranda görünen
+37. **Gübre Karışımı'nda "bidon" yerine "tank" (Ramazan, 2026-12-21 — build 10'da yapıldı, 2026-12-22):** Ekranda görünen
     bütün "bidon" yazıları "tank" olur: "Aynı tanka konur mu?", kural kutusu, "… ile aynı tanka", "İki tankınız varsa",
     "A tankı / B tankı", kavanoz denemesi notu. Yer: `packages/i18n/src/tr.ts` → `fertMix` (mobil ve web aynı metni kullanır).
     Birlikte güncellenir: `docs/magaza/google-play-girisi.md` (Gübre Karışımı satırı), `docs/GUBRE_KARISIMI.md` ve bu

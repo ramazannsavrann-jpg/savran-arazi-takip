@@ -484,16 +484,16 @@ export const tr = {
       network: 'İnternet bağlantısı yok gibi görünüyor. Bağlantınızı kontrol edin.',
     },
   },
-  /** Gübre Karışımı (Ramazan, 2026-12-13): tek bidonda hangi gübre hangisiyle karışmaz. Salt okunur. */
+  /** Gübre Karışımı (Ramazan, 2026-12-13): tek tankta hangi gübre hangisiyle karışmaz. Salt okunur. */
   fertMix: {
     title: 'Gübre Karışımı',
-    subtitle: 'Aynı bidona konur mu?',
-    rule: 'Kalsiyumlu gübreler; fosforlu ve sülfatlı gübrelerle aynı bidona konmaz. Çöker, damlatıcıları tıkar. Ayrı bidonda hazırlayın ya da ayrı sulamada verin.',
+    subtitle: 'Aynı tanka konur mu?',
+    rule: 'Kalsiyumlu gübreler; fosforlu ve sülfatlı gübrelerle aynı tanka konmaz. Çöker, damlatıcıları tıkar. Ayrı tankta hazırlayın ya da ayrı sulamada verin.',
     search: 'Gübre ara (ad veya formül)',
     pick: 'Bir gübreye dokunun',
-    pickHint: 'Seçtiğiniz gübreyle aynı bidona hangilerinin konmayacağını gösteririz.',
+    pickHint: 'Seçtiğiniz gübreyle aynı tanka hangilerinin konmayacağını gösteririz.',
     change: 'Başka gübre seç',
-    selectedTitle: (name: string) => `${name} ile aynı bidona`,
+    selectedTitle: (name: string) => `${name} ile aynı tanka`,
     groups: {
       no: 'Koymayın',
       caution: 'Dikkat',
@@ -505,7 +505,7 @@ export const tr = {
       caPhosphate: 'Kalsiyum fosfat çöker.',
       caSulfate: 'Alçı (kalsiyum sülfat) çöker.',
       caMaybeSulfate: 'Kükürtlü türü kalsiyumla karışmaz; etiketine bakın.',
-      mgPhosphate: 'Suyun pH değeri 5’in altında değilse çökebilir. Ayrı bidon daha güvenli.',
+      mgPhosphate: 'Suyun pH değeri 5’in altında değilse çökebilir. Ayrı tank daha güvenli.',
       metalPhosphate: 'Mikro element fosfat olarak çöker. Şelatlı türünü kullanın.',
       unknown: 'Ürün etiketine bakın.',
     },
@@ -519,12 +519,12 @@ export const tr = {
     },
     /** Aynı gerekçeli NPK formülleri tek satırda yazılırken baştaki kısa ad. */
     npkGroup: 'NPK',
-    twoTanks: 'İki bidonunuz varsa',
-    tankA: 'A bidonu',
-    tankB: 'B bidonu',
+    twoTanks: 'İki tankınız varsa',
+    tankA: 'A tankı',
+    tankB: 'B tankı',
     tankBoth: 'İkisine de konabilir',
     jarTest:
-      'Emin değilseniz önce bir kavanozda deneyin: gübreleri sulamadaki oranda karıştırıp bir gece bekletin. Dipte tortu ya da bulanıklık olursa aynı bidona koymayın.',
+      'Emin değilseniz önce bir kavanozda deneyin: gübreleri sulamadaki oranda karıştırıp bir gece bekletin. Dipte tortu ya da bulanıklık olursa aynı tanka koymayın.',
     source:
       'Kaynak: gübre üreticilerinin ve üniversitelerin karışım tabloları. Bu bilgi yol göstermek içindir.',
     empty: 'Aramanıza uyan gübre bulunamadı.',
