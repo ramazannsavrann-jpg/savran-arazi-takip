@@ -16,7 +16,7 @@ La Aplicación es una herramienta de trabajo para distribuidores de fertilizante
 
 **Al crear y usar una cuenta**
 - Nombre, correo electrónico, contraseña (guardada solo como hash con sal), su número de miembro y teléfono opcional.
-- Si elige "Iniciar sesión con Google" o "Iniciar sesión con Apple": el nombre y el correo que nos envía ese proveedor.
+- Si elige "Entrar con Google" o "Entrar con Apple": el nombre y el correo que nos envía ese proveedor.
 - En una solicitud de Distribuidor: nombre del negocio, teléfono, país, ciudad/provincia y distrito/región.
 - El idioma que usa en la Aplicación, para enviarle las notificaciones y los correos en ese idioma. Fuera de Turquía también se envía al servidor la zona horaria de su teléfono para mostrar bien las listas de "hoy"; no se guarda.
 
