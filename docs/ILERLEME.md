@@ -12,6 +12,7 @@ Her oturum sonunda en üste tarihli not ekle: yapılanlar, kalanlar, açık soru
   diliminde (`20261222230000`, KARARLAR 106). E-posta şablonları canlıya henüz yazılmadı.
 - Alan birimi: yurt dışında hektar/akre, Türkiye'de yalnız dekar (KARARLAR 107; migration yok).
 - Ülkeye göre sponsor (migration `20261222240000`, KARARLAR 108).
+- ABD'de kilo yerine lb (KARARLAR 109).
 - **Sıradaki adım:** iPhone QR.
 
 ## 2026-12-22 (10) — Build 10: dil altyapısı ve İngilizce (`build10`; canlıda değil)

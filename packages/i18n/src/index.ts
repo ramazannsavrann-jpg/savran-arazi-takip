@@ -13,7 +13,7 @@ import productsIt from './products.it.json';
 import productsPt from './products.pt.json';
 import { pt } from './pt';
 import { tr as turkish } from './tr';
-import { decaresPerUnit } from './units';
+import { decaresPerUnit, usingPounds } from './units';
 
 export type { HelpItem, HelpSection, Messages } from './messages';
 export { areaUnit, setAreaUnit, type AreaUnit } from './units';
@@ -100,10 +100,15 @@ export function pickLang(locales: readonly (string | null | undefined)[]): Lang 
 }
 
 /** O anki dilin yazım kuralları (birim eki dahil). */
-export const langFormats = (): LangFormats & { perArea: string; decaresPerUnit: number } => ({
+export const langFormats = (): LangFormats & {
+  perArea: string;
+  decaresPerUnit: number;
+  pounds: boolean;
+} => ({
   ...ALL[current].formats,
   perArea: tr.plan.perDecare,
   decaresPerUnit: decaresPerUnit(),
+  pounds: usingPounds(),
 });
 
 export const countryName = (code: string, l: Lang = current): string => nameOf(code, l);

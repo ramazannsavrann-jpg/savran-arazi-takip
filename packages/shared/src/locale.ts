@@ -15,6 +15,8 @@ export type Formats = {
   perArea: string;
   /** Ekrandaki alan birimi kaç dekar: dekar 1, hektar 10, akre 4,0468564224. Veritabanında her zaman dekar durur. */
   decaresPerUnit: number;
+  /** Kilo yerine libre (lb): yalnız akre + libre kullanan ülke (KARARLAR 109). */
+  pounds: boolean;
   /** Merkezi katalogdaki Türkçe gübre adı → bu dildeki ad (yoksa ad olduğu gibi). */
   products: Readonly<Record<string, string>>;
 };
@@ -27,6 +29,7 @@ let current: Formats = {
   gram: 'gr',
   perArea: '/dekar',
   decaresPerUnit: 1,
+  pounds: false,
   products: {},
 };
 export const formats = (): Formats => current;

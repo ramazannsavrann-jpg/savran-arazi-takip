@@ -1,5 +1,5 @@
 import { HOME_COUNTRY } from './country';
-import { formatNumberTr } from './format';
+import { formatNumberTr, type AmountUnit } from './format';
 import { formats } from './locale';
 
 /**
@@ -30,8 +30,22 @@ export function areaInUnit(decares: number): number {
 }
 export const formatAreaNumber = (decares: number): string => formatNumberTr(areaInUnit(decares));
 
-/** Kayıttaki dekar başına miktar → ekrandaki birim başına. */
-export function doseInUnit(perDecare: number): number {
-  const k = formats().decaresPerUnit;
-  return k === 1 ? perDecare : round2(perDecare * k);
+/** Libre ile ölçülen ülkeler. Yalnız akreyle birlikte: "lb/akre". Hektar ya da dekar seçilirse kilo yazar. */
+const POUND = ['US', 'BZ', 'JM'];
+const KG_PER_POUND = 0.45359237;
+export const usesPounds = (country: string | null, unit: AreaUnit): boolean =>
+  unit === 'acre' && country !== null && POUND.includes(country);
+
+/** Ekrandaki "miktar / alan" birimi, kayıttaki (kg, g, L / dekar) birimin kaç katı. */
+function doseFactor(unit: AmountUnit): number {
+  const f = formats();
+  return f.pounds && unit === 'kg' ? KG_PER_POUND / f.decaresPerUnit : 1 / f.decaresPerUnit;
 }
+
+/** Kayıttaki dekar başına miktar → ekrandaki birim başına. */
+export function doseInUnit(perDecare: number, unit: AmountUnit): number {
+  const k = doseFactor(unit);
+  return k === 1 ? perDecare : round2(perDecare / k);
+}
+/** Ekrandaki birim başına yazılan miktar → dekar başına (kayıt). */
+export const doseToDecare = (typed: number, unit: AmountUnit): number => typed * doseFactor(unit);

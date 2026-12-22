@@ -6,6 +6,7 @@ import {
   regionOfLocale,
   setDayZone,
   setFormats,
+  usesPounds,
   type AreaUnit,
 } from '@savran/shared';
 
@@ -44,7 +45,8 @@ const UNIT_KEY = 'savran.areaUnit';
 
 /** Bayinin ülkesi öğrenilince, bayi ekranları çizilmeden önce çağrılır (KARARLAR 107). Türkiye'de hep dekar. */
 export function applyCountryUnit(country: string): void {
-  setAreaUnit(areaUnitFor(country, saved(UNIT_KEY)));
+  const unit = areaUnitFor(country, saved(UNIT_KEY));
+  setAreaUnit(unit, usesPounds(country, unit));
   setFormats(langFormats());
 }
 

@@ -7,6 +7,7 @@ import {
   pickDayZone,
   setDayZone,
   setFormats,
+  usesPounds,
   type AreaUnit,
 } from '@savran/shared';
 import { requireOptionalNativeModule } from 'expo';
@@ -44,9 +45,9 @@ function deviceLanguages(): (string | null)[] {
   return [deviceLocale()];
 }
 
-function apply(l: Lang, unit: AreaUnit) {
+function apply(l: Lang, unit: AreaUnit, pounds: boolean) {
   setDayZone(pickDayZone(deviceCountry(), deviceTimeZone()));
-  setAreaUnit(unit);
+  setAreaUnit(unit, pounds);
   setLang(l);
   setFormats(langFormats());
 }
@@ -57,6 +58,7 @@ const COUNTRY_KEY = 'savran.areaCountry';
 
 type Shown = { lang: Lang; country: string | null; chosen: string | null };
 const unitOf = (s: Shown): AreaUnit => areaUnitFor(s.country, s.chosen);
+const poundsOf = (s: Shown): boolean => usesPounds(s.country, unitOf(s));
 
 type Ctx = {
   lang: Lang;
@@ -85,7 +87,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   const update = useCallback((patch: Partial<Shown>) => {
     if (!now.current) return;
     now.current = { ...now.current, ...patch };
-    apply(now.current.lang, unitOf(now.current));
+    apply(now.current.lang, unitOf(now.current), poundsOf(now.current));
     setShown(now.current);
   }, []);
   const change = useCallback(
@@ -132,7 +134,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   const unitChoice = shown.country !== null && shown.country !== HOME_COUNTRY;
   return (
     <LanguageContext.Provider value={{ lang: shown.lang, change, unit, changeUnit, unitChoice, setCountry }}>
-      <Fragment key={`${shown.lang}-${unit}`}>{children}</Fragment>
+      <Fragment key={`${shown.lang}-${unit}-${poundsOf(shown)}`}>{children}</Fragment>
     </LanguageContext.Provider>
   );
 }

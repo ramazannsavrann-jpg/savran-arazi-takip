@@ -13,7 +13,8 @@ export const DEFAULT_UNIT: AmountUnit = 'kg';
 export type AmountUnit = (typeof AMOUNT_UNITS)[number];
 
 /** Ekranda ve WhatsApp metninde görünen birim adı (KARARLAR 98); veritabanında kg / g / L kalır. */
-export const unitLabel = (unit: AmountUnit): string => ({ kg: 'KG', g: formats().gram, L: 'L' })[unit];
+export const unitLabel = (unit: AmountUnit): string =>
+  ({ kg: formats().pounds ? 'lb' : 'KG', g: formats().gram, L: 'L' })[unit];
 
 export function isAmountUnit(value: string): value is AmountUnit {
   return (AMOUNT_UNITS as readonly string[]).includes(value);
@@ -54,7 +55,10 @@ function assertAmount(amount: number): void {
 /** Miktar kayıttaki gibi dekar başına verilir; ekrandaki birime çevrilip yazılır. */
 export function amountPerDecareParts(amount: number, unit: AmountUnit): AmountParts {
   assertAmount(amount);
-  return { main: `${formatNumberTr(doseInUnit(amount))} ${unitLabel(unit)}`, suffix: formats().perArea };
+  return {
+    main: `${formatNumberTr(doseInUnit(amount, unit))} ${unitLabel(unit)}`,
+    suffix: formats().perArea,
+  };
 }
 
 /** Tek satırlık metin: "2,5 KG/dekar" (WhatsApp metni ve listeler için). */

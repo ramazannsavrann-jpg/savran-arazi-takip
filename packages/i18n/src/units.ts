@@ -6,8 +6,11 @@ export type UnitWords = { one: string; many: string };
 
 let current: AreaUnit = 'decare';
 export const areaUnit = (): AreaUnit => current;
-export function setAreaUnit(unit: AreaUnit): void {
+let pounds = false;
+export const usingPounds = (): boolean => pounds;
+export function setAreaUnit(unit: AreaUnit, withPounds = false): void {
   current = unit;
+  pounds = withPounds;
 }
 
 /** Birim kaç dekar; sayılar @savran/shared'da buna göre çevrilir. */

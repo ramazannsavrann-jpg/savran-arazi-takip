@@ -10,10 +10,13 @@ import {
   parseDose,
   setFormats,
   toEditStages,
+  unitLabel,
+  usesPounds,
 } from './index';
 
 const base = formats();
-const use = (decaresPerUnit: number, perArea: string) => setFormats({ ...base, decaresPerUnit, perArea });
+const use = (decaresPerUnit: number, perArea: string, pounds = false) =>
+  setFormats({ ...base, decaresPerUnit, perArea, pounds });
 afterEach(() => setFormats(base));
 
 describe('alan birimi (KARARLAR 107)', () => {
@@ -47,8 +50,23 @@ describe('alan birimi (KARARLAR 107)', () => {
     expect(parseDose('10')).toBe(2.471);
     expect(formatAmountPerDecare(2.471, 'kg')).toBe('10 KG/akre');
   });
-  it.each([10, 4.0468564224])('yazılan değer kaydedilip okununca aynı kalır (%s)', (k) => {
-    use(k, '');
+  it('libre yalnız ABD gibi ülkelerde ve akreyle; gram ve litre değişmez', () => {
+    expect(usesPounds('US', 'acre')).toBe(true);
+    expect(usesPounds('US', 'hectare')).toBe(false);
+    expect(usesPounds('IN', 'acre')).toBe(false);
+    expect(usesPounds('TR', areaUnitFor('TR', 'acre'))).toBe(false);
+    use(4.0468564224, '/acre', true);
+    expect(formatAmountPerDecare(2.242, 'kg')).toBe('20 lb/acre');
+    expect(parseDose('20', 'kg')).toBe(2.242);
+    expect(unitLabel('g')).toBe('gr');
+    expect(parseDose('10', 'L')).toBe(2.471);
+  });
+  it.each([
+    [10, false],
+    [4.0468564224, false],
+    [4.0468564224, true],
+  ])('yazılan değer kaydedilip okununca aynı kalır (%s, libre %s)', (k, pounds) => {
+    use(k, '', pounds);
     for (let i = 1; i <= 4000; i++) {
       const text = formatNumberTr(i / 100);
       const stages = fromEditStages([
