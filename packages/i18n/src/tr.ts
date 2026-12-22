@@ -1,8 +1,5 @@
 import help from './help.json';
-
-/** Yardım sorusu: ya adımlar (steps) ya düz cevap (text); note = altta küçük ek bilgi. */
-export type HelpItem = { q: string; steps?: string[]; text?: string; note?: string };
-export type HelpSection = { title: string; items: HelpItem[] };
+import type { HelpSection } from './messages';
 
 /**
  * Bütün arayüz metinleri burada (Türkçe). Ekranlara doğrudan metin yazılmaz.
@@ -391,7 +388,10 @@ export const tr = {
     mapColors: 'Harita renkleri',
     mapColorsHint:
       'Bütün çalışanlar için geçerli (yalnız bayi sahibi/zirai danışman ya da ortağı değiştirir)',
+    language: 'Dil',
+    languageHint: 'Bu telefonda saklanır',
   },
+  language: { title: 'Dil', intro: 'Uygulamanın dilini seçin.', selected: 'Seçili' },
   frequentSettings: {
     title: 'Sık kullanılanlar',
     intro:
@@ -810,6 +810,7 @@ export const tr = {
     area: 'Alan (dekar)',
     areaPlaceholder: 'ör. 5 veya 5,5',
     crop: 'Ekili ürün',
+    cropSuggestions: ['Domates', 'Biber', 'Hıyar', 'Patlıcan', 'Kabak', 'Fasulye'],
     cropOther: 'Diğer ürün',
     cropMultiHint: 'Birden çok ürün seçebilirsiniz.',
     cropOtherHint: 'Listede yoksa yazın. Birden çoksa virgülle ayırın.',
@@ -1385,7 +1386,7 @@ export const tr = {
     /** Haritayla aynı 4 durum (Ramazan, 2026-12-13); günler Harita renkleri ayarından. */
     toneFilters: { all: 'Tümü', over: 'Sınırı aşan', long: 'Uzun süredir', never: 'Hiç gidilmeyen' },
     toneHint: (recent: number, warn: number) =>
-      `Sınırı aşan: ${recent + 1} gün ve üstü · Uzun süredir: ${warn + 1} gün ve üstü (günleri bayi sahibi/zirai danışman Ayarlar'dan değiştirir)`,
+      `Sınırı aşan: ${recent + 1} gün ve üstü · Uzun süredir: ${warn + 1} gün ve üstü (günleri bayi sahibi/zirai danışman ya da ortağı Ayarlar'dan değiştirir)`,
     staleDays: 'Kaç günden uzun?',
     staleDaysHint: 'Gün sayısını seçin ya da yazın.',
     staleDaysOther: 'Başka',
@@ -1494,6 +1495,7 @@ export const tr = {
   /** Uygulama içi güncelleme (Android APK, KARARLAR 46). */
   /** Bildirim izni kapalı uyarısı (ISTEKLER 35). */
   push: {
+    channel: 'Gübreleme planları',
     offWarning: 'Bildirimler kapalı, plan gelince haber alamazsınız.',
     open: 'Aç',
   },
@@ -1520,5 +1522,3 @@ export const tr = {
     note: (note: string) => `Not: ${note}`,
   },
 } as const;
-
-export type Messages = typeof tr;

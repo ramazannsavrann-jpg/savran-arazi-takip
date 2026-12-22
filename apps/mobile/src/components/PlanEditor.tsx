@@ -3,7 +3,7 @@ import {
   addProductsToStage,
   AMOUNT_UNITS,
   DEFAULT_UNIT,
-  UNIT_LABELS,
+  unitLabel,
   formatNumberTr,
   fromEditStages,
   toEditStages,
@@ -569,11 +569,11 @@ function ItemRow({
             key={u}
             accessibilityRole="button"
             accessibilityState={{ selected: item.unit === u }}
-            accessibilityLabel={`${item.productName}: ${tr.plan.unit} ${UNIT_LABELS[u]}`}
+            accessibilityLabel={`${item.productName}: ${tr.plan.unit} ${unitLabel(u)}`}
             onPress={() => onUnit(u)}
             style={[s.unit, item.unit === u && s.unitOn]}
           >
-            <Text style={[s.unitText, item.unit === u && { color: colors.white }]}>{UNIT_LABELS[u]}</Text>
+            <Text style={[s.unitText, item.unit === u && { color: colors.white }]}>{unitLabel(u)}</Text>
           </Pressable>
         ))}
       </View>

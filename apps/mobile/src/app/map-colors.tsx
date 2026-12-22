@@ -21,14 +21,13 @@ import { useMyDealer } from '@/lib/auth';
 import { dealerErrorText } from '@/lib/messages';
 import { getSupabase } from '@/lib/supabase';
 
-const t = tr.map.colors;
-
 /**
  * Hesabım → Harita renkleri (yalnız bayi sahibi; Ramazan, 2026-12-13).
  * 4 durum; sahip yalnız iki gün sınırını yazar, sonraki rengin başlangıcı kendiliğinden (sınır + 1).
  * Renk, noktaya dokununca açılan hazır listeden seçilir (yeşil/turuncu yok).
  */
 export default function MapColorsScreen() {
+  const t = tr.map.colors;
   const { session, membership } = useMyDealer();
   const dealerId = membership?.dealerId;
   const [vs, setVs] = useState<VisitSettings | null>(null);

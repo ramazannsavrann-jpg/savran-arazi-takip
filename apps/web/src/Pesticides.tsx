@@ -25,8 +25,6 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useDebounced } from './live';
 import { getSupabase } from './supabase';
 
-const t = tr.pesticides;
-const tb = tr.pesticides.beneficial;
 type CropChoice = PesticideCropGroup | 'all';
 const CROPS: CropChoice[] = [...PESTICIDE_CROP_GROUPS, 'all'];
 
@@ -36,6 +34,8 @@ const CROPS: CropChoice[] = [...PESTICIDE_CROP_GROUPS, 'all'];
  * Salt okunur. Doz ve ruhsat durumu yok; bombus bilgisinin kaynağı (firma adı) yazılmaz.
  */
 export function PesticidesPage() {
+  const tb = tr.pesticides.beneficial;
+  const t = tr.pesticides;
   const [crop, setCrop] = useState<CropChoice>('domates');
   const [pest, setPest] = useState('');
   const [query, setQuery] = useState('');
@@ -241,6 +241,8 @@ function PesticideRow({
   card: PesticideCard;
   beneficials: BeneficialSpecies[] | null;
 }) {
+  const tb = tr.pesticides.beneficial;
+  const t = tr.pesticides;
   const bee = card.cropGroup === 'domates' ? bumblebeeLine(card.bumblebee, t) : null;
   const beeText = bee ? `${BUMBLEBEE_EMOJI} ${bee.text}` : '';
   return (

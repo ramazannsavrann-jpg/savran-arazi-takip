@@ -1,5 +1,5 @@
 import { managesDealer } from '@savran/shared';
-import { tr } from '@savran/i18n';
+import { lang, langName, tr } from '@savran/i18n';
 import { getFrequentSettings } from '@savran/supabase-client';
 import { colors, fontFamily, shadow, sizes } from '@savran/theme';
 import { Redirect, router, useFocusEffect, type Href } from 'expo-router';
@@ -41,6 +41,12 @@ export default function SettingsScreen() {
       title: t.textSize,
       hint: `${tr.textSize.levels[level]} · ${t.textSizeHint}`,
       href: '/text-size',
+    },
+    {
+      icon: 'language',
+      title: t.language,
+      hint: `${langName(lang())} · ${t.languageHint}`,
+      href: '/language',
     },
     {
       icon: 'clock',

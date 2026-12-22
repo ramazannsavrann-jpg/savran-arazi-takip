@@ -1,4 +1,4 @@
-import { tr } from '@savran/i18n';
+import { lang, tr } from '@savran/i18n';
 import { managesDealer, HOME_COUNTRY } from '@savran/shared';
 import {
   getMyDealerMemberships,
@@ -14,6 +14,7 @@ import { AuthScreens } from './Auth';
 import { ADMIN_TABS, AdminPanel, type AdminTab } from './Admin';
 import { DealerApplyForm, InvitationCards, LeaveDealer } from './Dealer';
 import { FarmerDetail, FarmerList, FieldDetail, VisitsPage } from './Farmers';
+import { changeLanguage } from './language';
 import { LinkLanding } from './LinkLanding';
 import { useLive } from './live';
 import { MapPage } from './MapPage';
@@ -100,6 +101,10 @@ function Home({ session }: { session: Session }) {
 
   const dealerView = !!dealer && dealer.dealerStatus !== 'pending' && dealer.dealerStatus !== 'rejected';
   const admin = !!data?.admin;
+  // Yönetici paneli Türkçe; katalogdaki gübre adları da kaydederken Türkçe kalmalı.
+  useEffect(() => {
+    if (admin && lang() !== 'tr') changeLanguage('tr');
+  }, [admin]);
   const path = useHashPath();
 
   let title: string = tr.dealerPending.title;

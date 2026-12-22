@@ -18,10 +18,9 @@ import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { href } from './route';
 import { getSupabase } from './supabase';
 
-const t = tr.reports;
-
 /** Raporlar (web; mobildekiyle aynı hesap — KARARLAR 76): satıra dokununca ayrıntı listesi altında açılır. */
 export function ReportsPage({ dealerId, dealerName }: { dealerId: string; dealerName: string }) {
+  const t = tr.reports;
   const today = istanbulToday();
   const [period, setPeriod] = useState<ReportPeriod>('week');
   const [range, setRange] = useState<[string, string]>([today, today]);
@@ -227,6 +226,7 @@ function Group({ title, children }: { title: string; children: ReactNode }) {
 }
 
 function Line({ label, value, children }: { label: string; value: string | number; children?: ReactNode }) {
+  const t = tr.reports;
   return (
     <details className="report-line">
       <summary>

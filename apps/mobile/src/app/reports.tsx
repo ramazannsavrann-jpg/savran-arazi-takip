@@ -31,8 +31,6 @@ import { useLatest } from '@/lib/latest';
 import { getSupabase } from '@/lib/supabase';
 import { openWhatsApp } from '@/lib/whatsapp';
 
-const t = tr.reports;
-
 /** Açık ayrıntı listesi; product/crop/person sıra numarasıyla değil adıyla tutulur (veri yenilenince kaymasın). */
 type Detail =
   | { kind: 'visits' | 'unvisited' | 'written' | 'sent' | 'cancelled' | 'products' }
@@ -46,6 +44,7 @@ type DetailRow = { key: string; title: string; line: string; meta?: string; onPr
  * ayrıntı listesi. Sahip ve bütün çalışanlar görür. Grafik ve toplam gübre miktarı yok.
  */
 export default function ReportsScreen() {
+  const t = tr.reports;
   const { session, membership } = useMyDealer();
   const dealerId = membership?.dealerId;
   const today = istanbulToday();
@@ -259,6 +258,7 @@ function DetailList({
   onBack: () => void;
   onOpen: (d: Detail) => void;
 }) {
+  const t = tr.reports;
   const openField = (id: string) => router.push({ pathname: '/fields/[id]', params: { id } });
   const planRow = (p: ReportPlan): DetailRow => ({
     key: p.id,

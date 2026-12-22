@@ -1,3 +1,4 @@
+import { lang } from '@savran/i18n';
 import { colors, fontFamily, shadow, sizes } from '@savran/theme';
 import type { ReactNode } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
@@ -9,7 +10,7 @@ export function initials(name: string | null | undefined): string {
   const parts = (name ?? '').trim().split(/\s+/).filter(Boolean);
   return (
     (parts[0]?.[0] ?? '') + (parts.length > 1 ? (parts[parts.length - 1]?.[0] ?? '') : '')
-  ).toLocaleUpperCase('tr-TR');
+  ).toLocaleUpperCase(lang());
 }
 
 /** Baş harf yuvarlağı ya da simge kutusu. */

@@ -8,6 +8,7 @@ import { AnimatedSplash } from '@/components/AnimatedSplash';
 import { UpdatePrompt } from '@/components/UpdatePrompt';
 import { AuthProvider } from '@/lib/auth';
 import { DealerStatusProvider } from '@/lib/dealer-status';
+import { LanguageProvider } from '@/lib/language';
 import { applyOtaUpdateOnLaunch } from '@/lib/ota-update';
 import { TextSizeProvider } from '@/lib/text-size';
 import { EdgeSwipeBack } from '@/components/EdgeSwipeBack';
@@ -50,19 +51,21 @@ export default function RootLayout() {
   }
 
   return (
-    <AuthProvider>
-      <TextSizeProvider>
-        <DealerStatusProvider>
-          <StatusBar style="dark" />
-          <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.page } }} />
-          <SubscriptionGate />
-          <ConnectionGate />
-          <EdgeSwipeBack />
-          <KeyboardDone />
-          <UpdatePrompt />
-          {intro ? <AnimatedSplash onDone={endIntro} /> : null}
-        </DealerStatusProvider>
-      </TextSizeProvider>
-    </AuthProvider>
+    <LanguageProvider>
+      <AuthProvider>
+        <TextSizeProvider>
+          <DealerStatusProvider>
+            <StatusBar style="dark" />
+            <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.page } }} />
+            <SubscriptionGate />
+            <ConnectionGate />
+            <EdgeSwipeBack />
+            <KeyboardDone />
+            <UpdatePrompt />
+            {intro ? <AnimatedSplash onDone={endIntro} /> : null}
+          </DealerStatusProvider>
+        </TextSizeProvider>
+      </AuthProvider>
+    </LanguageProvider>
   );
 }

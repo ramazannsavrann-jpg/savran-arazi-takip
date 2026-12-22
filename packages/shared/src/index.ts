@@ -26,3 +26,4 @@ export * from './sales';
 export * from './store-products';
 export * from './plan-days';
 export * from './country';
+export * from './locale';

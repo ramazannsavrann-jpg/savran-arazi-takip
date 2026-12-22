@@ -1,6 +1,6 @@
+import { tr } from '@savran/i18n';
 import { describe, expect, it } from 'vitest';
 import {
-  CROP_SUGGESTIONS,
   joinCrops,
   MAX_CROP_TEXT,
   splitCrops,
@@ -91,7 +91,7 @@ describe('çoklu ürün (ISTEKLER 28)', () => {
   it('ürün sayısını sınırlamaz; hızlı seçimdeki ürünlerin hepsi alana sığar', () => {
     expect(joinCrops(['Patlıcan', 'Hıyar'])).toBe('Patlıcan, Hıyar');
     expect(joinCrops(['A', 'B', 'C', 'D'])).toBe('A, B, C, D');
-    expect(joinCrops([...CROP_SUGGESTIONS]).length).toBeLessThanOrEqual(MAX_CROP_TEXT);
+    expect(joinCrops([...tr.fields.cropSuggestions]).length).toBeLessThanOrEqual(MAX_CROP_TEXT);
     expect(joinCrops([])).toBe('');
   });
 });

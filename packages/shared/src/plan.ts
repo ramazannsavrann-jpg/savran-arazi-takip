@@ -2,7 +2,7 @@
  * Gübreleme planlaması — saf yardımcılar (mobil, web ve testler ortak kullanır).
  * Kural: yalnızca DEKAR BAŞINA miktar; toplam miktar hesaplanmaz.
  */
-import { isAmountUnit, parseNumberTr, type AmountUnit } from './format';
+import { isAmountUnit, parseLooseNumber, type AmountUnit } from './format';
 
 /** Dekara miktar üst sınırı (veritabanı numeric(10,3)). */
 export const MAX_DOSE = 9_999_999;
@@ -14,7 +14,7 @@ export const MAX_DOSE = 9_999_999;
 export function parseDose(input: string): number | null {
   const s = input.trim().replace(/\s/g, '');
   if (!s) return null;
-  const n = /^\d+\.\d{1,2}$/.test(s) ? Number(s) : parseNumberTr(s);
+  const n = parseLooseNumber(s);
   if (n === null || !Number.isFinite(n)) return null;
   const rounded = Math.round(n * 1000) / 1000;
   if (rounded <= 0 || rounded > MAX_DOSE) return null;

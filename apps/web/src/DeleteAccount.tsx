@@ -1,4 +1,4 @@
-import { tr } from '@savran/i18n';
+import { lang, langName, LANGS, tr, type Lang } from '@savran/i18n';
 import {
   clearLocalSession,
   deleteMyAccount,
@@ -6,9 +6,8 @@ import {
   type AccountDeletionInfo,
 } from '@savran/supabase-client';
 import { useEffect, useState } from 'react';
+import { changeLanguage } from './language';
 import { getSupabase } from './supabase';
-
-const t = tr.deleteAccount;
 
 /** arazi.aisaasavran.com/hesap-sil — Google Play'in istediği web silme sayfası (giriş gerekmeden açılır; KARARLAR 75). */
 export function DeleteAccountPage({
@@ -20,6 +19,7 @@ export function DeleteAccountPage({
   onSignIn: () => void;
   onDeleted: () => void;
 }) {
+  const t = tr.deleteAccount;
   const [done, setDone] = useState(false);
   return (
     <main>
@@ -67,6 +67,7 @@ export function DeleteAccountPage({
 }
 
 function DeleteForm({ onDone }: { onDone: () => void }) {
+  const t = tr.deleteAccount;
   const [info, setInfo] = useState<AccountDeletionInfo | null>(null);
   const [name, setName] = useState('');
   const [error, setError] = useState<string | null>(null);
@@ -75,7 +76,7 @@ function DeleteForm({ onDone }: { onDone: () => void }) {
     getAccountDeletionInfo(getSupabase())
       .then(setInfo)
       .catch(() => setError(t.errors.network));
-  }, []);
+  }, [t]);
   const dealer = info?.dealerName ?? '';
   const remove = async () => {
     setError(null);
@@ -128,8 +129,19 @@ function DeleteForm({ onDone }: { onDone: () => void }) {
 
 /** Sayfa altı bağlantıları. */
 export function LegalFooter() {
+  const t = tr.deleteAccount;
   return (
     <footer className="legal-links">
+      <label>
+        <span className="sr-only">{tr.language.title}</span>
+        <select value={lang()} onChange={(e) => changeLanguage(e.target.value as Lang)}>
+          {LANGS.map((l) => (
+            <option key={l} value={l}>
+              {langName(l)}
+            </option>
+          ))}
+        </select>
+      </label>
       <a href="/destek">{tr.legal.support}</a>
       <a href="/gizlilik">{tr.legal.privacy}</a>
       <a href="/kvkk">{tr.legal.kvkk}</a>

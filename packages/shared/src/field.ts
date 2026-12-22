@@ -1,7 +1,5 @@
-import { parseNumberTr } from './format';
-
-/** Ekili ürün önerileri (sebze seracılığı); serbest yazı da olur. */
-export const CROP_SUGGESTIONS = ['Domates', 'Biber', 'Hıyar', 'Patlıcan', 'Kabak', 'Fasulye'] as const;
+import { parseLooseNumber } from './format';
+import { formats } from './locale';
 
 /**
  * Arazide birden çok ürün (ISTEKLER 28, 36): sayı sınırı yok. Ürün başına ayrı dekar yok; tek "Ekili ürün" alanında
@@ -31,7 +29,7 @@ export function joinCrops(crops: string[]): string {
 export function parseDecare(input: string): number | null {
   const s = input.trim().replace(/\s/g, '');
   if (!s) return null;
-  const n = /^\d+\.\d{1,2}$/.test(s) ? Number(s) : parseNumberTr(s);
+  const n = parseLooseNumber(s);
   if (n === null || !Number.isFinite(n) || n <= 0 || n >= 1e8) return null;
   return Math.round(n * 100) / 100;
 }
@@ -51,13 +49,18 @@ export function parseTrDate(input: string): string | null {
 export function formatTrDate(iso: string | null | undefined): string {
   if (!iso) return '';
   const m = iso.match(/^(\d{4})-(\d{2})-(\d{2})/);
-  return m ? `${Number(m[3])}.${Number(m[2])}.${m[1]}` : '';
+  if (!m) return '';
+  const f = formats();
+  if (f.date === 'words') return `${Number(m[3])} ${f.months[Number(m[2]) - 1]} ${m[1]}`;
+  if (f.date === 'slash') return `${m[3]}/${m[2]}/${m[1]}`;
+  return `${Number(m[3])}.${Number(m[2])}.${m[1]}`;
 }
 
 /** GPS doğruluğu: 7.6 → "± 8 m"; 1 km üstü "± 1,2 km". */
 export function formatAccuracy(meters: number | null | undefined): string {
   if (meters === null || meters === undefined || !Number.isFinite(meters)) return '';
-  if (meters >= 1000) return `± ${(Math.round(meters / 100) / 10).toString().replace('.', ',')} km`;
+  if (meters >= 1000)
+    return `± ${(Math.round(meters / 100) / 10).toString().replace('.', formats().decimal)} km`;
   return `± ${Math.max(1, Math.round(meters))} m`;
 }
 

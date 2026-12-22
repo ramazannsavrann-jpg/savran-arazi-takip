@@ -23,15 +23,12 @@ import { dealerErrorText } from '@/lib/messages';
 import { getSupabase } from '@/lib/supabase';
 
 type Action = 'partner' | 'employee' | 'remove';
-const QUESTIONS: Record<Action, { ask: (n: string) => string; yes: string; done: (n: string) => string }> = {
-  partner: { ask: tr.dealer.makePartnerConfirm, yes: tr.dealer.makePartnerYes, done: tr.dealer.madePartner },
-  employee: {
-    ask: tr.dealer.makeEmployeeConfirm,
-    yes: tr.dealer.makeEmployeeYes,
-    done: tr.dealer.madeEmployee,
-  },
-  remove: { ask: tr.dealer.removeConfirm, yes: tr.dealer.removeYes, done: tr.dealer.removed },
-};
+function question(a: Action): { ask: (n: string) => string; yes: string; done: (n: string) => string } {
+  const d = tr.dealer;
+  if (a === 'partner') return { ask: d.makePartnerConfirm, yes: d.makePartnerYes, done: d.madePartner };
+  if (a === 'employee') return { ask: d.makeEmployeeConfirm, yes: d.makeEmployeeYes, done: d.madeEmployee };
+  return { ask: d.removeConfirm, yes: d.removeYes, done: d.removed };
+}
 
 /**
  * Sahip ve ortak: çalışan listesi, üye numarasıyla DAVET (kişi uygulamada onaylar; KARARLAR 73), onay bekleyenler +
@@ -93,7 +90,7 @@ export default function DealerEmployees() {
     setBusy(false);
     setAsk(null);
     if (!r.ok) return setMessage({ kind: 'error', text: dealerErrorText(r.error) });
-    setMessage({ kind: 'info', text: QUESTIONS[action].done(m.fullName || tr.dealer.noName) });
+    setMessage({ kind: 'info', text: question(action).done(m.fullName || tr.dealer.noName) });
     load();
   };
 
@@ -147,9 +144,9 @@ export default function DealerEmployees() {
             {ask?.userId === m.userId ? (
               <View style={{ gap: 10, marginTop: 8 }}>
                 <Notice kind={ask.action === 'partner' ? 'info' : 'error'}>
-                  {QUESTIONS[ask.action].ask(name)}
+                  {question(ask.action).ask(name)}
                 </Notice>
-                <BigButton title={QUESTIONS[ask.action].yes} onPress={() => act(m, ask.action)} busy={busy} />
+                <BigButton title={question(ask.action).yes} onPress={() => act(m, ask.action)} busy={busy} />
                 <BigButton variant="cancel" title={tr.dealer.cancel} onPress={() => setAsk(null)} />
               </View>
             ) : (

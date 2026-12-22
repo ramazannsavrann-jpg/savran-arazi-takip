@@ -1,7 +1,7 @@
 /**
  * Gübre kataloğu: merkezi ürünler (herkes) + bayinin kendi ürünleri (yalnız o bayi). RLS sunucuda.
  */
-import { trFold, type AmountUnit } from '@savran/shared';
+import { productLabel, trFold, type AmountUnit } from '@savran/shared';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Database } from './database.types';
 
@@ -75,12 +75,12 @@ const toProduct = (r: Row): Product => ({
   dealerId: r.dealer_id,
   // Eski kategoriler ('single_nutrient', 'silicon') NPK ve saf gübrelerde gösterilir.
   category: (LEGACY_NPK.has(r.category) ? 'npk' : r.category) as ProductCategory,
-  displayName: r.display_name,
+  displayName: r.dealer_id ? r.display_name : productLabel(r.display_name),
   formula: r.formula,
   defaultUnit: r.default_unit as AmountUnit,
   isActive: r.is_active,
   own: r.dealer_id !== null,
-  searchText: r.search_text ?? trFold(`${r.display_name} ${r.formula ?? ''}`) ?? '',
+  searchText: `${r.search_text ?? trFold(`${r.display_name} ${r.formula ?? ''}`) ?? ''} ${trFold(productLabel(r.display_name)) ?? ''}`,
   sponsorId: r.sponsor_id ?? null,
 });
 

@@ -39,6 +39,7 @@ export default function Profile() {
           onPress={() => router.push('/baglan')}
         />
         <BigButton variant="secondary" title={tr.textSize.title} onPress={() => router.push('/text-size')} />
+        <BigButton variant="secondary" title={tr.language.title} onPress={() => router.push('/language')} />
         <BigButton variant="secondary" title={tr.help.title} onPress={() => router.push('/help')} />
         <AccountPanel />
       </ScrollView>

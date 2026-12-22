@@ -1,4 +1,4 @@
-import { formatNumberTr, parseNumberTr } from './format';
+import { formatNumberTr, parseLooseNumber } from './format';
 
 /**
  * Çiftçi satış takibi — "Satışlarım" (ISTEKLER 32, KARARLAR 90). Yalnız çiftçinin kendi bilgisi; bayi ve yönetici görmez.
@@ -113,7 +113,7 @@ export function cleanSeasonName(input: string): string | null {
 export function parseSaleNumber(input: string, { allowZero = false } = {}): number | null {
   const s = input.trim().replace(/\s/g, '');
   if (!s) return null;
-  const n = /^\d+\.\d{1,2}$/.test(s) ? Number(s) : parseNumberTr(s);
+  const n = parseLooseNumber(s);
   if (n === null || !Number.isFinite(n) || n < 0 || (!allowZero && n === 0) || n >= 1e9) return null;
   return Math.round(n * 100) / 100;
 }

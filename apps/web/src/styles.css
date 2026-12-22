@@ -1046,3 +1046,14 @@ button.link {
   color: inherit;
   padding: 6px 0;
 }
+.legal-links select {
+  font: inherit;
+  min-height: 36px;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}

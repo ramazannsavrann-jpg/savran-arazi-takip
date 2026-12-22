@@ -128,6 +128,10 @@
           "text": "Diğer → Ayarlar → Yazı boyutu'na girin. \"Büyük\" ya da \"Çok büyük\"ü seçin."
         },
         {
+          "q": "Uygulamanın dilini nasıl değiştiririm?",
+          "text": "Diğer → Ayarlar → Dil'e girin, dilinizi seçin."
+        },
+        {
           "q": "Hesabımı nasıl silerim?",
           "text": "Diğer → Hesabım → \"Hesabımı sil\"e basın ve onaylayın.",
           "note": "Geri alınamaz. Bayi sahibi/zirai danışman hesabını silerse bütün çiftçi, arazi, plan ve ziyaret kayıtları da silinir. Ortağı varsa kayıtlar silinmez, ortağına geçer."
@@ -193,6 +197,10 @@
         {
           "q": "Yazıları nasıl büyütürüm?",
           "text": "Profil → Yazı boyutu'na girin. \"Büyük\" ya da \"Çok büyük\"ü seçin."
+        },
+        {
+          "q": "Uygulamanın dilini nasıl değiştiririm?",
+          "text": "Profil → Dil'e girin, dilinizi seçin."
         },
         {
           "q": "Hesabımı nasıl silerim?",

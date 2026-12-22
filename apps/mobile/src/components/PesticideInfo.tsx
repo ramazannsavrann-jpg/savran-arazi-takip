@@ -28,8 +28,6 @@ import { Notice, TextField } from './form';
 import { Body } from './ui';
 import { keyboardList } from '@/lib/keyboard';
 
-const t = tr.pesticides;
-const tb = tr.pesticides.beneficial;
 type CropChoice = PesticideCropGroup | 'all';
 const CROPS: CropChoice[] = [...PESTICIDE_CROP_GROUPS, 'all'];
 
@@ -38,6 +36,8 @@ const CROPS: CropChoice[] = [...PESTICIDE_CROP_GROUPS, 'all'];
  * Doz ve ruhsat durumu yok; bombus bilgisinin kaynağı (firma adı) yazılmaz.
  */
 export function PesticideInfo() {
+  const tb = tr.pesticides.beneficial;
+  const t = tr.pesticides;
   const [crop, setCrop] = useState<CropChoice>('domates');
   const [query, setQuery] = useState('');
   const [debounced, setDebounced] = useState('');
@@ -211,6 +211,8 @@ function PesticideCardView({
   harvestSource: string;
   species: BeneficialSpecies[];
 }) {
+  const tb = tr.pesticides.beneficial;
+  const t = tr.pesticides;
   // Seçili yararlılar; hiçbiri seçilmediyse hepsi
   const shown = card.beneficials ? (species.length > 0 ? species : [...BENEFICIAL_SPECIES]) : [];
   const bee = card.cropGroup === 'domates' ? bumblebeeLine(card.bumblebee, t) : null;

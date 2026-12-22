@@ -1,3 +1,6 @@
+import { formatTrDate } from './field';
+import { formats } from './locale';
+
 /**
  * Abonelik (Faz 15, KARARLAR 47). Tarihler İstanbul takvim günü, 'YYYY-AA-GG' metni olarak taşınır
  * (saat dilimi kayması olmasın diye Date'e çevrilmeden hesaplanır). Yazma yetkisinin asıl denetimi
@@ -147,6 +150,7 @@ export function isSubscriptionReadOnly(s: SubscriptionStatus | null | undefined)
 
 /** '2026-12-08' → '08.12.2026' */
 export function formatDateTr(ymd: string): string {
+  if (formats().date !== 'dots') return formatTrDate(ymd);
   const [y, m, d] = parse(ymd);
   return `${String(d).padStart(2, '0')}.${String(m).padStart(2, '0')}.${y}`;
 }
