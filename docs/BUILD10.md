@@ -38,7 +38,7 @@ Ayrıntılı kararlar için önce `docs/KARARLAR.md` madde 82, 89 ve 90'ı oku. 
 - [ ] **TestFlight denemesinden önce** `ulke_ve_deneme`, `magaza_aboneligi` ve `ortak_rolu` migration'ları canlıya uygulanacak.
 - [ ] Google bildirim adresi `…/abonelik/google` (Pub/Sub push).
 - [ ] TestFlight'ta gerçek deneme: satın al, geri yükle, yenileme, iptal.
-- [ ] Kullanım koşullarına abonelik bölümü ve mağaza açıklamasına koşullar/gizlilik bağlantısı (Apple ister; hukuki metin, Ramazan onaylar).
+- [ ] **Metinler yazıldı, Ramazan'ın onayını bekliyor (2026-12-22):** kullanım koşulları, gizlilik, KVKK. Onaydan sonra 6 dile çevrilecek. Kullanım koşullarına abonelik bölümü ve mağaza açıklamasına koşullar/gizlilik bağlantısı (Apple ister; hukuki metin, Ramazan onaylar).
 
 **Mağaza kuralı denetimi (2026-12-22; Apple 3.1.1, 3.1.2, 2.3.10, abonelik sayfası; Google Play abonelik politikası):** paket adı,
 süresi, tam fiyat en büyük yazı, neyin dahil olduğu, kendiliğinden yenilenme, iptal yolu, geri yükle, koşullar ve gizlilik
