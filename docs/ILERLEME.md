@@ -9,6 +9,7 @@ Her oturum sonunda en üste tarihli not ekle: yapılanlar, kalanlar, açık soru
 - Yapıldı: hesap silinince Apple bağlantısı da kaldırılır (KARARLAR 111, `supabase/functions/hesap-sil`); Yardım'a 4 abonelik sorusu (7 dil).
 - Apple anahtarı ve sırrı girildi, Apple kabul etti; `hesap-sil` yayında. Kalan: iPhone'da deneme. `abonelik` işlevi artık `_shared/jwt.ts` kullanır, bir sonraki yayında o dosyayla gönder.
 - Yapıldı: bidon→tank; 7 dilde mağaza metinleri (`magaza-metinleri.json`, sınırlar testte) ve iPhone görüntüleri (`gorsel/ios/<dil>/`). App Store Connect'e girilmedi.
+- Uyumluluk denendi (2026-12-22): canlıdaki uygulama (main) + build 10'un 7 migration'ı → uçtan uca, giriş (85) ve senkron testleri geçti; pgTAP'ta yalnız beklenen farklar (3 Şubat'ta 7 gün deneme, hesap silme bilgisine eklenen alanlar). Canlıda 13 bayi, 17 çiftçi; 2 telefon numarasının başına 0 eklenecek. Canlıya almak Ramazan'ın onayını bekliyor.
 - Sıradaki: App Store Connect'e taslak giriş (Mac), 7 migration'ı canlıya alma, TestFlight sürümü. Google Play tanıtım görseli kapalı testten sonra.
 
 ## 2026-12-22 (11) — Build 10: 7 dil tamam (`build10`; canlıda değil)
