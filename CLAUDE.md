@@ -56,6 +56,9 @@ Bu repoda çalışan her Claude oturumu (farklı hesap/sohbet olabilir) bu dosya
 - **Değişikliklerde APK basılmaz** (Ramazan, 2026-12-18; önceki "toplu APK" kuralının yerine): main'e birleştirme APK basmaz/yayınlamaz. Fikirler `docs/ISTEKLER.md`'de toplanır; Ramazan APK isterse `apps/mobile/APK_SURUM` dosyası eklenip (ya da içindeki sayı artırılıp) main'e gönderilir (ya da Actions → "Android APK" elle). `[skip ci]` artık APK için gerekmez (Cloudflare'i de atladığı için kullanma).
 
 - **Yalnız not değişince (docs/ ve `*.md`) CI uzun testleri atlar** (Ramazan, 2026-12-22; `scripts/ci-kod-degisti.sh`): veritabanı ve uçtan uca işleri "skipped" görünür, bu normaldir; diğerleri geçince birleştir. Kod değişince hepsi çalışır.
+- **Test** (Ramazan, 2026-12-22): değişen kısım bir kez test edilir, tüm testler iş sonunda bir kez çalıştırılır; geçen test sebepsiz tekrarlanmaz. Ödeme ve veritabanı işlerinde gerektiği kadar kontrol edilir.
+- **Araştırma** (Ramazan, 2026-12-22): geniş araştırma (en az 5 yaklaşım, uzman ekibi) yalnız yeni projede veya zor hedefte yapılır; küçük düzeltme doğrudan yapılır.
+- **Ek iş** (Ramazan, 2026-12-22): istenmeyen ama faydalı bir iş fark edilirse yapılmaz, iş sonunda listelenir. Bir değişikliğin bütün ilgili yerlerde yapılması ek iş sayılmaz.
 - Başarı uydurma. "Çalışıyor" demeden önce test et, çıktıyı göster.
 - RLS için otomatik testler yaz: başka bayinin verisine erişim denemesi **başarısız** olmalı.
 - Miktar biçimlendirme için birim testi yaz (ondalık virgül, birim: "2,5 kg/dekar").

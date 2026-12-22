@@ -4,6 +4,11 @@ Her oturum sonunda en üste tarihli not ekle: yapılanlar, kalanlar, açık soru
 
 ---
 
+## 2026-12-22 (3) — Çalışma kuralları CLAUDE.md'ye yazıldı
+
+- Yalnız not: test, araştırma ve ek iş kuralları (CLAUDE.md bölüm 6). Kod değişmedi.
+- **Sıradaki adım:** Ramazan "başla" deyince build 10.
+
 ## 2026-12-22 (2) — Yalnız not değişince uzun testler atlanır
 
 - `scripts/ci-kod-degisti.sh`: değişenler yalnız `docs/` ve `*.md` ise veritabanı ve uçtan uca testleri "skipped" olur. Kod
