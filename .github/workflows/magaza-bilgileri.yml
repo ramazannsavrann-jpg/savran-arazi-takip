@@ -35,6 +35,7 @@ jobs:
           ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
         run: |
           printf '%s\n' "$ASC_KEY_P8" > asc.p8
+          export MIN_BUILD=$(sed -n 2p .github/appstore/is)
           for IS in $(head -1 .github/appstore/is | cut -d: -f2); do
             case "$IS" in durum|yaz|ic|bekle|bagla) python ".github/appstore/$IS.py" ;; *) echo "bilinmeyen iş: $IS"; exit 1 ;; esac
           done
