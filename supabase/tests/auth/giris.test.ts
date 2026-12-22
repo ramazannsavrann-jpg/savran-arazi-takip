@@ -170,7 +170,7 @@ describe('Kod e-postası uygulamanın dilinde (KARARLAR 105)', () => {
     const e = `landwirt-${run}@test.local`;
     const t0 = Date.now() - 1000;
     await signUpWithPassword(newClient(), { fullName: 'Hans', email: e, password, lang: 'de' });
-    expect(await latestCode(e, 'Ihr Bestätigungscode für Savran Field', t0)).toMatch(/^\d{6}$/);
+    expect(await latestCode(e, 'Savran Field-Code', t0)).toMatch(/^\d{6}$/);
   });
 });
 
