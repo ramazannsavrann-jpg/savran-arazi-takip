@@ -1,5 +1,5 @@
 import { tr } from '@savran/i18n';
-import { getFarmer, listFieldsByFarmer, setFarmerActive } from '@savran/supabase-client';
+import { getFarmer, getFarmerLink, listFieldsByFarmer, setFarmerActive } from '@savran/supabase-client';
 import { colors, fontFamily, shadow, sizes } from '@savran/theme';
 import { Redirect, router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
@@ -21,8 +21,12 @@ export default function FarmerDetail() {
   const { session, membership } = useMyDealer();
   const { data, failed, reload } = useLoad(async () => {
     const supabase = getSupabase();
-    const [farmer, fields] = await Promise.all([getFarmer(supabase, id), listFieldsByFarmer(supabase, id)]);
-    return { farmer, fields };
+    const [farmer, fields, link] = await Promise.all([
+      getFarmer(supabase, id),
+      listFieldsByFarmer(supabase, id),
+      getFarmerLink(supabase, id).catch(() => null),
+    ]);
+    return { farmer, fields, link };
   }, id);
   const [confirm, setConfirm] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -40,7 +44,7 @@ export default function FarmerDetail() {
         onRetry={reload}
       />
     );
-  const { farmer, fields } = data;
+  const { farmer, fields, link } = data;
 
   const toggle = async (active: boolean) => {
     if (!farmer) return;
@@ -71,7 +75,7 @@ export default function FarmerDetail() {
               <Row label={tr.farmers.village} value={farmer.village} />
               <Row label={tr.farmers.district} value={farmer.district} />
             </View>
-            <LinkCard farmerId={farmer.id} />
+            <LinkCard farmerId={farmer.id} initial={link} />
             <BigButton
               variant="secondary"
               title={tr.farmers.edit}
