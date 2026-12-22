@@ -7,7 +7,11 @@ Her oturum sonunda en üste tarihli not ekle: yapılanlar, kalanlar, açık soru
 ## 2026-12-23 — build 10: yeni tasarım (KARARLAR 112, 113)
 
 - Yapıldı: ürün resimleri, ziyaret listesi, plan ekranı, eşit iki düğme, aynı gün gelen planların hepsi açık; mobil ve web birlikte. Harita yuvarlaklarında gün sayısı. Mağaza görüntüleri yeni tasarımla yenilendi (49 adet).
-- Kalan (her biri Ramazan'a sorularak): 7 migration'ı canlıya alma, TestFlight sürümü ve iPhone denemesi, App Store Connect girişi, incelemeye gönderme.
+- **7 migration canlıda** (2026-12-23, Ramazan onayladı). Yedek: canlıda `yedek_20261223` şeması (istemciye kapalı; ilaç kartları hariç bütün tablolar, işlev ve kural tanımları). Kişisel veri içerir: build 10 yayınlanıp sorunsuz çalışınca Ramazan'a sorup silinecek.
+- App Store 1.1.0 **taslağı** yazıldı: `.github/appstore/` + `magaza-bilgileri.yml` (`.github/appstore/is` dosyasına `N: yaz` yazıp gönder; `durum` yalnız okur). Yayın elle, incelemeye gönderilmedi. Abonelik inceleme resmi (`gorsel/ios/abonelik.jpg`) web çiziminden; TestFlight'tan çekilenle değişecek.
+- TestFlight 1.1.0 (10) iç testte (yalnız Ramazan; Mac'te TestFlight). `ios.yml` main dışından basılınca dış gruba/incelemeye göndermez. QR dosyası canlıda (#132).
+- **main'e uygulama kodu göndermeyin:** otomatik güncelleme build 10 deneyenlerin telefonuna eski kodu indirir (runtimeVersion aynı).
+- Kalan: deneme (abonelik, geri yükle, Apple ile hesap silme; QR için gerçek iPhone), e-posta şablonları, hukuki metin tarihi, gizlilik beyanı (satın alma geçmişi), yayın ülkeleri, incelemeye gönderme (Ramazan'a sorulacak).
 
 ## 2026-12-22 (gece) — build 10: Apple bağlantısı ve abonelik yardımı
 

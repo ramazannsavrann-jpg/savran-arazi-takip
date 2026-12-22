@@ -35,7 +35,7 @@ Ayrıntılı kararlar için önce `docs/KARARLAR.md` madde 82, 89 ve 90'ı oku. 
 - [x] Supabase sırrı `APPLE_IAP_KEY` (Ramazan girdi; Apple anahtarı kabul etti). Kimlikler kodda, sır değil.
 - [ ] Supabase sırrı `GOOGLE_PLAY_SERVICE_ACCOUNT` (kapalı testten sonra).
 - [x] İşlev yayında; Apple bildirim adresi (gerçek ve deneme) `…/functions/v1/abonelik/apple`.
-- [ ] **TestFlight denemesinden önce** `ulke_ve_deneme`, `magaza_aboneligi` ve `ortak_rolu` migration'ları canlıya uygulanacak.
+- [x] Build 10'un 7 migration'ı canlıda (2026-12-23).
 - [x] **Apple bağlantısını kaldırma (KARARLAR 111):** sır `APPLE_SIGNIN_KEY` girildi, Apple anahtarı (HC3S6L299Y) kabul etti, `hesap-sil` yayında. Kalan: TestFlight sürümünde iPhone'da deneme hesabıyla deneme.
 - [ ] Google bildirim adresi `…/abonelik/google` (Pub/Sub push).
 - [ ] TestFlight'ta gerçek deneme: satın al, geri yükle, yenileme, iptal.
