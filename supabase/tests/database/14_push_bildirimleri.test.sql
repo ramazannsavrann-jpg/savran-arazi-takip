@@ -143,5 +143,23 @@ select is(public.check_push_dispatch_secret('yanlis'), false, 'Yanlış sır red
 select is(public.check_push_dispatch_secret(''), false, 'Boş sır reddedilir');
 reset role;
 
+-- ---------------------------------------------------------------------------
+-- Bildirim dili: hesabın dili; bilinmeyen dilde Türkçe (KARARLAR 105)
+-- ---------------------------------------------------------------------------
+delete from public.notifications;
+update auth.users set raw_user_meta_data = coalesce(raw_user_meta_data, '{}') || '{"lang":"de"}'
+where id = 'f0000000-0000-0000-0000-000000000001';
+select tests.as_user('a0000000-0000-0000-0000-000000000002');
+select pg_temp.edit_and_send('app');
+reset role;
+select is((select body from public.notifications where user_id = 'f0000000-0000-0000-0000-000000000001'),
+  'Ihr Düngeplan wurde aktualisiert. Domates Serası', 'Almanca kullanan çiftçiye bildirim Almanca');
+update auth.users set raw_user_meta_data = raw_user_meta_data || '{"lang":"xx"}'
+where id = 'f0000000-0000-0000-0000-000000000001';
+select is(private.user_lang('f0000000-0000-0000-0000-000000000001'), 'tr', 'Tanınmayan dil: Türkçe');
+select is((select count(*)::int from unnest(array['plan_new', 'plan_updated', 'dealer_invite']) k,
+    unnest(array['tr', 'en', 'es', 'de', 'fr', 'pt', 'it']) l where private.push_text(k, l) is null), 0,
+  'Her bildirim yazısı 7 dilde var');
+
 select * from finish();
 rollback;

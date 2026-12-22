@@ -165,6 +165,15 @@ describe('Kayıt → e-posta kodu → giriş', () => {
   });
 });
 
+describe('Kod e-postası uygulamanın dilinde (KARARLAR 105)', () => {
+  it('Almanca kayıt: Almanca kod e-postası', async () => {
+    const e = `landwirt-${run}@test.local`;
+    const t0 = Date.now() - 1000;
+    await signUpWithPassword(newClient(), { fullName: 'Hans', email: e, password, lang: 'de' });
+    expect(await latestCode(e, 'Ihr Bestätigungscode für Savran Field', t0)).toMatch(/^\d{6}$/);
+  });
+});
+
 describe('Şifremi unuttum → kod → yeni şifre', () => {
   const resetEmail = `bayi-${run}@test.local`;
   const oldPassword = 'Biber-2026!';

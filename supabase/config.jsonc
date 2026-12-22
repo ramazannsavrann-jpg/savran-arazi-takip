@@ -290,14 +290,14 @@
       //   "sender_name": "Admin"
       // },
 
-      // Savran: Türkçe e-posta şablonları (6 haneli kod). Uzak projeye de aynısı uygulanır.
+      // Savran: 7 dilde e-posta şablonları (6 haneli kod; dil .Data.lang, yoksa Türkçe). Uzak projeye de aynısı uygulanır.
       "template": {
         "confirmation": {
-          "subject": "Savran Arazi Takip doğrulama kodunuz",
+          "subject": "{{ $l := printf `%v` .Data.lang }}{{ if eq $l `en` }}Your Savran Field verification code{{ else if eq $l `es` }}Su código de verificación de Savran Field{{ else if eq $l `de` }}Ihr Bestätigungscode für Savran Field{{ else if eq $l `fr` }}Votre code de vérification Savran Field{{ else if eq $l `pt` }}Seu código de confirmação do Savran Field{{ else if eq $l `it` }}Il tuo codice di conferma Savran Field{{ else }}Savran Arazi Takip doğrulama kodunuz{{ end }}",
           "content_path": "./supabase/templates/dogrulama.html"
         },
         "recovery": {
-          "subject": "Savran Arazi Takip şifre yenileme kodunuz",
+          "subject": "{{ $l := printf `%v` .Data.lang }}{{ if eq $l `en` }}Your Savran Field password reset code{{ else if eq $l `es` }}Su código de Savran Field para cambiar la contraseña{{ else if eq $l `de` }}Ihr Code zum Zurücksetzen des Passworts für Savran Field{{ else if eq $l `fr` }}Votre code Savran Field pour réinitialiser le mot de passe{{ else if eq $l `pt` }}Seu código do Savran Field para redefinir a senha{{ else if eq $l `it` }}Il tuo codice Savran Field per reimpostare la password{{ else }}Savran Arazi Takip şifre yenileme kodunuz{{ end }}",
           "content_path": "./supabase/templates/sifre-yenileme.html"
         }
       },

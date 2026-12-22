@@ -37,13 +37,13 @@ export function signInWithPassword(client: Client, email: string, password: stri
 /** Kayıt. E-posta doğrulaması açıksa oturum gelmez; kullanıcıya kod ekranı gösterilir. */
 export function signUpWithPassword(
   client: Client,
-  input: { fullName: string; email: string; password: string },
+  input: { fullName: string; email: string; password: string; lang?: string },
 ) {
   return guard<{ needsCode: boolean }>(async () => {
     const { data, error } = await client.auth.signUp({
       email: normalizeEmail(input.email),
       password: input.password,
-      options: { data: { full_name: input.fullName.trim() } },
+      options: { data: { full_name: input.fullName.trim(), ...(input.lang && { lang: input.lang }) } },
     });
     if (error) return fail(error);
     // Supabase, kayıtlı e-postayı sızdırmamak için hata yerine kimliksiz kullanıcı döndürebilir.
@@ -52,6 +52,12 @@ export function signUpWithPassword(
     }
     return { ok: true, needsCode: !data.session };
   });
+}
+
+/** Bildirim ve kod e-postalarının dili hesapta saklanır (KARARLAR 105). Yazılamazsa bir sonraki açılışta yine denenir. */
+export async function saveUserLang(client: Client, session: Session, lang: string): Promise<void> {
+  if (session.user.user_metadata.lang === lang) return;
+  await client.auth.updateUser({ data: { lang } }).catch(() => {});
 }
 
 export function verifySignUpCode(client: Client, email: string, code: string) {
