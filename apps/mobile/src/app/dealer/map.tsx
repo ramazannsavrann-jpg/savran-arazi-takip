@@ -20,7 +20,9 @@ import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Linking, Pressable, StyleSheet, View } from 'react-native';
 import { Text } from '@/components/Text';
+import { CropBox } from '@/components/CropImage';
 import { Notice } from '@/components/form';
+import { Icon } from '@/components/Icon';
 import { MapView } from '@/components/map/MapView';
 import type { MapCommand, MapEvent } from '@/components/map/types';
 import { BigButton, TopBand } from '@/components/ui';
@@ -142,22 +144,29 @@ export default function MapScreen() {
         label={membership?.dealerName ?? tr.appName}
         title={tr.map.title}
       />
-      <View style={s.legend} accessibilityRole="summary">
-        {VISIT_TONES.map((tone) => (
-          <View key={tone} style={s.legendItem}>
-            <View style={[s.dot, { backgroundColor: vs.colors[tone] }]} />
-            <Text style={s.legendText}>
-              {tr.map.tones[tone]}
-              {rangeText(tone) ? <Text style={s.legendRange}>{` · ${rangeText(tone)}`}</Text> : null}
-            </Text>
-          </View>
-        ))}
-        {managesDealer(membership?.role) ? (
-          <Pressable accessibilityRole="link" onPress={() => router.push('/map-colors')} style={s.legendEdit}>
-            <Text style={s.legendEditText}>{tr.map.colors.edit}</Text>
-          </Pressable>
-        ) : null}
-      </View>
+      {/* Arazi kartı açıkken renk açıklaması gizlenir; küçük telefonda haritaya yer kalsın. */}
+      {open ? null : (
+        <View style={s.legend} accessibilityRole="summary">
+          {VISIT_TONES.map((tone) => (
+            <View key={tone} style={s.legendItem}>
+              <View style={[s.dot, { backgroundColor: vs.colors[tone] }]} />
+              <Text style={s.legendText}>
+                {tr.map.tones[tone]}
+                {rangeText(tone) ? <Text style={s.legendRange}>{` · ${rangeText(tone)}`}</Text> : null}
+              </Text>
+            </View>
+          ))}
+          {managesDealer(membership?.role) ? (
+            <Pressable
+              accessibilityRole="link"
+              onPress={() => router.push('/map-colors')}
+              style={s.legendEdit}
+            >
+              <Text style={s.legendEditText}>{tr.map.colors.edit}</Text>
+            </Pressable>
+          ) : null}
+        </View>
+      )}
       {failed ? <Notice kind="error">{tr.visits.errors.network}</Notice> : null}
       {mapError ? <Notice kind="error">{tr.map.loadError}</Notice> : null}
       {data && data.fields.length === 0 ? (
@@ -167,7 +176,7 @@ export default function MapScreen() {
       ) : null}
       {data && data.fields.length > 0 ? (
         <>
-          <View style={{ flex: 1 }}>
+          <View style={{ flex: 1, minHeight: 140 }}>
             <MapView
               init={{ mode: 'fields', points: toPoints(data.fields), selected: route }}
               onEvent={onEvent}
@@ -179,7 +188,15 @@ export default function MapScreen() {
             {notice ? <Notice kind="error">{notice}</Notice> : null}
             {open ? (
               <View style={{ gap: 10 }}>
-                <Text style={s.title}>{open.farmerName}</Text>
+                <Pressable
+                  accessibilityRole="link"
+                  onPress={() => router.push({ pathname: '/farmers/[id]', params: { id: open.farmerId } })}
+                  style={({ pressed }) => [s.person, pressed && { backgroundColor: colors.blueSoft }]}
+                >
+                  <CropBox crop={open.crop} size={40} style={{ width: 52, height: 52, borderRadius: 14 }} />
+                  <Text style={[s.title, { flex: 1, color: colors.blue }]}>{open.farmerName}</Text>
+                  <Icon name="chevron" size={24} color={colors.blue} />
+                </Pressable>
                 <Text style={s.body}>{[open.fieldName, open.crop].filter(Boolean).join(' · ')}</Text>
                 <Text
                   style={[
@@ -254,6 +271,7 @@ const s = StyleSheet.create({
     gap: 8,
   },
   row: { flexDirection: 'row', gap: 10 },
+  person: { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 56, borderRadius: 14 },
   title: { fontFamily, fontSize: 21, fontWeight: '800', color: colors.text },
   body: { fontFamily, fontSize: 18, color: colors.text },
   meta: { fontFamily, fontSize: 16, color: colors.textSecondary },

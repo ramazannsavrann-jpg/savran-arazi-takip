@@ -57,6 +57,8 @@ export const en: Messages = {
     linked: 'In the app',
     stale: (days) => `Not visited for ${days}+ days`,
     authorsTitle: 'Team · today',
+    showAll: (n) => `Show all (${n})`,
+    showLess: 'Show less',
     authorPlans: (n) => n_(n, 'plan'),
     filtered: {
       today: 'Plans written today',
@@ -325,6 +327,10 @@ export const en: Messages = {
       all: 'All',
     },
     mine: {
+      sentAgo: (n) => (n === 0 ? 'Sent today' : n === 1 ? 'Sent yesterday' : `Sent ${n} days ago`),
+      open: 'Open',
+      close: 'Close',
+      earlier: 'See the earlier version of this plan',
       empty: 'No fertilization plans have been sent to you yet.',
       updated: 'Updated',
       older: (n) => `Older plans (${n})`,
@@ -1023,6 +1029,15 @@ export const en: Messages = {
     title: 'Visits',
     search: 'Search by farmer or field name',
     searchPlaceholder: 'e.g. John',
+    firstTitle: 'Visit these first',
+    recentTitle: 'Recently visited',
+    /** Sol kutu: büyük sayı/yazı ve altındaki küçük yazı. */
+    box: {
+      days: (n) => (n === 1 ? 'day' : 'days'),
+      never: ['Never', 'visited'],
+      today: ['Today', 'visited'],
+    },
+    cells: { long: 'Long time', warn: 'Overdue', never: 'Never visited' },
     toneFilters: { all: 'All', over: 'Overdue', long: 'Long time', never: 'Never visited' },
     toneHint: (recent, warn) =>
       `Overdue: ${recent + 1} days or more · Long time: ${warn + 1} days or more (the owner or a partner changes the days in Settings)`,

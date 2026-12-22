@@ -57,7 +57,7 @@ export function ListCard({
       accessibilityLabel={accessibilityLabel}
       disabled={!onPress}
       onPress={onPress}
-      style={({ pressed }) => [s.card, pressed && { opacity: 0.8 }]}
+      style={({ pressed }) => [s.card, pressed && { backgroundColor: colors.blueSoft }]}
     >
       {lead}
       <View style={s.body}>
@@ -76,7 +76,7 @@ export function ListCard({
         {footer}
       </View>
       {right ? <View style={s.right}>{right}</View> : null}
-      {onPress ? <Icon name="chevron" size={20} color={colors.border} /> : null}
+      {onPress ? <Icon name="chevron" size={20} color={colors.blue} /> : null}
     </Pressable>
   );
 }

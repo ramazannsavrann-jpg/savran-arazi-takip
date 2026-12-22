@@ -66,6 +66,8 @@ export const es: Messages = {
     linked: 'En la app',
     stale: (days) => `Sin visitar ${days}+ días`,
     authorsTitle: 'Equipo · hoy',
+    showAll: (n) => `Ver todos (${n})`,
+    showLess: 'Ver menos',
     authorPlans: (n) => c(n, 'plan', 'planes'),
     filtered: {
       today: 'Planes escritos hoy',
@@ -335,6 +337,10 @@ export const es: Messages = {
       all: 'Todos',
     },
     mine: {
+      sentAgo: (n) => (n === 0 ? 'Enviado hoy' : n === 1 ? 'Enviado ayer' : `Enviado hace ${n} días`),
+      open: 'Abrir',
+      close: 'Cerrar',
+      earlier: 'Ver la versión anterior de este plan',
       empty: 'Aún no le han enviado ningún plan de fertilización.',
       updated: 'Actualizado',
       older: (n) => `Planes anteriores (${n})`,
@@ -1235,6 +1241,15 @@ export const es: Messages = {
     title: 'Visitas',
     search: 'Buscar por agricultor o parcela',
     searchPlaceholder: 'ej. Antonio',
+    firstTitle: 'Visite estas primero',
+    recentTitle: 'Visitadas hace poco',
+    /** Sol kutu: büyük sayı/yazı ve altındaki küçük yazı. */
+    box: {
+      days: (n) => (n === 1 ? 'día' : 'días'),
+      never: ['Nunca', 'visitada'],
+      today: ['Hoy', 'visitada'],
+    },
+    cells: { long: 'Mucho tiempo', warn: 'Atrasada', never: 'Nunca visitada' },
     toneFilters: { all: 'Todas', over: 'Atrasadas', long: 'Mucho tiempo', never: 'Nunca visitadas' },
     toneHint: (recent, warn) =>
       `Atrasadas: ${recent + 1} días o más · Mucho tiempo: ${warn + 1} días o más (los días los cambia el propietario o un socio en Ajustes)`,

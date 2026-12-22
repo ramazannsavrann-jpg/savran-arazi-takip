@@ -1,5 +1,5 @@
 import { tr } from '@savran/i18n';
-import { formatTrDate, dayOfTimestamp, splitLatestPerField } from '@savran/shared';
+import { splitLatestPerField } from '@savran/shared';
 import {
   listMyFarmerLinkIds,
   listPlans,
@@ -8,7 +8,7 @@ import {
   type MyFarmerLinkIds,
   type PlanListItem,
 } from '@savran/supabase-client';
-import { colors, fontFamily, shadow, sizes } from '@savran/theme';
+import { colors, fontFamily, sizes } from '@savran/theme';
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useEffect, useMemo, useState, type ReactElement } from 'react';
 import { FlatList, StyleSheet, View } from 'react-native';
@@ -20,7 +20,7 @@ import { getSupabase } from '@/lib/supabase';
 import { Chip, Chips } from './Chip';
 import { DateField } from './DateField';
 import { Notice, TextField } from './form';
-import { BigButton } from './ui';
+import { FarmerPlanCard } from './FarmerPlanCard';
 import { PlanRow } from './PlanRow';
 import { EmptyState } from './EmptyState';
 import { PullRefresh } from './PullRefresh';
@@ -230,20 +230,25 @@ export function PlanList({
   const split = mode === 'farmer' || mode === 'farmer_old' ? splitLatestPerField(plans ?? []) : null;
   const data = split ? (mode === 'farmer' ? split.latest : split.older) : (plans ?? []);
   const foot = typeof footer === 'function' ? footer(split?.older.length ?? 0) : footer;
-  // Çiftçi Planlarım (KARARLAR 56): en yeni plan büyük kartta, diğer arazilerin planları altında.
-  // İki ya da daha çok bayisi olan çiftçi: planlar bayiye göre gruplanır, her bayinin adı kalın başlık
-  // (aynı arazi adlı iki bayinin planı karışıyordu — müşteri gözüyle inceleme, 2026-12-15; KARARLAR 74).
-  const dealerCount = mode === 'farmer' ? new Set(data.map((p) => p.dealerId)).size : 0;
-  const grouped = dealerCount > 1;
-  const sorted = grouped
-    ? [...data].sort(
-        (a, b) =>
-          (a.dealerName ?? '').localeCompare(b.dealerName ?? '', 'tr') ||
-          b.activityAt.localeCompare(a.activityAt),
-      )
-    : data;
-  const hero = mode === 'farmer' && !grouped ? data[0] : undefined;
-  const rest = hero ? data.slice(1) : sorted;
+  // Çiftçi Planlarım: her arazinin en yeni planı; en son gönderilen açık gelir, diğerleri dokununca açılır.
+  // İki ya da daha çok bayisi olan çiftçide planlar bayiye göre gruplanır (KARARLAR 74); en son plan gönderen bayi üstte.
+  const grouped = mode === 'farmer' && new Set(data.map((p) => p.dealerId)).size > 1;
+  const newestOf = new Map<string, string>();
+  for (const p of data) {
+    const at = newestOf.get(p.dealerId);
+    if (!at || p.activityAt > at) newestOf.set(p.dealerId, p.activityAt);
+  }
+  const rest =
+    mode === 'farmer'
+      ? [...data].sort(
+          (a, b) =>
+            newestOf.get(b.dealerId)!.localeCompare(newestOf.get(a.dealerId)!) ||
+            a.dealerId.localeCompare(b.dealerId) ||
+            b.activityAt.localeCompare(a.activityAt),
+        )
+      : data;
+  /** Çiftçinin elle açtığı / kapattığı kartlar; dokunulmamışsa yalnız ilk kart açıktır. */
+  const [toggled, setToggled] = useState<Record<string, boolean>>({});
   const open = (id: string) => router.push({ pathname: '/plans/[id]', params: { id } });
 
   return (
@@ -251,36 +256,26 @@ export function PlanList({
       refreshControl={<PullRefresh onRefresh={load} />}
       data={rest}
       keyExtractor={(p) => p.planId}
-      ListHeaderComponent={
-        hero ? (
-          <View style={{ gap: 12 }}>
-            {top}
-            <View style={s.hero}>
-              <Text style={s.heroLabel}>
-                {tr.plan.mine.newest(formatTrDate(dayOfTimestamp(hero.activityAt)))}
-              </Text>
-              <Text style={s.heroTitle}>{[hero.fieldName, hero.crop].filter(Boolean).join(' · ')}</Text>
-              {hero.dealerName ? <Text style={s.heroMeta}>{hero.dealerName}</Text> : null}
-              {hero.versionNo > 1 ? <Text style={s.heroUpdated}>{tr.plan.mine.updated}</Text> : null}
-              <BigButton title={tr.plan.mine.openPlan} onPress={() => open(hero.planId)} />
-            </View>
-            {rest.length > 0 ? <Text style={s.section}>{tr.plan.mine.otherFields}</Text> : null}
-          </View>
-        ) : (
-          top
-        )
-      }
+      ListHeaderComponent={top}
       ListFooterComponent={foot}
-      ListEmptyComponent={plans && !hero ? <EmptyState icon="plan" text={empty} /> : undefined}
+      ListEmptyComponent={plans ? <EmptyState icon="plan" text={empty} /> : undefined}
       renderItem={({ item, index }) => {
-        const row = (
-          <PlanRow
-            plan={item}
-            mode={farmer ? (cancelled ? 'farmer_cancelled' : 'farmer') : cancelled ? 'cancelled' : 'dealer'}
-            showDate={!!debounced || from === null || from !== to || farmer}
-            onPress={() => open(item.planId)}
-          />
-        );
+        const isOpen = toggled[item.planId] ?? index === 0;
+        const row =
+          mode === 'farmer' ? (
+            <FarmerPlanCard
+              plan={item}
+              open={isOpen}
+              onToggle={() => setToggled((t) => ({ ...t, [item.planId]: !isOpen }))}
+            />
+          ) : (
+            <PlanRow
+              plan={item}
+              mode={farmer ? (cancelled ? 'farmer_cancelled' : 'farmer') : cancelled ? 'cancelled' : 'dealer'}
+              showDate={!!debounced || from === null || from !== to || farmer}
+              onPress={() => open(item.planId)}
+            />
+          );
         if (!grouped || (index > 0 && rest[index - 1]?.dealerId === item.dealerId)) return row;
         return (
           <View style={{ gap: 10 }}>
@@ -303,19 +298,5 @@ const s = StyleSheet.create({
   // Yazı büyütülünce iki kutu sığmazsa alt alta iner.
   rangeCell: { flexGrow: 1, minWidth: 140 },
   rangeHint: { fontFamily, fontSize: 16, color: colors.textSecondary },
-  hero: {
-    backgroundColor: colors.card,
-    borderRadius: sizes.radiusLg,
-    padding: 18,
-    gap: 6,
-    borderLeftWidth: 6,
-    borderLeftColor: colors.blue,
-    ...shadow,
-  },
-  heroLabel: { fontFamily, fontSize: 14, fontWeight: '700', color: colors.textSecondary },
-  heroTitle: { fontFamily, fontSize: 22, fontWeight: '800', color: colors.text },
-  heroMeta: { fontFamily, fontSize: 15, color: colors.textSecondary, marginBottom: 6 },
-  heroUpdated: { fontFamily, fontSize: 14, fontWeight: '800', color: colors.blue },
   dealerHead: { fontFamily, fontSize: 20, fontWeight: '800', color: colors.text, marginTop: 8 },
-  section: { fontFamily, fontSize: 15, fontWeight: '700', color: colors.textSecondary, marginTop: 6 },
 });

@@ -105,3 +105,22 @@ export function formatTrDateOfTimestamp(ts: string | null | undefined): string {
   if (!Number.isFinite(ms)) return '';
   return formatTrDate(localTime(ms).toISOString());
 }
+
+export type CropKind = 'tomato' | 'pepper' | 'cucumber' | 'eggplant' | 'zucchini' | 'bean' | 'other';
+/** Ürün adı serbest yazıdır; 7 dildeki yaygın adların kökü aranır. Tanınmayan ürün 'other' (yaprak resmi). */
+const CROP_ROOTS: [Exclude<CropKind, 'other'>, string[]][] = [
+  ['tomato', ['domates', 'tomat', 'pomodor']],
+  ['eggplant', ['patlican', 'eggplant', 'aubergin', 'berenjen', 'berinjel', 'melanzan']],
+  ['cucumber', ['hiyar', 'salatalik', 'cucumber', 'pepino', 'gurke', 'concombre', 'cetriol']],
+  ['zucchini', ['kabak', 'zucchin', 'courgette', 'squash', 'calabac', 'abobrinha']],
+  ['bean', ['fasulye', 'bean', 'judia', 'bohne', 'haricot', 'feijao', 'fagiol']],
+  ['pepper', ['biber', 'pepper', 'pimient', 'paprika', 'poivron', 'pimentao', 'peperon']],
+];
+export function cropKind(crop: string | null | undefined): CropKind {
+  const t = (crop ?? '')
+    .toLocaleLowerCase('tr-TR')
+    .replace(/ı/g, 'i')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '');
+  return CROP_ROOTS.find(([, roots]) => roots.some((r) => t.includes(r)))?.[0] ?? 'other';
+}

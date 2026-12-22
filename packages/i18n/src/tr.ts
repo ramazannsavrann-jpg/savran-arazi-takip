@@ -59,6 +59,8 @@ export const tr = {
     linked: 'Uygulamada',
     stale: (days: number) => `${days}+ gün gidilmedi`,
     authorsTitle: 'Çalışanlar · bugün',
+    showAll: (n: number) => `Hepsini gör (${n})`,
+    showLess: 'Kısalt',
     authorPlans: (n: number) => `${n} plan`,
     filtered: {
       today: 'Bugün yazılan planlar',
@@ -350,6 +352,11 @@ export const tr = {
       all: 'Tümü',
     },
     mine: {
+      sentAgo: (n: number) =>
+        n === 0 ? 'Bugün gönderildi' : n === 1 ? 'Dün gönderildi' : `${n} gün önce gönderildi`,
+      open: 'Aç',
+      close: 'Kapat',
+      earlier: 'Bu planın eski hâlini gör',
       empty: 'Size gönderilmiş gübreleme planı henüz yok.',
       updated: 'Güncellendi',
       older: (n: number) => `Eski planlar (${n})`,
@@ -1386,6 +1393,15 @@ export const tr = {
     search: 'Çiftçi veya arazi adıyla ara',
     searchPlaceholder: 'ör. Ahmet',
     /** Haritayla aynı 4 durum (Ramazan, 2026-12-13); günler Harita renkleri ayarından. */
+    firstTitle: 'Önce bunlara gidin',
+    recentTitle: 'Yeni gidilenler',
+    /** Sol kutu: büyük sayı/yazı ve altındaki küçük yazı. */
+    box: {
+      days: (n: number) => (n === 1 ? 'gün' : 'gün'),
+      never: ['Hiç', 'gidilmedi'],
+      today: ['Bugün', 'gidildi'],
+    },
+    cells: { long: 'Uzun süre', warn: 'Sınırı aşan', never: 'Hiç gidilmeyen' },
     toneFilters: { all: 'Tümü', over: 'Sınırı aşan', long: 'Uzun süredir', never: 'Hiç gidilmeyen' },
     toneHint: (recent: number, warn: number) =>
       `Sınırı aşan: ${recent + 1} gün ve üstü · Uzun süredir: ${warn + 1} gün ve üstü (günleri bayi sahibi/zirai danışman ya da ortağı Ayarlar'dan değiştirir)`,

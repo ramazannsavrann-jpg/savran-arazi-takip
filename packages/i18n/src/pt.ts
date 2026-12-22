@@ -67,6 +67,8 @@ export const pt: Messages = {
     linked: 'No app',
     stale: (days) => `Sem visita há ${days}+ dias`,
     authorsTitle: 'Equipe · hoje',
+    showAll: (n) => `Ver todos (${n})`,
+    showLess: 'Ver menos',
     authorPlans: (n) => c(n, 'plano'),
     filtered: {
       today: 'Planos escritos hoje',
@@ -336,6 +338,10 @@ export const pt: Messages = {
       all: 'Todos',
     },
     mine: {
+      sentAgo: (n) => (n === 0 ? 'Enviado hoje' : n === 1 ? 'Enviado ontem' : `Enviado há ${n} dias`),
+      open: 'Abrir',
+      close: 'Fechar',
+      earlier: 'Ver a versão anterior deste plano',
       empty: 'Nenhum plano de adubação foi enviado a você ainda.',
       updated: 'Atualizado',
       older: (n) => `Planos antigos (${n})`,
@@ -1232,6 +1238,15 @@ export const pt: Messages = {
     title: 'Visitas',
     search: 'Buscar por agricultor ou talhão',
     searchPlaceholder: 'ex.: João',
+    firstTitle: 'Visite estes primeiro',
+    recentTitle: 'Visitados há pouco',
+    /** Sol kutu: büyük sayı/yazı ve altındaki küçük yazı. */
+    box: {
+      days: (n) => (n === 1 ? 'dia' : 'dias'),
+      never: ['Nunca', 'visitado'],
+      today: ['Hoje', 'visitado'],
+    },
+    cells: { long: 'Há muito', warn: 'Atrasado', never: 'Nunca visitado' },
     toneFilters: { all: 'Todos', over: 'Atrasados', long: 'Há muito', never: 'Nunca visitados' },
     toneHint: (recent, warn) =>
       `Atrasados: ${recent + 1} dias ou mais · Há muito: ${warn + 1} dias ou mais (os dias são alterados pelo proprietário ou por um sócio em Ajustes)`,

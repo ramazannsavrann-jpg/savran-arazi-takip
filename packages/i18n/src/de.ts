@@ -64,6 +64,8 @@ export const de: Messages = {
     linked: 'In der App',
     stale: (days) => `Seit ${days}+ Tagen nicht besucht`,
     authorsTitle: 'Team · heute',
+    showAll: (n) => `Alle anzeigen (${n})`,
+    showLess: 'Weniger',
     authorPlans: plans,
     filtered: {
       today: 'Heute erstellte Pläne',
@@ -337,6 +339,10 @@ export const de: Messages = {
       all: 'Alle',
     },
     mine: {
+      sentAgo: (n) => (n === 0 ? 'Heute gesendet' : n === 1 ? 'Gestern gesendet' : `Vor ${n} Tagen gesendet`),
+      open: 'Öffnen',
+      close: 'Schließen',
+      earlier: 'Frühere Fassung dieses Plans ansehen',
       empty: 'Ihnen wurde noch kein Düngeplan gesendet.',
       updated: 'Aktualisiert',
       older: (n) => `Ältere Pläne (${n})`,
@@ -1252,6 +1258,15 @@ export const de: Messages = {
     title: 'Besuche',
     search: 'Nach Landwirt oder Feld suchen',
     searchPlaceholder: 'z. B. Hans',
+    firstTitle: 'Zuerst besuchen',
+    recentTitle: 'Kürzlich besucht',
+    /** Sol kutu: büyük sayı/yazı ve altındaki küçük yazı. */
+    box: {
+      days: (n) => (n === 1 ? 'Tag' : 'Tage'),
+      never: ['Nie', 'besucht'],
+      today: ['Heute', 'besucht'],
+    },
+    cells: { long: 'Lange her', warn: 'Überfällig', never: 'Nie besucht' },
     toneFilters: { all: 'Alle', over: 'Überfällig', long: 'Lange her', never: 'Nie besucht' },
     toneHint: (recent, warn) =>
       `Überfällig: ${recent + 1} Tage oder mehr · Lange her: ${warn + 1} Tage oder mehr (die Tage ändert der Inhaber oder ein Partner in den Einstellungen)`,

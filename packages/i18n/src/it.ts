@@ -68,6 +68,8 @@ export const it: Messages = {
     linked: 'Nell’app',
     stale: (days) => `Nessuna visita da ${days}+ giorni`,
     authorsTitle: 'Squadra · oggi',
+    showAll: (n) => `Mostra tutti (${n})`,
+    showLess: 'Mostra meno',
     authorPlans: plans,
     filtered: {
       today: 'Piani scritti oggi',
@@ -341,6 +343,10 @@ export const it: Messages = {
       all: 'Tutti',
     },
     mine: {
+      sentAgo: (n) => (n === 0 ? 'Inviato oggi' : n === 1 ? 'Inviato ieri' : `Inviato ${n} giorni fa`),
+      open: 'Apri',
+      close: 'Chiudi',
+      earlier: 'Vedi la versione precedente di questo piano',
       empty: 'Non ti è ancora stato inviato nessun piano di concimazione.',
       updated: 'Aggiornato',
       older: (n) => `Piani vecchi (${n})`,
@@ -1245,6 +1251,15 @@ export const it: Messages = {
     title: 'Visite',
     search: 'Cerca per agricoltore o campo',
     searchPlaceholder: 'es. Mario',
+    firstTitle: 'Visita prima questi',
+    recentTitle: 'Visitati di recente',
+    /** Sol kutu: büyük sayı/yazı ve altındaki küçük yazı. */
+    box: {
+      days: (n) => (n === 1 ? 'giorno' : 'giorni'),
+      never: ['Mai', 'visitato'],
+      today: ['Oggi', 'visitato'],
+    },
+    cells: { long: 'Da molto', warn: 'In ritardo', never: 'Mai visitato' },
     toneFilters: { all: 'Tutti', over: 'In ritardo', long: 'Da molto', never: 'Mai visitati' },
     toneHint: (recent, warn) =>
       `In ritardo: ${recent + 1} giorni o più · Da molto: ${warn + 1} giorni o più (i giorni li cambia il titolare o un socio in Impostazioni)`,
