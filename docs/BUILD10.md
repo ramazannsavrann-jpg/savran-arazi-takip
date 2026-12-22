@@ -2,6 +2,10 @@
 
 Ramazan "başla" deyince yapılacak. Bu bir **mağaza sürümüdür** (yeni yerel modül var): App Store ve Google Play'e yeni sürüm olarak gönderilir, OTA ile gitmez. Hedef: Ocak başı.
 
+> **2026-12-22 (KARARLAR 101):** tek büyük sürüm. 7 dil, ülke alanı ve yurt dışı ayarları da bu sürüme alındı. Türkiye'de deneme
+> **bütün kullanıcılara** 1 hafta: mevcut bayiler 10 Şubat'tan itibaren, sonradan kaydolanlar kayıttan 7 gün sonra abone olur.
+> Aşağıda bununla çelişen eski tarih olursa KARARLAR 101 geçerlidir. Hedef: ocak ortasında Apple'a göndermek.
+
 Ayrıntılı kararlar için önce `docs/KARARLAR.md` madde 82, 89 ve 90'ı oku. Bu liste onların özetidir; çelişki olursa KARARLAR geçerlidir.
 
 ## 1. Mağaza içi abonelik (ödeme modülü) — KARARLAR 90
@@ -115,5 +119,4 @@ Bugün ortak yalnız çalışan olarak eklenebiliyor (`dealer_members.role`: `ow
 
 ## Bu sürüme GİRMEYECEKLER
 
-- Yurt dışı B fazı (7 dil ekranları, ülke alanı, yurt dışı ayarları) — ayrı mağaza güncellemesi (1.1).
 - Android harita yenileme ve Android bildirim kaydı sorunu — kapalı test bitince Android güncellemesiyle.
