@@ -10,7 +10,7 @@ select is((select country from public.dealers where id = :a), 'TR', 'Mevcut bayi
 select is(private.dealer_subscription_ok(:a), true, 'Açılış günü yokken Türkiye ücretsiz');
 
 -- Türkiye, mevcut bayi: açılış gününden itibaren 7 gün
-update public.dealers set created_at = now() - interval '60 days', reviewed_at = null where id = :a;
+update public.dealers set reviewed_at = now() - interval '60 days' where id = :a;
 update public.app_settings set subscriptions_enforced_from = public.istanbul_today() + 1;
 select results_eq($$select enforced, trial_ends_on from private.dealer_subscription_rule('da000000-0000-0000-0000-00000000000a')$$,
   $$values (false, public.istanbul_today() + 7)$$, 'Açılıştan önce kontrol kapalı');
@@ -39,9 +39,9 @@ select ok(tests.visible('farmers') > 0, 'Deneme bitince kayıtlarını görür')
 reset role;
 
 -- Türkiye, açılıştan sonra kaydolan: kayıt gününden itibaren 7 gün
-update public.dealers set created_at = now() - interval '6 days', reviewed_at = null where id = :b;
+update public.dealers set reviewed_at = now() - interval '6 days' where id = :b;
 select is(private.dealer_subscription_ok(:b), true, 'Yeni kayıt: 7. gün ücretsiz');
-update public.dealers set created_at = now() - interval '7 days' where id = :b;
+update public.dealers set reviewed_at = now() - interval '7 days' where id = :b;
 select is(private.dealer_subscription_ok(:b), false, 'Yeni kayıt: 8. gün abonelik gerekir');
 insert into public.dealer_subscriptions (dealer_id, kind, starts_on, ends_on)
 values (:b, 'monthly', public.istanbul_today(), public.istanbul_today() + 30);
@@ -51,11 +51,11 @@ delete from public.dealer_subscriptions;
 
 -- Yurt dışı: açılış günü beklenmez, deneme kayıtla başlar
 update public.app_settings set subscriptions_enforced_from = public.istanbul_today() + 40;
-update public.dealers set country = 'ES', created_at = now(), reviewed_at = null where id = :b;
+update public.dealers set country = 'ES', reviewed_at = now() where id = :b;
 select results_eq($$select enforced, trial_ends_on from private.dealer_subscription_rule('db000000-0000-0000-0000-00000000000b')$$,
   $$values (true, public.istanbul_today() + 6)$$, 'Yurt dışı: deneme bugün başlar, 7 gün');
 select is(private.dealer_subscription_ok(:b), true, 'Yurt dışı: denemede yazabilir');
-update public.dealers set created_at = now() - interval '7 days' where id = :b;
+update public.dealers set reviewed_at = now() - interval '7 days' where id = :b;
 select is(private.dealer_subscription_ok(:b), false, 'Yurt dışı: 8. gün abonelik gerekir');
 update public.dealers set reviewed_at = now() where id = :b;
 select is(private.dealer_subscription_ok(:b), true, 'Deneme onay gününden sayılır');
