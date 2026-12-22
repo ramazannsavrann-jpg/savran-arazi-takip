@@ -323,7 +323,12 @@ export const tr = {
     list: {
       today: 'Bugün',
       yesterday: 'Dün',
-      pickDate: 'Tarih seç',
+      pickRange: 'Tarih aralığı',
+      rangeFrom: 'İlk gün',
+      rangeTo: 'Son gün',
+      rangeHint: 'Tek gün için ikisinde de aynı günü seçin.',
+      range: (from: string, to: string) => `${from} – ${to}`,
+      emptyRange: (range: string) => `${range} arasında yazılan plan yok.`,
       dateLabel: 'Tarih (gün.ay.yıl)',
       datePlaceholder: 'ör. 7.12.2026',
       dateInvalid: 'Tarihi gün.ay.yıl biçiminde yazın (ör. 7.12.2026).',
@@ -344,6 +349,7 @@ export const tr = {
         day === 'Bugün' || day === 'Dün'
           ? `${day} iptal edilen plan yok.`
           : `${day} tarihinde iptal edilen plan yok.`,
+      emptyRange: (range: string) => `${range} arasında iptal edilen plan yok.`,
       line: (date: string, time: string, by: string | null) =>
         by ? `İptal: ${date} ${time} · ${by}` : `İptal: ${date} ${time}`,
       all: 'Tümü',

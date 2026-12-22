@@ -114,7 +114,7 @@ Giriş: e-posta + şifre veya Google hesabı.
 
 **Planlar ekranı:** Bayi sahibi ve tüm çalışanlar, bayi adına yazılmış bütün gübreleme planlamalarını görür.
 
-- Açılışta **Bugün** yazılan planlar listelenir. Üstte hızlı filtre: Bugün · Dün · Tarih seç.
+- Açılışta **Bugün** yazılan planlar listelenir. Üstte hızlı filtre: Bugün · Dün · Tarih aralığı (ilk gün – son gün).
 - Üstte büyük **çiftçi arama kutusu**: çiftçi adı yazılınca o çiftçinin bütün planları (eski tarihler dahil, en yeni üstte) gelir.
 - **İptal edilen planlar bu ekranda ve aramada görünmez.** Ayrı **Diğer → İptal Edilenler** menüsünde, kendi tarih ve çiftçi aramasıyla saklanır; sadece görüntülenir.
 - Her satır: çiftçi adı, arazi adı, ekili ürün, yazan çalışan, saat/tarih, durum (Gönderildi / WhatsApp'ta paylaşıldı).

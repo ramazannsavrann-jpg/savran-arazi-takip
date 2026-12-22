@@ -8,7 +8,7 @@ import { useMyDealer } from '@/lib/auth';
 
 /**
  * Bayinin açılış ekranı: Gübreleme Planlaması (Ramazan, 2026-12-09 — KARARLAR 55). Üstte "Yeni gübreleme planı"
- * ve bugünün sayıları (dokununca liste), çalışanlar · bugün; ortada planlar (Bugün · Dün · Tarih seç + çiftçi
+ * ve bugünün sayıları (dokununca liste), çalışanlar · bugün; ortada planlar (Bugün · Dün · Tarih aralığı + çiftçi
  * araması; sahip + tüm çalışanlar görür, iptaller yok); altta çiftçi / uygulamada / gidilmeyen arazi.
  */
 export default function Plans() {

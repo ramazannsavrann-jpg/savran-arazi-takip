@@ -197,12 +197,14 @@ button.link.left {
   border-color: #1769d2;
   color: #fff;
 }
-.chip input[type='date'] {
-  font: inherit;
-  font-size: 16px;
-  border: none;
-  border-radius: 8px;
-  padding: 4px;
+.date-range {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+.date-range p {
+  flex-basis: 100%;
+  margin: 0;
 }
 .count {
   margin: 0;
