@@ -868,7 +868,7 @@ try {
     await owner.getByLabel('Bayi/zirai danışman adı').filter({ visible: true }).waitFor({ timeout: 10000 });
     await owner.goto(`${APP}/dealer-subscription`);
     await owner
-      .getByText(/Şu an abonelik gerekmiyor/)
+      .getByText(/Kendiliğinden ücret alınmaz/)
       .filter({ visible: true })
       .first()
       .waitFor({ timeout: 10000 });
