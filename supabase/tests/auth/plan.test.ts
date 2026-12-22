@@ -6,7 +6,7 @@
 import { execFileSync } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
 import { createClient } from '@supabase/supabase-js';
-import { istanbulToday, addDays, buildWhatsAppText, planStatus, type DraftStage } from '@savran/shared';
+import { todayYmd, addDays, buildWhatsAppText, planStatus, type DraftStage } from '@savran/shared';
 import { tr } from '@savran/i18n';
 import {
   cancelPlan,
@@ -81,7 +81,7 @@ describe('Gübreleme planlaması', () => {
   let fieldId = '';
   let planId = '';
   let stages: DraftStage[] = [];
-  const today = istanbulToday();
+  const today = todayYmd();
 
   beforeAll(async () => {
     [A, B, employee, farmerUser] = await Promise.all([
