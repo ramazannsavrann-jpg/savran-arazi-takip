@@ -712,10 +712,6 @@ button.link {
   align-items: center;
   gap: 8px;
 }
-.crop-icon {
-  font-size: 22px;
-  line-height: 1;
-}
 .pesticide-filters {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));

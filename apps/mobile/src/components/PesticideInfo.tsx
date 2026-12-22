@@ -2,6 +2,7 @@ import { tr } from '@savran/i18n';
 import {
   BENEFICIAL_SPECIES,
   BUMBLEBEE_EMOJI,
+  cropKind,
   DEFAULT_BENEFICIALS,
   beneficialLine,
   PESTICIDE_CROP_GROUPS,
@@ -23,7 +24,7 @@ import { Text } from '@/components/Text';
 import { useLatest } from '@/lib/latest';
 import { getSupabase } from '@/lib/supabase';
 import { Chip, Chips } from './Chip';
-import { CropIcon } from './CropIcon';
+import { CropArt } from './CropImage';
 import { Notice, TextField } from './form';
 import { Body } from './ui';
 import { keyboardList } from '@/lib/keyboard';
@@ -130,7 +131,7 @@ export function PesticideInfo() {
           <Chip
             key={c}
             label={t.crops[c]}
-            icon={c === 'all' ? undefined : <CropIcon crop={c} />}
+            icon={c === 'all' ? undefined : <CropArt kind={cropKind(c)} size={26} />}
             on={crop === c}
             onPress={() => setCrop(c)}
             style={s.cropChip}
