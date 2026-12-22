@@ -150,10 +150,13 @@ delete from public.notifications;
 update auth.users set raw_user_meta_data = coalesce(raw_user_meta_data, '{}') || '{"lang":"de"}'
 where id = 'f0000000-0000-0000-0000-000000000001';
 select tests.as_user('a0000000-0000-0000-0000-000000000002');
-select pg_temp.edit_and_send('app');
+update p set j = public.save_plan_draft('da000000-0000-0000-0000-00000000000a', '1a000000-0000-0000-0000-00000000000a', null, null, null,
+  '[{"items":[{"product_id":"9c000000-0000-0000-0000-000000000001","dose":2,"unit":"kg"}]}]');
+insert into public.plan_shares (dealer_id, plan_id, version_id, channel)
+select 'da000000-0000-0000-0000-00000000000a', (j ->> 'plan_id')::uuid, (j ->> 'version_id')::uuid, 'app' from p;
 reset role;
 select is((select body from public.notifications where user_id = 'f0000000-0000-0000-0000-000000000001'),
-  'Ihr Düngeplan wurde aktualisiert. Domates Serası', 'Almanca kullanan çiftçiye bildirim Almanca');
+  'Ihr neuer Düngeplan ist fertig. Domates Serası', 'Almanca kullanan çiftçiye bildirim Almanca');
 update auth.users set raw_user_meta_data = raw_user_meta_data || '{"lang":"xx"}'
 where id = 'f0000000-0000-0000-0000-000000000001';
 select is(private.user_lang('f0000000-0000-0000-0000-000000000001'), 'tr', 'Tanınmayan dil: Türkçe');
