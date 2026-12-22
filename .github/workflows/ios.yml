@@ -77,7 +77,9 @@ jobs:
       - name: TestFlight'a gönder
         working-directory: apps/mobile
         run: eas submit --platform ios --profile ios --latest --non-interactive --wait
+      # main dışındaki daldan (ör. build10 denemesi) basılan derleme yalnız iç test grubuna (hesap sahibi) gider.
       - name: TestFlight Testçiler grubuna ekle ve beta incelemesine gönder
+        if: github.ref == 'refs/heads/main'
         run: python .github/testflight/yeni_derleme.py
       - name: Anahtarı sil
         if: always()
