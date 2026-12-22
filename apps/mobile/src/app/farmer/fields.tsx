@@ -10,23 +10,23 @@ import { TopBand } from '@/components/ui';
 import { getSupabase } from '@/lib/supabase';
 import { EmptyState } from '@/components/EmptyState';
 import { tabBack } from '@/lib/tab-back';
+import { useRetryWhile } from '@/lib/retry';
 
 /** Çiftçi → Arazilerim: bayilerinin kendisi için kaydettiği araziler (yalnız görüntüleme). */
 export default function MyFields() {
   const [fields, setFields] = useState<MyField[] | null>(null);
   const [failed, setFailed] = useState(false);
 
-  useFocusEffect(
-    useCallback(() => {
-      let alive = true;
-      listMyFieldsAsFarmer(getSupabase())
-        .then((f) => alive && (setFields(f), setFailed(false)))
-        .catch(() => alive && setFailed(true));
-      return () => {
-        alive = false;
-      };
-    }, []),
-  );
+  const load = useCallback(() => {
+    listMyFieldsAsFarmer(getSupabase())
+      .then((f) => {
+        setFields(f);
+        setFailed(false);
+      })
+      .catch(() => setFailed(true));
+  }, []);
+  useFocusEffect(load);
+  useRetryWhile(failed, load);
 
   return (
     <View style={{ flex: 1, backgroundColor: colors.page }}>

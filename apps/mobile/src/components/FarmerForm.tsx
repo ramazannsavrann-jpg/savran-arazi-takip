@@ -1,10 +1,11 @@
 import { tr } from '@savran/i18n';
 import { isValidPhone, phoneKey } from '@savran/shared';
 import { findFarmersByPhone, type FarmerInput } from '@savran/supabase-client';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { View } from 'react-native';
 import { getSupabase } from '@/lib/supabase';
 import { Notice, TextField } from './form';
+import { LeaveGuard } from './LeaveGuard';
 import { BigButton } from './ui';
 
 type Props = {
@@ -24,6 +25,7 @@ export function FarmerForm({ dealerId, initial, farmerId, onSave }: Props) {
   const [error, setError] = useState<string | null>(null);
   const [duplicate, setDuplicate] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const saving = useRef(false);
 
   const set = (k: keyof FarmerInput) => (v: string) => {
     setForm({ ...form, [k]: v });
@@ -49,15 +51,25 @@ export function FarmerForm({ dealerId, initial, farmerId, onSave }: Props) {
         return;
       }
     }
+    saving.current = true;
     const failure = await onSave(form);
     setBusy(false);
     setDuplicate(null);
-    if (failure) setError(failure);
+    if (failure) {
+      saving.current = false;
+      setError(failure);
+    }
   };
+
+  const snapshot = JSON.stringify(form);
+  const [first] = useState(snapshot);
+  const dirty = snapshot !== first;
+  // Uyarı "Kaydet"in hemen üstünde: yukarıda kalınca basan kişi hiçbir şey olmadı sanıyordu (2026-12-22).
+  const problem = error ?? errs.fullName ?? errs.phone;
 
   return (
     <View style={{ gap: 18 }}>
-      {error ? <Notice kind="error">{error}</Notice> : null}
+      <LeaveGuard dirty={dirty} saving={saving} />
       <TextField
         label={tr.farmers.fullName}
         value={form.fullName}
@@ -90,6 +102,7 @@ export function FarmerForm({ dealerId, initial, farmerId, onSave }: Props) {
         onChangeText={set('district')}
         autoCapitalize="words"
       />
+      {problem ? <Notice kind="error">{problem}</Notice> : null}
       {duplicate ? (
         <View style={{ gap: 12 }}>
           <Notice kind="error">{tr.farmers.duplicate(duplicate)}</Notice>

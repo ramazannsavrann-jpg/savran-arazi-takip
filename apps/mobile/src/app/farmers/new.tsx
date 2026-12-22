@@ -5,6 +5,7 @@ import { FarmerForm } from '@/components/FarmerForm';
 import { FormScreen } from '@/components/form';
 import { useMyDealer } from '@/lib/auth';
 import { getSupabase } from '@/lib/supabase';
+import { goBack } from '@/lib/back';
 
 export default function NewFarmer() {
   const { session, membership } = useMyDealer();
@@ -12,7 +13,7 @@ export default function NewFarmer() {
   if (!session || !membership) return <Redirect href="/" />;
 
   return (
-    <FormScreen onBack={() => router.back()} label={membership.dealerName} title={tr.farmers.newTitle}>
+    <FormScreen onBack={goBack} label={membership.dealerName} title={tr.farmers.newTitle}>
       <FarmerForm
         dealerId={membership.dealerId}
         onSave={async (input) => {

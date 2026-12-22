@@ -1,32 +1,33 @@
 import { tr } from '@savran/i18n';
-import { getFarmer, updateFarmer, type Farmer } from '@savran/supabase-client';
-import { Redirect, router, useLocalSearchParams } from 'expo-router';
-import { useEffect, useState } from 'react';
+import { getFarmer, updateFarmer } from '@savran/supabase-client';
+import { Redirect, useLocalSearchParams } from 'expo-router';
 import { FarmerForm } from '@/components/FarmerForm';
 import { FormScreen, Notice } from '@/components/form';
 import { useMyDealer } from '@/lib/auth';
 import { getSupabase } from '@/lib/supabase';
+import { LoadingScreen } from '@/components/LoadingScreen';
+import { useLoad } from '@/lib/load';
+import { goBack } from '@/lib/back';
 
 export default function EditFarmer() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const { session, membership } = useMyDealer();
-  const [farmer, setFarmer] = useState<Farmer | null | undefined>(undefined);
+  const { data: farmer, failed, reload } = useLoad(() => getFarmer(getSupabase(), id), id);
 
-  useEffect(() => {
-    let alive = true;
-    getFarmer(getSupabase(), id)
-      .then((f) => alive && setFarmer(f))
-      .catch(() => alive && setFarmer(null));
-    return () => {
-      alive = false;
-    };
-  }, [id]);
-
-  if (session === undefined || membership === undefined || farmer === undefined) return null;
+  if (session === undefined || membership === undefined) return null;
   if (!session || !membership) return <Redirect href="/" />;
+  if (farmer === undefined)
+    return (
+      <LoadingScreen
+        title={tr.farmers.editTitle}
+        label={membership.dealerName}
+        failed={failed}
+        onRetry={reload}
+      />
+    );
 
   return (
-    <FormScreen onBack={() => router.back()} label={membership.dealerName} title={tr.farmers.editTitle}>
+    <FormScreen onBack={goBack} label={membership.dealerName} title={tr.farmers.editTitle}>
       {farmer ? (
         <FarmerForm
           dealerId={membership.dealerId}
@@ -40,7 +41,7 @@ export default function EditFarmer() {
           onSave={async (input) => {
             const r = await updateFarmer(getSupabase(), farmer.id, input);
             if (!r.ok) return tr.farmers.errors[r.error];
-            router.back();
+            goBack();
             return null;
           }}
         />

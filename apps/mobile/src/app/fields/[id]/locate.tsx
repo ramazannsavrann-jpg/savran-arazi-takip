@@ -3,7 +3,7 @@ import { TURKEY_CENTER } from '@savran/shared';
 import { getField, setFieldLocation, type Field } from '@savran/supabase-client';
 import { colors, sizes } from '@savran/theme';
 import { Redirect, router, useLocalSearchParams } from 'expo-router';
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { View } from 'react-native';
 import { Notice } from '@/components/form';
 import { MapView } from '@/components/map/MapView';
@@ -12,6 +12,8 @@ import { BigButton, TopBand } from '@/components/ui';
 import { useMyDealer } from '@/lib/auth';
 import { captureLocation } from '@/lib/location';
 import { getSupabase } from '@/lib/supabase';
+import { LoadingScreen, MessageScreen } from '@/components/LoadingScreen';
+import { useRetryWhile } from '@/lib/retry';
 
 /**
  * Arazi → "Konumu belirle" (KARARLAR 30/40; Ramazan, 2026-12-09: "Konumu işaretle" ile "Haritada düzelt" birleşti).
@@ -26,6 +28,9 @@ export default function LocateField() {
   const [pos, setPos] = useState<{ lat: number; lng: number } | null>(null);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<{ kind: 'error' | 'info'; text: string } | null>(null);
+  const [failed, setFailed] = useState(false);
+  const [attempt, setTry] = useState(0);
+  const retry = useCallback(() => setTry((n) => n + 1), []);
   const cmd = useRef<((c: MapCommand) => void) | null>(null);
   /** Telefonun o anki konumu (undefined: alınıyor; null: alınamadı). */
   const [here, setHere] = useState<{ lat: number; lng: number; accuracy: number | null } | null | undefined>(
@@ -38,6 +43,7 @@ export default function LocateField() {
       .then(async (f) => {
         if (!alive) return;
         setField(f);
+        setFailed(false);
         if (!f) return;
         const r = await captureLocation();
         if (!alive) return;
@@ -50,15 +56,17 @@ export default function LocateField() {
           setMessage({ kind: 'error', text: tr.fields.locationErrors[r.error] });
         }
       })
-      .catch(() => alive && setField(null));
+      .catch(() => alive && setFailed(true));
     return () => {
       alive = false;
     };
-  }, [id]);
+  }, [id, attempt]);
+  useRetryWhile(failed && field === undefined, retry);
 
-  if (session === undefined || membership === undefined || field === undefined) return null;
+  if (session === undefined || membership === undefined) return null;
   if (!session || !membership) return <Redirect href="/" />;
-  if (!field) return <Notice kind="error">{tr.fields.notFound}</Notice>;
+  if (field === undefined) return <LoadingScreen title={tr.map.fixTitle} failed={failed} onRetry={retry} />;
+  if (!field) return <MessageScreen title={tr.map.fixTitle} text={tr.fields.notFound} />;
 
   const saved =
     field.latitude !== null && field.longitude !== null
@@ -80,7 +88,7 @@ export default function LocateField() {
     setBusy(false);
     if (!r.ok) return setMessage({ kind: 'error', text: tr.fields.errors[r.error] });
     // Altta duran arazi ekranına döner (ikinci bir kopya açılırsa Geri aynı araziyi yeniden gösteriyordu).
-    router.dismissTo({ pathname: '/fields/[id]', params: { id: field.id, located: '1' } });
+    router.dismissTo({ pathname: '/fields/[id]', params: { id: field.id, located: String(Date.now()) } });
   };
 
   return (

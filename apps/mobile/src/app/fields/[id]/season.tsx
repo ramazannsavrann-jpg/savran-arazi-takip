@@ -1,37 +1,35 @@
 import { tr } from '@savran/i18n';
-import { createSeason, getField, type Field } from '@savran/supabase-client';
-import { Redirect, router, useLocalSearchParams } from 'expo-router';
-import { useEffect, useState } from 'react';
+import { createSeason, getField } from '@savran/supabase-client';
+import { Redirect, useLocalSearchParams } from 'expo-router';
+import { useState } from 'react';
 import { DateField } from '@/components/DateField';
 import { FormScreen, Notice, TextField } from '@/components/form';
 import { BigButton } from '@/components/ui';
 import { useMyDealer } from '@/lib/auth';
 import { getSupabase } from '@/lib/supabase';
+import { LoadingScreen } from '@/components/LoadingScreen';
+import { useLoad } from '@/lib/load';
+import { goBack } from '@/lib/back';
 
 /** Yeni sezon: ad (ör. 2026 Güz), ekili ürün, çeşit, başlangıç tarihi. Eski sezonlar saklanır. */
 export default function NewSeason() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const { session, membership } = useMyDealer();
-  const [field, setField] = useState<Field | null | undefined>(undefined);
+  const { data: field, failed, reload } = useLoad(() => getField(getSupabase(), id), id);
   const [name, setName] = useState('');
-  const [crop, setCrop] = useState('');
+  const [cropText, setCrop] = useState<string | null>(null);
+  const crop = cropText ?? field?.crop ?? '';
   const [variety, setVariety] = useState('');
   const [start, setStart] = useState<string | null>(null);
   const [errs, setErrs] = useState<{ name?: string }>({});
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
-  useEffect(() => {
-    getField(getSupabase(), id)
-      .then((f) => {
-        setField(f);
-        if (f?.crop) setCrop(f.crop);
-      })
-      .catch(() => setField(null));
-  }, [id]);
-
-  if (session === undefined || membership === undefined || field === undefined) return null;
-  if (!session || !membership || !field) return <Redirect href="/" />;
+  if (session === undefined || membership === undefined) return null;
+  if (!session || !membership) return <Redirect href="/" />;
+  if (field === undefined)
+    return <LoadingScreen title={tr.fields.seasonAdd} failed={failed} onRetry={reload} />;
+  if (!field) return <Redirect href="/" />;
 
   const save = async () => {
     const next = {
@@ -49,11 +47,11 @@ export default function NewSeason() {
     });
     setBusy(false);
     if (!r.ok) return setError(tr.fields.errors[r.error]);
-    router.back();
+    goBack();
   };
 
   return (
-    <FormScreen onBack={() => router.back()} label={field.name} title={tr.fields.seasonAdd}>
+    <FormScreen onBack={goBack} label={field.name} title={tr.fields.seasonAdd}>
       {error ? <Notice kind="error">{error}</Notice> : null}
       <TextField
         label={tr.fields.seasonName}

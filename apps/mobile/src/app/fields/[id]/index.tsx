@@ -7,19 +7,9 @@ import {
   isVisitStale,
   visitAge,
 } from '@savran/shared';
-import {
-  getFarmer,
-  getField,
-  listPlans,
-  listSeasons,
-  listVisitsForField,
-  type Field,
-  type PlanListItem,
-  type Season,
-  type Visit,
-} from '@savran/supabase-client';
+import { getFarmer, getField, listPlans, listSeasons, listVisitsForField } from '@savran/supabase-client';
 import { colors, fontFamily, shadow, sizes } from '@savran/theme';
-import { Redirect, router, useFocusEffect, useLocalSearchParams } from 'expo-router';
+import { Redirect, router, useLocalSearchParams } from 'expo-router';
 import { useCallback, useMemo, useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { Text } from '@/components/Text';
@@ -31,6 +21,9 @@ import { useMyDealer } from '@/lib/auth';
 import { openDirections } from '@/lib/directions';
 import { useLiveTables } from '@/lib/live';
 import { getSupabase } from '@/lib/supabase';
+import { LoadingScreen, MessageScreen } from '@/components/LoadingScreen';
+import { Toast } from '@/components/Overlay';
+import { useLoad } from '@/lib/load';
 
 /**
  * Arazi detayı: Gübreleme planı yaz, son ziyaret, tek bilgi kartı (+ "Araziyi düzenle"), Yol tarifi, tek
@@ -40,43 +33,27 @@ import { getSupabase } from '@/lib/supabase';
 export default function FieldDetail() {
   const { id, located } = useLocalSearchParams<{ id: string; located?: string }>();
   const { session, membership } = useMyDealer();
-  const [field, setField] = useState<Field | null | undefined>(undefined);
-  const [seasons, setSeasons] = useState<Season[]>([]);
-  const [plans, setPlans] = useState<PlanListItem[]>([]);
-  const [visits, setVisits] = useState<Visit[]>([]);
-  const [farmerInactive, setFarmerInactive] = useState(false);
-  const message = located ? tr.map.fixSaved : null;
-
-  const load = useCallback(() => {
-    let alive = true;
+  const load = async () => {
     const supabase = getSupabase();
-    Promise.all([
+    const [field, seasons, plans, visits] = await Promise.all([
       getField(supabase, id),
       listSeasons(supabase, id).catch(() => []),
       listPlans(supabase, { dealerId: membership?.dealerId, fieldId: id }).catch(() => []),
       listVisitsForField(supabase, id).catch(() => []),
-    ])
-      .then(([f, s, p, v]) => {
-        if (!alive) return;
-        // Pasif çiftçinin arazisinde "Gübreleme planı yaz" yerine bilgi (ISTEKLER 31).
-        if (f)
-          getFarmer(supabase, f.farmerId)
-            .then((fm) => alive && setFarmerInactive(!!fm?.inactive))
-            .catch(() => undefined);
-        setField(f);
-        setSeasons(s);
-        setPlans(p);
-        setVisits(v);
-      })
-      .catch(() => alive && setField(null));
-    return () => {
-      alive = false;
-    };
-  }, [id, membership?.dealerId]);
-  useFocusEffect(load);
-  const reload = useCallback(() => {
-    load();
-  }, [load]);
+    ]);
+    // Pasif çiftçinin arazisinde "Gübreleme planı yaz" yerine bilgi (ISTEKLER 31).
+    const farmer = field ? await getFarmer(supabase, field.farmerId).catch(() => null) : null;
+    return { field, seasons, plans, visits, farmerInactive: !!farmer?.inactive };
+  };
+  const { data, failed, reload } = useLoad(load, `${id}:${membership?.dealerId ?? ''}`);
+  // "Konum kaydedildi" kısa bildirim olarak çıkar, kaybolur.
+  const [toast, setToast] = useState<string | null>(located ? tr.map.fixSaved : null);
+  const [seen, setSeen] = useState(located);
+  if (located !== seen) {
+    setSeen(located);
+    if (located) setToast(tr.map.fixSaved);
+  }
+  const hideToast = useCallback(() => setToast(null), []);
   const tables = useMemo(
     () => [
       { table: 'visits', filter: `field_id=eq.${id}` },
@@ -86,15 +63,11 @@ export default function FieldDetail() {
   );
   useLiveTables(id ? `arazi-${id}` : undefined, tables, reload);
 
-  if (session === undefined || membership === undefined || field === undefined) return null;
+  if (session === undefined || membership === undefined) return null;
   if (!session || !membership) return <Redirect href="/" />;
-  if (!field) {
-    return (
-      <View style={{ flex: 1, backgroundColor: colors.page, padding: sizes.screenPadding }}>
-        <Notice kind="error">{tr.fields.notFound}</Notice>
-      </View>
-    );
-  }
+  if (data === undefined) return <LoadingScreen title={tr.fields.info} failed={failed} onRetry={reload} />;
+  const { field, seasons, plans, visits, farmerInactive } = data;
+  if (!field) return <MessageScreen title={tr.fields.info} text={tr.fields.notFound} />;
 
   const hasLocation = field.latitude !== null && field.longitude !== null;
   const age = visitAge(visits[0]?.visitedAt);
@@ -120,8 +93,6 @@ export default function FieldDetail() {
         subtitle={meta || undefined}
       />
       <ScrollView contentContainerStyle={{ padding: sizes.screenPadding, gap: 16, paddingBottom: 48 }}>
-        {message ? <Notice kind="info">{message}</Notice> : null}
-
         {farmerInactive ? (
           <Notice kind="info">{tr.farmers.inactiveNotice}</Notice>
         ) : (
@@ -225,6 +196,7 @@ export default function FieldDetail() {
           onPress={() => router.push({ pathname: '/fields/[id]/season', params: { id: field.id } })}
         />
       </ScrollView>
+      <Toast text={toast} onHide={hideToast} />
     </View>
   );
 }

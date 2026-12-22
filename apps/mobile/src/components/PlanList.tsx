@@ -24,6 +24,7 @@ import { PlanRow } from './PlanRow';
 import { EmptyState } from './EmptyState';
 import { PullRefresh } from './PullRefresh';
 import { keyboardList } from '@/lib/keyboard';
+import { useRetryWhile } from '@/lib/retry';
 
 type Mode = 'dealer' | 'cancelled' | 'farmer' | 'farmer_old' | 'farmer_cancelled';
 /** null = tüm tarihler (yalnız İptal Edilenler'de). */
@@ -83,6 +84,7 @@ export function PlanList({
   }, [farmer, dealerId, day, debounced, cancelled, latest]);
 
   useFocusEffect(load);
+  useRetryWhile(failed, load);
 
   // Çiftçi: anlık yenileme yalnız bağlı olduğu çiftçi kayıtları ve bayilerle sınırlı (yük testi 2026-12-18).
   // Ekran her odaklandığında bağlantılar tazelenir (yeni bayiye bağlanınca abonelik de genişler).

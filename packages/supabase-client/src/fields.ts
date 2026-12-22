@@ -2,6 +2,7 @@
  * Arazi / sera ve sezonlar — mobil ve web aynı fonksiyonları kullanır.
  * RLS: bayi üyeleri kendi bayisinin arazilerini okur/yazar; bağlı çiftçi yalnız okur.
  */
+import { isBadId } from './bad-id';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Database } from './database.types';
 
@@ -95,8 +96,10 @@ export async function listFieldsByFarmer(client: Client, farmerId: string): Prom
   return (data ?? []).map(toField);
 }
 
+/** Tek arazi. Yoksa null; internet/sunucu hatasında hata fırlatır (ekran "bulunamadı" demesin). */
 export async function getField(client: Client, id: string): Promise<Field | null> {
-  const { data } = await client.from('fields').select(COLUMNS).eq('id', id).maybeSingle();
+  const { data, error } = await client.from('fields').select(COLUMNS).eq('id', id).maybeSingle();
+  if (error && !isBadId(error)) throw error;
   return data ? toField(data) : null;
 }
 

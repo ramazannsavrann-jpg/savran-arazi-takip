@@ -15,13 +15,14 @@ import { Modal, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { Notice } from '@/components/form';
 import { OfflineNote } from '@/components/OfflineNote';
 import { Icon } from '@/components/Icon';
-import { ConfirmDialog, Toast } from '@/components/Overlay';
+import { Toast } from '@/components/Overlay';
 import { Text } from '@/components/Text';
 import { BigButton, TopBand } from '@/components/ui';
 import { useAuth } from '@/lib/auth';
 import { useOnline } from '@/lib/online';
 import { localToday, useMySales } from '@/lib/sales';
 import { getSupabase } from '@/lib/supabase';
+import { goBack } from '@/lib/back';
 
 /**
  * Ürün sezonu kartının içi (ISTEKLER 32): toplam miktar, ortalama fiyat, toplam komisyon, net; altında satış kayıtları
@@ -86,7 +87,7 @@ export default function SeasonDetail() {
               )
             : undefined
         }
-        onBack={() => router.back()}
+        onBack={goBack}
       />
       <ScrollView contentContainerStyle={{ padding: sizes.screenPadding, gap: 14, paddingBottom: 48 }}>
         {failed ? <Notice kind="error">{tr.sales.errors.network}</Notice> : null}
@@ -168,19 +169,30 @@ export default function SeasonDetail() {
         ) : null}
       </ScrollView>
 
-      <Modal
-        visible={mode === 'menu' || mode === 'move'}
-        transparent
-        animationType="fade"
-        onRequestClose={close}
-      >
+      <Modal visible={mode !== null} transparent animationType="fade" onRequestClose={close}>
         <View style={s.dim}>
           <View style={s.dialog} accessibilityViewIsModal>
             <Text style={s.dialogTitle} accessibilityRole="header">
-              {mode === 'move' ? tr.sales.moveTitle : tr.sales.saleActions}
+              {mode === 'delete'
+                ? tr.sales.deleteTitle
+                : mode === 'move'
+                  ? tr.sales.moveTitle
+                  : tr.sales.saleActions}
             </Text>
             <OfflineNote online={online} />
-            {mode === 'menu' ? (
+            {/* Silme onayı aynı pencerede: iPhone'da biri kapanırken ikinci pencere açılmayabiliyor. */}
+            {mode === 'delete' ? (
+              <>
+                <Text style={s.empty}>{tr.sales.deleteText}</Text>
+                <BigButton
+                  title={tr.sales.delete}
+                  onPress={doDelete}
+                  busy={busy}
+                  disabled={!online}
+                  style={{ backgroundColor: '#B42318' }}
+                />
+              </>
+            ) : mode === 'menu' ? (
               <>
                 <BigButton
                   title={tr.sales.edit}
@@ -224,16 +236,6 @@ export default function SeasonDetail() {
           </View>
         </View>
       </Modal>
-      <ConfirmDialog
-        visible={mode === 'delete'}
-        title={tr.sales.deleteTitle}
-        text={tr.sales.deleteText}
-        confirm={tr.sales.delete}
-        cancel={tr.common.cancel}
-        busy={busy}
-        onConfirm={doDelete}
-        onCancel={close}
-      />
       <Toast text={toast} onHide={() => setToast(null)} />
     </View>
   );

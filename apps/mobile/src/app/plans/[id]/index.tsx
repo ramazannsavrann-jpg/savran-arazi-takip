@@ -44,6 +44,12 @@ export default function PlanDetailScreen() {
   const [message, setMessage] = useState<{ kind: 'error' | 'info'; text: string } | null>(
     saved ? { kind: 'info', text: tr.plan.saved } : null,
   );
+  // Düzenlemeden dönünce de "kaydedildi" bildirimi çıksın.
+  const [seenSaved, setSeenSaved] = useState(saved);
+  if (saved !== seenSaved) {
+    setSeenSaved(saved);
+    if (saved) setMessage({ kind: 'info', text: tr.plan.saved });
+  }
   const [busy, setBusy] = useState<'send' | 'share' | 'cancel' | null>(null);
   const [confirmCancel, setConfirmCancel] = useState(false);
   // Çiftçi uygulamaya bağlı mı? Bağlı değilse "Çiftçiye gönder" yerine bağlantı kodu yönlendirmesi

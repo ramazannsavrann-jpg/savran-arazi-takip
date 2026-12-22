@@ -7,6 +7,7 @@ import { EmailField, FormScreen, Notice } from '@/components/form';
 import { BigButton } from '@/components/ui';
 import { errorText } from '@/lib/messages';
 import { getSupabase } from '@/lib/supabase';
+import { goBack } from '@/lib/back';
 
 export default function Forgot() {
   const params = useLocalSearchParams<{ email?: string }>();
@@ -28,7 +29,7 @@ export default function Forgot() {
   };
 
   return (
-    <FormScreen onBack={() => router.back()} title={tr.auth.forgotTitle} subtitle={tr.auth.forgotSubtitle}>
+    <FormScreen onBack={goBack} title={tr.auth.forgotTitle} subtitle={tr.auth.forgotSubtitle}>
       {error ? <Notice kind="error">{error}</Notice> : null}
       <EmailField value={email} onChangeText={setEmail} error={emailError} onSubmitEditing={submit} />
       <BigButton title={tr.auth.sendCode} onPress={submit} busy={busy} />

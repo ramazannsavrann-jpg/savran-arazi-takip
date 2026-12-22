@@ -24,7 +24,7 @@ import {
   type SaleSeason,
 } from '@savran/supabase-client';
 import { colors, fontFamily } from '@savran/theme';
-import { Redirect, router, useLocalSearchParams, usePreventRemove } from 'expo-router';
+import { Redirect, useLocalSearchParams, usePreventRemove } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { Chip, Chips } from '@/components/Chip';
@@ -37,6 +37,7 @@ import { useAuth } from '@/lib/auth';
 import { useOnline } from '@/lib/online';
 import { loadSaleDefaults, localToday, saveSaleDefaults, useMySales } from '@/lib/sales';
 import { getSupabase } from '@/lib/supabase';
+import { goBack } from '@/lib/back';
 
 type Step = 'form' | 'ask' | 'extend' | 'new';
 
@@ -68,14 +69,14 @@ export default function SaleForm() {
   const [step, setStep] = useState<Step>('form');
   const [saved, setSaved] = useState(false);
   const back = () => {
-    if (step === 'form') return router.back();
+    if (step === 'form') return goBack();
     setError(null);
     setStep(step === 'ask' ? 'form' : 'ask');
   };
   // Telefonun geri tuşu ve iPhone'da kaydırarak geri: soru adımlarında satıştan çıkmaz, bir adım geri gider.
   usePreventRemove(step !== 'form' && !saved, back);
   useEffect(() => {
-    if (saved) router.back();
+    if (saved) goBack();
   }, [saved]);
   const [newEnd, setNewEnd] = useState<string | null>(null);
   const [newName, setNewName] = useState('');
@@ -259,11 +260,7 @@ export default function SaleForm() {
 
   const seasons = sortSeasons(data?.seasons ?? []);
   return (
-    <FormScreen
-      onBack={() => router.back()}
-      label={tr.sales.title}
-      title={editing ? tr.sales.editSale : tr.sales.addSale}
-    >
+    <FormScreen onBack={goBack} label={tr.sales.title} title={editing ? tr.sales.editSale : tr.sales.addSale}>
       {error ? <Notice kind="error">{error}</Notice> : null}
       <View style={{ gap: 8 }}>
         <Text style={s.label}>{tr.sales.season}</Text>
