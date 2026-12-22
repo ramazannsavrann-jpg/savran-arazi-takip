@@ -1,3 +1,4 @@
+import { dayZone } from '@savran/shared';
 import { createClient, type SupabaseClient, type SupabaseClientOptions } from '@supabase/supabase-js';
 import type { Database } from './database.types';
 
@@ -45,10 +46,23 @@ export function createSupabase(
     throw new Error('Supabase URL eksik');
   }
   assertPublishableKey(config.publishableKey);
-  const client = createClient<Database>(config.url, config.publishableKey, options);
+  const client = createClient<Database>(config.url, config.publishableKey, {
+    ...options,
+    global: { fetch: withTimeZone, ...options?.global },
+  });
   configs.set(client, config);
   return client;
 }
+
+/** Yurt dışında veritabanı isteklerine cihazın saat dilimini ekler (KARARLAR 106); Türkiye'de başlık gitmez. */
+export const withTimeZone: typeof fetch = (input, init) => {
+  const zone = dayZone();
+  const url = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url;
+  if (!zone || !url.includes('/rest/v1/')) return fetch(input, init);
+  const headers = new Headers(init?.headers);
+  headers.set('x-time-zone', zone);
+  return fetch(input, { ...init, headers });
+};
 
 const configs = new WeakMap<object, SupabaseConfig>();
 

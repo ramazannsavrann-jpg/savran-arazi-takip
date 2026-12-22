@@ -1,10 +1,10 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { isLang, langFormats, pickLang, setLang, type Lang } from '@savran/i18n';
-import { setFormats } from '@savran/shared';
+import { deviceTimeZone, pickDayZone, setDayZone, setFormats } from '@savran/shared';
 import { requireOptionalNativeModule } from 'expo';
 import { createContext, Fragment, useCallback, useContext, useEffect, useState, type ReactNode } from 'react';
 import { Platform } from 'react-native';
-import { deviceLocale } from './device-region';
+import { deviceCountry, deviceLocale } from './device-region';
 
 /**
  * Uygulama dili (KARARLAR 88): telefonun dili; hazır diller arasında yoksa İngilizce. Ayarlar / Profil → Dil'den
@@ -28,6 +28,7 @@ function deviceLanguages(): (string | null)[] {
 }
 
 function apply(l: Lang) {
+  setDayZone(pickDayZone(deviceCountry(), deviceTimeZone()));
   setLang(l);
   setFormats(langFormats());
 }

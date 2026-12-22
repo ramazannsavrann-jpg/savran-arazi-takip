@@ -6,7 +6,7 @@ import {
   formatDateTr,
   formatNumberTr,
   formatTrDateOfTimestamp,
-  istanbulToday,
+  todayYmd,
   reportRange,
   type ReportData,
   type ReportField,
@@ -21,7 +21,7 @@ import { getSupabase } from './supabase';
 /** Raporlar (web; mobildekiyle aynı hesap — KARARLAR 76): satıra dokununca ayrıntı listesi altında açılır. */
 export function ReportsPage({ dealerId, dealerName }: { dealerId: string; dealerName: string }) {
   const t = tr.reports;
-  const today = istanbulToday();
+  const today = todayYmd();
   const [period, setPeriod] = useState<ReportPeriod>('week');
   const [range, setRange] = useState<[string, string]>([today, today]);
   const [person, setPerson] = useState<string | null>(null);

@@ -2,6 +2,7 @@
  * Gübreleme planlaması — saf yardımcılar (mobil, web ve testler ortak kullanır).
  * Kural: yalnızca DEKAR BAŞINA miktar; toplam miktar hesaplanmaz.
  */
+import { localTime } from './day';
 import { isAmountUnit, parseLooseNumber, type AmountUnit } from './format';
 
 /** Dekara miktar üst sınırı (veritabanı numeric(10,3)). */
@@ -101,18 +102,6 @@ export function toUnit(value: string): AmountUnit {
   return value;
 }
 
-const ISTANBUL_OFFSET_MS = 3 * 3600 * 1000;
-
-/** İstanbul'da bugünün tarihi "YYYY-MM-DD" (Türkiye 2016'dan beri sabit UTC+3). */
-export function istanbulToday(now: Date = new Date()): string {
-  return new Date(now.getTime() + ISTANBUL_OFFSET_MS).toISOString().slice(0, 10);
-}
-
-/** Bir zaman damgasının İstanbul günü "YYYY-MM-DD". */
-export function istanbulDayOf(ts: string): string {
-  return istanbulToday(new Date(ts));
-}
-
 /**
  * Çiftçi Planlarım (Ramazan, 2026-12-09): her arazinin en yeni planı üstte; aynı arazinin daha eski planları
  * "Eski planlar"a ayrılır (silinmez, süre dolmaz). Sıra: en yeni önce (activityAt azalan).
@@ -145,12 +134,12 @@ export function addDays(isoDate: string, days: number): string {
   return d.toISOString().slice(0, 10);
 }
 
-/** Zaman damgası → İstanbul saati "14:05". */
+/** Zaman damgası → yerel saat "14:05" (KARARLAR 106). */
 export function formatTrTimeOfTimestamp(ts: string | null | undefined): string {
   if (!ts) return '';
   const ms = Date.parse(ts);
   if (!Number.isFinite(ms)) return '';
-  return new Date(ms + ISTANBUL_OFFSET_MS).toISOString().slice(11, 16);
+  return localTime(ms).toISOString().slice(11, 16);
 }
 
 /**

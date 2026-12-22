@@ -1,5 +1,5 @@
 import { tr } from '@savran/i18n';
-import { formatTrDate, istanbulDayOf, splitLatestPerField } from '@savran/shared';
+import { formatTrDate, dayOfTimestamp, splitLatestPerField } from '@savran/shared';
 import {
   listMyFarmerLinkIds,
   listPlans,
@@ -257,7 +257,7 @@ export function PlanList({
             {top}
             <View style={s.hero}>
               <Text style={s.heroLabel}>
-                {tr.plan.mine.newest(formatTrDate(istanbulDayOf(hero.activityAt)))}
+                {tr.plan.mine.newest(formatTrDate(dayOfTimestamp(hero.activityAt)))}
               </Text>
               <Text style={s.heroTitle}>{[hero.fieldName, hero.crop].filter(Boolean).join(' · ')}</Text>
               {hero.dealerName ? <Text style={s.heroMeta}>{hero.dealerName}</Text> : null}

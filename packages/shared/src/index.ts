@@ -5,6 +5,7 @@ export * from './search';
 export * from './auth';
 export * from './dealer';
 export * from './farmer';
+export * from './day';
 export * from './field';
 export * from './plan';
 export * from './whatsapp';

@@ -1,4 +1,4 @@
-import { istanbulToday } from './plan';
+import { todayYmd } from './day';
 
 /**
  * Ziyaret takibi: son ziyaretten bu yana kaç gün geçti (İstanbul takvim günü; saat değil).
@@ -15,8 +15,8 @@ export function visitAge(lastVisitAt: string | null | undefined, now: Date = new
   if (!lastVisitAt) return { kind: 'never' };
   const ms = Date.parse(lastVisitAt);
   if (!Number.isFinite(ms)) return { kind: 'never' };
-  const today = Date.parse(`${istanbulToday(now)}T00:00:00Z`);
-  const day = Date.parse(`${istanbulToday(new Date(ms))}T00:00:00Z`);
+  const today = Date.parse(`${todayYmd(now)}T00:00:00Z`);
+  const day = Date.parse(`${todayYmd(new Date(ms))}T00:00:00Z`);
   const days = Math.max(0, Math.round((today - day) / 86_400_000));
   if (days === 0) return { kind: 'today' };
   if (days === 1) return { kind: 'yesterday' };

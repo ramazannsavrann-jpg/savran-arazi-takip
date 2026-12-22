@@ -1,5 +1,5 @@
 import { tr } from '@savran/i18n';
-import { istanbulDayOf, istanbulToday } from '@savran/shared';
+import { dayOfTimestamp, todayYmd } from '@savran/shared';
 import { listPlans, type PlanListItem } from '@savran/supabase-client';
 import { colors, sizes } from '@savran/theme';
 import { Redirect, router, useFocusEffect, useLocalSearchParams } from 'expo-router';
@@ -15,7 +15,7 @@ type Kind = 'today' | 'sent_today' | 'drafts' | 'author';
 
 /** Bir planın bugün (İstanbul) uygulamaya gönderildiği ya da WhatsApp'ta paylaşıldığı. */
 function sentToday(p: PlanListItem, today: string) {
-  return [p.sentAt, p.whatsappSharedAt].some((t) => !!t && istanbulDayOf(t) === today);
+  return [p.sentAt, p.whatsappSharedAt].some((t) => !!t && dayOfTimestamp(t) === today);
 }
 
 /**
@@ -31,7 +31,7 @@ export default function FilteredPlans() {
 
   const load = useCallback(() => {
     if (!dealerId) return;
-    const today = istanbulToday();
+    const today = todayYmd();
     // Bekleyenler her günden olabilir; diğerleri bugünün listesinden süzülür.
     const day = kind === 'drafts' || kind === 'sent_today' ? null : today;
     listPlans(getSupabase(), { dealerId, day })

@@ -1,3 +1,4 @@
+import { localTime } from './day';
 import { parseLooseNumber } from './format';
 import { formats } from './locale';
 
@@ -94,12 +95,12 @@ export function isValidLocation(lat: number, lng: number): boolean {
 }
 
 /**
- * Zaman damgasını (UTC) İstanbul takvim gününe çevirir: "2026-12-07T22:30:00Z" → "8.12.2026".
- * Türkiye 2016'dan beri sabit UTC+3 (yaz saati yok). Tarih sütunları (date) için formatTrDate kullanın.
+ * Zaman damgasını (UTC) yerel takvim gününe çevirir (KARARLAR 106): "2026-12-07T22:30:00Z" → "8.12.2026".
+ * Tarih sütunları (date) için formatTrDate kullanın.
  */
 export function formatTrDateOfTimestamp(ts: string | null | undefined): string {
   if (!ts) return '';
   const ms = Date.parse(ts);
   if (!Number.isFinite(ms)) return '';
-  return formatTrDate(new Date(ms + 3 * 3600 * 1000).toISOString());
+  return formatTrDate(localTime(ms).toISOString());
 }

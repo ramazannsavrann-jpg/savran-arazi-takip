@@ -7,7 +7,7 @@ import {
   formatNumberTr,
   formatTrDateOfTimestamp,
   formatTrTimeOfTimestamp,
-  istanbulToday,
+  todayYmd,
   reportRange,
   type Report,
   type ReportData,
@@ -47,7 +47,7 @@ export default function ReportsScreen() {
   const t = tr.reports;
   const { session, membership } = useMyDealer();
   const dealerId = membership?.dealerId;
-  const today = istanbulToday();
+  const today = todayYmd();
   const [period, setPeriod] = useState<ReportPeriod>('week');
   const [range, setRange] = useState<[string, string]>([today, today]);
   const [person, setPerson] = useState<string | null>(null);

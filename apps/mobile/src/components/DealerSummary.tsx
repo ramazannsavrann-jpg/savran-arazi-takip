@@ -1,5 +1,5 @@
 import { tr } from '@savran/i18n';
-import { istanbulToday } from '@savran/shared';
+import { todayYmd } from '@savran/shared';
 import {
   getDealerDashboard,
   getVisitSettings,
@@ -50,7 +50,7 @@ export function useDealerSummary(dealerId: string | undefined) {
           : getDealerDashboard(supabase, dealerId, staleDays));
         return { dashboard, staleDays };
       });
-    Promise.all([counts, listPlans(supabase, { dealerId, day: istanbulToday() })])
+    Promise.all([counts, listPlans(supabase, { dealerId, day: todayYmd() })])
       .then(([{ dashboard, staleDays }, today]) => {
         const perAuthor = new Map<string, number>();
         for (const p of today) {
