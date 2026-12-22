@@ -4,6 +4,11 @@ Her oturum sonunda en üste tarihli not ekle: yapılanlar, kalanlar, açık soru
 
 ---
 
+## 2026-12-23 — build 10: yeni tasarım (KARARLAR 112, 113)
+
+- Yapıldı: ürün resimleri, ziyaret listesi, plan ekranı, eşit iki düğme, aynı gün gelen planların hepsi açık; mobil ve web birlikte. Harita yuvarlaklarında gün sayısı. Mağaza görüntüleri yeni tasarımla yenilendi (49 adet).
+- Kalan (her biri Ramazan'a sorularak): 7 migration'ı canlıya alma, TestFlight sürümü ve iPhone denemesi, App Store Connect girişi, incelemeye gönderme.
+
 ## 2026-12-22 (gece) — build 10: Apple bağlantısı ve abonelik yardımı
 
 - Yapıldı: hesap silinince Apple bağlantısı da kaldırılır (KARARLAR 111, `supabase/functions/hesap-sil`); Yardım'a 4 abonelik sorusu (7 dil).

@@ -537,10 +537,9 @@ try {
     if (r !== '1|Savran Ziraat') throw new Error(`bildirim: ${r}`);
   });
   await step(
-    'Çiftçi planı açar: "2 sulama var" uyarısı, "dekar başına", "2,5 KG", not, "Planın sonu"; toplam YOK',
+    'Çiftçide plan açık gelir: "2 sulama var" uyarısı, "dekar başına", "2,5 KG", not; toplam YOK',
     farmer,
     async () => {
-      await farmer.getByRole('button', { name: 'Planı aç' }).filter({ visible: true }).first().click();
       await farmer.getByText('1. Sulama').filter({ visible: true }).first().waitFor({ timeout: 10000 });
       const t = await text(farmer);
       for (const s of [
@@ -550,7 +549,7 @@ try {
         'sabah erken',
         'Bu planda 2 sulama var',
         'dekar başına',
-        'Planın sonu',
+        'Kapat',
       ])
         if (!t.includes(s)) throw new Error(`yok: ${s}`);
       if (!/2,5\s*KG/.test(t)) throw new Error('2,5 KG yok');
@@ -597,7 +596,7 @@ try {
   await step('Ziyaret sekmesi: arazi "Bugün ziyaret edildi"; ikinci arazi hiç gidilmedi', owner, async () => {
     await owner.goto(`${APP}/dealer/visits`);
     await owner
-      .getByText('Bugün ziyaret edildi')
+      .getByRole('button', { name: /Domates Serası.*Bugün ziyaret edildi/ })
       .filter({ visible: true })
       .first()
       .waitFor({ timeout: 15000 });

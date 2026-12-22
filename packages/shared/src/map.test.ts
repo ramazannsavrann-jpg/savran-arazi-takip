@@ -3,7 +3,6 @@ import {
   boundsOf,
   DEFAULT_VISIT_SETTINGS,
   distanceKm,
-  matchesVisitFilter,
   MAX_ROUTE_STOPS,
   orderStops,
   routeUrl,
@@ -13,7 +12,6 @@ import {
   visitPin,
   visitTone,
   visitToneRange,
-  visitToneTextColor,
 } from './map';
 
 describe('harita', () => {
@@ -50,16 +48,6 @@ describe('harita', () => {
     expect(visitTone({ kind: 'yesterday' }, { ...DEFAULT_VISIT_SETTINGS, recentDays: 1, warnDays: 2 })).toBe(
       'recent',
     );
-  });
-
-  it('ziyaret süzgeci', () => {
-    expect(matchesVisitFilter('recent', 'over')).toBe(false);
-    expect(matchesVisitFilter('warn', 'over')).toBe(true);
-    expect(matchesVisitFilter('never', 'over')).toBe(true);
-    expect(matchesVisitFilter('warn', 'long')).toBe(false);
-    expect(matchesVisitFilter('long', 'long')).toBe(true);
-    expect(matchesVisitFilter('recent', 'all')).toBe(true);
-    expect(visitToneTextColor('warn', DEFAULT_VISIT_SETTINGS)).toBe('#8A6100');
   });
 
   it('gün sınırı doğrulama', () => {

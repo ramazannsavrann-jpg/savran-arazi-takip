@@ -354,7 +354,6 @@ export const fr: Messages = {
       updated: 'Mis à jour',
       older: (n) => `Anciens plans (${n})`,
       newest: (date) => `Votre plan le plus récent · ${date}`,
-      openPlan: 'Ouvrir le plan',
       otherFields: 'Mes autres parcelles',
       olderTitle: 'Anciens plans',
       olderEmpty: 'Aucun ancien plan.',
@@ -1277,9 +1276,7 @@ export const fr: Messages = {
       today: ['Ce jour', 'visitée'],
     },
     cells: { long: 'Longtemps', warn: 'En retard', never: 'Jamais visitée' },
-    toneFilters: { all: 'Toutes', over: 'En retard', long: 'Longtemps', never: 'Jamais visitées' },
-    toneHint: (recent, warn) =>
-      `En retard : ${recent + 1} jours ou plus · Longtemps : ${warn + 1} jours ou plus (le propriétaire ou un associé change les jours dans Réglages)`,
+    toneFilters: { all: 'Toutes' },
     count: (n) => c(n, 'parcelle'),
     empty: 'Pas encore de parcelle. Ajoutez-en depuis l’onglet Agriculteurs.',
     emptyFilter: 'Aucune parcelle dans cette liste.',

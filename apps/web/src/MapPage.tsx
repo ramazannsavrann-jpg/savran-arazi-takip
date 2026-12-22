@@ -16,6 +16,7 @@ import {
 import { getVisitSettings, listMapFields, updateVisitSettings, type MapField } from '@savran/supabase-client';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { visitAgeText } from './Farmers';
+import { CropBox, RowArrow } from './CropImage';
 import { useLive } from './live';
 import { href } from './route';
 import { getSupabase } from './supabase';
@@ -166,7 +167,11 @@ export function MapPage({ dealerId, owner = false }: { dealerId: string; owner?:
       ) : null}
       {open ? (
         <div className="card map-card">
-          <strong className="row-title">{open.farmerName}</strong>
+          <a className="map-person" href={href('ciftciler', open.farmerId)}>
+            <CropBox crop={open.crop} size={40} className="tile" />
+            <strong className="row-title">{open.farmerName}</strong>
+            <RowArrow />
+          </a>
           <div>{[open.fieldName, open.crop].filter(Boolean).join(' · ')}</div>
           <div
             className="age"

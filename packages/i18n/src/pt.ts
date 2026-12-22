@@ -352,7 +352,6 @@ export const pt: Messages = {
       updated: 'Atualizado',
       older: (n) => `Planos antigos (${n})`,
       newest: (date) => `Seu plano mais recente · ${date}`,
-      openPlan: 'Abrir plano',
       otherFields: 'Meus outros talhões',
       olderTitle: 'Planos antigos',
       olderEmpty: 'Nenhum plano antigo.',
@@ -1253,9 +1252,7 @@ export const pt: Messages = {
       today: ['Hoje', 'visitado'],
     },
     cells: { long: 'Há muito', warn: 'Atrasado', never: 'Nunca visitado' },
-    toneFilters: { all: 'Todos', over: 'Atrasados', long: 'Há muito', never: 'Nunca visitados' },
-    toneHint: (recent, warn) =>
-      `Atrasados: ${recent + 1} dias ou mais · Há muito: ${warn + 1} dias ou mais (os dias são alterados pelo proprietário ou por um sócio em Ajustes)`,
+    toneFilters: { all: 'Todos' },
     count: fields,
     empty: 'Ainda não há talhões. Adicione na aba Agricultores.',
     emptyFilter: 'Nenhum talhão nesta lista.',

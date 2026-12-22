@@ -341,7 +341,6 @@ export const en: Messages = {
       updated: 'Updated',
       older: (n) => `Older plans (${n})`,
       newest: (date) => `Your latest plan · ${date}`,
-      openPlan: 'Open plan',
       otherFields: 'My other fields',
       olderTitle: 'Older plans',
       olderEmpty: 'No older plans.',
@@ -1044,9 +1043,7 @@ export const en: Messages = {
       today: ['Today', 'visited'],
     },
     cells: { long: 'Long time', warn: 'Overdue', never: 'Never visited' },
-    toneFilters: { all: 'All', over: 'Overdue', long: 'Long time', never: 'Never visited' },
-    toneHint: (recent, warn) =>
-      `Overdue: ${recent + 1} days or more · Long time: ${warn + 1} days or more (the owner or a partner changes the days in Settings)`,
+    toneFilters: { all: 'All' },
     count: (n) => n_(n, 'field'),
     empty: 'No fields yet. Add a field from the Farmers tab.',
     emptyFilter: 'No fields in this list.',

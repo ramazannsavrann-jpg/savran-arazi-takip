@@ -351,7 +351,6 @@ export const es: Messages = {
       updated: 'Actualizado',
       older: (n) => `Planes anteriores (${n})`,
       newest: (date) => `Su plan más reciente · ${date}`,
-      openPlan: 'Abrir plan',
       otherFields: 'Mis otras parcelas',
       olderTitle: 'Planes anteriores',
       olderEmpty: 'No hay planes anteriores.',
@@ -1256,9 +1255,7 @@ export const es: Messages = {
       today: ['Hoy', 'visitada'],
     },
     cells: { long: 'Mucho tiempo', warn: 'Atrasada', never: 'Nunca visitada' },
-    toneFilters: { all: 'Todas', over: 'Atrasadas', long: 'Mucho tiempo', never: 'Nunca visitadas' },
-    toneHint: (recent, warn) =>
-      `Atrasadas: ${recent + 1} días o más · Mucho tiempo: ${warn + 1} días o más (los días los cambia el propietario o un socio en Ajustes)`,
+    toneFilters: { all: 'Todas' },
     count: (n) => c(n, 'parcela'),
     empty: 'Aún no hay parcelas. Añádalas desde la pestaña Agricultores.',
     emptyFilter: 'No hay parcelas en esta lista.',

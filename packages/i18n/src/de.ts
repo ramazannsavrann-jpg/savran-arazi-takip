@@ -353,7 +353,6 @@ export const de: Messages = {
       updated: 'Aktualisiert',
       older: (n) => `Ältere Pläne (${n})`,
       newest: (date) => `Ihr neuester Plan · ${date}`,
-      openPlan: 'Plan öffnen',
       otherFields: 'Meine anderen Felder',
       olderTitle: 'Ältere Pläne',
       olderEmpty: 'Keine älteren Pläne.',
@@ -1273,9 +1272,7 @@ export const de: Messages = {
       today: ['Heute', 'besucht'],
     },
     cells: { long: 'Lange her', warn: 'Überfällig', never: 'Nie besucht' },
-    toneFilters: { all: 'Alle', over: 'Überfällig', long: 'Lange her', never: 'Nie besucht' },
-    toneHint: (recent, warn) =>
-      `Überfällig: ${recent + 1} Tage oder mehr · Lange her: ${warn + 1} Tage oder mehr (die Tage ändert der Inhaber oder ein Partner in den Einstellungen)`,
+    toneFilters: { all: 'Alle' },
     count: fields,
     empty: 'Noch keine Felder. Fügen Sie eines unter Landwirte hinzu.',
     emptyFilter: 'Keine Felder in dieser Liste.',

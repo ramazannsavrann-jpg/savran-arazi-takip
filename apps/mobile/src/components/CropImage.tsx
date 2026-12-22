@@ -220,7 +220,7 @@ const BG: Record<CropKind, string> = {
 export function CropArt({ kind, size }: { kind: CropKind; size: number }) {
   const id = `urun${useId().replace(/[^a-zA-Z0-9]/g, '')}`;
   return (
-    <Svg width={size} height={size} viewBox="0 0 64 64" accessible={false}>
+    <Svg width={size} height={size} viewBox="0 0 64 64">
       {ART[kind](id)}
     </Svg>
   );

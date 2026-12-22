@@ -357,7 +357,6 @@ export const it: Messages = {
       updated: 'Aggiornato',
       older: (n) => `Piani vecchi (${n})`,
       newest: (date) => `Il tuo piano più recente · ${date}`,
-      openPlan: 'Apri piano',
       otherFields: 'Gli altri miei campi',
       olderTitle: 'Piani vecchi',
       olderEmpty: 'Nessun piano vecchio.',
@@ -1266,9 +1265,7 @@ export const it: Messages = {
       today: ['Oggi', 'visitato'],
     },
     cells: { long: 'Da molto', warn: 'In ritardo', never: 'Mai visitato' },
-    toneFilters: { all: 'Tutti', over: 'In ritardo', long: 'Da molto', never: 'Mai visitati' },
-    toneHint: (recent, warn) =>
-      `In ritardo: ${recent + 1} giorni o più · Da molto: ${warn + 1} giorni o più (i giorni li cambia il titolare o un socio in Impostazioni)`,
+    toneFilters: { all: 'Tutti' },
     count: fields,
     empty: 'Ancora nessun campo. Aggiungilo dalla scheda Agricoltori.',
     emptyFilter: 'Nessun campo in questo elenco.',

@@ -367,7 +367,6 @@ export const tr = {
       updated: 'Güncellendi',
       older: (n: number) => `Eski planlar (${n})`,
       newest: (date: string) => `En yeni planınız · ${date}`,
-      openPlan: 'Planı aç',
       otherFields: 'Diğer arazilerim',
       olderTitle: 'Eski planlar',
       olderEmpty: 'Eski plan yok.',
@@ -1408,9 +1407,7 @@ export const tr = {
       today: ['Bugün', 'gidildi'],
     },
     cells: { long: 'Uzun süre', warn: 'Sınırı aşan', never: 'Hiç gidilmeyen' },
-    toneFilters: { all: 'Tümü', over: 'Sınırı aşan', long: 'Uzun süredir', never: 'Hiç gidilmeyen' },
-    toneHint: (recent: number, warn: number) =>
-      `Sınırı aşan: ${recent + 1} gün ve üstü · Uzun süredir: ${warn + 1} gün ve üstü (günleri bayi sahibi/zirai danışman ya da ortağı Ayarlar'dan değiştirir)`,
+    toneFilters: { all: 'Tümü' },
     count: (n: number) => `${n} arazi`,
     empty: 'Henüz arazi yok. Çiftçiler sekmesinden arazi ekleyin.',
     emptyFilter: 'Bu listede arazi yok.',
