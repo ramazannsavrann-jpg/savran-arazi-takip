@@ -1,14 +1,11 @@
 import { stageColor } from '@savran/theme';
 import { tr } from '@savran/i18n';
 import {
-  addDays,
   amountPerDecareParts,
   buildWhatsAppText,
   formatNumberTr,
-  formatTrDate,
   formatTrDateOfTimestamp,
   formatTrTimeOfTimestamp,
-  istanbulToday,
   planFarmerLabel,
   planStatus,
 } from '@savran/shared';
@@ -23,6 +20,7 @@ import {
   getFarmerLink,
 } from '@savran/supabase-client';
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { usePlanDays } from './plan-days';
 import { useDebounced, useLive } from './live';
 import { go, href } from './route';
 import { getSupabase } from './supabase';
@@ -68,12 +66,13 @@ const planTables = (dealerId: string) => [
 ];
 
 /**
- * Web — bayi Planlar görünümü (salt okunur; plan yazma mobilde). Bugün · Dün · Tarih + çiftçi araması.
- * cancelled: "İptal Edilenler" (Tümü · Bugün · Dün · Tarih). Telefonda yazılan/gönderilen/iptal edilen plan
+ * Web — bayi Planlar görünümü (salt okunur; plan yazma mobilde). Bugün · Dün · Tarih aralığı + çiftçi araması.
+ * cancelled: "İptal Edilenler" (Tümü · Bugün · Dün · Tarih aralığı). Telefonda yazılan/gönderilen/iptal edilen plan
  * sayfa yenilemeden gelir (Realtime, RLS). İptaller normal listede ve aramada görünmez.
  */
 export function DealerPlans({ dealerId, cancelled = false }: { dealerId: string; cancelled?: boolean }) {
-  const [day, setDay] = useState<string | null>(cancelled ? null : istanbulToday());
+  const days = usePlanDays(!cancelled);
+  const { from, to } = days;
   const [query, setQuery] = useState('');
   const debounced = useDebounced(query.trim());
   const [plans, setPlans] = useState<PlanListItem[] | null>(null);
@@ -82,31 +81,26 @@ export function DealerPlans({ dealerId, cancelled = false }: { dealerId: string;
 
   const load = useCallback(() => {
     const mine = ++seq.current;
-    listPlans(getSupabase(), { dealerId, day: debounced ? null : day, query: debounced, cancelled })
+    listPlans(getSupabase(), {
+      dealerId,
+      day: debounced ? null : from,
+      dayTo: to,
+      query: debounced,
+      cancelled,
+    })
       .then((list) => {
         if (mine !== seq.current) return;
         setPlans(list);
         setFailed(false);
       })
       .catch(() => mine === seq.current && setFailed(true));
-  }, [dealerId, day, debounced, cancelled]);
+  }, [dealerId, from, to, debounced, cancelled]);
   useEffect(load, [load]);
   useLive(`web-planlar-${cancelled ? 'iptal' : 'aktif'}-${dealerId}`, planTables(dealerId), load);
 
-  const today = istanbulToday();
-  const yesterday = addDays(today, -1);
-  const label = !day
-    ? tr.plan.cancelledList.all
-    : day === today
-      ? tr.plan.list.today
-      : day === yesterday
-        ? tr.plan.list.yesterday
-        : formatTrDate(day);
-  const picked = !!day && day !== today && day !== yesterday;
-
-  let empty: string = tr.plan.list.emptyDay(label);
+  let empty: string = days.empty(tr.plan.list);
   if (debounced) empty = tr.plan.list.noResult(debounced);
-  else if (cancelled) empty = day ? tr.plan.cancelledList.emptyDay(label) : tr.plan.cancelledList.empty;
+  else if (cancelled) empty = from ? days.empty(tr.plan.cancelledList) : tr.plan.cancelledList.empty;
 
   return (
     <section className="plans" aria-label={cancelled ? tr.plan.cancelled : tr.plan.title}>
@@ -121,32 +115,53 @@ export function DealerPlans({ dealerId, cancelled = false }: { dealerId: string;
         />
       </label>
       {!debounced ? (
-        <div className="chips">
-          {cancelled ? (
-            <button type="button" className={!day ? 'chip on' : 'chip'} onClick={() => setDay(null)}>
-              {tr.plan.cancelledList.all}
-            </button>
+        <>
+          <div className="chips">
+            {(cancelled
+              ? (['all', 'today', 'yesterday', 'range'] as const)
+              : (['today', 'yesterday', 'range'] as const)
+            ).map((k) => (
+              <button
+                key={k}
+                type="button"
+                className={days.picked === k ? 'chip on' : 'chip'}
+                onClick={() => days.choose(k)}
+              >
+                {
+                  {
+                    all: tr.plan.cancelledList.all,
+                    today: tr.plan.list.today,
+                    yesterday: tr.plan.list.yesterday,
+                    range: tr.plan.list.pickRange,
+                  }[k]
+                }
+              </button>
+            ))}
+          </div>
+          {days.picked === 'range' ? (
+            <div className="date-range">
+              <label className="field">
+                {tr.plan.list.rangeFrom}
+                <input
+                  type="date"
+                  value={from ?? ''}
+                  max={days.today}
+                  onChange={(e) => days.setFrom(e.target.value)}
+                />
+              </label>
+              <label className="field">
+                {tr.plan.list.rangeTo}
+                <input
+                  type="date"
+                  value={to ?? ''}
+                  max={days.today}
+                  onChange={(e) => days.setTo(e.target.value)}
+                />
+              </label>
+              <p className="meta">{tr.plan.list.rangeHint}</p>
+            </div>
           ) : null}
-          <button type="button" className={day === today ? 'chip on' : 'chip'} onClick={() => setDay(today)}>
-            {tr.plan.list.today}
-          </button>
-          <button
-            type="button"
-            className={day === yesterday ? 'chip on' : 'chip'}
-            onClick={() => setDay(yesterday)}
-          >
-            {tr.plan.list.yesterday}
-          </button>
-          <label className={picked ? 'chip on' : 'chip'}>
-            {tr.plan.list.pickDate}
-            <input
-              type="date"
-              value={day ?? ''}
-              aria-label={tr.plan.list.pickDate}
-              onChange={(e) => e.target.value && setDay(e.target.value)}
-            />
-          </label>
-        </div>
+        </>
       ) : null}
       {failed ? (
         <div className="notice error" role="alert">
@@ -156,12 +171,14 @@ export function DealerPlans({ dealerId, cancelled = false }: { dealerId: string;
       {plans === null && !failed ? <p>{tr.common.loading}</p> : null}
       {plans ? (
         <p className="count" aria-live="polite">
-          {debounced ? tr.plan.list.searchTitle(plans.length) : tr.plan.list.dayTitle(label, plans.length)}
+          {debounced
+            ? tr.plan.list.searchTitle(plans.length)
+            : tr.plan.list.dayTitle(days.label, plans.length)}
         </p>
       ) : null}
       {plans?.length === 0 ? <p>{empty}</p> : null}
       {plans?.map((p) => (
-        <PlanRow key={p.planId} p={p} showDate={!!debounced || !day} />
+        <PlanRow key={p.planId} p={p} showDate={!!debounced || !from || from !== to} />
       ))}
       {plans && plans.length >= PLAN_LIST_LIMIT ? <p className="meta">{tr.plan.list.tooMany}</p> : null}
     </section>

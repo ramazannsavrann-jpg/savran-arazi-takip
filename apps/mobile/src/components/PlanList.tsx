@@ -1,5 +1,5 @@
 import { tr } from '@savran/i18n';
-import { addDays, formatTrDate, istanbulDayOf, istanbulToday, splitLatestPerField } from '@savran/shared';
+import { formatTrDate, istanbulDayOf, splitLatestPerField } from '@savran/shared';
 import {
   listMyFarmerLinkIds,
   listPlans,
@@ -15,9 +15,10 @@ import { FlatList, StyleSheet, View } from 'react-native';
 import { Text } from '@/components/Text';
 import { useLatest } from '@/lib/latest';
 import { useLiveTables } from '@/lib/live';
+import { usePlanDays } from '@/lib/plan-days';
 import { getSupabase } from '@/lib/supabase';
 import { Chip, Chips } from './Chip';
-import { DatePick } from './DatePick';
+import { DateField } from './DateField';
 import { Notice, TextField } from './form';
 import { BigButton } from './ui';
 import { PlanRow } from './PlanRow';
@@ -27,13 +28,11 @@ import { keyboardList } from '@/lib/keyboard';
 import { useRetryWhile } from '@/lib/retry';
 
 type Mode = 'dealer' | 'cancelled' | 'farmer' | 'farmer_old' | 'farmer_cancelled';
-/** null = tüm tarihler (yalnız İptal Edilenler'de). */
-type Day = string | null;
 
 /**
  * Plan listeleri:
- *  - dealer: Planlar ekranı — açılışta Bugün; Bugün · Dün · Tarih seç; çiftçi adıyla arama (eski tarihler dahil).
- *  - cancelled: İptal Edilenler (bayi) — Tümü · Bugün · Dün · Tarih seç + arama.
+ *  - dealer: Planlar ekranı — açılışta Bugün; Bugün · Dün · Tarih aralığı; çiftçi adıyla arama (eski tarihler dahil).
+ *  - cancelled: İptal Edilenler (bayi) — Tümü · Bugün · Dün · Tarih aralığı + arama.
  *  - farmer: çiftçinin Planlarım — her arazinin en yeni planı; farmer_old: aynı arazinin eski planları;
  *    farmer_cancelled: çiftçinin İptal Edilenler (filtre yok).
  * Başka cihazda yazılan/gönderilen/iptal edilen plan yenilemeden gelir (Realtime, RLS).
@@ -53,7 +52,8 @@ export function PlanList({
   const farmer = mode === 'farmer' || mode === 'farmer_old' || mode === 'farmer_cancelled';
   const cancelled = mode === 'cancelled' || mode === 'farmer_cancelled';
   const filters = !farmer;
-  const [day, setDay] = useState<Day>(mode === 'dealer' ? istanbulToday() : null);
+  const days = usePlanDays(mode === 'dealer');
+  const { from, to } = days;
   const [query, setQuery] = useState('');
   const [debounced, setDebounced] = useState('');
   const [plans, setPlans] = useState<PlanListItem[] | null>(null);
@@ -70,7 +70,8 @@ export function PlanList({
     latest(
       listPlans(getSupabase(), {
         dealerId,
-        day: debounced ? null : day,
+        day: debounced ? null : from,
+        dayTo: to,
         query: debounced,
         cancelled,
         asFarmer: farmer,
@@ -81,7 +82,7 @@ export function PlanList({
         setFailed(false);
       })
       .catch(() => setFailed(true));
-  }, [farmer, dealerId, day, debounced, cancelled, latest]);
+  }, [farmer, dealerId, from, to, debounced, cancelled, latest]);
 
   useFocusEffect(load);
   useRetryWhile(failed, load);
@@ -133,22 +134,6 @@ export function PlanList({
     load,
   );
 
-  const today = istanbulToday();
-  const yesterday = addDays(today, -1);
-  const dayLabel =
-    day === null
-      ? tr.plan.cancelledList.all
-      : day === today
-        ? tr.plan.list.today
-        : day === yesterday
-          ? tr.plan.list.yesterday
-          : formatTrDate(day);
-  const choose = (d: Day) => {
-    setDay(d);
-    setQuery('');
-  };
-  const otherDay = day !== null && day !== today && day !== yesterday;
-
   const top = (
     <View style={{ gap: 14, marginBottom: 4 }}>
       {header}
@@ -164,29 +149,64 @@ export function PlanList({
             clearButtonMode="while-editing"
           />
           {!debounced ? (
-            <Chips>
-              {cancelled ? (
-                <Chip label={tr.plan.cancelledList.all} on={day === null} onPress={() => choose(null)} />
-              ) : null}
-              <Chip label={tr.plan.list.today} on={day === today} onPress={() => choose(today)} />
-              <Chip label={tr.plan.list.yesterday} on={day === yesterday} onPress={() => choose(yesterday)} />
-              {/* Takvimden seçilen gün hemen listelenir (Ramazan, 2026-12-09). */}
-              <DatePick value={day} max={today} onPick={choose}>
-                {(open) => (
+            <>
+              <Chips>
+                {cancelled ? (
                   <Chip
-                    label={otherDay ? formatTrDate(day) : tr.plan.list.pickDate}
-                    on={otherDay}
-                    onPress={open}
+                    label={tr.plan.cancelledList.all}
+                    on={days.picked === 'all'}
+                    onPress={() => days.choose('all')}
                   />
-                )}
-              </DatePick>
-            </Chips>
+                ) : null}
+                <Chip
+                  label={tr.plan.list.today}
+                  on={days.picked === 'today'}
+                  onPress={() => days.choose('today')}
+                />
+                <Chip
+                  label={tr.plan.list.yesterday}
+                  on={days.picked === 'yesterday'}
+                  onPress={() => days.choose('yesterday')}
+                />
+                <Chip
+                  label={tr.plan.list.pickRange}
+                  on={days.picked === 'range'}
+                  onPress={() => days.choose('range')}
+                />
+              </Chips>
+              {/* Tarih aralığı (Ramazan, 2026-12-22): takvimden gün seçilince liste hemen gelir. */}
+              {days.picked === 'range' ? (
+                <View style={{ gap: 6 }}>
+                  <View style={s.range}>
+                    <View style={s.rangeCell}>
+                      <DateField
+                        label={tr.plan.list.rangeFrom}
+                        value={from}
+                        max={days.today}
+                        onChange={days.setFrom}
+                        clearable={false}
+                      />
+                    </View>
+                    <View style={s.rangeCell}>
+                      <DateField
+                        label={tr.plan.list.rangeTo}
+                        value={to}
+                        max={days.today}
+                        onChange={days.setTo}
+                        clearable={false}
+                      />
+                    </View>
+                  </View>
+                  <Text style={s.rangeHint}>{tr.plan.list.rangeHint}</Text>
+                </View>
+              ) : null}
+            </>
           ) : null}
           {plans ? (
             <Text style={s.count} accessibilityLiveRegion="polite">
               {debounced
                 ? tr.plan.list.searchTitle(plans.length)
-                : tr.plan.list.dayTitle(dayLabel, plans.length)}
+                : tr.plan.list.dayTitle(days.label, plans.length)}
             </Text>
           ) : null}
         </>
@@ -197,14 +217,13 @@ export function PlanList({
   );
 
   let empty: string = tr.plan.mine.empty;
-  if (mode === 'dealer')
-    empty = debounced ? tr.plan.list.noResult(debounced) : tr.plan.list.emptyDay(dayLabel);
+  if (mode === 'dealer') empty = debounced ? tr.plan.list.noResult(debounced) : days.empty(tr.plan.list);
   if (mode === 'cancelled')
     empty = debounced
       ? tr.plan.list.noResult(debounced)
-      : day === null
+      : from === null
         ? tr.plan.cancelledList.empty
-        : tr.plan.cancelledList.emptyDay(dayLabel);
+        : days.empty(tr.plan.cancelledList);
   if (mode === 'farmer_cancelled') empty = tr.plan.cancelledList.empty;
   if (mode === 'farmer_old') empty = tr.plan.mine.olderEmpty;
 
@@ -258,7 +277,7 @@ export function PlanList({
           <PlanRow
             plan={item}
             mode={farmer ? (cancelled ? 'farmer_cancelled' : 'farmer') : cancelled ? 'cancelled' : 'dealer'}
-            showDate={!!debounced || day === null || farmer}
+            showDate={!!debounced || from === null || from !== to || farmer}
             onPress={() => open(item.planId)}
           />
         );
@@ -280,6 +299,10 @@ export function PlanList({
 
 const s = StyleSheet.create({
   count: { fontFamily, fontSize: 20, fontWeight: '800', color: colors.text },
+  range: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
+  // Yazı büyütülünce iki kutu sığmazsa alt alta iner.
+  rangeCell: { flexGrow: 1, minWidth: 140 },
+  rangeHint: { fontFamily, fontSize: 16, color: colors.textSecondary },
   hero: {
     backgroundColor: colors.card,
     borderRadius: sizes.radiusLg,

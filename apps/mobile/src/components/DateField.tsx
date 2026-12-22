@@ -13,12 +13,15 @@ export function DateField({
   onChange,
   hint,
   max,
+  clearable = true,
 }: {
   label: string;
   value: string | null;
   onChange: (iso: string | null) => void;
   hint?: string;
   max?: string;
+  /** false: tarih boş bırakılamaz, "Tarihi sil" gösterilmez. */
+  clearable?: boolean;
 }) {
   return (
     <View style={{ gap: 6 }}>
@@ -39,7 +42,9 @@ export function DateField({
         )}
       </DatePick>
       {hint ? <Text style={s.hint}>{hint}</Text> : null}
-      {value ? <TextLink title={tr.common.clearDate} onPress={() => onChange(null)} align="left" /> : null}
+      {value && clearable ? (
+        <TextLink title={tr.common.clearDate} onPress={() => onChange(null)} align="left" />
+      ) : null}
     </View>
   );
 }
@@ -56,6 +61,7 @@ const s = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
+    gap: 8,
   },
   value: { fontFamily, fontSize: 20, color: colors.text },
   icon: { fontSize: 22 },
