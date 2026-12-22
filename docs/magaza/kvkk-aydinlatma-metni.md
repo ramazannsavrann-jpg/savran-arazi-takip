@@ -43,7 +43,7 @@ Veriler uygulamaya ve web sitesine sizin veya bayinizin girdiği bilgilerle, tel
 | Expo, Google (Firebase Cloud Messaging), Apple (APNs) | ABD | Bildirim cihaz jetonu, bildirim başlığı ve metni | Bildirimlerin telefonunuza iletilmesi |
 | Cloudflare | ABD ve küresel sunucular | IP adresi, web sitesi trafiği | Web sitesinin barındırılması ve korunması |
 | Google, Apple (yalnız onlarla giriş seçilirse) | ABD | Ad, e-posta | Kimlik doğrulama |
-| Apple App Store, Google Play (yalnız abonelik alınırsa) | ABD ve mağazanın bulunduğu ülkeler | Mağaza işlem numarası, abonelik durumu | Aboneliğin doğrulanması |
+| Apple App Store, Google Play (yalnız abonelik alınırsa) | ABD ve mağazanın bulunduğu ülkeler | Mağaza işlem numarası, abonelik durumu, Bayi hesabının teknik kimliği | Aboneliğin doğrulanması |
 | OpenFreeMap, unpkg | Yurt dışı | IP adresi | Harita görüntülerinin ve kütüphanesinin indirilmesi |
 | GitHub (yalnız Android uygulamasını Google Play dışından kuranlar) | ABD | IP adresi | Uygulama dosyasının indirilmesi |
 

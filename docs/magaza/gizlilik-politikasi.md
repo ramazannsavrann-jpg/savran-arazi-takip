@@ -19,7 +19,7 @@ Uygulama gübre bayileri ve zirai danışmanlar ("Bayi") ile onların çiftçile
 - Bayi başvurusunda: bayi/büro adı, telefon, ülke, il/şehir, ilçe/bölge.
 - Uygulamada kullandığınız dil (bildirim ve e-postaları o dilde göndermek için). Türkiye dışında telefonunuzun saat dilimi de "bugün" listelerini doğru göstermek için sunucuya iletilir, saklanmaz.
 
-**Abonelik satın alırsanız:** App Store ya da Google Play bize aldığınız paketi, başlangıç ve bitiş tarihini, yenilenme durumunu ve mağazanın işlem numarasını iletir. **Kart ve banka bilginiz bize gelmez;** ödemeyi mağaza alır.
+**Abonelik satın alırsanız:** App Store ya da Google Play bize aldığınız paketi, başlangıç ve bitiş tarihini, yenilenme durumunu ve mağazanın işlem numarasını iletir. Aboneliği doğru hesaba bağlamak için mağazaya Bayi hesabınızın teknik kimliği gönderilir (ad ya da telefon değil). **Kart ve banka bilginiz bize gelmez;** ödemeyi mağaza alır.
 
 **Bayi ve çalışanları uygulamayı kullanırken girdiği bilgiler:**
 - Çiftçi adı soyadı, telefonu, köyü, ilçesi.
