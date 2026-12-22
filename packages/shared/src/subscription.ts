@@ -7,8 +7,8 @@
 export const SUBSCRIPTION_KINDS = ['monthly', 'yearly', 'free'] as const;
 export type SubscriptionKind = (typeof SUBSCRIPTION_KINDS)[number];
 
-/** Aylık bayi aboneliği (Ramazan, 2026-12-15: "şimdilik 1.000 TL"; KARARLAR 78). Yıllık fiyat henüz yok. */
-export const MONTHLY_PRICE_TRY = 1000;
+/** Aylık bayi aboneliği, Türkiye (KARARLAR 82). Uygulamada fiyatı mağaza gösterir; bu yalnız yönetici panelinin varsayılanı. */
+export const MONTHLY_PRICE_TRY = 1200;
 
 /** "Süresiz" ücretsiz (Ramazan, 2026-12-15; KARARLAR 79): 10 yıllık ücretsiz dönem; ekranda tarih yerine "süresiz" yazılır. */
 export const UNLIMITED_FREE_DAYS = 3650;
@@ -30,10 +30,13 @@ export type SubscriptionStatus = {
   endsOn: string | null;
   lastEndsOn: string | null;
   nextStartsOn: string | null;
+  /** Şu an yalnız 1 haftalık deneme sayesinde yazabiliyor (KARARLAR 101). */
+  trial?: boolean;
 };
 
 export type SubscriptionView =
   | { state: 'not_enforced' }
+  | { state: 'trial'; endsOn: string; daysLeft: number }
   | { state: 'active'; kind: SubscriptionKind; endsOn: string; daysLeft: number; endingSoon: boolean }
   | { state: 'expired'; lastEndsOn: string | null; nextStartsOn: string | null };
 
@@ -99,6 +102,9 @@ export function nextSubscriptionStart(currentEndsOn: string | null, today: strin
 
 /** Ekranda ne gösterileceği. */
 export function subscriptionView(s: SubscriptionStatus): SubscriptionView {
+  if (s.trial && s.endsOn) {
+    return { state: 'trial', endsOn: s.endsOn, daysLeft: daysBetween(s.today, s.endsOn) };
+  }
   if (s.active && s.endsOn && s.kind) {
     const daysLeft = daysBetween(s.today, s.endsOn);
     // Kontrol kapalıyken dönem bilgisi gösterilir ama "bitiyor" uyarısı çıkmaz (bitince bir şey değişmez).

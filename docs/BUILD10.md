@@ -6,6 +6,9 @@ Ramazan "başla" deyince yapılacak. Bu bir **mağaza sürümüdür** (yeni yere
 > **bütün kullanıcılara** 1 hafta: mevcut bayiler 10 Şubat'tan itibaren, sonradan kaydolanlar kayıttan 7 gün sonra abone olur.
 > Aşağıda bununla çelişen eski tarih olursa KARARLAR 101 geçerlidir. Hedef: ocak ortasında Apple'a göndermek.
 
+> **Çalışma dalı: `build10`.** main'e ancak sürüm hazır olunca birleşir (main'e giden kod otomatik güncellemeyle hemen
+> telefonlara gider). Migration'lar da canlıya o zaman uygulanır. Durum: [x] ülke + 1 hafta deneme kuralı (sunucu).
+
 Ayrıntılı kararlar için önce `docs/KARARLAR.md` madde 82, 89 ve 90'ı oku. Bu liste onların özetidir; çelişki olursa KARARLAR geçerlidir.
 
 ## 1. Mağaza içi abonelik (ödeme modülü) — KARARLAR 90
@@ -113,7 +116,7 @@ Bugün ortak yalnız çalışan olarak eklenebiliyor (`dealer_members.role`: `ow
 ## Ramazan'ın kendisinin yapması gerekenler (Mac başında)
 
 - Apple Developer → Keys: "Sign in with Apple" anahtarı (.p8) oluşturup indirmek; Key ID'yi not almak (madde 5 için).
-- App Store Connect: "Paid Apps" sözleşmesi, banka ve vergi bilgileri, In-App Purchase anahtarı.
+- App Store Connect: ~~"Paid Apps" sözleşmesi, banka ve vergi bilgileri~~ (2026-12-18'de yapıldı; Küçük İşletme Programı başvurusu Apple'da); In-App Purchase anahtarı kaldı.
 - Google Play: ~~ödeme profili~~ (2026-12-21: banka hesabı doğrulandı, Ramazan bildirdi); servis hesabı kaldı.
 - Vergi kaydı için muhasebeci (3 Şubat'tan önce).
 

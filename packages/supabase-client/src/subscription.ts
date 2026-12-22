@@ -16,6 +16,7 @@ type StatusJson = {
   ends_on?: string | null;
   last_ends_on?: string | null;
   next_starts_on?: string | null;
+  trial?: boolean;
 };
 
 /** Bayi üyesi (sahip + çalışan) için abonelik durumu. Hata olursa null (uyarı gösterilmez; yetki yine sunucuda). */
@@ -34,6 +35,7 @@ export async function getDealerSubscription(
     endsOn: j.ends_on ?? null,
     lastEndsOn: j.last_ends_on ?? null,
     nextStartsOn: j.next_starts_on ?? null,
+    trial: j.trial === true,
   };
 }
 

@@ -69,6 +69,11 @@ describe('abonelik durumu', () => {
     expect(subscriptionView({ ...s, endsOn: '2026-12-15' })).toMatchObject({ endingSoon: false });
     expect(isSubscriptionReadOnly(s)).toBe(false);
   });
+  it('1 haftalık deneme: son günü ve kalan gün; salt okunur değil', () => {
+    const s = { ...base, active: true, trial: true, kind: 'free' as const, endsOn: '2026-12-10' };
+    expect(subscriptionView(s)).toEqual({ state: 'trial', endsOn: '2026-12-10', daysLeft: 2 });
+    expect(isSubscriptionReadOnly(s)).toBe(false);
+  });
   it('kontrol kapalıyken bitiyor uyarısı yok', () => {
     const s = { ...base, enforced: false, active: true, kind: 'free' as const, endsOn: '2026-12-09' };
     expect(subscriptionView(s)).toMatchObject({ state: 'active', endingSoon: false });

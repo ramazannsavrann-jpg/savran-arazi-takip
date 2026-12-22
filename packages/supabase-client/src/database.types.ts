@@ -45,14 +45,14 @@ isOneToOne: false
                   ]
                 },"app_settings": {
                   Row: {
-                    "auto_approve_dealers": boolean,"id": boolean,"subscriptions_enforced": boolean,"subscriptions_enforced_from": string | null,"updated_at": string
+                    "auto_approve_dealers": boolean,"id": boolean,"subscriptions_enforced": boolean,"subscriptions_enforced_from": string | null,"trial_days": number,"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "auto_approve_dealers"?: boolean,"id"?: boolean,"subscriptions_enforced"?: boolean,"subscriptions_enforced_from"?: string | null,"updated_at"?: string
+                    "auto_approve_dealers"?: boolean,"id"?: boolean,"subscriptions_enforced"?: boolean,"subscriptions_enforced_from"?: string | null,"trial_days"?: number,"updated_at"?: string
                   }
                   Update: {
-                    "auto_approve_dealers"?: boolean,"id"?: boolean,"subscriptions_enforced"?: boolean,"subscriptions_enforced_from"?: string | null,"updated_at"?: string
+                    "auto_approve_dealers"?: boolean,"id"?: boolean,"subscriptions_enforced"?: boolean,"subscriptions_enforced_from"?: string | null,"trial_days"?: number,"updated_at"?: string
                   }
                   Relationships: [
                     
@@ -149,14 +149,14 @@ isOneToOne: false
                   ]
                 },"dealers": {
                   Row: {
-                    "city": string | null,"created_at": string,"created_by": string | null,"district": string | null,"id": string,"kind": string,"name": string,"phone": string | null,"reviewed_at": string | null,"reviewed_by": string | null,"status": string,"updated_at": string,"visit_color_long": string,"visit_color_never": string,"visit_color_recent": string,"visit_color_warn": string,"visit_recent_days": number,"visit_warn_days": number
+                    "city": string | null,"country": string,"created_at": string,"created_by": string | null,"district": string | null,"id": string,"kind": string,"name": string,"phone": string | null,"reviewed_at": string | null,"reviewed_by": string | null,"status": string,"updated_at": string,"visit_color_long": string,"visit_color_never": string,"visit_color_recent": string,"visit_color_warn": string,"visit_recent_days": number,"visit_warn_days": number
                   }
                   ComputedFields: never
                   Insert: {
-                    "city"?: string | null,"created_at"?: string,"created_by"?: string | null,"district"?: string | null,"id"?: string,"kind"?: string,"name": string,"phone"?: string | null,"reviewed_at"?: string | null,"reviewed_by"?: string | null,"status"?: string,"updated_at"?: string,"visit_color_long"?: string,"visit_color_never"?: string,"visit_color_recent"?: string,"visit_color_warn"?: string,"visit_recent_days"?: number,"visit_warn_days"?: number
+                    "city"?: string | null,"country"?: string,"created_at"?: string,"created_by"?: string | null,"district"?: string | null,"id"?: string,"kind"?: string,"name": string,"phone"?: string | null,"reviewed_at"?: string | null,"reviewed_by"?: string | null,"status"?: string,"updated_at"?: string,"visit_color_long"?: string,"visit_color_never"?: string,"visit_color_recent"?: string,"visit_color_warn"?: string,"visit_recent_days"?: number,"visit_warn_days"?: number
                   }
                   Update: {
-                    "city"?: string | null,"created_at"?: string,"created_by"?: string | null,"district"?: string | null,"id"?: string,"kind"?: string,"name"?: string,"phone"?: string | null,"reviewed_at"?: string | null,"reviewed_by"?: string | null,"status"?: string,"updated_at"?: string,"visit_color_long"?: string,"visit_color_never"?: string,"visit_color_recent"?: string,"visit_color_warn"?: string,"visit_recent_days"?: number,"visit_warn_days"?: number
+                    "city"?: string | null,"country"?: string,"created_at"?: string,"created_by"?: string | null,"district"?: string | null,"id"?: string,"kind"?: string,"name"?: string,"phone"?: string | null,"reviewed_at"?: string | null,"reviewed_by"?: string | null,"status"?: string,"updated_at"?: string,"visit_color_long"?: string,"visit_color_never"?: string,"visit_color_recent"?: string,"visit_color_warn"?: string,"visit_recent_days"?: number,"visit_warn_days"?: number
                   }
                   Relationships: [
                     {
@@ -733,6 +733,9 @@ isOneToOne: false
                            },
 "apply_for_dealer":
 { Args: { "p_city": string,"p_district": string,"p_name": string,"p_phone": string }; Returns: string
+                           },
+"apply_for_dealer_country":
+{ Args: { "p_city": string,"p_country": string,"p_district": string,"p_kind": string,"p_name": string,"p_phone": string }; Returns: string
                            },
 "apply_for_dealer_kind":
 { Args: { "p_city": string,"p_district": string,"p_kind": string,"p_name": string,"p_phone": string }; Returns: string
