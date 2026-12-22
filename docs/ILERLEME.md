@@ -4,6 +4,17 @@ Her oturum sonunda en üste tarihli not ekle: yapılanlar, kalanlar, açık soru
 
 ---
 
+## 2026-12-22 (6) — Kullanıcı deneyimi denetiminin düzeltmeleri (ISTEKLER 44)
+
+- **İnternet hatası "kayıt yok" sayılmaz:** `lib/auth.tsx` (`failed`), `components/ConnectionGate.tsx`, `lib/load.ts` (`useLoad`),
+  `lib/retry.ts` (5 sn'de bir yeniden dener), `components/LoadingScreen.tsx`. `getField` / `getFarmer` hatada hata fırlatır.
+- Form uyarısı Kaydet'in üstünde; yazılan varken Geri sorar (`components/LeaveGuard.tsx`); geçmiş yoksa Geri ana ekrana
+  (`lib/back.ts`). Plan düzenleyip kaydedince Geri aynı planı yeniden açmaz. Yeni plan → arazi eklenince liste tazelenir.
+- Yerel modül ve migration yok → otomatik güncelleme. Tarayıcıda denendi; gerçek iPhone'da denenecek.
+- **Yurt dışı adı (Ramazan, 2026-12-22):** Türkiye'de "Savran Arazi Takip" kalır, yurt dışında uygulamanın adı farklı
+  olacak; ad seçilmedi (öneri + mağazada aynı ad kontrolü build 10'da).
+- **Sıradaki adım:** `build10` dalı (PR #128): abonelik ekranı ve mağaza ödemesi.
+
 ## 2026-12-22 (5) — PR #126 canlıda; build 10 kapsamı büyüdü (KARARLAR 101)
 
 - PR #126 (çalışan düğmesi, Geri, klavye) birleşti; otomatik güncelleme ve site yayında. Gerçek iPhone'da denenecek.

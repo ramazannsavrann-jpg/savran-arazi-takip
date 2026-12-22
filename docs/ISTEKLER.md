@@ -197,6 +197,12 @@ Android bildirim sorunu (kapalı test sonrası, madde 26), yurt dışı dil faz�
     çalışanıyım" düğmesi; bayi mavi, çalışan mor, çiftçi yeşil. Her ekranda Geri gelinen ekrana döner; "Diğer"den açılan
     ekrandan dönünce panel yeniden açılır; iPhone'da kaydırarak geri ve "Klavyeyi kapat" (KARARLAR 100).
 
+44. **Kullanıcı deneyimi denetimi düzeltmeleri (Ramazan, 2026-12-22):** internet yokken doğru uyarı, form uyarıları, Geri,
+    küçük ekran. Yapıldı; ayrıntı `ILERLEME.md`.
+
+45. **Yurt dışında farklı uygulama adı (Ramazan, 2026-12-22):** Türkiye'de "Savran Arazi Takip" kalır. Build 10 ile; ad
+    seçilecek.
+
 ## Bekleyen istek
 
 Build 10 ile yapılacak: madde 42 ("Ortak" rolü) ve madde 37 (bidon → tank; uygulama ve mağaza görselleri aynı anda değişsin diye). Test sonrası güncellemede yapılacak: madde 26. Toplu yapılacak (2026-12-20 paketi): madde 28–35 — **yapıldı ve canlıda (PR #110, 2026-12-21; KARARLAR 91–97).** Kalan (Ramazan): App Store Connect

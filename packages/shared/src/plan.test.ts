@@ -49,6 +49,8 @@ describe('parseDose', () => {
 describe('validateStages', () => {
   const item = { productId: 'p', productName: '20-20-20', dose: 2, unit: 'kg' as const };
   it('boş plan', () => expect(validateStages([])).toBe('plan_empty'));
+  it('tek sulama var, gübre yok: "en az bir gübre ekleyin"', () =>
+    expect(validateStages([{ items: [] }])).toBe('plan_empty'));
   it('gübresiz sulama', () => expect(validateStages([{ items: [item] }, { items: [] }])).toBe('stage_empty'));
   it('geçerli', () => expect(validateStages([{ items: [item] }, { items: [item] }])).toBeNull());
 });

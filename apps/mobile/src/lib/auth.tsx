@@ -5,6 +5,7 @@ import { AppState } from 'react-native';
 import { dealerMemberships } from './memberships';
 import { clearRole, loadEmployeeEntry, loadRole, saveEmployeeEntry, saveRole } from './role-storage';
 import { getSupabase } from './supabase';
+import { onRetryConnection, RETRY_MS } from './retry';
 
 type AuthState = {
   /** undefined: henüz yükleniyor */
@@ -100,24 +101,48 @@ function knownActive(userId: string | undefined): DealerMembership[] | undefined
   return known?.[0]?.dealerStatus === 'active' ? known : undefined;
 }
 
-/** Bayi rolü: kullanıcının aktif bayi üyelikleri (undefined: yükleniyor, null: hata). */
+/** Bayi rolü: kullanıcının aktif bayi üyelikleri (undefined: yükleniyor ya da internet yok — failed). */
 export function useDealerMemberships(userId: string | undefined) {
-  const [loaded, setLoaded] = useState<{ key: string; value: DealerMembership[] | null } | null>(null);
-  const [attempt, setAttempt] = useState(0);
-  const key = `${userId}:${attempt}`;
+  const [loaded, setLoaded] = useState<{
+    key: string;
+    value: DealerMembership[] | undefined;
+    failed?: boolean;
+  } | null>(null);
+  const [attempt, setAttempt] = useState({ n: 0, fresh: false });
+  const key = `${userId}:${attempt.n}`;
   useEffect(() => {
     if (!userId) return;
     let alive = true;
     // İlk açılışta süren istek paylaşılır; yeniden yüklemede (bilgi değişti) her zaman yeni istek gider.
-    const first = attempt === 0;
     dealerMemberships
-      .load(userId, { fresh: !first })
+      .load(userId, { fresh: attempt.fresh })
       .then((value) => alive && setLoaded({ key, value }))
-      .catch(() => alive && setLoaded({ key, value: (first && knownActive(userId)) || null }));
+      .catch(() => {
+        if (!alive) return;
+        // İnternet hatası "bayisi yok" sayılmaz (kayıtlı bayiye kayıt formu çıkıyordu; 2026-12-22): bilinen son bilgi
+        // korunur, yoksa ekranlar yükleniyor'da bekler; ConnectionGate uyarıyı ve "Tekrar dene"yi gösterir.
+        setLoaded((prev) =>
+          prev?.value !== undefined && prev.key.startsWith(`${userId}:`)
+            ? { key, value: prev.value }
+            : { key, value: knownActive(userId), failed: true },
+        );
+      });
     return () => {
       alive = false;
     };
   }, [userId, key, attempt]);
+  const failed = loaded?.key === key && loaded.value === undefined && loaded.failed === true;
+  useEffect(() => {
+    if (!failed) return;
+    // Yeniden denemede bütün ekranlar aynı isteği paylaşır (fresh değil).
+    const again = () => setAttempt((a) => ({ n: a.n + 1, fresh: false }));
+    const timer = setTimeout(again, RETRY_MS);
+    const off = onRetryConnection(again);
+    return () => {
+      clearTimeout(timer);
+      off();
+    };
+  }, [failed]);
   // Yeniden yüklenirken (reload) aynı kullanıcının son bilgisi korunur: "yükleniyor"a (undefined) düşerse
   // ekran boşalıyor, bayi kimliği kaybolduğu için canlı dinleme kapanıp yeniden açılıyor ve her açılış yeni
   // bir yeniden yükleme başlatıyordu (başvurudan sonra sonsuz döngü, boş ekran — Ramazan'ın telefonunda bulundu).
@@ -127,11 +152,11 @@ export function useDealerMemberships(userId: string | undefined) {
       : loaded && loaded.key.startsWith(`${userId}:`)
         ? loaded.value
         : knownActive(userId);
-  const reload = useCallback(() => setAttempt((n) => n + 1), []);
-  return { memberships, reload };
+  const reload = useCallback(() => setAttempt((a) => ({ n: a.n + 1, fresh: true })), []);
+  return { memberships, reload, failed };
 }
 
-/** Bayi rolündeki kullanıcının (tek) aktif bayi üyeliği. undefined: yükleniyor, null: yok/hata. */
+/** Bayi rolündeki kullanıcının (tek) aktif bayi üyeliği. undefined: yükleniyor / internet yok, null: bayisi yok. */
 export function useMyDealer() {
   const { session } = useAuth();
   const { memberships, reload } = useDealerMemberships(session?.user.id);

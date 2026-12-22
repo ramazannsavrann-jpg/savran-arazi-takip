@@ -26,6 +26,7 @@ import { EmptyState } from '@/components/EmptyState';
 import { PullRefresh } from '@/components/PullRefresh';
 import { tabBack } from '@/lib/tab-back';
 import { keyboardList } from '@/lib/keyboard';
+import { useRetryWhile } from '@/lib/retry';
 
 /**
  * Bayi → Ziyaret: tüm araziler; hiç gidilmeyen ve en uzun süredir gidilmeyen önce.
@@ -78,6 +79,7 @@ export default function Visits() {
     [all, vs, filter],
   );
   useFocusEffect(load);
+  useRetryWhile(failed, load);
   const tables = useMemo(
     () => [
       { table: 'visits', filter: `dealer_id=eq.${dealerId}` },

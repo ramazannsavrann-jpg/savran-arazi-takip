@@ -34,7 +34,12 @@ export function BottomBar({ items }: { items: BarItem[] }) {
             <View style={s.primary}>
               <Icon name={it.icon} size={30} color={colors.white} strokeWidth={2.4} />
             </View>
-            <Text style={[s.label, s.primaryLabel]} numberOfLines={1}>
+            <Text
+              style={[s.label, s.primaryLabel]}
+              numberOfLines={1}
+              adjustsFontSizeToFit
+              minimumFontScale={0.75}
+            >
               {it.label}
             </Text>
           </Pressable>
@@ -50,7 +55,12 @@ export function BottomBar({ items }: { items: BarItem[] }) {
             <View style={[s.pill, it.selected && s.pillOn]}>
               <Icon name={it.icon} size={24} color={it.selected ? colors.blue : colors.textSecondary} />
             </View>
-            <Text style={[s.label, it.selected && s.labelOn]} numberOfLines={1}>
+            <Text
+              style={[s.label, it.selected && s.labelOn]}
+              numberOfLines={1}
+              adjustsFontSizeToFit
+              minimumFontScale={0.75}
+            >
               {it.label}
             </Text>
           </Pressable>

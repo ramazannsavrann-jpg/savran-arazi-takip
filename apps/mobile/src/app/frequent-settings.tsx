@@ -7,7 +7,7 @@ import {
   type FrequentSettings,
 } from '@savran/supabase-client';
 import { colors, fontFamily, sizes } from '@savran/theme';
-import { Redirect, router } from 'expo-router';
+import { Redirect } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { Notice, TextLink } from '@/components/form';
@@ -16,6 +16,7 @@ import { Body, TopBand } from '@/components/ui';
 import { useMyDealer } from '@/lib/auth';
 import { clearFrequentCache } from '@/lib/frequent';
 import { getSupabase } from '@/lib/supabase';
+import { goBack } from '@/lib/back';
 
 const t = tr.frequentSettings;
 const DEFAULTS: FrequentSettings = { days: 30, limit: 3 };
@@ -54,7 +55,7 @@ export default function FrequentSettingsScreen() {
 
   return (
     <View style={{ flex: 1, backgroundColor: colors.page }}>
-      <TopBand label={tr.settings.title} title={t.title} onBack={() => router.back()} />
+      <TopBand label={tr.settings.title} title={t.title} onBack={goBack} />
       <ScrollView contentContainerStyle={{ padding: sizes.screenPadding, gap: 16, paddingBottom: 48 }}>
         <Body>{t.intro}</Body>
         {msg ? <Notice kind={msg.kind}>{msg.text}</Notice> : null}

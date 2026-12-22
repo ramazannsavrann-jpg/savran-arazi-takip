@@ -35,6 +35,7 @@ import { BigButton, TopBand } from './ui';
 import { KEYBOARD_BAR } from '@/lib/keyboard';
 import { getSupabase } from '@/lib/supabase';
 import { clearFrequentCache } from '@/lib/frequent';
+import { goBack } from '@/lib/back';
 
 export type PlanEditorProps = {
   dealerId: string;
@@ -118,10 +119,17 @@ export function PlanEditor(props: PlanEditorProps) {
   const [savedPlanId, setSavedPlanId] = useState<string | null>(null);
   useEffect(() => {
     if (!savedPlanId || !leaveOk) return;
+    // Düzenlemede altta duran plan ekranına dönülür (ikinci kopya açılınca Geri aynı planı yeniden gösteriyordu).
+    if (props.planId) {
+      return router.dismissTo({
+        pathname: '/plans/[id]',
+        params: { id: savedPlanId, v: '', saved: String(Date.now()) },
+      });
+    }
     // Seçim ekranından gelindiyse o ekran da yığından çıkar; plan detayında geri → Planlar.
     if (props.fromPicker && router.canDismiss()) router.dismiss();
     router.replace({ pathname: '/plans/[id]', params: { id: savedPlanId, saved: '1' } });
-  }, [savedPlanId, leaveOk, props.fromPicker]);
+  }, [savedPlanId, leaveOk, props.fromPicker, props.planId]);
   const dirty =
     planSnapshot(stages, note) !== initialSnapshot ||
     guestName !== (props.guest?.name ?? '') ||
@@ -379,12 +387,7 @@ export function PlanEditor(props: PlanEditorProps) {
   };
 
   return (
-    <FormScreen
-      label={props.label}
-      title={props.title}
-      subtitle={props.subtitle}
-      onBack={() => router.back()}
-    >
+    <FormScreen label={props.label} title={props.title} subtitle={props.subtitle} onBack={goBack}>
       {props.notice ? <Notice kind="info">{props.notice}</Notice> : null}
       {props.guest ? (
         <>
@@ -500,13 +503,14 @@ export function PlanEditor(props: PlanEditorProps) {
       />
       {error ? <Notice kind="error">{error}</Notice> : null}
       <BigButton title={tr.plan.save} onPress={save} busy={busy} />
-      <TextLink title={tr.plan.discard} onPress={() => router.back()} danger />
+      <TextLink title={tr.plan.discard} onPress={goBack} danger />
       <ConfirmDialog
         visible={!!pendingLeave && !leaveOk}
         title={tr.plan.leaveTitle}
         text={tr.plan.leaveText}
         confirm={tr.plan.leaveYes}
         cancel={tr.plan.leaveNo}
+        stay
         onConfirm={() => setLeaveOk(true)}
         onCancel={() => setPendingLeave(null)}
       />
@@ -549,7 +553,7 @@ function ItemRow({
       </View>
       {/* Kutu boş durur; soluk "2,5" yazılmış sanılıyordu (müşteri gözüyle inceleme, 2026-12-15). */}
       <Text style={s.doseLabel}>{tr.plan.dosePerDecare}</Text>
-      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 8 }}>
         <TextInput
           accessibilityLabel={`${item.productName}: ${tr.plan.dose}`}
           placeholder={tr.plan.dosePlaceholder}

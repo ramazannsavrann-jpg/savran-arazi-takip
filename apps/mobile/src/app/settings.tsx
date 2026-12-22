@@ -10,6 +10,7 @@ import { TopBand } from '@/components/ui';
 import { useMyDealer } from '@/lib/auth';
 import { getSupabase } from '@/lib/supabase';
 import { useTextSize } from '@/lib/text-size';
+import { goBack } from '@/lib/back';
 
 /**
  * Diğer → Ayarlar (Ramazan, 2026-12-14; KARARLAR 70): Yazı boyutu (telefonda), Sık kullanılanlar (kişisel, hesapta),
@@ -52,7 +53,7 @@ export default function SettingsScreen() {
   ];
   return (
     <View style={{ flex: 1, backgroundColor: colors.page }}>
-      <TopBand label={membership.dealerName} title={t.title} onBack={() => router.back()} />
+      <TopBand label={membership.dealerName} title={t.title} onBack={goBack} />
       <ScrollView contentContainerStyle={{ padding: sizes.screenPadding, gap: 12, paddingBottom: 48 }}>
         {rows.map((r) => (
           <Pressable

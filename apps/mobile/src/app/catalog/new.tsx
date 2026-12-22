@@ -1,10 +1,11 @@
 import { tr } from '@savran/i18n';
 import { createDealerProduct } from '@savran/supabase-client';
-import { Redirect, router } from 'expo-router';
+import { Redirect } from 'expo-router';
 import { FormScreen } from '@/components/form';
 import { ProductForm } from '@/components/ProductForm';
 import { useMyDealer } from '@/lib/auth';
 import { getSupabase } from '@/lib/supabase';
+import { goBack } from '@/lib/back';
 
 export default function NewProduct() {
   const { session, membership } = useMyDealer();
@@ -12,7 +13,7 @@ export default function NewProduct() {
   if (!session || !membership) return <Redirect href="/" />;
   return (
     <FormScreen
-      onBack={() => router.back()}
+      onBack={goBack}
       label={membership.dealerName}
       title={tr.catalog.ownTitle}
       subtitle={tr.catalog.ownHint}
@@ -21,7 +22,7 @@ export default function NewProduct() {
         onSave={async (input) => {
           const r = await createDealerProduct(getSupabase(), membership.dealerId, input);
           if (!r.ok) return tr.catalog.errors[r.error];
-          router.back();
+          goBack();
           return null;
         }}
       />

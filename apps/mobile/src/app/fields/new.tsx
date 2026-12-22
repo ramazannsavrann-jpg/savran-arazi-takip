@@ -6,6 +6,7 @@ import { FieldForm } from '@/components/FieldForm';
 import { FormScreen } from '@/components/form';
 import { useMyDealer } from '@/lib/auth';
 import { getSupabase } from '@/lib/supabase';
+import { goBack } from '@/lib/back';
 
 export default function NewField() {
   const { farmerId } = useLocalSearchParams<{ farmerId: string }>();
@@ -23,11 +24,7 @@ export default function NewField() {
   if (!session || !membership || !farmerId) return <Redirect href="/" />;
 
   return (
-    <FormScreen
-      onBack={() => router.back()}
-      label={farmer?.fullName ?? membership.dealerName}
-      title={tr.fields.newTitle}
-    >
+    <FormScreen onBack={goBack} label={farmer?.fullName ?? membership.dealerName} title={tr.fields.newTitle}>
       <FieldForm
         onSave={async (input) => {
           const r = await createField(getSupabase(), membership.dealerId, farmerId, input);

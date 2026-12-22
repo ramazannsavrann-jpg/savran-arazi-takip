@@ -35,7 +35,7 @@ export type PlanValidation = 'plan_empty' | 'stage_empty' | null;
 
 /** Kaydetmeden önce: en az bir sulama, her sulamada en az bir gübre. */
 export function validateStages(stages: DraftStage[]): PlanValidation {
-  if (stages.length === 0) return 'plan_empty';
+  if (stages.every((s) => s.items.length === 0)) return 'plan_empty';
   if (stages.some((s) => s.items.length === 0)) return 'stage_empty';
   return null;
 }

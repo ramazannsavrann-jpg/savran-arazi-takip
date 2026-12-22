@@ -696,6 +696,37 @@ try {
     },
   );
 
+  await step(
+    'İnternet yokken açılış: kayıt formu değil uyarı; internet gelince kendiliğinden açılır',
+    owner,
+    async () => {
+      const down = (u) => /\/(rest|auth)\/v1\//.test(u.pathname);
+      const block = (r) => r.abort('internetdisconnected');
+      await owner.context().route(down, block);
+      await owner.goto(`${APP}/dealer/plans`);
+      await v(owner.getByText(/İnternet bağlantısı yok\. Kayıtlarınız duruyor/))
+        .first()
+        .waitFor({ timeout: 20000 });
+      if (!owner.url().includes('/dealer/plans')) throw new Error(`yanlış ekran: ${owner.url()}`);
+      await owner.context().unroute(down, block);
+      await v(owner.getByText('Mehmet Yılmaz')).first().waitFor({ timeout: 30000 });
+    },
+  );
+  await step("Arazi formu: uyarı Kaydet'in üstünde; yazılan varken Geri sorar", owner, async () => {
+    await openMenu(owner, 'Çiftçiler');
+    await tap(owner.getByText('Mehmet Yılmaz'));
+    await tap(owner.getByRole('button', { name: 'Arazi ekle', exact: true }));
+    await tap(owner.getByRole('button', { name: 'Kaydet', exact: true }));
+    await v(owner.getByRole('alert')).first().waitFor({ timeout: 5000 });
+    await v(owner.getByLabel('Arazi / sera adı')).fill('Kaydedilmeyecek');
+    await back();
+    await owner.getByRole('button', { name: 'Yazmaya devam et' }).click();
+    await owner.getByRole('button', { name: 'Yazmaya devam et' }).waitFor({ state: 'hidden', timeout: 5000 });
+    await back();
+    await owner.getByRole('button', { name: 'Kaydetmeden çık' }).click();
+    await owner.waitForURL('**/farmers/*', { timeout: 10000 });
+  });
+
   // ------------------------------------------------------------------ 10. WhatsApp metni (web: wa.me)
   await step(
     '"WhatsApp ile Paylaş" → wa.me bağlantısı; metin dekara miktarla, GÜNCELLENDİ başlıklı',

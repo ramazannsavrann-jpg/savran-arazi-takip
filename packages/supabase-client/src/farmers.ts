@@ -1,6 +1,7 @@
 /**
  * Çiftçi kayıtları (bayi) — mobil ve web aynı fonksiyonları kullanır. RLS: yalnız kendi bayisi.
  */
+import { isBadId } from './bad-id';
 import { farmerSearch, formatPhoneTr, phoneKey } from '@savran/shared';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Database } from './database.types';
@@ -72,8 +73,10 @@ export async function listFarmers(
   }));
 }
 
+/** Tek çiftçi. Yoksa null; internet/sunucu hatasında hata fırlatır (ekran "bulunamadı" demesin). */
 export async function getFarmer(client: Client, id: string): Promise<Farmer | null> {
-  const { data } = await client.from('farmers').select(COLUMNS).eq('id', id).maybeSingle();
+  const { data, error } = await client.from('farmers').select(COLUMNS).eq('id', id).maybeSingle();
+  if (error && !isBadId(error)) throw error;
   return data ? toFarmer(data) : null;
 }
 

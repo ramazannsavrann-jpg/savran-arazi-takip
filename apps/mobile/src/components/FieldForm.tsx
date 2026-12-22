@@ -9,11 +9,12 @@ import {
 } from '@savran/shared';
 import type { FieldInput } from '@savran/supabase-client';
 import { colors, fontFamily, sizes } from '@savran/theme';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { Text } from '@/components/Text';
 import { DateField } from './DateField';
 import { Notice, TextField } from './form';
+import { LeaveGuard } from './LeaveGuard';
 import { BigButton } from './ui';
 
 type Initial = Partial<{
@@ -56,6 +57,7 @@ export function FieldForm({
   const [errs, setErrs] = useState<{ name?: string; area?: string; crop?: string }>({});
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const saving = useRef(false);
 
   const allCrops = splitCrops([...picked, other].join(','));
   const save = async () => {
@@ -69,6 +71,7 @@ export function FieldForm({
     setError(null);
     if (next.name || next.area || next.crop) return;
     setBusy(true);
+    saving.current = true;
     const failure = await onSave({
       name,
       areaDecare: areaValue,
@@ -78,12 +81,21 @@ export function FieldForm({
       notes,
     });
     setBusy(false);
-    if (failure) setError(failure);
+    if (failure) {
+      saving.current = false;
+      setError(failure);
+    }
   };
+
+  const snapshot = JSON.stringify([name, area, picked, other, variety, planted, notes]);
+  const [first] = useState(snapshot);
+  const dirty = snapshot !== first;
+  // Uyarı "Kaydet"in hemen üstünde: yukarıda kalınca basan kişi hiçbir şey olmadı sanıyordu (2026-12-22).
+  const problem = error ?? errs.name ?? errs.area ?? errs.crop;
 
   return (
     <View style={{ gap: 18 }}>
-      {error ? <Notice kind="error">{error}</Notice> : null}
+      <LeaveGuard dirty={dirty} saving={saving} />
       <TextField
         label={tr.fields.name}
         placeholder={tr.fields.namePlaceholder}
@@ -150,6 +162,7 @@ export function FieldForm({
         multiline
         style={{ minHeight: 100, paddingTop: 14, textAlignVertical: 'top' }}
       />
+      {problem ? <Notice kind="error">{problem}</Notice> : null}
       <BigButton title={tr.fields.save} onPress={save} busy={busy} />
     </View>
   );

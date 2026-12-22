@@ -16,6 +16,7 @@ import { EmptyState } from '@/components/EmptyState';
 import { PullRefresh } from '@/components/PullRefresh';
 import { tabBack } from '@/lib/tab-back';
 import { keyboardList } from '@/lib/keyboard';
+import { useRetryWhile } from '@/lib/retry';
 
 type LinkFilter = 'all' | 'linked' | 'notLinked';
 
@@ -56,6 +57,7 @@ export default function Farmers() {
 
   // Ekrana her dönüşte tazele + başka cihazdaki değişiklik anında gelsin.
   useFocusEffect(load);
+  useRetryWhile(failed, load);
   useLiveTable(dealerId && `ciftciler-${dealerId}`, 'farmers', `dealer_id=eq.${dealerId}`, load);
   useLiveTable(dealerId && `ciftci-bag-${dealerId}`, 'farmer_links', `dealer_id=eq.${dealerId}`, load);
 

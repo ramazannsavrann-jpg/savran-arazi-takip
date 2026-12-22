@@ -13,6 +13,7 @@ export function ConfirmDialog({
   confirm,
   cancel,
   busy,
+  stay,
   onConfirm,
   onCancel,
 }: {
@@ -22,6 +23,8 @@ export function ConfirmDialog({
   confirm: string;
   cancel: string;
   busy?: boolean;
+  /** İkinci düğme "Yazmaya devam et" gibi güvenli seçenekse mavi çerçeveli (kırmızı değil). */
+  stay?: boolean;
   onConfirm: () => void;
   onCancel: () => void;
 }) {
@@ -34,7 +37,12 @@ export function ConfirmDialog({
           </Text>
           {text ? <Text style={s.text}>{text}</Text> : null}
           <BigButton title={confirm} onPress={onConfirm} busy={busy} style={{ backgroundColor: '#B42318' }} />
-          <BigButton variant="cancel" title={cancel} onPress={onCancel} disabled={busy} />
+          <BigButton
+            variant={stay ? 'secondary' : 'cancel'}
+            title={cancel}
+            onPress={onCancel}
+            disabled={busy}
+          />
         </View>
       </View>
     </Modal>
