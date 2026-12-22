@@ -113,6 +113,14 @@ Bugün ortak yalnız çalışan olarak eklenebiliyor (`dealer_members.role`: `ow
 - Dikkat: silinen sahibin mağaza aboneliği kendi Apple/Google hesabında kalır. Silme ekranı "mağazadan iptal edin" der; ödenmiş
   süre bitince ortak kendi hesabından abone olur.
 
+## 10. Yurt dışı adı: Savran Field (`docs/ISTEKLER.md` madde 45; Ramazan, 2026-12-22)
+
+- Türkçe: her yerde **Savran Arazi Takip**. Diğer dillerde: simgenin altı ve uygulama içi (açılış, giriş, üst başlık)
+  **Savran Field**, mağaza adı **Savran Field Tracker** (30 karakter sınırına uyar).
+- [x] Simgenin altındaki ad telefonun diline göre (`apps/mobile/locales/*.json`; desteklenmeyen dilde Savran Field).
+- [ ] Uygulama içi ad: 7 dil işinde `appName` metniyle.
+- [ ] App Store ve Google Play: Türkçe dışındaki mağaza sayfalarında "Savran Field Tracker".
+
 ## Ramazan'ın kendisinin yapması gerekenler (Mac başında)
 
 - Apple Developer → Keys: "Sign in with Apple" anahtarı (.p8) oluşturup indirmek; Key ID'yi not almak (madde 5 için).

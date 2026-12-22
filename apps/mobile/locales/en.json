@@ -1,5 +1,9 @@
 {
   "ios": {
+    "CFBundleDisplayName": "Savran Field",
     "NSLocationWhenInUseUsageDescription": "Your location is used to save the position of a field and to start a route from where you are. It is taken only when you tap the button to set a field's location or to open a route."
+  },
+  "android": {
+    "app_name": "Savran Field"
   }
 }

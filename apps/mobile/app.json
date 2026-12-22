@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "Savran Arazi Takip",
+    "name": "Savran Field",
     "slug": "savran-arazi-takip",
     "version": "1.0.0",
     "runtimeVersion": {
@@ -30,7 +30,8 @@
       "es": "./locales/es.json",
       "de": "./locales/de.json",
       "fr": "./locales/fr.json",
-      "pt": "./locales/pt.json"
+      "pt": "./locales/pt.json",
+      "it": "./locales/it.json"
     },
     "android": {
       "adaptiveIcon": {
@@ -84,7 +85,7 @@
       [
         "expo-localization",
         {
-          "supportedLocales": ["tr", "en", "es", "de", "fr", "pt"]
+          "supportedLocales": ["tr", "en", "es", "de", "fr", "pt", "it"]
         }
       ]
     ],

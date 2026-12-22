@@ -200,8 +200,8 @@ Android bildirim sorunu (kapalı test sonrası, madde 26), yurt dışı dil faz�
 44. **Kullanıcı deneyimi denetimi düzeltmeleri (Ramazan, 2026-12-22):** internet yokken doğru uyarı, form uyarıları, Geri,
     küçük ekran. Yapıldı; ayrıntı `ILERLEME.md`.
 
-45. **Yurt dışında farklı uygulama adı (Ramazan, 2026-12-22):** Türkiye'de "Savran Arazi Takip" kalır. Build 10 ile; ad
-    seçilecek.
+45. **Yurt dışında farklı uygulama adı (Ramazan, 2026-12-22):** Türkiye'de "Savran Arazi Takip" kalır. Yurt dışında
+    simge altı ve uygulama içi "Savran Field", mağazada "Savran Field Tracker". Build 10 ile (`BUILD10.md` madde 10).
 
 ## Bekleyen istek
 

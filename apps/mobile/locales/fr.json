@@ -1,5 +1,9 @@
 {
   "ios": {
+    "CFBundleDisplayName": "Savran Field",
     "NSLocationWhenInUseUsageDescription": "Votre position est utilisée pour enregistrer l'emplacement d'une parcelle et pour démarrer un itinéraire depuis l'endroit où vous êtes. Elle n'est prise que lorsque vous touchez le bouton pour définir l'emplacement d'une parcelle ou pour ouvrir un itinéraire."
+  },
+  "android": {
+    "app_name": "Savran Field"
   }
 }
