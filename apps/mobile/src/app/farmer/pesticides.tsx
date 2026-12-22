@@ -10,7 +10,7 @@ export default function FarmerPesticides() {
   return (
     <View style={{ flex: 1, backgroundColor: colors.page }}>
       <TopBand
-        onBack={tabBack('farmer')}
+        onBack={() => tabBack('/farmer/pesticides')}
         label={tr.appName}
         title={tr.pesticides.title}
         subtitle={tr.pesticides.subtitle}

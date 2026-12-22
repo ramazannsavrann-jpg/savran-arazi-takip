@@ -531,6 +531,7 @@ export const tr = {
     farmer: help.farmer as HelpSection[],
   },
   common: {
+    closeKeyboard: 'Klavyeyi kapat',
     back: 'Geri',
     comingSoon: 'Bu bölüm hazırlanıyor.',
     loading: 'Yükleniyor…',

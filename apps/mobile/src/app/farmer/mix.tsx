@@ -10,7 +10,7 @@ export default function FarmerFertilizerMix() {
   return (
     <View style={{ flex: 1, backgroundColor: colors.page }}>
       <TopBand
-        onBack={tabBack('farmer')}
+        onBack={() => tabBack('/farmer/mix')}
         label={tr.appName}
         title={tr.fertMix.title}
         subtitle={tr.fertMix.subtitle}

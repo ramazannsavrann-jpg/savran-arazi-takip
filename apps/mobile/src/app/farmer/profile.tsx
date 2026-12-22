@@ -15,7 +15,7 @@ export default function Profile() {
   const dealers = useMyDealers();
   return (
     <View style={{ flex: 1, backgroundColor: colors.page }}>
-      <TopBand onBack={tabBack('farmer')} label={tr.appName} title={tr.farmerTabs.profile} />
+      <TopBand onBack={() => tabBack('/farmer/profile')} label={tr.appName} title={tr.farmerTabs.profile} />
       <ScrollView contentContainerStyle={{ padding: sizes.screenPadding, gap: 16, paddingBottom: 48 }}>
         {/* Satışlarım (ISTEKLER 32): yalnız çiftçi menüsünde; alt menü 5 sekmede kalsın diye Profil'in en üstünde. */}
         <NotificationsOff />

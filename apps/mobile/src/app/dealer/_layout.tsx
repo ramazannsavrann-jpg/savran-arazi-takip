@@ -1,9 +1,10 @@
 import { tr } from '@savran/i18n';
-import { Redirect, router, Tabs } from 'expo-router';
-import { useState } from 'react';
+import { Redirect, router, Tabs, useFocusEffect } from 'expo-router';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { BottomBar } from '@/components/BottomBar';
 import { MoreSheet } from '@/components/MoreSheet';
 import { useMyDealer } from '@/lib/auth';
+import { onReopenMore } from '@/lib/tab-back';
 
 /**
  * Bayi alt menüsü (KARARLAR 56): Planlar · Çiftçiler · + Yeni plan (ortada) · Ziyaret · Diğer.
@@ -14,6 +15,25 @@ export default function DealerLayout() {
   const { session, membership } = useMyDealer();
   const [more, setMore] = useState(false);
   const t = tr.dealerTabs;
+
+  // "Diğer"den açılan ekrandan geri dönünce panel yeniden açılır. Kısa bekleme: iPhone'da geri dönüş
+  // hareketi bitmeden pencere açılırsa görünmeyebiliyor.
+  const openedFromMore = useRef(false);
+  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const reopen = useCallback(() => {
+    clearTimeout(timer.current);
+    timer.current = setTimeout(() => setMore(true), 400);
+  }, []);
+  useFocusEffect(
+    useCallback(() => {
+      if (openedFromMore.current) {
+        openedFromMore.current = false;
+        reopen();
+      }
+      return () => clearTimeout(timer.current);
+    }, [reopen]),
+  );
+  useEffect(() => onReopenMore(reopen), [reopen]);
 
   if (session === undefined) return null;
   if (!session) return <Redirect href="/auth/sign-in" />;
@@ -82,7 +102,13 @@ export default function DealerLayout() {
         <Tabs.Screen name="map" options={{ title: t.map }} />
         <Tabs.Screen name="more" options={{ title: tr.menu.account }} />
       </Tabs>
-      <MoreSheet visible={more} onClose={() => setMore(false)} />
+      <MoreSheet
+        visible={more}
+        onClose={() => setMore(false)}
+        onOpenScreen={() => {
+          openedFromMore.current = true;
+        }}
+      />
     </>
   );
 }

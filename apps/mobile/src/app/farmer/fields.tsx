@@ -30,7 +30,7 @@ export default function MyFields() {
 
   return (
     <View style={{ flex: 1, backgroundColor: colors.page }}>
-      <TopBand onBack={tabBack('farmer')} label={tr.appName} title={tr.farmerTabs.fields} />
+      <TopBand onBack={() => tabBack('/farmer/fields')} label={tr.appName} title={tr.farmerTabs.fields} />
       <FlatList
         data={fields ?? []}
         keyExtractor={(f) => f.id}

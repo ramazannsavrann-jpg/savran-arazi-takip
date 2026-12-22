@@ -26,6 +26,7 @@ import { Chip, Chips } from './Chip';
 import { CropIcon } from './CropIcon';
 import { Notice, TextField } from './form';
 import { Body } from './ui';
+import { keyboardList } from '@/lib/keyboard';
 
 const t = tr.pesticides;
 const tb = tr.pesticides.beneficial;
@@ -189,7 +190,7 @@ export function PesticideInfo() {
         <PesticideCardView card={item} harvestSource={harvestSource} species={species} />
       )}
       contentContainerStyle={{ padding: sizes.screenPadding, gap: 12, paddingBottom: 40 }}
-      keyboardShouldPersistTaps="handled"
+      {...keyboardList}
     />
   );
 }

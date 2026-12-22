@@ -4,6 +4,18 @@ Her oturum sonunda en üste tarihli not ekle: yapılanlar, kalanlar, açık soru
 
 ---
 
+## 2026-12-22 (4) — Çalışan düğmesi, üç renk, her yerde Geri, klavye (ISTEKLER 43, KARARLAR 100)
+
+- İlk ekranda üç düğme; çalışan hesabını açınca doğrudan üye numarasını görür. Seçim cihazda ayrı anahtarda
+  (`savran.role.employee`); rol yine `dealer`, sunucu değişmedi.
+- Geri: `lib/tab-back.ts` (alt menü ekranları + "Diğer" panelini yeniden açma), `components/EdgeSwipeBack.tsx` (iPhone).
+  Çiftçi / arazi detayında Geri artık gelinen ekrana döner; konum kaydedince arazi ekranı iki kez açılmaz (`dismissTo`).
+- Klavye: `lib/keyboard.ts` (kaydırınca kapanır), `components/KeyboardDone.tsx` (iPhone "Klavyeyi kapat").
+- Yerel modül ve migration yok → iPhone'a otomatik güncellemeyle; Android sonraki derlemeyle.
+- **Gerçek iPhone'da denenecek:** klavye üstündeki düğmenin yeri, soldan kaydırma (tarayıcı testi bunları göremez).
+- **Sıradaki adım:** Ramazan'ın onayı. Ayrıca ödeme olmadan küçük mağaza sürümü önerildi (ilk açılışta eski ekran
+  görünmesin); Ramazan karar verecek.
+
 ## 2026-12-22 (3) — Çalışma kuralları CLAUDE.md'ye yazıldı
 
 - Yalnız not: test, araştırma ve ek iş kuralları (CLAUDE.md bölüm 6). Kod değişmedi.

@@ -17,9 +17,9 @@ import {
 } from '@savran/shared';
 import { getDealerReport } from '@savran/supabase-client';
 import { colors, fontFamily, shadow, sizes } from '@savran/theme';
-import { Redirect, router, useFocusEffect, useIsFocused } from 'expo-router';
-import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
-import { BackHandler, FlatList, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Redirect, router, useFocusEffect, usePreventRemove } from 'expo-router';
+import { useCallback, useMemo, useState, type ReactNode } from 'react';
+import { FlatList, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { Chip, Chips } from '@/components/Chip';
 import { DatePick } from '@/components/DatePick';
 import { Notice } from '@/components/form';
@@ -235,17 +235,9 @@ function useReportData(dealerId: string | undefined, from: string, to: string, v
   return { data: current?.data ?? null, failed: current !== null && current.data === null };
 }
 
-/** Telefonun geri tuşu: ayrıntıdan rapora döner, rapordan çıkar. */
+/** Telefonun geri tuşu ve iPhone'da kaydırarak geri: ayrıntıdan rapora döner, rapordan çıkar. */
 function useBackStack(depth: number, pop: () => void) {
-  const focused = useIsFocused();
-  useEffect(() => {
-    if (Platform.OS === 'web' || !focused || depth === 0) return;
-    const sub = BackHandler.addEventListener('hardwareBackPress', () => {
-      pop();
-      return true;
-    });
-    return () => sub.remove();
-  });
+  usePreventRemove(depth > 0, pop);
 }
 
 function DetailList({

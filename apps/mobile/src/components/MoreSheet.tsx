@@ -11,9 +11,18 @@ type Tile = { icon: IconName; label: string; href: Href; tab?: boolean; ownerOnl
 
 /**
  * Bayi "Diğer" paneli (KARARLAR 56): alt çubuktaki "Diğer"e dokununca alttan açılır; büyük simgeli kutular.
- * Boşluğa veya "Kapat"a dokununca kapanır.
+ * Boşluğa veya "Kapat"a dokununca kapanır. Buradan açılan ekrandan geri dönünce panel yeniden açılır (Ramazan, 2026-12-22).
  */
-export function MoreSheet({ visible, onClose }: { visible: boolean; onClose: () => void }) {
+export function MoreSheet({
+  visible,
+  onClose,
+  onOpenScreen,
+}: {
+  visible: boolean;
+  onClose: () => void;
+  /** Panelden alt menü dışında bir ekran açıldı (geri dönünce panel yeniden açılır). */
+  onOpenScreen: () => void;
+}) {
   const { membership } = useMyDealer();
   const insets = useSafeAreaInsets();
   const owner = membership?.role === 'owner';
@@ -36,7 +45,10 @@ export function MoreSheet({ visible, onClose }: { visible: boolean; onClose: () 
   const go = (t: Tile) => {
     onClose();
     if (t.tab) router.navigate(t.href);
-    else router.push(t.href);
+    else {
+      onOpenScreen();
+      router.push(t.href);
+    }
   };
   return (
     <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose} statusBarTranslucent>

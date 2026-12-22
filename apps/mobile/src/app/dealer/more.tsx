@@ -15,7 +15,7 @@ export default function More() {
   return (
     <View style={{ flex: 1, backgroundColor: colors.page }}>
       <TopBand
-        onBack={tabBack('dealer')}
+        onBack={() => tabBack('/dealer/more')}
         label={membership?.dealerName ?? tr.appName}
         title={tr.menu.account}
       />

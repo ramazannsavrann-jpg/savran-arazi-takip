@@ -72,7 +72,14 @@ async function openMenu(p, item) {
 async function signUp(p, role, name, email) {
   await p.goto(APP);
   await p
-    .getByText(role === 'dealer' ? 'Bayi/Zirai danışman girişi' : 'Çiftçi girişi')
+    .getByText(
+      {
+        dealer: 'Bayi/Zirai danışman girişi',
+        employee: 'Bayi/zirai danışman çalışanıyım',
+        farmer: 'Çiftçi girişi',
+      }[role],
+      { exact: true },
+    )
     .filter({ visible: true })
     .first()
     .click();
@@ -155,14 +162,18 @@ try {
   // ------------------------------------------------------------------ 3. Çalışan
   const emp = await phone();
   let empNo = '';
-  await step('Çalışan: hesap açar, üye numarasını görür', emp, async () => {
-    await signUp(emp, 'dealer', 'Ayşe Çalışan', 'calisan@test.local');
-    await emp
-      .getByText(/bu üye numarasını ona iletin: ST\d{6}/)
-      .filter({ visible: true })
-      .waitFor({ timeout: 15000 });
-    empNo = /ST\d{6}/.exec(await text(emp))[0];
-  });
+  await step(
+    'Çalışan: ilk ekrandaki "çalışanıyım" düğmesi → hesap açar, doğrudan üye numarasını görür',
+    emp,
+    async () => {
+      await signUp(emp, 'employee', 'Ayşe Çalışan', 'calisan@test.local');
+      await emp
+        .getByText(/Bu numarayı bayi sahibinize/)
+        .filter({ visible: true })
+        .waitFor({ timeout: 15000 });
+      empNo = /ST\d{6}/.exec(await text(emp))[0];
+    },
+  );
   await step(
     'Sahip: Diğer → Çalışanlar → üye no ile davet eder; çalışan "Onayla"ya basınca menüsü açılır',
     emp,
@@ -597,6 +608,81 @@ try {
     const t = await text(owner);
     if (!/konum/i.test(t)) throw new Error('harita metni yok');
   });
+
+  // ------------------------------------------------------------------ 9b. Geri (Ramazan, 2026-12-22)
+  const back = () =>
+    v(owner.getByRole('button', { name: 'Geri', exact: true }))
+      .last()
+      .click();
+  const tile = (name) => v(owner.getByRole('button', { name, exact: true })).last();
+  await step('Diğer → Ayarlar / Harita → Geri: "Diğer" paneli yeniden açılır', owner, async () => {
+    await owner.goto(`${APP}/dealer/plans`);
+    await openMenu(owner, 'Ayarlar');
+    await v(owner.getByText('Harita renkleri')).first().waitFor({ timeout: 10000 });
+    await back();
+    await tile('Gübre kataloğu').waitFor({ timeout: 5000 });
+    await tile('Harita').click();
+    await owner.waitForURL('**/dealer/map', { timeout: 10000 });
+    await back();
+    await tile('Gübre kataloğu').waitFor({ timeout: 5000 });
+    await tile('Kapat').click();
+    await tile('Gübre kataloğu').waitFor({ state: 'hidden', timeout: 5000 });
+    // Alt menüden kendisi geçince panel açılmaz.
+    await openMenu(owner, 'Çiftçiler');
+    await owner.waitForTimeout(800);
+    if (await v(owner.getByRole('button', { name: 'Gübre kataloğu', exact: true })).count())
+      throw new Error('panel istenmeden açıldı');
+  });
+  await step(
+    'Ziyaret → arazi → Konumu belirle → kaydet → Geri: aynı arazi değil, Ziyaret',
+    owner,
+    async () => {
+      await owner.context().grantPermissions(['geolocation']);
+      await owner.context().setGeolocation({ latitude: 36.37, longitude: 30.29 });
+      await openMenu(owner, 'Ziyaret');
+      await v(owner.getByText('Domates Serası')).last().click();
+      await v(owner.getByRole('button', { name: /Konumu belirle/ }))
+        .last()
+        .click({ timeout: 10000 });
+      await owner.waitForURL('**/locate', { timeout: 10000 });
+      await v(owner.getByRole('button', { name: /Kaydet|kaydet/ }))
+        .last()
+        .click({ timeout: 15000 });
+      await owner.waitForURL(/\/fields\/[^/]+\?.*located=1/, { timeout: 10000 });
+      await back();
+      await owner.waitForURL('**/dealer/visits**', { timeout: 10000 });
+      // Çiftçi → arazi → Geri → çiftçi → Geri → liste.
+      await openMenu(owner, 'Çiftçiler');
+      await v(owner.getByText('Mehmet Yılmaz')).last().click();
+      await owner.waitForURL('**/farmers/*', { timeout: 10000 });
+      await v(owner.getByText('Domates Serası')).last().click();
+      await owner.waitForURL('**/fields/*', { timeout: 10000 });
+      await back();
+      await owner.waitForURL('**/farmers/*', { timeout: 10000 });
+      await back();
+      await owner.waitForURL('**/dealer/farmers', { timeout: 10000 });
+    },
+  );
+  await step(
+    'Plan yazarken gübre seçimi ve "kendim yazayım" → Geri: plan ekranına döner',
+    owner,
+    async () => {
+      await v(owner.getByText('Mehmet Yılmaz')).last().click();
+      await v(owner.getByText('Domates Serası')).last().click({ timeout: 10000 });
+      await v(owner.getByText('Gübreleme planı yaz')).last().click({ timeout: 10000 });
+      await tile('Gübre ekle').click({ timeout: 10000 });
+      await v(owner.getByText(/1\. Sulama için gübre seçin/))
+        .first()
+        .waitFor({ timeout: 10000 });
+      await back();
+      await tile('Listede yoksa kendim yazayım').click({ timeout: 10000 });
+      await v(owner.getByLabel(/Ürün adı/)).waitFor({ timeout: 10000 });
+      await back();
+      await tile('Gübre ekle').waitFor({ timeout: 10000 });
+      await back();
+      await owner.waitForURL('**/fields/*', { timeout: 10000 });
+    },
+  );
 
   // ------------------------------------------------------------------ 10. WhatsApp metni (web: wa.me)
   await step(

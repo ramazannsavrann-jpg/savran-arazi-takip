@@ -133,7 +133,11 @@ export default function MapScreen() {
 
   return (
     <View style={{ flex: 1, backgroundColor: colors.page }}>
-      <TopBand onBack={tabBack('dealer')} label={membership?.dealerName ?? tr.appName} title={tr.map.title} />
+      <TopBand
+        onBack={() => tabBack('/dealer/map')}
+        label={membership?.dealerName ?? tr.appName}
+        title={tr.map.title}
+      />
       <View style={s.legend} accessibilityRole="summary">
         {VISIT_TONES.map((tone) => (
           <View key={tone} style={s.legendItem}>

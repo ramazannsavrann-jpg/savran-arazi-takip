@@ -25,6 +25,7 @@ import { getSupabase } from '@/lib/supabase';
 import { EmptyState } from '@/components/EmptyState';
 import { PullRefresh } from '@/components/PullRefresh';
 import { tabBack } from '@/lib/tab-back';
+import { keyboardList } from '@/lib/keyboard';
 
 /**
  * Bayi → Ziyaret: tüm araziler; hiç gidilmeyen ve en uzun süredir gidilmeyen önce.
@@ -97,7 +98,7 @@ export default function Visits() {
   return (
     <View style={{ flex: 1, backgroundColor: colors.page }}>
       <TopBand
-        onBack={tabBack('dealer')}
+        onBack={() => tabBack('/dealer/visits')}
         label={membership?.dealerName ?? tr.appName}
         title={tr.visits.title}
       />
@@ -139,7 +140,7 @@ export default function Visits() {
           />
         )}
         contentContainerStyle={{ padding: sizes.screenPadding, gap: 12, paddingBottom: 40 }}
-        keyboardShouldPersistTaps="handled"
+        {...keyboardList}
       />
     </View>
   );
