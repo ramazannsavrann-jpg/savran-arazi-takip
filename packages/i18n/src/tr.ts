@@ -1456,6 +1456,12 @@ export const tr = {
       `Hesabınız kalıcı olarak silinir. ${dealer} adına tutulan kayıtlar silinmez; yeni sahibi ortağınız ${partner} olur.`,
     storeRenews:
       'Süren bir abonelik var. Aboneliği siz aldıysanız hesabı silmek onu durdurmaz; yeniden ücret alınmaması için önce mağazanızın Abonelikler sayfasından iptal edin.',
+    appleAsk:
+      'Devam edince Apple kim olduğunuzu bir kez daha sorar; böylece Apple ile bağlantınız da kaldırılır.',
+    appleManual:
+      'Apple ile Giriş bağlantınız duruyor. Kaldırmak için iPhone’da Ayarlar → adınız → Apple ile Giriş Yap bölümünde uygulamamızı seçip kullanmayı durdurun.',
+    appleCancelled:
+      'Apple onayı verilmedi, hesabınız silinmedi. Düğmeye yeniden basarsanız hesabınız Apple’a sorulmadan silinir.',
     admin: 'Yönetici hesabı buradan silinemez.',
     irreversible: 'Bu işlem geri alınamaz.',
     confirmLabel: (dealer: string) => `Onaylamak için bayi/zirai danışman adını yazın: ${dealer}`,

@@ -1088,6 +1088,12 @@ export const en: Messages = {
       `Your account will be permanently deleted. The records kept for ${dealer} are not deleted; your partner ${partner} becomes the new owner.`,
     storeRenews:
       'There is an active subscription. If you bought it, deleting your account does not stop it; to avoid being charged again, cancel it first on the Subscriptions page of your store.',
+    appleAsk:
+      'When you continue, Apple asks once more who you are, so that your link with Apple is removed too.',
+    appleManual:
+      'Your Sign in with Apple link is still there. To remove it, on your iPhone go to Settings → your name → Sign in with Apple, choose our app and stop using it.',
+    appleCancelled:
+      'Apple did not confirm, and your account was not deleted. If you press the button again, your account is deleted without asking Apple.',
     admin: 'An administrator account cannot be deleted here.',
     irreversible: 'This cannot be undone.',
     confirmLabel: (dealer) => `To confirm, type the dealer/agronomist name: ${dealer}`,

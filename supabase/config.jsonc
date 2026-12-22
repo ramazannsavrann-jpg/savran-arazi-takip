@@ -515,6 +515,10 @@
     // Mağaza aboneliği: uygulama isteğinde oturum işlevin içinde denetlenir; mağaza bildirimi JWT taşımaz.
     "abonelik": {
       "verify_jwt": false
+    },
+    // Apple ile giriş yapanın hesabını siler ve Apple bağlantısını kaldırır; oturum işlevin içinde denetlenir.
+    "hesap-sil": {
+      "verify_jwt": false
     }
   }
 }

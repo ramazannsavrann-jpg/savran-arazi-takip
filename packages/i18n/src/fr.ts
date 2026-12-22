@@ -1290,6 +1290,12 @@ export const fr: Messages = {
       `Votre compte sera définitivement supprimé. Les données de ${dealer} ne sont pas supprimées ; votre associé ${partner} devient le nouveau propriétaire.`,
     storeRenews:
       'Un abonnement est en cours. Si vous l’avez acheté, supprimer le compte ne l’arrête pas ; pour ne plus être prélevé, annulez-le d’abord sur la page Abonnements de votre boutique.',
+    appleAsk:
+      'Si vous continuez, Apple vous demandera encore une fois qui vous êtes ; votre lien avec Apple sera ainsi supprimé aussi.',
+    appleManual:
+      'Votre lien Se connecter avec Apple existe toujours. Pour le supprimer, sur votre iPhone, ouvrez Réglages → votre nom → Se connecter avec Apple, choisissez notre application et cessez de l’utiliser.',
+    appleCancelled:
+      'Apple n’a pas confirmé et votre compte n’a pas été supprimé. Si vous appuyez de nouveau sur le bouton, le compte sera supprimé sans demander à Apple.',
     admin: 'Un compte administrateur ne peut pas être supprimé ici.',
     irreversible: 'Cette action est irréversible.',
     confirmLabel: (dealer) => `Pour confirmer, saisissez le nom du distributeur/conseiller : ${dealer}`,

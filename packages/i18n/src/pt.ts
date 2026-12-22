@@ -1265,6 +1265,12 @@ export const pt: Messages = {
       `Sua conta será excluída de forma permanente. Os dados de ${dealer} não são excluídos; seu sócio ${partner} passa a ser o proprietário.`,
     storeRenews:
       'Há uma assinatura em andamento. Se foi você quem comprou, excluir a conta não a encerra; para não ser mais cobrado, cancele antes na página Assinaturas da sua loja.',
+    appleAsk:
+      'Ao continuar, a Apple perguntará mais uma vez quem é você; assim o seu vínculo com a Apple também é removido.',
+    appleManual:
+      'Seu vínculo com Iniciar sessão com a Apple continua ativo. Para removê-lo, no iPhone abra Ajustes → seu nome → Iniciar sessão com a Apple, escolha nosso aplicativo e pare de usá-lo.',
+    appleCancelled:
+      'A Apple não confirmou e sua conta não foi excluída. Se tocar no botão de novo, a conta será excluída sem perguntar à Apple.',
     admin: 'Uma conta de administrador não pode ser excluída aqui.',
     irreversible: 'Isso não pode ser desfeito.',
     confirmLabel: (dealer) => `Para confirmar, digite o nome do revendedor/agrônomo: ${dealer}`,

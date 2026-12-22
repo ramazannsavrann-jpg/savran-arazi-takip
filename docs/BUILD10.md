@@ -36,6 +36,7 @@ Ayrıntılı kararlar için önce `docs/KARARLAR.md` madde 82, 89 ve 90'ı oku. 
 - [ ] Supabase sırrı `GOOGLE_PLAY_SERVICE_ACCOUNT` (kapalı testten sonra).
 - [x] İşlev yayında; Apple bildirim adresi (gerçek ve deneme) `…/functions/v1/abonelik/apple`.
 - [ ] **TestFlight denemesinden önce** `ulke_ve_deneme`, `magaza_aboneligi` ve `ortak_rolu` migration'ları canlıya uygulanacak.
+- [ ] **Apple bağlantısını kaldırma (KARARLAR 111):** kod hazır. Kalan: Apple Developer → Keys'te "Sign in with Apple" anahtarı; Supabase sırları `APPLE_SIGNIN_KEY` (.p8, Ramazan yapıştırır) ve `APPLE_SIGNIN_KEY_ID`; `hesap-sil` işlevini yayına alma; iPhone'da deneme.
 - [ ] Google bildirim adresi `…/abonelik/google` (Pub/Sub push).
 - [ ] TestFlight'ta gerçek deneme: satın al, geri yükle, yenileme, iptal.
 - [ ] **Metinler onaylandı (Ramazan, 2026-12-22) ve 6 dile çevrildi;** build 10 ile yayına çıkar, tarih o gün güncellenir. Avukat okuması önerildi. Kalan: mağaza açıklamalarına bağlantılar. Kullanım koşullarına abonelik bölümü ve mağaza açıklamasına koşullar/gizlilik bağlantısı (Apple ister; hukuki metin, Ramazan onaylar).

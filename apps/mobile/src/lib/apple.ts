@@ -66,3 +66,16 @@ export async function signInWithApple(): Promise<AppleResult> {
   }
   return { ok: true };
 }
+
+/**
+ * Hesap silinirken Apple'dan tek kullanımlık onay kodu ister (KARARLAR 111); sunucu bununla Apple bağlantısını kaldırır.
+ * 'cancelled': kişi Apple penceresini kapattı. null: bu telefonda alınamıyor (Android, Apple'a ulaşılamadı).
+ */
+export async function appleDeletionCode(): Promise<string | 'cancelled' | null> {
+  if (!(await isAppleSignInAvailable())) return null;
+  try {
+    return (await AppleAuthentication.signInAsync()).authorizationCode;
+  } catch (e) {
+    return (e as { code?: string }).code === 'ERR_REQUEST_CANCELED' ? 'cancelled' : null;
+  }
+}

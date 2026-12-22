@@ -52,6 +52,36 @@ export async function deleteMyAccount(
   return { ok: true };
 }
 
+/** Hesap Apple ile girişe bağlı mı (silinince Apple bağlantısı da kaldırılmalı). */
+export function hasAppleSignIn(user: { app_metadata?: { providers?: unknown } } | null | undefined): boolean {
+  const p = user?.app_metadata?.providers;
+  return Array.isArray(p) && p.includes('apple');
+}
+
+/**
+ * Hesabı siler ve Apple bağlantısını kaldırır (KARARLAR 111). `code`: silmeden hemen önce Apple'dan alınan tek
+ * kullanımlık onay kodu. İşleve ulaşılamazsa hesap yine silinir (Apple kuralı: silme isteği her durumda yerine gelir);
+ * o zaman `appleRevoked` false döner ve kişiye elle kaldırma yolu gösterilir.
+ */
+export async function deleteMyAccountWithApple(
+  client: Client,
+  code: string,
+  confirmName?: string,
+): Promise<{ ok: true; appleRevoked: boolean } | { ok: false; error: DeleteAccountError }> {
+  try {
+    const { data, error } = await client.functions.invoke('hesap-sil', { body: { code, confirmName } });
+    const r = data as { ok?: boolean; error?: string; appleRevoked?: boolean } | null;
+    if (!error && r?.ok) return { ok: true, appleRevoked: r.appleRevoked === true };
+    if (!error && (r?.error === 'confirm_name_mismatch' || r?.error === 'admin_cannot_delete')) {
+      return { ok: false, error: r.error };
+    }
+  } catch {
+    // Aşağıda doğrudan silinir.
+  }
+  const direct = await deleteMyAccount(client, confirmName);
+  return direct.ok ? { ok: true, appleRevoked: false } : direct;
+}
+
 /**
  * Silmeden sonra cihazdaki oturumu temizler (kullanıcı artık yok; sunucuya çıkış isteği gitmez). Ayrı tutulur:
  * oturum kapanınca ekranlar giriş sayfasına yönleniyor, kişi "Hesabınız silindi" yazısını göremiyordu.

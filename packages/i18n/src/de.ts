@@ -1286,6 +1286,12 @@ export const de: Messages = {
       `Ihr Konto wird endgültig gelöscht. Die Daten von ${dealer} werden nicht gelöscht; neuer Inhaber wird Ihr Partner ${partner}.`,
     storeRenews:
       'Es gibt ein laufendes Abo. Wenn Sie es gekauft haben, endet es nicht mit dem Löschen des Kontos; kündigen Sie es vorher auf der Abo-Seite Ihres Stores, damit nichts mehr abgebucht wird.',
+    appleAsk:
+      'Wenn Sie fortfahren, fragt Apple noch einmal, wer Sie sind; so wird auch Ihre Verknüpfung mit Apple entfernt.',
+    appleManual:
+      'Ihre Verknüpfung über „Mit Apple anmelden“ besteht noch. So entfernen Sie sie: Auf dem iPhone Einstellungen → Ihr Name → Mit Apple anmelden öffnen, unsere App wählen und die Verwendung beenden.',
+    appleCancelled:
+      'Apple hat nicht bestätigt, Ihr Konto wurde nicht gelöscht. Wenn Sie erneut auf die Taste tippen, wird das Konto ohne Rückfrage bei Apple gelöscht.',
     admin: 'Ein Administratorkonto kann hier nicht gelöscht werden.',
     irreversible: 'Das kann nicht rückgängig gemacht werden.',
     confirmLabel: (dealer) => `Geben Sie zur Bestätigung den Namen des Händlers/Beraters ein: ${dealer}`,

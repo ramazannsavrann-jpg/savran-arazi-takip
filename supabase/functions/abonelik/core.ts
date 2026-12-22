@@ -1,6 +1,7 @@
 // Mağaza aboneliğini doğrulama (KARARLAR 90). Telefondan ya da bildirimden gelen bilgiye GÜVENİLMEZ: yalnız abonelik
 // kimliği alınır, durum her zaman Apple / Google sunucusundan sorulur. Bu yüzden sahte istek ya da sahte bildirim
 // en fazla fazladan bir sorguya yol açar.
+import { signJwt } from '../_shared/jwt.ts';
 
 export type Store = 'apple' | 'google';
 export type StoreKind = 'monthly' | 'halfyear' | 'yearly';
@@ -47,13 +48,6 @@ type Fetch = typeof fetch;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 export const asUuid = (v: unknown) => (typeof v === 'string' && UUID.test(v) ? v.toLowerCase() : null);
 
-const enc = new TextEncoder();
-function b64url(data: Uint8Array | string): string {
-  const bytes = typeof data === 'string' ? enc.encode(data) : data;
-  let s = '';
-  for (const b of bytes) s += String.fromCharCode(b);
-  return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-}
 function fromB64(text: string): string {
   const raw = atob(text.replace(/-/g, '+').replace(/_/g, '/'));
   return new TextDecoder().decode(Uint8Array.from(raw, (c) => c.charCodeAt(0)));
@@ -63,23 +57,6 @@ export function decodeJws(jws: unknown): Record<string, unknown> {
   const part = typeof jws === 'string' ? jws.split('.')[1] : undefined;
   if (!part) throw new StoreError('store_unavailable', 'jws');
   return JSON.parse(fromB64(part)) as Record<string, unknown>;
-}
-
-function pemBytes(pem: string): Uint8Array<ArrayBuffer> {
-  const body = pem
-    .replace(/\\n/g, '\n')
-    .replace(/-----[^-]+-----/g, '')
-    .replace(/\s/g, '');
-  return Uint8Array.from(atob(body), (c) => c.charCodeAt(0));
-}
-async function signJwt(alg: 'ES256' | 'RS256', header: object, claims: object, pem: string): Promise<string> {
-  const params =
-    alg === 'ES256'
-      ? { name: 'ECDSA', namedCurve: 'P-256', hash: 'SHA-256' }
-      : { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' };
-  const key = await crypto.subtle.importKey('pkcs8', pemBytes(pem), params, false, ['sign']);
-  const input = `${b64url(JSON.stringify({ alg, typ: 'JWT', ...header }))}.${b64url(JSON.stringify(claims))}`;
-  return `${input}.${b64url(new Uint8Array(await crypto.subtle.sign(params, key, enc.encode(input))))}`;
 }
 
 // ---------------------------------------------------------------------------------------------- Apple

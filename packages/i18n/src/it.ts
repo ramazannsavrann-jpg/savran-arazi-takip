@@ -1278,6 +1278,12 @@ export const it: Messages = {
       `Il tuo account sarà eliminato per sempre. I dati di ${dealer} non vengono eliminati; il nuovo titolare sarà il tuo socio ${partner}.`,
     storeRenews:
       'C’è un abbonamento in corso. Se l’hai acquistato tu, eliminare l’account non lo interrompe; per non avere altri addebiti disdicilo prima dalla pagina Abbonamenti del tuo store.',
+    appleAsk:
+      'Se continui, Apple ti chiederà ancora una volta chi sei; così viene rimosso anche il tuo collegamento con Apple.',
+    appleManual:
+      'Il tuo collegamento con Accedi con Apple è ancora attivo. Per rimuoverlo, su iPhone apri Impostazioni → il tuo nome → Accedi con Apple, scegli la nostra app e smetti di usarla.',
+    appleCancelled:
+      'Apple non ha confermato e il tuo account non è stato eliminato. Se premi di nuovo il pulsante, l’account verrà eliminato senza chiedere ad Apple.',
     admin: 'Un account amministratore non può essere eliminato qui.',
     irreversible: 'L’operazione non si può annullare.',
     confirmLabel: (dealer) => `Per confermare scrivi il nome del rivenditore/agronomo: ${dealer}`,

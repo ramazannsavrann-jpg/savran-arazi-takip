@@ -4,6 +4,7 @@ import {
   clearLocalSession,
   deleteMyAccount,
   getAccountDeletionInfo,
+  hasAppleSignIn,
   type AccountDeletionInfo,
 } from '@savran/supabase-client';
 import { useEffect, useState } from 'react';
@@ -21,7 +22,7 @@ export function DeleteAccountPage({
   onDeleted: () => void;
 }) {
   const t = tr.deleteAccount;
-  const [done, setDone] = useState(false);
+  const [done, setDone] = useState<{ apple: boolean } | null>(null);
   return (
     <main>
       <header className="band">
@@ -35,6 +36,7 @@ export function DeleteAccountPage({
         {done ? (
           <div className="notice info" role="status">
             {t.done}
+            {done.apple ? ` ${t.appleManual}` : ''}
           </div>
         ) : (
           <>
@@ -46,8 +48,8 @@ export function DeleteAccountPage({
             </div>
             {signedIn ? (
               <DeleteForm
-                onDone={() => {
-                  setDone(true);
+                onDone={(apple) => {
+                  setDone({ apple });
                   onDeleted();
                   void clearLocalSession(getSupabase());
                 }}
@@ -67,7 +69,7 @@ export function DeleteAccountPage({
   );
 }
 
-function DeleteForm({ onDone }: { onDone: () => void }) {
+function DeleteForm({ onDone }: { onDone: (apple: boolean) => void }) {
   const t = tr.deleteAccount;
   const [info, setInfo] = useState<AccountDeletionInfo | null>(null);
   const [name, setName] = useState('');
@@ -82,10 +84,11 @@ function DeleteForm({ onDone }: { onDone: () => void }) {
   const remove = async () => {
     setError(null);
     setBusy(true);
+    const { data } = await getSupabase().auth.getSession();
     const r = await deleteMyAccount(getSupabase(), info?.kind === 'owner' ? name : undefined);
     setBusy(false);
     if (!r.ok) return setError(t.errors[r.error]);
-    onDone();
+    onDone(hasAppleSignIn(data.session?.user));
   };
   return (
     <>

@@ -1269,6 +1269,12 @@ export const es: Messages = {
       `Su cuenta se eliminará para siempre. Los registros de ${dealer} no se eliminan; su socio ${partner} será el nuevo propietario.`,
     storeRenews:
       'Hay una suscripción activa. Si la compró usted, eliminar la cuenta no la detiene; para que no le cobren de nuevo, cancélela antes en la página de Suscripciones de su tienda.',
+    appleAsk:
+      'Al continuar, Apple le preguntará una vez más quién es; así también se elimina su vínculo con Apple.',
+    appleManual:
+      'Su vínculo con Iniciar sesión con Apple sigue activo. Para quitarlo, en su iPhone vaya a Ajustes → su nombre → Iniciar sesión con Apple, elija nuestra aplicación y deje de usarla.',
+    appleCancelled:
+      'Apple no lo confirmó y su cuenta no se ha eliminado. Si pulsa el botón de nuevo, la cuenta se eliminará sin preguntar a Apple.',
     admin: 'Una cuenta de administrador no se puede eliminar aquí.',
     irreversible: 'No se puede deshacer.',
     confirmLabel: (dealer) => `Para confirmar, escriba el nombre del distribuidor/asesor: ${dealer}`,
