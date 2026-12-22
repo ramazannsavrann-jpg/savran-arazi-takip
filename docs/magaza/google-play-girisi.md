@@ -14,38 +14,7 @@ Play Console'da **yeni uygulama** olarak açılır (geliştirici hesabı: Ramaza
 
 ## Mağaza girişi
 
-**Kısa açıklama (en çok 80 karakter):**
-
-```
-Gübre bayileri için gübreleme planı, çiftçi, arazi ve ziyaret takibi.
-```
-
-**Tam açıklama:**
-
-```
-Savran Arazi Takip, gübre bayileri ve ziraat danışmanları için hazırlanmış sade bir iş uygulamasıdır. Çiftçilerinizi ve arazilerinizi kaydedin, gübreleme planını sulama sulama yazın, çiftçinize uygulamadan ya da WhatsApp ile gönderin.
-
-BAYİ VE DANIŞMAN İÇİN
-• Gübreleme planlaması: 1. Sulama, 2. Sulama… her gübre için dekar başına miktar
-• Gübre kataloğu ve aynı tanka konmayan gübreleri gösteren Gübre Karışımı
-• Çiftçi ve arazi kayıtları: alan, ekili ürün, köy
-• Ziyaret takibi: hangi araziye kaç gündür gidilmediğini görün
-• Harita: araziye gittiğinizde "Konumu belirle" ile yerini kaydedin
-• Çalışanlar: herkes kendi hesabıyla çalışır, yazılan plan diğer telefonlarda hemen görünür
-• Raporlar: gidilen araziler, yazılan planlar, en çok yazılan gübreler
-
-ÇİFTÇİ İÇİN
-• Bayinizin gönderdiği planı büyük yazılarla görün
-• Yeni plan gelince bildirim alın
-• Arazileriniz ve geçmiş planlarınız tek yerde
-• Çiftçi kullanımı ücretsizdir
-
-İLAÇ BİLGİSİ
-Son ilaçlama ile hasat arası süreler T.C. Tarım ve Orman Bakanlığı Bitki Koruma Ürünleri veri tabanından alınmıştır. Uygulama Bakanlığın resmî uygulaması değildir; kullanmadan önce mutlaka ürün etiketine bakın. Kaynak: https://bku.tarimorman.gov.tr
-
-GİZLİLİK
-Konumunuz yalnız siz "Konumu belirle"ye bastığınızda alınır; arka planda takip yoktur. Her bayi yalnız kendi kayıtlarını görür. Hesabınızı istediğiniz zaman uygulamadan silebilirsiniz.
-```
+Ad, kısa ve tam açıklama (7 dil): [magaza-metinleri.json](magaza-metinleri.json) → `name`, `shortDescription`, `description`. Play Console'daki 2026-12 kapalı test metni eskisidir; kapalı test bitmeden dokunulmaz.
 
 | Alan | Değer |
 |---|---|
@@ -64,7 +33,7 @@ Konumunuz yalnız siz "Konumu belirle"ye bastığınızda alınır; arka planda 
 | Reklamlar | **Hayır** şu an. Sponsorlu katalog açılıp bir firma ödeme yapınca **Evet** yapılmalı. |
 | Uygulamaya erişim | Giriş gerekir → deneme hesapları verilir (bayi + çiftçi). **Şifreler bu dosyaya yazılmaz (repo herkese açık).** |
 | Hedef kitle | 18 yaş ve üzeri |
-| İçerik derecelendirme | Kategori: diğer tüm uygulama türleri; şiddet, cinsellik, kumar, uyuşturucu: hayır. Kullanıcılar birbirine içerik iletebiliyor mu: evet (bayi → kendi çiftçisi, plan metni). Konum paylaşımı: hayır (konum herkese açılmaz). Dijital satın alma: hayır. |
+| İçerik derecelendirme | Kategori: diğer tüm uygulama türleri; şiddet, cinsellik, kumar, uyuşturucu: hayır. Kullanıcılar birbirine içerik iletebiliyor mu: evet (bayi → kendi çiftçisi, plan metni). Konum paylaşımı: hayır (konum herkese açılmaz). Dijital satın alma: **evet** (build 10'dan itibaren; bayi/zirai danışman aboneliği). |
 | Veri güvenliği | [google-play-veri-guvenligi.md](google-play-veri-guvenligi.md) |
 | Hesap silme bağlantısı | https://arazi.aisaasavran.com/hesap-sil |
 | Resmî kurum uygulaması | Hayır. (İlaç Bilgisi kaynağı açıklamada yazılı.) |

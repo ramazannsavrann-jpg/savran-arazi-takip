@@ -1,0 +1,198 @@
+{
+  "tr": {
+    "appStoreLocale": "tr",
+    "playLocale": "tr-TR",
+    "name": "Savran Arazi Takip",
+    "subtitle": "Zirai danışman, bayi, çiftçi",
+    "promotionalText": "Gübreleme planını yazın, çiftçinize anında gönderin. Arazileri haritada görün, hangi araziye kaç gündür gidilmediğini bir bakışta takip edin.",
+    "keywords": "gübre,gübreleme,plan,tarla,sera,dekar,ziyaret,tarım,ziraat,ilaç,hasat,katalog,npk,damla,sulama",
+    "shortDescription": "Gübre bayileri/zirai danışmanlar için gübreleme planı, arazi ve ziyaret takibi.",
+    "description": "Savran Arazi Takip, gübre bayileri/zirai danışmanlar ve çiftçiler için hazırlanmış sade bir gübreleme planı ve arazi takip uygulamasıdır.\n\nBAYİ/ZİRAİ DANIŞMAN İÇİN\n• Gübreleme planını sulama sulama, birkaç dokunuşla yazın; çiftçinize bildirim ya da WhatsApp ile gönderin.\n• Çiftçinin son planındaki ürünleri tek dokunuşla yeni plana ekleyin.\n• Arazileri haritada görün; kaç gündür gidilmediğini renklerden anlayın.\n• Ziyaretlerinizi kaydedin, raporlarınızı görün.\n• Çalışanlarınızı ve ortağınızı ekleyin; planı kimin yazdığı kayıtlıdır.\n\nÇİFTÇİ İÇİN\n• Size gönderilen gübreleme planlarını büyük yazılarla görün, yeni plan gelince bildirim alın.\n• Kod ya da QR ile bir veya birden fazla bayiye/zirai danışmana bağlanın.\n• Arazilerinizi, geçmiş planlarınızı ve kendi satışlarınızı tek yerde tutun.\n\nBİLGİ BÖLÜMLERİ\n• Gübre Karışımı: aynı tanka konmaması gereken gübreleri görün.\n• İlaç Bilgisi: son ilaçlama ile hasat arası süreler. Kaynak: T.C. Tarım ve Orman Bakanlığı Bitki Koruma Ürünleri veri tabanı (https://bku.tarimorman.gov.tr). Uygulama Bakanlığın resmî uygulaması değildir; kullanmadan önce mutlaka ürün etiketine bakın.\n\nABONELİK\nÇiftçiler için kullanım şu an ücretsizdir. Bayi/zirai danışman ilk hafta kart bilgisi vermeden ücretsiz kullanır. Sonra yeni kayıt yapmak için aylık, 6 aylık ya da yıllık abonelik gerekir; kayıtlarınızı her zaman görebilirsiniz. Abonelik, yenileme gününden en az 24 saat önce iptal edilmezse kendiliğinden yenilenir ve ücret mağaza hesabınızdan alınır. Mağaza hesabınızın Abonelikler sayfasından istediğiniz zaman iptal edebilirsiniz.\n\nGİZLİLİK\nKonum yalnız siz haritayla ilgili bir düğmeye bastığınızda alınır; arka planda takip yoktur. Hesabınızı uygulamadan silebilirsiniz.\n\nKullanım koşulları: https://arazi.aisaasavran.com/kosullar\nGizlilik politikası: https://arazi.aisaasavran.com/gizlilik",
+    "whatsNew": "Abonelik, 7 dil, Ortak rolü ve Yardım bölümü eklendi. iPhone’da QR kodu uygulamayı doğrudan açar.",
+    "supportUrl": "https://arazi.aisaasavran.com/destek",
+    "privacyUrl": "https://arazi.aisaasavran.com/gizlilik",
+    "subscriptionGroup": "Bayi/Zirai danışman aboneliği",
+    "subscriptions": {
+      "aylik": {
+        "name": "Aylık",
+        "description": "Sınırsız plan, çiftçi ve arazi kaydı"
+      },
+      "altiaylik": {
+        "name": "6 aylık",
+        "description": "Sınırsız plan, çiftçi ve arazi kaydı"
+      },
+      "yillik": {
+        "name": "Yıllık",
+        "description": "Sınırsız plan, çiftçi ve arazi kaydı"
+      }
+    }
+  },
+  "en": {
+    "appStoreLocale": "en-US",
+    "playLocale": "en-US",
+    "name": "Savran Field Tracker",
+    "subtitle": "Fertilizer plans for growers",
+    "promotionalText": "Write a fertilization plan and send it to your farmer in seconds. See every field on the map and know at a glance which one has not been visited for days.",
+    "keywords": "dealer,farmer,agronomist,greenhouse,farm,agriculture,fertigation,npk,visit,crop,irrigation,scouting",
+    "shortDescription": "Fertilization plans, field maps and visit tracking for dealers and agronomists.",
+    "description": "Savran Field Tracker is a simple fertilization planning and field tracking app for fertilizer dealers, agronomists and the farmers they serve.\n\nFOR DEALERS AND AGRONOMISTS\n• Write a fertilization plan irrigation by irrigation in a few taps; send it as a notification or on WhatsApp.\n• Add the products from a farmer’s last plan to a new plan with one tap.\n• See your fields on a map; colors show how many days it has been since the last visit.\n• Record your visits and see your reports.\n• Add your employees and your partner; the app keeps track of who wrote each plan.\n\nFOR FARMERS\n• See the fertilization plans sent to you in large text and get a notification when a new one arrives.\n• Connect to one or more dealers or agronomists with a code or QR.\n• Keep your fields, past plans and your own sales in one place.\n\nFERTILIZER MIX\n• See which fertilizers should not go in the same tank.\n\nSUBSCRIPTION\nThe app is currently free for farmers. Dealers and agronomists use it free for the first week, with no card details. After that, a monthly, 6-month or yearly subscription is needed to add new records; you can always see your existing records. The subscription renews automatically and your store account is charged unless you cancel at least 24 hours before the renewal date. You can cancel at any time on the Subscriptions page of your store account.\n\nPRIVACY\nYour location is read only when you press a map-related button; there is no background tracking. You can delete your account in the app.\n\nTerms of use: https://arazi.aisaasavran.com/terms\nPrivacy policy: https://arazi.aisaasavran.com/privacy",
+    "whatsNew": "New: subscriptions, 7 languages, the Partner role and a Help section. On iPhone, the QR code now opens the app directly.",
+    "supportUrl": "https://arazi.aisaasavran.com/support",
+    "privacyUrl": "https://arazi.aisaasavran.com/privacy",
+    "subscriptionGroup": "Dealer/Agronomist subscription",
+    "subscriptions": {
+      "aylik": {
+        "name": "Monthly",
+        "description": "Unlimited plans, farmers and fields"
+      },
+      "altiaylik": {
+        "name": "6 months",
+        "description": "Unlimited plans, farmers and fields"
+      },
+      "yillik": {
+        "name": "Yearly",
+        "description": "Unlimited plans, farmers and fields"
+      }
+    }
+  },
+  "es": {
+    "appStoreLocale": "es-ES",
+    "playLocale": "es-ES",
+    "name": "Savran Field Tracker",
+    "subtitle": "Planes de fertilización",
+    "promotionalText": "Escriba un plan de fertilización y envíelo al agricultor en segundos. Vea todas las parcelas en el mapa y sepa cuáles llevan días sin visita.",
+    "keywords": "abono,fertilizante,agricultor,distribuidor,asesor,parcela,campo,invernadero,riego,npk,visita,cultivo",
+    "shortDescription": "Planes de fertilización, parcelas y visitas para distribuidores y asesores.",
+    "description": "Savran Field Tracker es una aplicación sencilla de planes de fertilización y seguimiento de parcelas para distribuidores de fertilizantes, asesores y sus agricultores.\n\nPARA DISTRIBUIDORES Y ASESORES\n• Escriba el plan de fertilización riego a riego con pocos toques; envíelo como notificación o por WhatsApp.\n• Añada a un plan nuevo los productos del último plan del agricultor con un toque.\n• Vea sus parcelas en el mapa; los colores indican cuántos días han pasado desde la última visita.\n• Registre sus visitas y consulte sus informes.\n• Añada a sus empleados y a su socio; queda registrado quién escribió cada plan.\n\nPARA AGRICULTORES\n• Vea en letra grande los planes de fertilización que le envían y reciba una notificación cuando llegue uno nuevo.\n• Conéctese con uno o varios distribuidores o asesores mediante un código o QR.\n• Tenga sus parcelas, planes anteriores y sus propias ventas en un solo lugar.\n\nMEZCLA DE FERTILIZANTES\n• Vea qué fertilizantes no deben ir en el mismo tanque.\n\nSUSCRIPCIÓN\nPor ahora la aplicación es gratuita para los agricultores. Los distribuidores y asesores la usan gratis la primera semana, sin datos de tarjeta. Después se necesita una suscripción mensual, de 6 meses o anual para añadir registros nuevos; los existentes siempre se pueden ver. La suscripción se renueva automáticamente y se cobra en su cuenta de la tienda si no la cancela al menos 24 horas antes de la fecha de renovación. Puede cancelarla cuando quiera en la página de Suscripciones de su cuenta de la tienda.\n\nPRIVACIDAD\nSu ubicación solo se lee cuando pulsa un botón relacionado con el mapa; no hay seguimiento en segundo plano. Puede eliminar su cuenta en la aplicación.\n\nCondiciones de uso: https://arazi.aisaasavran.com/es/terms\nPolítica de privacidad: https://arazi.aisaasavran.com/es/privacy",
+    "whatsNew": "Novedades: suscripciones, 7 idiomas, el rol de socio y la sección de Ayuda. En iPhone, el código QR abre directamente la aplicación.",
+    "supportUrl": "https://arazi.aisaasavran.com/es/support",
+    "privacyUrl": "https://arazi.aisaasavran.com/es/privacy",
+    "subscriptionGroup": "Suscripción de distribuidor",
+    "subscriptions": {
+      "aylik": {
+        "name": "Mensual",
+        "description": "Planes, agricultores y parcelas sin límite"
+      },
+      "altiaylik": {
+        "name": "6 meses",
+        "description": "Planes, agricultores y parcelas sin límite"
+      },
+      "yillik": {
+        "name": "Anual",
+        "description": "Planes, agricultores y parcelas sin límite"
+      }
+    }
+  },
+  "de": {
+    "appStoreLocale": "de-DE",
+    "playLocale": "de-DE",
+    "name": "Savran Field Tracker",
+    "subtitle": "Düngepläne und Felder",
+    "promotionalText": "Düngeplan schreiben und in Sekunden an den Landwirt senden. Alle Felder auf der Karte sehen und erkennen, wo seit Tagen niemand war.",
+    "keywords": "dünger,düngung,landwirt,händler,berater,feld,acker,gewächshaus,bewässerung,npk,besuch,agrar,anbau",
+    "shortDescription": "Düngepläne, Felder und Besuche für Düngerhändler und Berater.",
+    "description": "Savran Field Tracker ist eine einfache App für Düngepläne und Felder, gemacht für Düngerhändler, Berater und ihre Landwirte.\n\nFÜR HÄNDLER UND BERATER\n• Schreiben Sie den Düngeplan Bewässerung für Bewässerung mit wenigen Fingertipps und senden Sie ihn als Mitteilung oder per WhatsApp.\n• Übernehmen Sie die Produkte aus dem letzten Plan des Landwirts mit einem Fingertipp.\n• Sehen Sie Ihre Felder auf der Karte; Farben zeigen, wie viele Tage der letzte Besuch her ist.\n• Halten Sie Ihre Besuche fest und sehen Sie Ihre Berichte.\n• Fügen Sie Mitarbeiter und Partner hinzu; es bleibt festgehalten, wer welchen Plan geschrieben hat.\n\nFÜR LANDWIRTE\n• Sehen Sie Ihre Düngepläne in großer Schrift und erhalten Sie eine Mitteilung, wenn ein neuer Plan kommt.\n• Verbinden Sie sich per Code oder QR mit einem oder mehreren Händlern oder Beratern.\n• Felder, frühere Pläne und Ihre eigenen Verkäufe an einem Ort.\n\nDÜNGERMISCHUNG\n• Sehen Sie, welche Dünger nicht in denselben Tank gehören.\n\nABO\nFür Landwirte ist die App derzeit kostenlos. Händler und Berater nutzen sie die erste Woche kostenlos und ohne Kartendaten. Danach ist für neue Einträge ein Abo nötig: monatlich, 6 Monate oder jährlich; vorhandene Einträge können Sie immer ansehen. Das Abo verlängert sich automatisch und wird über Ihr Store-Konto abgerechnet, wenn Sie nicht mindestens 24 Stunden vor dem Verlängerungstag kündigen. Kündigen können Sie jederzeit auf der Abo-Seite Ihres Store-Kontos.\n\nDATENSCHUTZ\nIhr Standort wird nur gelesen, wenn Sie eine Kartenfunktion antippen; es gibt keine Verfolgung im Hintergrund. Ihr Konto können Sie in der App löschen.\n\nNutzungsbedingungen: https://arazi.aisaasavran.com/de/terms\nDatenschutzerklärung: https://arazi.aisaasavran.com/de/privacy",
+    "whatsNew": "Neu: Abos, 7 Sprachen, die Rolle Partner und ein Hilfebereich. Auf dem iPhone öffnet der QR-Code jetzt direkt die App.",
+    "supportUrl": "https://arazi.aisaasavran.com/de/support",
+    "privacyUrl": "https://arazi.aisaasavran.com/de/privacy",
+    "subscriptionGroup": "Abo für Händler/Berater",
+    "subscriptions": {
+      "aylik": {
+        "name": "Monatlich",
+        "description": "Pläne, Landwirte und Felder unbegrenzt"
+      },
+      "altiaylik": {
+        "name": "6 Monate",
+        "description": "Pläne, Landwirte und Felder unbegrenzt"
+      },
+      "yillik": {
+        "name": "Jährlich",
+        "description": "Pläne, Landwirte und Felder unbegrenzt"
+      }
+    }
+  },
+  "fr": {
+    "appStoreLocale": "fr-FR",
+    "playLocale": "fr-FR",
+    "name": "Savran Field Tracker",
+    "subtitle": "Plans de fertilisation",
+    "promotionalText": "Rédigez un plan de fertilisation et envoyez-le à l’agriculteur en quelques secondes. Voyez sur la carte les parcelles sans visite depuis des jours.",
+    "keywords": "engrais,agriculteur,distributeur,conseiller,parcelle,champ,serre,irrigation,npk,visite,culture",
+    "shortDescription": "Plans de fertilisation, parcelles et visites pour distributeurs et conseillers.",
+    "description": "Savran Field Tracker est une application simple de plans de fertilisation et de suivi des parcelles pour les distributeurs d’engrais, les conseillers et leurs agriculteurs.\n\nPOUR LES DISTRIBUTEURS ET CONSEILLERS\n• Rédigez le plan de fertilisation irrigation par irrigation en quelques gestes ; envoyez-le par notification ou par WhatsApp.\n• Ajoutez en un geste à un nouveau plan les produits du dernier plan de l’agriculteur.\n• Voyez vos parcelles sur la carte ; les couleurs indiquent le nombre de jours depuis la dernière visite.\n• Enregistrez vos visites et consultez vos rapports.\n• Ajoutez vos employés et votre associé ; l’auteur de chaque plan est enregistré.\n\nPOUR LES AGRICULTEURS\n• Lisez en grands caractères les plans de fertilisation reçus et soyez prévenu à chaque nouveau plan.\n• Connectez-vous à un ou plusieurs distributeurs ou conseillers avec un code ou un QR.\n• Gardez vos parcelles, vos anciens plans et vos propres ventes au même endroit.\n\nMÉLANGE D’ENGRAIS\n• Voyez quels engrais ne doivent pas aller dans la même cuve.\n\nABONNEMENT\nL’application est actuellement gratuite pour les agriculteurs. Les distributeurs et conseillers l’utilisent gratuitement la première semaine, sans carte bancaire. Ensuite, un abonnement mensuel, de 6 mois ou annuel est nécessaire pour ajouter des données ; celles déjà saisies restent toujours visibles. L’abonnement se renouvelle automatiquement et votre compte de la boutique est débité, sauf annulation au moins 24 heures avant la date de renouvellement. Vous pouvez annuler à tout moment sur la page Abonnements de votre compte de la boutique.\n\nCONFIDENTIALITÉ\nVotre position n’est lue que lorsque vous appuyez sur un bouton lié à la carte ; il n’y a aucun suivi en arrière-plan. Vous pouvez supprimer votre compte dans l’application.\n\nConditions d’utilisation: https://arazi.aisaasavran.com/fr/terms\nPolitique de confidentialité: https://arazi.aisaasavran.com/fr/privacy",
+    "whatsNew": "Nouveautés : abonnements, 7 langues, le rôle d’associé et une rubrique Aide. Sur iPhone, le code QR ouvre directement l’application.",
+    "supportUrl": "https://arazi.aisaasavran.com/fr/support",
+    "privacyUrl": "https://arazi.aisaasavran.com/fr/privacy",
+    "subscriptionGroup": "Abonnement distributeur",
+    "subscriptions": {
+      "aylik": {
+        "name": "Mensuel",
+        "description": "Plans, agriculteurs et parcelles illimités"
+      },
+      "altiaylik": {
+        "name": "6 mois",
+        "description": "Plans, agriculteurs et parcelles illimités"
+      },
+      "yillik": {
+        "name": "Annuel",
+        "description": "Plans, agriculteurs et parcelles illimités"
+      }
+    }
+  },
+  "pt": {
+    "appStoreLocale": "pt-BR",
+    "playLocale": "pt-BR",
+    "name": "Savran Field Tracker",
+    "subtitle": "Planos de adubação",
+    "promotionalText": "Escreva um plano de adubação e envie ao agricultor em segundos. Veja todos os talhões no mapa e saiba quais estão há dias sem visita.",
+    "keywords": "adubo,fertilizante,agricultor,revenda,agrônomo,talhão,lavoura,estufa,irrigação,npk,visita,cultura",
+    "shortDescription": "Planos de adubação, talhões e visitas para revendedores e agrônomos.",
+    "description": "O Savran Field Tracker é um aplicativo simples de planos de adubação e acompanhamento de talhões para revendedores de fertilizantes, agrônomos e seus agricultores.\n\nPARA REVENDEDORES E AGRÔNOMOS\n• Escreva o plano de adubação irrigação por irrigação com poucos toques; envie por notificação ou WhatsApp.\n• Inclua em um novo plano os produtos do último plano do agricultor com um toque.\n• Veja seus talhões no mapa; as cores mostram quantos dias se passaram desde a última visita.\n• Registre suas visitas e veja seus relatórios.\n• Adicione seus funcionários e seu sócio; fica registrado quem escreveu cada plano.\n\nPARA AGRICULTORES\n• Veja em letras grandes os planos de adubação enviados a você e receba uma notificação quando chegar um novo.\n• Conecte-se a um ou mais revendedores ou agrônomos com um código ou QR.\n• Tenha seus talhões, planos anteriores e suas próprias vendas em um só lugar.\n\nMISTURA DE FERTILIZANTES\n• Veja quais fertilizantes não devem ir no mesmo tanque.\n\nASSINATURA\nNo momento o aplicativo é grátis para agricultores. Revendedores e agrônomos usam grátis na primeira semana, sem dados de cartão. Depois é preciso uma assinatura mensal, de 6 meses ou anual para adicionar novos registros; os existentes podem ser vistos sempre. A assinatura é renovada automaticamente e cobrada na sua conta da loja se não for cancelada pelo menos 24 horas antes da data de renovação. Você pode cancelar quando quiser na página Assinaturas da sua conta da loja.\n\nPRIVACIDADE\nSua localização só é lida quando você toca em um botão ligado ao mapa; não há rastreamento em segundo plano. Você pode excluir sua conta no aplicativo.\n\nTermos de uso: https://arazi.aisaasavran.com/pt/terms\nPolítica de privacidade: https://arazi.aisaasavran.com/pt/privacy",
+    "whatsNew": "Novidades: assinaturas, 7 idiomas, a função de sócio e a seção Ajuda. No iPhone, o código QR abre o aplicativo diretamente.",
+    "supportUrl": "https://arazi.aisaasavran.com/pt/support",
+    "privacyUrl": "https://arazi.aisaasavran.com/pt/privacy",
+    "subscriptionGroup": "Assinatura do revendedor",
+    "subscriptions": {
+      "aylik": {
+        "name": "Mensal",
+        "description": "Planos, agricultores e talhões ilimitados"
+      },
+      "altiaylik": {
+        "name": "6 meses",
+        "description": "Planos, agricultores e talhões ilimitados"
+      },
+      "yillik": {
+        "name": "Anual",
+        "description": "Planos, agricultores e talhões ilimitados"
+      }
+    }
+  },
+  "it": {
+    "appStoreLocale": "it",
+    "playLocale": "it-IT",
+    "name": "Savran Field Tracker",
+    "subtitle": "Piani di concimazione",
+    "promotionalText": "Scrivi un piano di concimazione e invialo all’agricoltore in pochi secondi. Vedi tutti i campi sulla mappa e quali non sono visitati da giorni.",
+    "keywords": "concime,fertilizzante,agricoltore,rivenditore,agronomo,campo,serra,irrigazione,npk,visita,coltura",
+    "shortDescription": "Piani di concimazione, campi e visite per rivenditori e agronomi.",
+    "description": "Savran Field Tracker è un’app semplice per i piani di concimazione e il controllo dei campi, pensata per rivenditori di concimi, agronomi e i loro agricoltori.\n\nPER RIVENDITORI E AGRONOMI\n• Scrivi il piano di concimazione irrigazione per irrigazione con pochi tocchi; invialo come notifica o su WhatsApp.\n• Aggiungi a un nuovo piano i prodotti dell’ultimo piano dell’agricoltore con un tocco.\n• Vedi i tuoi campi sulla mappa; i colori indicano quanti giorni sono passati dall’ultima visita.\n• Registra le visite e consulta i rapporti.\n• Aggiungi i dipendenti e il tuo socio; resta registrato chi ha scritto ogni piano.\n\nPER GLI AGRICOLTORI\n• Leggi in caratteri grandi i piani di concimazione che ricevi e ottieni una notifica quando ne arriva uno nuovo.\n• Collegati a uno o più rivenditori o agronomi con un codice o un QR.\n• Tieni campi, piani passati e le tue vendite in un unico posto.\n\nMISCELA DI CONCIMI\n• Vedi quali concimi non vanno nella stessa cisterna.\n\nABBONAMENTO\nAl momento l’app è gratuita per gli agricoltori. Rivenditori e agronomi la usano gratis la prima settimana, senza dati della carta. Poi serve un abbonamento mensile, di 6 mesi o annuale per aggiungere nuovi dati; quelli già inseriti si possono sempre vedere. L’abbonamento si rinnova in automatico e viene addebitato sul tuo account dello store se non lo disdici almeno 24 ore prima della data di rinnovo. Puoi disdire quando vuoi nella pagina Abbonamenti del tuo account dello store.\n\nPRIVACY\nLa posizione viene letta solo quando premi un pulsante legato alla mappa; non c’è tracciamento in background. Puoi eliminare il tuo account nell’app.\n\nCondizioni d’uso: https://arazi.aisaasavran.com/it/terms\nInformativa sulla privacy: https://arazi.aisaasavran.com/it/privacy",
+    "whatsNew": "Novità: abbonamenti, 7 lingue, il ruolo di socio e la sezione Aiuto. Su iPhone il codice QR ora apre direttamente l’app.",
+    "supportUrl": "https://arazi.aisaasavran.com/it/support",
+    "privacyUrl": "https://arazi.aisaasavran.com/it/privacy",
+    "subscriptionGroup": "Abbonamento rivenditore",
+    "subscriptions": {
+      "aylik": {
+        "name": "Mensile",
+        "description": "Piani, agricoltori e campi illimitati"
+      },
+      "altiaylik": {
+        "name": "6 mesi",
+        "description": "Piani, agricoltori e campi illimitati"
+      },
+      "yillik": {
+        "name": "Annuale",
+        "description": "Piani, agricoltori e campi illimitati"
+      }
+    }
+  }
+}

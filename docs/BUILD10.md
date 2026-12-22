@@ -30,7 +30,7 @@ Ayrıntılı kararlar için önce `docs/KARARLAR.md` madde 82, 89 ve 90'ı oku. 
 
 - [x] App Store Connect'te 3 ürün (2026-12-22, taslak; incelemeye gönderilmedi): grup "Savran Arazi Takip Bayi" 22741190.
       Türkiye 1.199,99 / 6.599,99 / 11.999,99 TL; ABD 20,99 / 115,99 / 209,99 USD; diğer ülkeler Apple'ın karşılığı, 175 ülke.
-      Çoklu koltuk kapalı. Kalan: 6 dilde ad/açıklama, inceleme görseli ve notu.
+      Çoklu koltuk kapalı. 6 dilde ad/açıklama hazır (`magaza-metinleri.json`), girilmedi. Kalan: inceleme görseli (TestFlight'tan).
 - [ ] Play Console'da 3 ürün (kapalı test bittikten sonra, ~31 Aralık).
 - [x] Supabase sırrı `APPLE_IAP_KEY` (Ramazan girdi; Apple anahtarı kabul etti). Kimlikler kodda, sır değil.
 - [ ] Supabase sırrı `GOOGLE_PLAY_SERVICE_ACCOUNT` (kapalı testten sonra).
@@ -87,21 +87,23 @@ platformun adı yazılmaz.
 Uygulama, site ve yönetici paneli yazıları 2026-12-21'de değişti (otomatik güncelleme). Aşağıdakiler mağaza incelemesine
 girdiği için **build 10 ile birlikte** değişecek. Terim: **zirai danışman** ("ziraat danışmanı" yazılmaz).
 
+**Hazır (2026-12-22), mağazaya girilmedi:** 7 dilde metin `docs/magaza/magaza-metinleri.json`, 7 dilde 7'şer iPhone görüntüsü `docs/magaza/gorsel/ios/<dil>/`.
+
 **App Store** (`docs/magaza/app-store-metinleri.md`, `app-store-gizlilik.md`)
 
-- [ ] Alt başlık: "Gübre bayisi ve çiftçi planı" → zirai danışmanı da anlatsın (en çok 30 karakter).
-- [ ] Açıklamanın ilk cümlesi: "zirai gübre bayileri ve çiftçiler için" → "gübre bayileri/zirai danışmanlar ve çiftçiler için".
-- [ ] Açıklama, çiftçi maddeleri: "Bayinizin gönderdiği…" ve "birden fazla bayiye bağlanın".
-- [ ] Anahtar kelimeler: "zirai" ve "danışman" zaten var; değişiklik gerekmez, yalnız kontrol.
-- [ ] **İnceleme notu (önemli):** giriş düğmesinin adı "Bayi / Danışman girişi" → **"Bayi/Zirai danışman girişi"**. İnceleyici
+- [x] Alt başlık: "Gübre bayisi ve çiftçi planı" → zirai danışmanı da anlatsın (en çok 30 karakter).
+- [x] Açıklamanın ilk cümlesi: "zirai gübre bayileri ve çiftçiler için" → "gübre bayileri/zirai danışmanlar ve çiftçiler için".
+- [x] Açıklama, çiftçi maddeleri: "Bayinizin gönderdiği…" ve "birden fazla bayiye bağlanın".
+- [x] Anahtar kelimeler: "zirai" ve "danışman" zaten var; değişiklik gerekmez, yalnız kontrol.
+- [x] **İnceleme notu (önemli):** giriş düğmesinin adı "Bayi / Danışman girişi" → **"Bayi/Zirai danışman girişi"**. İnceleyici
       deneme hesabına bu düğmeyle girer; Türkçe ve İngilizce notun ikisinde de geçer.
-- [ ] Ekran görüntüsü `gorsel/ios/4.jpg` (Ziyaret): "günleri bayi sahibi Ayarlar'dan değiştirir" yazısı eski; yeniden çekilir.
+- [x] Ekran görüntüsü `gorsel/ios/4.jpg` (Ziyaret): "günleri bayi sahibi Ayarlar'dan değiştirir" yazısı eski; yeniden çekilir.
       `7.jpg` (Gübre Karışımı) zaten madde 7 için yeniden çekilecek. Diğerlerinde "bayi" yazısı yok.
 
 **Google Play** (`docs/magaza/google-play-girisi.md`; kapalı test bitmeden Play Console'a dokunulmaz)
 
-- [ ] Kısa açıklama: "Gübre bayileri için…" → zirai danışman eklenir (en çok 80 karakter).
-- [ ] Tam açıklama: "gübre bayileri ve ziraat danışmanları" → "gübre bayileri/zirai danışmanlar"; "Bayinizin gönderdiği planı"
+- [x] Kısa açıklama: "Gübre bayileri için…" → zirai danışman eklenir (en çok 80 karakter).
+- [x] Tam açıklama: "gübre bayileri ve ziraat danışmanları" → "gübre bayileri/zirai danışmanlar"; "Bayinizin gönderdiği planı"
       ve "Her bayi yalnız kendi kayıtlarını görür" satırları.
 - [ ] Tanıtım görseli `gorsel/tanitim-1024x500.png`: "Gübre bayileri için gübreleme planı…" yazısı.
 - [ ] Uygulamaya erişim (inceleme) notunda giriş düğmesinin yeni adı.

@@ -8,7 +8,8 @@ Her oturum sonunda en üste tarihli not ekle: yapılanlar, kalanlar, açık soru
 
 - Yapıldı: hesap silinince Apple bağlantısı da kaldırılır (KARARLAR 111, `supabase/functions/hesap-sil`); Yardım'a 4 abonelik sorusu (7 dil).
 - Apple anahtarı ve sırrı girildi, Apple kabul etti; `hesap-sil` yayında. Kalan: iPhone'da deneme. `abonelik` işlevi artık `_shared/jwt.ts` kullanır, bir sonraki yayında o dosyayla gönder.
-- Sıradaki: bidon→tank, web panel fiyatı, mağaza yazıları ve görselleri.
+- Yapıldı: bidon→tank; 7 dilde mağaza metinleri (`magaza-metinleri.json`, sınırlar testte) ve iPhone görüntüleri (`gorsel/ios/<dil>/`). App Store Connect'e girilmedi.
+- Sıradaki: App Store Connect'e taslak giriş (Mac), 7 migration'ı canlıya alma, TestFlight sürümü. Google Play tanıtım görseli kapalı testten sonra.
 
 ## 2026-12-22 (11) — Build 10: 7 dil tamam (`build10`; canlıda değil)
 
