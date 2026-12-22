@@ -1,5 +1,5 @@
 # App Store Connect mağaza bilgileri (yazılar, resimler, abonelik adları). İncelemeye GÖNDERMEZ.
-# .github/appstore/is dosyasındaki adlara göre çalışır (ör. "2: ic yaz"): durum (yalnız okur) | yaz | ic (hesap sahibini iç teste ekler) | bekle (derleme hazır mı).
+# .github/appstore/is dosyasındaki adlara göre çalışır (ör. "2: ic yaz"): durum (yalnız okur) | yaz | ic (hesap sahibini iç teste ekler) | bekle (derleme hazır mı) | bagla (derlemeyi taslağa seçer).
 name: App Store bilgileri
 
 on:
@@ -36,7 +36,7 @@ jobs:
         run: |
           printf '%s\n' "$ASC_KEY_P8" > asc.p8
           for IS in $(head -1 .github/appstore/is | cut -d: -f2); do
-            case "$IS" in durum|yaz|ic|bekle) python ".github/appstore/$IS.py" ;; *) echo "bilinmeyen iş: $IS"; exit 1 ;; esac
+            case "$IS" in durum|yaz|ic|bekle|bagla) python ".github/appstore/$IS.py" ;; *) echo "bilinmeyen iş: $IS"; exit 1 ;; esac
           done
       - name: Temizle
         if: always()
