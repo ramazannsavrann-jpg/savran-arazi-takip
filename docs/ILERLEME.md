@@ -10,6 +10,10 @@ Her oturum sonunda en üste tarihli not ekle: yapılanlar, kalanlar, açık soru
   Birim testleri (sahte Apple/Google), pgTAP 36, tarayıcıda sahte mağazayla ekran. Gerçek mağazada **denenmedi** (anahtar yok).
 - Yurt dışı adı "Savran Field" (simge altı) hazır. Sürüm 1.1.0; `runtimeVersion` "1.0.0" sabit.
 - **Sıradaki adım (Mac gerektirmeyen):** ülke alanı, 7 dil, Ortak rolü, iPhone QR.
+## 2026-12-22 (6b) — Yavaş internet ve kayan düğme düzeltmesi
+
+- `useRetryWhile`: kopmadan sonra cevabı 5 sn'den uzun süren bağlantıda ekran açılmıyordu; artık bağlantı yoklanır, yükleme beklenir.
+- Çiftçi sayfasında "Uygulamaya bağla" kartı sayfayla birlikte gelir (sonradan gelip alttaki düğmeleri itiyordu).
 
 ## 2026-12-22 (6) — Kullanıcı deneyimi denetiminin düzeltmeleri (ISTEKLER 44)
 

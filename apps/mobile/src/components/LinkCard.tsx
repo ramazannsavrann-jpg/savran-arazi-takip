@@ -22,8 +22,15 @@ import { BigButton } from './ui';
  * Çiftçi detayı → "Uygulamaya bağla": 4 rakamlı kod (30 dakika, tek kullanımlık), QR ve
  * "WhatsApp ile gönder". Çiftçi kodu kullanınca kart yenilemeden "Uygulamaya bağlı" olur.
  */
-export function LinkCard({ farmerId }: { farmerId: string }) {
-  const [link, setLink] = useState<{ linkedAt: string } | null | undefined>(undefined);
+export function LinkCard({
+  farmerId,
+  initial,
+}: {
+  farmerId: string;
+  /** Sayfayla birlikte yüklenir: kart sonradan gelip alttaki düğmeleri itmesin (yanlış düğmeye basılıyordu). */
+  initial: { linkedAt: string } | null;
+}) {
+  const [link, setLink] = useState(initial);
   const [code, setCode] = useState<{ code: string; expiresAt: string } | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -34,7 +41,7 @@ export function LinkCard({ farmerId }: { farmerId: string }) {
         setLink(l);
         if (l) setCode(null);
       })
-      .catch(() => setLink((x) => (x === undefined ? null : x)));
+      .catch(() => undefined);
   }, [farmerId]);
   useFocusEffect(load);
   const tables = useMemo(() => [{ table: 'farmer_links', filter: `farmer_id=eq.${farmerId}` }], [farmerId]);
@@ -49,7 +56,6 @@ export function LinkCard({ farmerId }: { farmerId: string }) {
     setCode({ code: r.code, expiresAt: r.expiresAt });
   };
 
-  if (link === undefined) return null;
   if (link) {
     return (
       <View style={s.card}>
