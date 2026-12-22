@@ -111,6 +111,17 @@ describe('Apple', () => {
     expect(await code(appleState(apple, '20', NOW, h.f))).toBe('store_unavailable');
     expect(h.calls).toHaveLength(1);
   });
+  it('iptal edilen abonelik süre sonuna kadar geçerlidir, yenilenmez', async () => {
+    const h = http({
+      'storekit.apple.com': () =>
+        res(appleBody([{ status: 1, tx: tx(), renewal: { autoRenewStatus: 0 } }])),
+    });
+    expect(await appleState(apple, '20', NOW, h.f)).toMatchObject({
+      autoRenew: false,
+      revoked: false,
+      transactionId: '20',
+    });
+  });
   it('iade edilmiş abonelik ve ödeme ek süresi', async () => {
     const revoked = http({
       'storekit.apple.com': () => res(appleBody([{ status: 5, tx: tx({ revocationDate: NOW }) }])),

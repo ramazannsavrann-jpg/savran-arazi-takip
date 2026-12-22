@@ -67,6 +67,13 @@ select is(tests.buy('o2', 't9', 30, :b, null, null) ->> 'dealer_id', 'db000000-0
 select is(tests.buy('o3', 't8', 30, null, null, null) ->> 'error', 'unmatched', 'Sahibi bilinmeyen bildirim işlenmez');
 select is(tests.buy('o3', 't8', 30, 'dc000000-0000-0000-0000-0000000000ff', null, null) ->> 'error', 'unmatched', 'Olmayan bayi');
 
+-- İptal: yenileme kapanır, ödenen süre sonuna kadar yazma açık kalır
+select is(public.apply_store_subscription('apple', 'o1', 't2', 'com.aisaasavran.arazitakip.aylik', 'monthly',
+  now(), now() + interval '60 days', false, false, false, null, null, null) ->> 'ok', 'true', 'İptal bildirimi işlenir');
+select is((select auto_renew from public.store_subscriptions where original_id = 'o1'), false, 'İptalden sonra yenileme kapalı');
+select is((select count(*)::int from public.dealer_subscriptions where dealer_id = :a), 2, 'İptal dönem eklemez, silmez');
+select is(private.dealer_subscription_ok(:a), true, 'İptalden sonra süre bitene kadar yazma açık');
+
 -- Para iadesi
 select is(tests.buy('o1', 't2', 60, null, null, null, true) ->> 'active', 'false', 'İade işlenir');
 select is((select count(*)::int from public.dealer_subscriptions where store_transaction_id = 't2'), 0, 'İade edilen dönem silinir');
