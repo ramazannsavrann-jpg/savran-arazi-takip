@@ -169,12 +169,18 @@
       ]
     },
     {
-      "title": "Satış ve ilaç",
+      "title": "Satışlar",
       "items": [
         {
           "q": "Satışlarımı kim görür?",
           "text": "Yalnız siz görürsünüz. Bayiniz/zirai danışmanınız göremez."
-        },
+        }
+      ]
+    },
+    {
+      "title": "İlaç Bilgisi",
+      "homeOnly": true,
+      "items": [
         {
           "q": "İlaç Bilgisi'ndeki gün sayıları ne demek?",
           "text": "\"Son ilaçlama ile hasat arası: 7 gün\" yazıyorsa, son ilaçlamadan sonra hasat için en az 7 gün beklenir. \"Bombus\" satırı, kovanın kaç gün kapalı tutulacağını ya da seradan çıkarılacağını gösterir.",

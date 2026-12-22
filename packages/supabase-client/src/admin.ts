@@ -340,13 +340,15 @@ export type AdminSponsor = {
   id: string;
   name: string;
   isActive: boolean;
+  /** Gösterileceği ülkeler (ISO, iki harf). */
+  countries: string[];
   products: { id: string; name: string; isActive: boolean }[];
 };
 
 /** Bütün sponsorlar (açık + kapalı) ve ürünleri. */
 export async function listSponsorsAdmin(client: Client): Promise<AdminSponsor[]> {
   const [sp, pr] = await Promise.all([
-    client.from('sponsors').select('id, name, is_active').order('sort_order').order('name'),
+    client.from('sponsors').select('id, name, is_active, countries').order('sort_order').order('name'),
     client
       .from('products')
       .select('id, display_name, is_active, sponsor_id, sort_order')
@@ -360,6 +362,7 @@ export async function listSponsorsAdmin(client: Client): Promise<AdminSponsor[]>
     id: s.id,
     name: s.name,
     isActive: s.is_active,
+    countries: s.countries,
     products: (pr.data ?? [])
       .filter((p) => p.sponsor_id === s.id)
       .map((p) => ({ id: p.id, name: p.display_name, isActive: p.is_active })),
@@ -374,11 +377,12 @@ export async function createSponsor(client: Client, name: string): Promise<Produ
 export async function updateSponsor(
   client: Client,
   id: string,
-  patch: { name?: string; isActive?: boolean },
+  patch: { name?: string; isActive?: boolean; countries?: string[] },
 ): Promise<ProductResult> {
   const row: Database['public']['Tables']['sponsors']['Update'] = {};
   if (patch.name !== undefined) row.name = patch.name.trim().replace(/\s+/g, ' ');
   if (patch.isActive !== undefined) row.is_active = patch.isActive;
+  if (patch.countries !== undefined) row.countries = patch.countries;
   const { data, error } = await client.from('sponsors').update(row).eq('id', id).select('id');
   if (error) return { ok: false, error: productFail(error) };
   return data.length === 1 ? { ok: true } : { ok: false, error: 'not_allowed' };

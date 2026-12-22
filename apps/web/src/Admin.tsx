@@ -1,4 +1,4 @@
-import { countryName, tr } from '@savran/i18n';
+import { countryList, countryName, tr } from '@savran/i18n';
 import {
   classifyAudit,
   daysBetween,
@@ -816,6 +816,52 @@ function SponsorsAdmin() {
           >
             {sp.isActive ? t.turnOff : t.turnOn}
           </button>
+          <div className="stack">
+            <span className="meta">{t.countries}</span>
+            <div className="chips">
+              {sp.countries.map((c) => (
+                <button
+                  key={c}
+                  type="button"
+                  className="chip"
+                  aria-label={t.removeCountry(countryName(c))}
+                  disabled={busy || sp.countries.length === 1}
+                  onClick={() =>
+                    void run(
+                      updateSponsor(getSupabase(), sp.id, { countries: sp.countries.filter((x) => x !== c) }),
+                      t.countriesSaved,
+                    )
+                  }
+                >
+                  {countryName(c)}
+                  {sp.countries.length > 1 ? ' ×' : ''}
+                </button>
+              ))}
+            </div>
+            <label className="field">
+              <span className="sr-only">{t.addCountry}</span>
+              <select
+                value=""
+                disabled={busy}
+                onChange={(e) =>
+                  void run(
+                    updateSponsor(getSupabase(), sp.id, { countries: [...sp.countries, e.target.value] }),
+                    t.countriesSaved,
+                  )
+                }
+              >
+                <option value="">{t.addCountry}</option>
+                {countryList()
+                  .filter((c) => !sp.countries.includes(c.code))
+                  .map((c) => (
+                    <option key={c.code} value={c.code}>
+                      {c.name}
+                    </option>
+                  ))}
+              </select>
+            </label>
+            <span className="meta">{t.countriesHint}</span>
+          </div>
           <ul className="stack">
             {sp.products.length === 0 ? <li className="meta">{t.noProducts}</li> : null}
             {sp.products.map((p) => (
