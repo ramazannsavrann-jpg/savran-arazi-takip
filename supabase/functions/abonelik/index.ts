@@ -3,7 +3,7 @@
 //                          Oturum gerekir (Authorization: Bearer <kullanıcı jetonu>); sahip olma koşulu veritabanında.
 //   POST /abonelik/apple   App Store Server Notifications V2 (App Store Connect'e yazılan adres)
 //   POST /abonelik/google  Google Play gerçek zamanlı bildirimi (Pub/Sub push)
-// Sırlar yalnız Supabase'de: APPLE_IAP_ISSUER_ID, APPLE_IAP_KEY_ID, APPLE_IAP_KEY, GOOGLE_PLAY_SERVICE_ACCOUNT (JSON).
+// Sırlar yalnız Supabase'de: APPLE_IAP_KEY (.p8 metni), GOOGLE_PLAY_SERVICE_ACCOUNT (JSON).
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import {
   acknowledgeGoogle,
@@ -20,13 +20,12 @@ import {
 } from './core.ts';
 
 const env = (k: string) => Deno.env.get(k) ?? '';
+// Kimlikler sır değildir (issuer eas.json'da da var); sır yalnız APPLE_IAP_KEY (.p8).
+const APPLE_ISSUER_ID = '8f7b6cc1-4ad9-418f-870f-319b222a3070';
+const APPLE_KEY_ID = '98VHP33ZG8';
 function appleConfig(): AppleConfig | null {
-  const c = {
-    issuerId: env('APPLE_IAP_ISSUER_ID'),
-    keyId: env('APPLE_IAP_KEY_ID'),
-    privateKey: env('APPLE_IAP_KEY'),
-  };
-  return c.issuerId && c.keyId && c.privateKey ? c : null;
+  const privateKey = env('APPLE_IAP_KEY');
+  return privateKey ? { issuerId: APPLE_ISSUER_ID, keyId: APPLE_KEY_ID, privateKey } : null;
 }
 function googleConfig(): GoogleConfig | null {
   const raw = env('GOOGLE_PLAY_SERVICE_ACCOUNT');
