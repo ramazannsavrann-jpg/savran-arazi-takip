@@ -1145,6 +1145,7 @@ export const de: Messages = {
     title: 'Karte',
     loading: 'Karte wird geladen…',
     loadError: 'Die Karte konnte nicht geöffnet werden. Bitte prüfen Sie Ihre Internetverbindung.',
+    neverShort: 'Nie',
     tones: {
       recent: 'Kürzlich besucht',
       warn: 'Besuch überfällig',

@@ -7,6 +7,7 @@ import {
   routeUrl,
   VISIT_TONES,
   visitAge,
+  visitPin,
   visitTone,
   visitToneRange,
   type MapPoint,
@@ -58,8 +59,8 @@ export default function MapScreen() {
         id: f.fieldId,
         lat: f.lat,
         lng: f.lng,
-        color: vs.colors[visitTone(visitAge(f.lastVisitAt), vs)],
-        label: `${f.farmerName}, ${f.fieldName}`,
+        ...visitPin(f.lastVisitAt, vs, tr.map.neverShort),
+        label: `${f.farmerName}, ${f.fieldName}, ${visitAgeText(visitAge(f.lastVisitAt))}`,
       })),
     [vs],
   );

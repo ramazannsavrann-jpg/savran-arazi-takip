@@ -6,6 +6,7 @@ import {
   VISIT_PALETTE,
   VISIT_TONES,
   visitAge,
+  visitPin,
   visitTone,
   visitToneRange,
   type MapPoint,
@@ -26,8 +27,8 @@ const toPoints = (fields: MapField[], vs: VisitSettings): MapPoint[] =>
     id: f.fieldId,
     lat: f.lat,
     lng: f.lng,
-    color: vs.colors[visitTone(visitAge(f.lastVisitAt), vs)],
-    label: `${f.farmerName}, ${f.fieldName}`,
+    ...visitPin(f.lastVisitAt, vs, tr.map.neverShort),
+    label: `${f.farmerName}, ${f.fieldName}, ${visitAgeText(visitAge(f.lastVisitAt))}`,
   }));
 
 const rangeText = (tone: VisitTone, vs: VisitSettings) => {

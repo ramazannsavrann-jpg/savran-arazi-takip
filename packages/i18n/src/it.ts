@@ -1141,6 +1141,7 @@ export const it: Messages = {
     title: 'Mappa',
     loading: 'Caricamento della mappa…',
     loadError: 'Impossibile aprire la mappa. Controlla la connessione a internet.',
+    neverShort: 'Mai',
     tones: {
       recent: 'Visitato di recente',
       warn: 'Visita in ritardo',

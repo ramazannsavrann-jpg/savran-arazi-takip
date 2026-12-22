@@ -1128,6 +1128,7 @@ export const pt: Messages = {
     title: 'Mapa',
     loading: 'Carregando o mapa…',
     loadError: 'Não foi possível abrir o mapa. Verifique sua conexão com a internet.',
+    neverShort: 'Nunca',
     tones: {
       recent: 'Visitado há pouco',
       warn: 'Visita atrasada',

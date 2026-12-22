@@ -1151,6 +1151,7 @@ export const fr: Messages = {
     title: 'Carte',
     loading: 'Chargement de la carte…',
     loadError: 'La carte n’a pas pu s’ouvrir. Vérifiez votre connexion internet.',
+    neverShort: 'Jamais',
     tones: {
       recent: 'Visitée récemment',
       warn: 'Visite en retard',

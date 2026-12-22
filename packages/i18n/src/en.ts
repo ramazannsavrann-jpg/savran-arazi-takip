@@ -920,6 +920,7 @@ export const en: Messages = {
     title: 'Map',
     loading: 'Loading map…',
     loadError: 'The map could not be opened. Please check your internet connection.',
+    neverShort: 'Never',
     tones: {
       recent: 'Visited recently',
       warn: 'Visit overdue',

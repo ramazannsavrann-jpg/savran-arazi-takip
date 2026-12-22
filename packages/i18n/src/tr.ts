@@ -1270,6 +1270,8 @@ export const tr = {
     title: 'Harita',
     loading: 'Harita yükleniyor…',
     loadError: 'Harita açılamadı. İnternet bağlantınızı kontrol edin.',
+    /** Haritadaki yuvarlağın içinde (kısa olmalı). */
+    neverShort: 'Hiç',
     /** 4 durum (Ramazan, 2026-12-13); gün sınırları bayinin ayarından. */
     tones: {
       recent: 'Yakın zamanda ziyaret edildi',
