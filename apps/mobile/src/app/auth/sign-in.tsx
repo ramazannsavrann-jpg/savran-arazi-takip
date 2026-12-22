@@ -14,7 +14,7 @@ import { getSupabase } from '@/lib/supabase';
 import { errorText } from '@/lib/messages';
 
 export default function SignIn() {
-  const { session, role } = useAuth();
+  const { session, role, employee, forgetRole } = useAuth();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [fieldErrors, setFieldErrors] = useState<{ email?: string; password?: string }>({});
@@ -62,10 +62,15 @@ export default function SignIn() {
 
   return (
     <FormScreen
-      title={role === 'farmer' ? tr.auth.farmerTitle : tr.auth.dealerTitle}
+      onBack={async () => {
+        // Geri: "Hoş geldiniz" (giriş türü seçimi).
+        await forgetRole();
+        router.replace('/');
+      }}
+      title={role === 'farmer' ? tr.auth.farmerTitle : employee ? tr.auth.employeeTitle : tr.auth.dealerTitle}
       subtitle={tr.auth.signInSubtitle}
     >
-      <SignInRoleSwitch role={role === 'farmer' ? 'farmer' : 'dealer'} />
+      {employee ? null : <SignInRoleSwitch role={role === 'farmer' ? 'farmer' : 'dealer'} />}
       {error ? <Notice kind="error">{error}</Notice> : null}
       <EmailField value={email} onChangeText={setEmail} error={fieldErrors.email} returnKeyType="next" />
       <PasswordField

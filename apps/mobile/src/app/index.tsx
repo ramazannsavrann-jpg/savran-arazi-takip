@@ -1,5 +1,5 @@
 import { tr } from '@savran/i18n';
-import { colors } from '@savran/theme';
+import { colors, entryColors } from '@savran/theme';
 import { Redirect } from 'expo-router';
 import { ScrollView, View } from 'react-native';
 import { Icon } from '@/components/Icon';
@@ -21,16 +21,26 @@ export default function RoleSelect() {
     <View style={{ flex: 1, backgroundColor: colors.page }}>
       <TopBand label={tr.appName} title={tr.roleSelect.title} subtitle={tr.roleSelect.subtitle} />
       <ScrollView contentContainerStyle={{ padding: 20, gap: 18 }}>
-        {/* İkisi de aynı mavi; ayrım simgede: dükkân = bayi, fide = çiftçi (Ramazan, 2026-12-19; KARARLAR 86). */}
+        {/* Üç giriş, üç renk (Ramazan, 2026-12-22): bayi mavi, çalışan mor, çiftçi yeşil. */}
         <BigButton
           title={tr.roleSelect.dealer}
           hint={tr.roleSelect.dealerHint}
+          style={{ backgroundColor: entryColors.dealer }}
           icon={<Icon name="shop" size={30} color={colors.white} />}
           chevron
           onPress={() => chooseRole('dealer')}
         />
         <BigButton
+          title={tr.roleSelect.employee}
+          hint={tr.roleSelect.employeeHint}
+          style={{ backgroundColor: entryColors.employee, shadowColor: entryColors.employee }}
+          icon={<Icon name="users" size={30} color={colors.white} />}
+          chevron
+          onPress={() => chooseRole('dealer', true)}
+        />
+        <BigButton
           title={tr.roleSelect.farmer}
+          style={{ backgroundColor: entryColors.farmer, shadowColor: entryColors.farmer }}
           icon={<Icon name="leaf" size={30} color={colors.white} />}
           chevron
           hint={tr.roleSelect.farmerHint}

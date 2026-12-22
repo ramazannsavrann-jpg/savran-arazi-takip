@@ -25,6 +25,7 @@ export default function DealerLayout() {
   return (
     <>
       <Tabs
+        backBehavior="history"
         screenOptions={{ headerShown: false }}
         tabBar={({ state, navigateToTab }) => {
           const current = state.routes[state.index]?.name;

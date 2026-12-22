@@ -9,6 +9,7 @@ import { Notice } from '@/components/form';
 import { TopBand } from '@/components/ui';
 import { getSupabase } from '@/lib/supabase';
 import { EmptyState } from '@/components/EmptyState';
+import { tabBack } from '@/lib/tab-back';
 
 /** Çiftçi → Arazilerim: bayilerinin kendisi için kaydettiği araziler (yalnız görüntüleme). */
 export default function MyFields() {
@@ -29,7 +30,7 @@ export default function MyFields() {
 
   return (
     <View style={{ flex: 1, backgroundColor: colors.page }}>
-      <TopBand label={tr.appName} title={tr.farmerTabs.fields} />
+      <TopBand onBack={tabBack('farmer')} label={tr.appName} title={tr.farmerTabs.fields} />
       <FlatList
         data={fields ?? []}
         keyExtractor={(f) => f.id}

@@ -4,7 +4,7 @@ import { applyForDealer, type DealerKind } from '@savran/supabase-client';
 import { colors, fontFamily } from '@savran/theme';
 import { Chip, Chips } from '@/components/Chip';
 import { Text } from '@/components/Text';
-import { Redirect } from 'expo-router';
+import { Redirect, router } from 'expo-router';
 import { useState } from 'react';
 import { ScrollView, View } from 'react-native';
 import { AccountPanel } from '@/components/AccountPanel';
@@ -67,15 +67,39 @@ export default function DealerPending() {
  * Bayi kaydı yok. Hesap bir bayiye çiftçi olarak bağlıysa form yerine önce "Siz çiftçi olarak kayıtlısınız"
  * sorulur (yanlışlıkla Bayi'ye basan çiftçi; Ramazan, 2026-12-19; KARARLAR 86). Hiç kaydı olmayan yeni hesap formu görür.
  */
+/** Geri: giriş türü seçimine ("Hoş geldiniz") döner; oturum açık kalır. */
+function useBackToEntry() {
+  const { forgetRole } = useAuth();
+  return async () => {
+    await forgetRole();
+    router.replace('/');
+  };
+}
+
 function NoDealerYet({ memberNo, onApplied }: { memberNo?: string; onApplied: () => void }) {
   const dealers = useMyDealers();
   const [applyAnyway, setApplyAnyway] = useState(false);
   const switchRole = useSwitchRole();
+  const { employee } = useAuth();
+  const back = useBackToEntry();
+  if (employee) {
+    return (
+      <FormScreen
+        onBack={back}
+        title={tr.dealerPending.employeeScreenTitle}
+        subtitle={tr.dealerPending.employeeScreenBody}
+      >
+        <InvitationCards onAccepted={onApplied} />
+        <EmployeeNumber memberNo={memberNo} />
+        <AccountPanel />
+      </FormScreen>
+    );
+  }
   if (dealers === null) return null;
   if (dealers.length > 0 && !applyAnyway) {
     return (
       <View style={{ flex: 1, backgroundColor: colors.page }}>
-        <TopBand label={tr.appName} title={tr.roleSelect.noDealerTitle} />
+        <TopBand label={tr.appName} title={tr.roleSelect.noDealerTitle} onBack={back} />
         <ScrollView contentContainerStyle={{ padding: 20, gap: 18 }}>
           <Notice kind="info">{tr.roleSelect.noDealerBody}</Notice>
           <BigButton
@@ -127,6 +151,7 @@ function FarmerExitBox() {
 type ApplyKind = DealerKind | 'employee';
 
 function ApplyForm({ memberNo, onApplied }: { memberNo?: string; onApplied: () => void }) {
+  const back = useBackToEntry();
   const [kind, setKind] = useState<ApplyKind>('dealer');
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
@@ -152,7 +177,7 @@ function ApplyForm({ memberNo, onApplied }: { memberNo?: string; onApplied: () =
   };
 
   return (
-    <FormScreen title={tr.dealerPending.title} subtitle={tr.dealerPending.body}>
+    <FormScreen onBack={back} title={tr.dealerPending.title} subtitle={tr.dealerPending.body}>
       <FarmerExitBox />
       <InvitationCards onAccepted={onApplied} />
       {error ? <Notice kind="error">{error}</Notice> : null}

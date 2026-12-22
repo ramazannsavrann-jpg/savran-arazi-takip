@@ -4,6 +4,7 @@ import { ScrollView, View } from 'react-native';
 import { AccountPanel } from '@/components/AccountPanel';
 import { TopBand } from '@/components/ui';
 import { useMyDealer } from '@/lib/auth';
+import { tabBack } from '@/lib/tab-back';
 
 /**
  * Hesabım (eski "Diğer"): giriş yapan kişi, üye no, Çiftçi ekranına geç, Çıkış yap. Katalog, İptal Edilenler, Çalışanlar,
@@ -13,7 +14,11 @@ export default function More() {
   const { membership } = useMyDealer();
   return (
     <View style={{ flex: 1, backgroundColor: colors.page }}>
-      <TopBand label={membership?.dealerName ?? tr.appName} title={tr.menu.account} />
+      <TopBand
+        onBack={tabBack('dealer')}
+        label={membership?.dealerName ?? tr.appName}
+        title={tr.menu.account}
+      />
       <ScrollView contentContainerStyle={{ padding: 20, gap: 18 }}>
         <AccountPanel dealerRole />
       </ScrollView>
