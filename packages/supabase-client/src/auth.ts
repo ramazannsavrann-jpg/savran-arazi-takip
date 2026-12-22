@@ -119,7 +119,12 @@ export function startGoogleSignIn(
   return guard<{ url: string }>(async () => {
     const { data, error } = await client.auth.signInWithOAuth({
       provider: 'google',
-      options: { redirectTo, skipBrowserRedirect: opts.skipBrowserRedirect },
+      options: {
+        redirectTo,
+        skipBrowserRedirect: opts.skipBrowserRedirect,
+        // Birden çok Google hesabı olan kişi hangisiyle gireceğini her seferinde seçer (Ramazan, 2026-12-23).
+        queryParams: { prompt: 'select_account' },
+      },
     });
     if (error || !data.url) return fail(error);
     return { ok: true, url: data.url };
