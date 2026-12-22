@@ -1,6 +1,7 @@
+import { createClient } from '@supabase/supabase-js';
 import { generateKeyPairSync, verify } from 'node:crypto';
 import { describe, expect, it } from 'vitest';
-import { appleRefreshToken, appleSubject, CLIENT_ID, revokeApple } from './core';
+import { appleRefreshToken, appleSubject, CLIENT_ID, revokeApple, userHeaders } from './core';
 
 const NOW = Date.parse('2027-02-12T09:00:00Z');
 const ec = generateKeyPairSync('ec', { namedCurve: 'P-256' });
@@ -80,4 +81,21 @@ describe('Apple bağlantısının kaldırılması', () => {
     expect(h.calls[0]!.form.get('token_type_hint')).toBe('refresh_token');
     expect(await revokeApple(cfg, 'r1', NOW, http(400).f)).toBe(false);
   });
+});
+
+it('kişinin jetonu Apple adımından önceki isteklerde tek kez gider', async () => {
+  const sent: string[] = [];
+  const db = createClient('http://ornek.localhost', 'anahtar', {
+    auth: { persistSession: false },
+    global: {
+      headers: userHeaders('Bearer a.b.c'),
+      fetch: async (_url, init) => {
+        sent.push(new Headers(init?.headers).get('authorization') ?? '');
+        return new Response('{"id":"1"}', { headers: { 'content-type': 'application/json' } });
+      },
+    },
+  });
+  await db.auth.getUser('a.b.c');
+  await db.rpc('delete_my_account');
+  expect(sent).toEqual(['Bearer a.b.c', 'Bearer a.b.c']);
 });

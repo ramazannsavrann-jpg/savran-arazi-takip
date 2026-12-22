@@ -2,7 +2,7 @@
 // Sıra: Apple kodu jetona çevrilir → hesap, kişinin kendi oturumuyla delete_my_account ile silinir → jeton iptal edilir.
 // Apple adımı olmazsa hesap yine silinir ve appleRevoked: false döner. Sır yalnız Supabase'de: APPLE_SIGNIN_KEY (.p8).
 import { createClient } from 'npm:@supabase/supabase-js@2';
-import { appleRefreshToken, appleSubject, revokeApple, type AppleSignInConfig } from './core.ts';
+import { appleRefreshToken, appleSubject, revokeApple, userHeaders, type AppleSignInConfig } from './core.ts';
 
 const env = (k: string) => Deno.env.get(k) ?? '';
 // Kimlikler sır değildir; sır yalnız APPLE_SIGNIN_KEY.
@@ -26,7 +26,7 @@ async function handle(req: Request): Promise<Response> {
   // Kişinin kendi yetkisiyle çalışır; service_role kullanılmaz.
   const db = createClient(env('SUPABASE_URL'), env('SUPABASE_ANON_KEY'), {
     auth: { persistSession: false },
-    global: { headers: { authorization } },
+    global: { headers: userHeaders(authorization) },
   });
   const { data: auth } = await db.auth.getUser(authorization.replace(/^Bearer /i, ''));
   if (!auth.user) return json({ ok: false, error: 'not_signed_in' }, 401);

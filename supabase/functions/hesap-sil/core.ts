@@ -7,6 +7,12 @@ export const CLIENT_ID = 'com.aisaasavran.arazitakip';
 export type AppleSignInConfig = { teamId: string; keyId: string; privateKey: string };
 type Fetch = typeof fetch;
 
+/**
+ * Kişinin kendi oturumuyla çalışan istemcinin başlığı. Adı büyük harfle "Authorization" olmalı: supabase-js kendi
+ * başlığını bu adla ekler; küçük harfle yazılınca ikisi birleşip geçersiz oluyordu (TestFlight denemesi, 2026-12-23).
+ */
+export const userHeaders = (authorization: string) => ({ Authorization: authorization });
+
 type Identity = { provider?: string; id?: string; identity_data?: Record<string, unknown> };
 /** Kullanıcının Apple'daki kimliği (sub). */
 export function appleSubject(identities: Identity[] | null | undefined): string | null {
