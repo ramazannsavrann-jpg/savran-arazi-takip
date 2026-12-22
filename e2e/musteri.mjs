@@ -616,12 +616,17 @@ try {
     while (Date.now() < end) {
       for (const el of await v(loc).all()) {
         const onTop = await el
-          .evaluate((e) => {
-            e.scrollIntoView({ block: 'center' });
-            const r = e.getBoundingClientRect();
-            const hit = e.ownerDocument.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
-            return !!hit && (e.contains(hit) || hit.contains(e));
-          })
+          .evaluate(
+            (e) => {
+              e.scrollIntoView({ block: 'center' });
+              const r = e.getBoundingClientRect();
+              const hit = e.ownerDocument.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
+              return !!hit && (e.contains(hit) || hit.contains(e));
+            },
+            undefined,
+            // Sayfa değişirken kaybolan öğe varsayılan 30 sn beklenip bütün süreyi yemesin.
+            { timeout: 1000 },
+          )
           .catch(() => false);
         if (onTop) return el.click({ timeout: 5000 });
       }
