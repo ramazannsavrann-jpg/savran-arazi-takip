@@ -1,6 +1,6 @@
 import { tr } from '@savran/i18n';
 import {
-  formatNumberTr,
+  formatAreaNumber,
   formatTrDate,
   formatTrDateOfTimestamp,
   formatTrTimeOfTimestamp,
@@ -75,7 +75,7 @@ export default function FieldDetail() {
   const meta = [
     field.crop,
     field.variety,
-    field.areaDecare ? tr.fields.areaShort(formatNumberTr(field.areaDecare)) : null,
+    field.areaDecare ? tr.fields.areaShort(formatAreaNumber(field.areaDecare)) : null,
   ]
     .filter(Boolean)
     .join(' · ');
@@ -117,7 +117,7 @@ export default function FieldDetail() {
           <InfoLine label={tr.fields.variety} value={field.variety} />
           <InfoLine
             label={tr.fields.area}
-            value={field.areaDecare ? formatNumberTr(field.areaDecare) : null}
+            value={field.areaDecare ? formatAreaNumber(field.areaDecare) : null}
           />
           <InfoLine
             label={tr.fields.plantedOn}

@@ -3,9 +3,9 @@ import { tr } from './tr';
 import { faq, unitWords } from './units';
 
 const u = unitWords({
-  decare: { one: 'decaro', many: 'decari', short: 'da' },
-  hectare: { one: 'ettaro', many: 'ettari', short: 'ha' },
-  acre: { one: 'acro', many: 'acri', short: 'ac' },
+  decare: { one: 'decaro', many: 'decari' },
+  hectare: { one: 'ettaro', many: 'ettari' },
+  acre: { one: 'acro', many: 'acri' },
 });
 const c = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
 const plans = (n: number) => c(n, 'piano', 'piani');
@@ -380,6 +380,12 @@ export const it: Messages = {
     languageHint: 'Salvata su questo telefono',
   },
   language: { title: 'Lingua', intro: 'Scegli la lingua dell’app.' },
+  areaUnit: {
+    title: 'Unità di superficie',
+    intro:
+      'Scegli l’unità per la superficie e le quantità di concime. I dati salvati vengono convertiti; la quantità distribuita non cambia.',
+    names: { decare: 'Decaro', hectare: 'Ettaro', acre: 'Acro' },
+  },
   frequentSettings: {
     title: 'Più usati',
     intro:

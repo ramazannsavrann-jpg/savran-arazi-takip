@@ -4,7 +4,7 @@ import {
   buildReportText,
   daysBetween,
   formatDateTr,
-  formatNumberTr,
+  formatAreaNumber,
   formatTrDateOfTimestamp,
   formatTrTimeOfTimestamp,
   todayYmd,
@@ -96,7 +96,7 @@ export default function ReportsScreen() {
           person: person ? personName(person) : null,
         },
         t,
-        (n) => formatNumberTr(n),
+        formatAreaNumber,
       ),
     );
   };
@@ -204,7 +204,7 @@ export default function ReportsScreen() {
                   <Line
                     key={c.crop ?? '-'}
                     label={c.crop ?? t.noCrop}
-                    value={t.cropLine(c.fields.length, formatNumberTr(c.area))}
+                    value={t.cropLine(c.fields.length, formatAreaNumber(c.area))}
                     onPress={() => push({ kind: 'crop', crop: c.crop })}
                   />
                 ))}
@@ -270,7 +270,7 @@ function DetailList({
   const fieldRow = (f: ReportField): DetailRow => ({
     key: f.id,
     title: f.farmer,
-    line: [f.name, f.crop, f.area ? tr.whatsapp.area(formatNumberTr(f.area)) : null]
+    line: [f.name, f.crop, f.area ? tr.whatsapp.area(formatAreaNumber(f.area)) : null]
       .filter(Boolean)
       .join(' · '),
     meta: f.lastVisit ? t.lastVisit(formatTrDateOfTimestamp(f.lastVisit)) : t.never,

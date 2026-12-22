@@ -1,7 +1,7 @@
 import { tr } from '@savran/i18n';
 import {
   DEFAULT_VISIT_SETTINGS,
-  formatNumberTr,
+  formatAreaNumber,
   formatTrDate,
   formatTrDateOfTimestamp,
   formatTrTimeOfTimestamp,
@@ -63,7 +63,7 @@ export function VisitRow({
   const place = [
     item.fieldName,
     item.crop,
-    item.areaDecare ? tr.fields.areaShort(formatNumberTr(item.areaDecare)) : null,
+    item.areaDecare ? tr.fields.areaShort(formatAreaNumber(item.areaDecare)) : null,
   ]
     .filter(Boolean)
     .join(' · ');
@@ -362,7 +362,7 @@ export function FieldDetail({ dealerId, fieldId }: { dealerId: string; fieldId: 
       ) : null}
       <div className="card">
         <div>
-          {[field.crop, field.areaDecare ? tr.fields.areaShort(formatNumberTr(field.areaDecare)) : null]
+          {[field.crop, field.areaDecare ? tr.fields.areaShort(formatAreaNumber(field.areaDecare)) : null]
             .filter(Boolean)
             .join(' · ')}
         </div>

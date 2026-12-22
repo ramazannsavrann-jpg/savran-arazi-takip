@@ -1,5 +1,5 @@
 import { tr } from '@savran/i18n';
-import { formatNumberTr, joinCrops, MAX_CROP_TEXT, parseDecare, splitCrops } from '@savran/shared';
+import { formatAreaNumber, joinCrops, MAX_CROP_TEXT, parseDecare, splitCrops } from '@savran/shared';
 import type { FieldInput } from '@savran/supabase-client';
 import { colors, fontFamily, sizes } from '@savran/theme';
 import { useRef, useState } from 'react';
@@ -31,7 +31,7 @@ export function FieldForm({
   onSave: (input: FieldInput) => Promise<string | null>;
 }) {
   const [name, setName] = useState(initial?.name ?? '');
-  const [area, setArea] = useState(initial?.areaDecare ? formatNumberTr(initial.areaDecare) : '');
+  const [area, setArea] = useState(initial?.areaDecare ? formatAreaNumber(initial.areaDecare) : '');
   const initialCrops = splitCrops(initial?.crop);
   const isSuggestion = (c: string) =>
     tr.fields.cropSuggestions.some((x) => x.toLocaleLowerCase('tr-TR') === c.toLocaleLowerCase('tr-TR'));

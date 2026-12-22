@@ -2,14 +2,16 @@
  * Gübreleme planlaması — saf yardımcılar (mobil, web ve testler ortak kullanır).
  * Kural: yalnızca DEKAR BAŞINA miktar; toplam miktar hesaplanmaz.
  */
+import { doseInUnit } from './area';
 import { localTime } from './day';
 import { isAmountUnit, parseLooseNumber, type AmountUnit } from './format';
+import { formats } from './locale';
 
 /** Dekara miktar üst sınırı (veritabanı numeric(10,3)). */
 export const MAX_DOSE = 9_999_999;
 
 /**
- * Dekara miktarı okur: "2", "2,5", "0,25", "1.250" (Türkçe binlik) ve yaşlı kullanıcının sık yazdığı
+ * Ekrandaki birim başına yazılan miktarı okur, dekar başına döner (KARARLAR 107): "2", "2,5", "0,25", "1.250" (Türkçe binlik) ve yaşlı kullanıcının sık yazdığı
  * "2.5" (nokta ondalık). 0, eksi veya geçersiz → null. En fazla 3 ondalık (yuvarlanır).
  */
 export function parseDose(input: string): number | null {
@@ -17,7 +19,7 @@ export function parseDose(input: string): number | null {
   if (!s) return null;
   const n = parseLooseNumber(s);
   if (n === null || !Number.isFinite(n)) return null;
-  const rounded = Math.round(n * 1000) / 1000;
+  const rounded = Math.round((n / formats().decaresPerUnit) * 1000) / 1000;
   if (rounded <= 0 || rounded > MAX_DOSE) return null;
   return rounded;
 }
@@ -166,7 +168,7 @@ export function toEditStages(
       key: newKey(),
       productId: i.productId,
       productName: i.productName,
-      doseText: format(i.dose),
+      doseText: format(doseInUnit(i.dose)),
       unit: i.unit,
       brand: i.brand ?? '',
     })),

@@ -1,12 +1,20 @@
-import { isLang, langFormats, pickLang, setLang, type Lang } from '@savran/i18n';
-import { deviceTimeZone, pickDayZone, regionOfLocale, setDayZone, setFormats } from '@savran/shared';
+import { isLang, langFormats, pickLang, setAreaUnit, setLang, type Lang } from '@savran/i18n';
+import {
+  areaUnitFor,
+  deviceTimeZone,
+  pickDayZone,
+  regionOfLocale,
+  setDayZone,
+  setFormats,
+  type AreaUnit,
+} from '@savran/shared';
 
 /** Site dili: seçilen dil (bu tarayıcıda saklanır), yoksa tarayıcının dili; hazır değilse İngilizce (KARARLAR 88). */
 const KEY = 'savran.lang';
 
-function saved(): string | null {
+function saved(key = KEY): string | null {
   try {
-    return localStorage.getItem(KEY);
+    return localStorage.getItem(key);
   } catch {
     return null;
   }
@@ -28,6 +36,23 @@ export function changeLanguage(l: Lang): void {
     localStorage.setItem(KEY, l);
   } catch {
     return; // Saklanamazsa sayfa yeniden açılınca yine eski dil gelirdi.
+  }
+  window.location.reload();
+}
+
+const UNIT_KEY = 'savran.areaUnit';
+
+/** Bayinin ülkesi öğrenilince, bayi ekranları çizilmeden önce çağrılır (KARARLAR 107). Türkiye'de hep dekar. */
+export function applyCountryUnit(country: string): void {
+  setAreaUnit(areaUnitFor(country, saved(UNIT_KEY)));
+  setFormats(langFormats());
+}
+
+export function changeAreaUnit(unit: AreaUnit): void {
+  try {
+    localStorage.setItem(UNIT_KEY, unit);
+  } catch {
+    return;
   }
   window.location.reload();
 }

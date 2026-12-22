@@ -1,5 +1,5 @@
 import { tr } from '@savran/i18n';
-import { formatNumberTr } from '@savran/shared';
+import { formatAreaNumber } from '@savran/shared';
 import { getPlanDetail, toDraftStages, type PlanDetail } from '@savran/supabase-client';
 import { Redirect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
@@ -54,7 +54,7 @@ export default function EditPlan() {
       subtitle={[
         plan.fieldName,
         plan.crop,
-        plan.areaDecare ? tr.fields.areaShort(formatNumberTr(plan.areaDecare)) : null,
+        plan.areaDecare ? tr.fields.areaShort(formatAreaNumber(plan.areaDecare)) : null,
       ]
         .filter(Boolean)
         .join(' · ')}

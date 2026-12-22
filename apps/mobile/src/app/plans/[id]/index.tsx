@@ -1,7 +1,7 @@
 import { tr } from '@savran/i18n';
 import {
   buildWhatsAppText,
-  formatNumberTr,
+  formatAreaNumber,
   formatTrDateOfTimestamp,
   formatTrTimeOfTimestamp,
   planFarmerLabel,
@@ -193,7 +193,7 @@ export default function PlanDetailScreen() {
   const facts = [
     { label: tr.plan.date, value: formatTrDateOfTimestamp(shown.createdAt) },
     ...(plan.areaDecare
-      ? [{ label: tr.plan.area, value: tr.fields.areaShort(formatNumberTr(plan.areaDecare)) }]
+      ? [{ label: tr.plan.area, value: tr.fields.areaShort(formatAreaNumber(plan.areaDecare)) }]
       : []),
     ...(asDealer ? [{ label: tr.plan.statusLabel, value: status }] : []),
   ];

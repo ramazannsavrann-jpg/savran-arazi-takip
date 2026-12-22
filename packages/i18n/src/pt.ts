@@ -3,9 +3,9 @@ import { tr } from './tr';
 import { faq, unitWords } from './units';
 
 const u = unitWords({
-  decare: { one: 'decare', many: 'decares', short: 'da' },
-  hectare: { one: 'hectare', many: 'hectares', short: 'ha' },
-  acre: { one: 'acre', many: 'acres', short: 'ac' },
+  decare: { one: 'decare', many: 'decares' },
+  hectare: { one: 'hectare', many: 'hectares' },
+  acre: { one: 'acre', many: 'acres' },
 });
 const c = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 const fields = (n: number) => c(n, 'talhão', 'talhões');
@@ -374,6 +374,12 @@ export const pt: Messages = {
     languageHint: 'Salvo neste telefone',
   },
   language: { title: 'Idioma', intro: 'Escolha o idioma do aplicativo.' },
+  areaUnit: {
+    title: 'Unidade de área',
+    intro:
+      'Escolha a unidade da área e das quantidades de adubo. Os dados salvos são convertidos; a quantidade aplicada não muda.',
+    names: { decare: 'Decare', hectare: 'Hectare', acre: 'Acre' },
+  },
   frequentSettings: {
     title: 'Mais usados',
     intro:

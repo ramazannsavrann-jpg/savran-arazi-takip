@@ -1,7 +1,7 @@
 import { tr } from '@savran/i18n';
 import {
   DEFAULT_VISIT_SETTINGS,
-  formatNumberTr,
+  formatAreaNumber,
   visitAge,
   visitTone,
   visitToneTextColor,
@@ -43,7 +43,7 @@ export function VisitRow({
   const place = [
     item.fieldName,
     item.crop,
-    item.areaDecare ? tr.fields.areaShort(formatNumberTr(item.areaDecare)) : null,
+    item.areaDecare ? tr.fields.areaShort(formatAreaNumber(item.areaDecare)) : null,
   ]
     .filter(Boolean)
     .join(' · ');

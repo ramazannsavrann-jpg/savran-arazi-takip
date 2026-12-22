@@ -3,7 +3,7 @@ import { tr } from '@savran/i18n';
 import {
   amountPerDecareParts,
   buildWhatsAppText,
-  formatNumberTr,
+  formatAreaNumber,
   formatTrDateOfTimestamp,
   formatTrTimeOfTimestamp,
   planFarmerLabel,
@@ -285,7 +285,7 @@ export function WebPlanDetail({ planId }: { planId: string }) {
         {[
           plan.fieldName,
           plan.crop,
-          plan.areaDecare ? tr.fields.areaShort(formatNumberTr(plan.areaDecare)) : null,
+          plan.areaDecare ? tr.fields.areaShort(formatAreaNumber(plan.areaDecare)) : null,
         ]
           .filter(Boolean)
           .join(' · ')}

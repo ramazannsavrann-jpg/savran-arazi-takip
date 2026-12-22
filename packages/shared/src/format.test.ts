@@ -2,7 +2,6 @@ import { describe, expect, it } from 'vitest';
 import {
   amountPerDecareParts,
   formatAmountPerDecare,
-  formatArea,
   formatNumberTr,
   isAmountUnit,
   parseNumberTr,
@@ -53,14 +52,6 @@ describe('formatAmountPerDecare (yalnız dekara miktar)', () => {
   it('sıfır ve negatif miktarı reddeder', () => {
     expect(() => formatAmountPerDecare(0, 'kg')).toThrow();
     expect(() => formatAmountPerDecare(-1, 'kg')).toThrow();
-  });
-});
-
-describe('formatArea', () => {
-  it('dekar yazar', () => {
-    expect(formatArea(5)).toBe('5 dekar');
-    expect(formatArea(5, true)).toBe('5 da');
-    expect(formatArea(2.5, true)).toBe('2,5 da');
   });
 });
 

@@ -1,4 +1,5 @@
-import { formatAmountPerDecare, formatNumberTr, type AmountUnit } from './format';
+import { formatAreaNumber } from './area';
+import { formatAmountPerDecare, type AmountUnit } from './format';
 
 /**
  * WhatsApp ile paylaşılan hazır metin (KAPSAM §7, KARARLAR varsayılanları).
@@ -41,7 +42,7 @@ export function buildWhatsAppText(
   const field = clean(plan.fieldName);
   const extras = [
     clean(plan.crop),
-    plan.areaDecare && plan.areaDecare > 0 ? t.area(formatNumberTr(plan.areaDecare)) : '',
+    plan.areaDecare && plan.areaDecare > 0 ? t.area(formatAreaNumber(plan.areaDecare)) : '',
   ].filter(Boolean);
   const fieldLabel = field ? (extras.length ? `${field} (${extras.join(', ')})` : field) : '';
   blocks.push(

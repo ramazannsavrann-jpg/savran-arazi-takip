@@ -9,14 +9,17 @@ import {
   setFormats,
 } from '@savran/shared';
 import { afterEach, describe, expect, it } from 'vitest';
-import { LANGS, langFormats, pickLang, setLang, tr, type Lang } from './index';
+import { LANGS, langFormats, pickLang, setAreaUnit, setLang, tr, type Lang } from './index';
 import { tr as turkish } from './tr';
 
 const use = (l: Lang) => {
   setLang(l);
   setFormats(langFormats());
 };
-afterEach(() => use('tr'));
+afterEach(() => {
+  setAreaUnit('decare');
+  use('tr');
+});
 
 /** "a.b.c" → yazı ya da örnek değerle çağrılmış fonksiyon. */
 function flat(o: unknown, path = '', out = new Map<string, string>()): Map<string, string> {
@@ -56,6 +59,14 @@ describe('diller', () => {
         if (base.has(k) && base.get(k)!.includes(n) && !/\d/.test(base.get(k)!.replace(/[579]/g, '')))
           expect(v, k).toContain(n);
     }
+  });
+
+  it.each(LANGS)('%s: hektar seçilince hiçbir yazıda dekar kalmaz', (l) => {
+    setAreaUnit('hectare');
+    use(l);
+    for (const [k, v] of flat(tr))
+      if (!/^\.(admin|pesticides|areaUnit|web\.intro)\./.test(k)) expect(v, k).not.toMatch(/d[eé]c?k?[aá]r/i);
+    expect(tr.plan.perDecare).toMatch(/hektar|hect[aá]r|ettaro/i);
   });
 
   it('İngilizce sayı, tarih ve miktar', () => {

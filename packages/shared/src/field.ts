@@ -24,15 +24,16 @@ export function joinCrops(crops: string[]): string {
 }
 
 /**
- * Dekar okur: "5", "5,5", "1.250,5" (Türkçe) ve yaşlı kullanıcının sık yazdığı "5.5" (nokta ondalık).
+ * Ekrandaki birimde yazılan alanı okur, dekar olarak döner (KARARLAR 107): "5", "5,5", "1.250,5" (Türkçe) ve yaşlı kullanıcının sık yazdığı "5.5" (nokta ondalık).
  * 0 veya geçersiz → null. En fazla 99.999.999,99.
  */
 export function parseDecare(input: string): number | null {
   const s = input.trim().replace(/\s/g, '');
   if (!s) return null;
   const n = parseLooseNumber(s);
-  if (n === null || !Number.isFinite(n) || n <= 0 || n >= 1e8) return null;
-  return Math.round(n * 100) / 100;
+  if (n === null || !Number.isFinite(n)) return null;
+  const decares = Math.round(n * formats().decaresPerUnit * 100) / 100;
+  return decares > 0 && decares < 1e8 ? decares : null;
 }
 
 /** "7.12.2026", "07/12/2026", "7-12-2026" → "2026-12-07"; geçersiz/gerçek dışı tarih → null. */

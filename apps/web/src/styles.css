@@ -1046,6 +1046,13 @@ button.link {
   color: inherit;
   padding: 6px 0;
 }
+.unit-choice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+}
+.unit-choice select,
 .legal-links select {
   font: inherit;
   min-height: 36px;

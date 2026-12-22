@@ -1,3 +1,4 @@
+import { doseInUnit } from './area';
 import { formats } from './locale';
 
 /**
@@ -50,23 +51,16 @@ function assertAmount(amount: number): void {
   }
 }
 
+/** Miktar kayıttaki gibi dekar başına verilir; ekrandaki birime çevrilip yazılır. */
 export function amountPerDecareParts(amount: number, unit: AmountUnit): AmountParts {
   assertAmount(amount);
-  return { main: `${formatNumberTr(amount)} ${unitLabel(unit)}`, suffix: formats().perArea };
+  return { main: `${formatNumberTr(doseInUnit(amount))} ${unitLabel(unit)}`, suffix: formats().perArea };
 }
 
 /** Tek satırlık metin: "2,5 KG/dekar" (WhatsApp metni ve listeler için). */
 export function formatAmountPerDecare(amount: number, unit: AmountUnit): string {
   const { main, suffix } = amountPerDecareParts(amount, unit);
   return main + suffix;
-}
-
-/** Arazi büyüklüğü: "5 dekar" / kısa: "5 da". */
-export function formatArea(decares: number, short = false): string {
-  if (!Number.isFinite(decares) || decares <= 0) {
-    throw new RangeError('Alan sıfırdan büyük olmalı');
-  }
-  return `${formatNumberTr(decares)} ${short ? 'da' : 'dekar'}`;
 }
 
 /**

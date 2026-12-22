@@ -1,5 +1,5 @@
-import { lang, tr } from '@savran/i18n';
-import { managesDealer, HOME_COUNTRY } from '@savran/shared';
+import { areaUnit, lang, tr } from '@savran/i18n';
+import { AREA_UNITS, HOME_COUNTRY, managesDealer, type AreaUnit } from '@savran/shared';
 import {
   getMyDealerMemberships,
   getMyProfile,
@@ -14,7 +14,7 @@ import { AuthScreens } from './Auth';
 import { ADMIN_TABS, AdminPanel, type AdminTab } from './Admin';
 import { DealerApplyForm, InvitationCards, LeaveDealer } from './Dealer';
 import { FarmerDetail, FarmerList, FieldDetail, VisitsPage } from './Farmers';
-import { changeLanguage } from './language';
+import { applyCountryUnit, changeAreaUnit, changeLanguage } from './language';
 import { LinkLanding } from './LinkLanding';
 import { useLive } from './live';
 import { MapPage } from './MapPage';
@@ -80,7 +80,11 @@ function Home({ session }: { session: Session }) {
       getMyDealerMemberships(supabase, userId).catch(() => null),
       isPlatformAdmin(supabase, userId).catch(() => false),
     ])
-      .then(([profile, memberships, admin]) => alive && setData({ profile, memberships, admin }))
+      .then(([profile, memberships, admin]) => {
+        if (!alive) return;
+        applyCountryUnit(memberships?.[0]?.country ?? HOME_COUNTRY);
+        setData({ profile, memberships, admin });
+      })
       .catch(() => alive && setData({ profile: null, memberships: null, admin: false }));
     return () => {
       alive = false;
@@ -198,6 +202,18 @@ function Home({ session }: { session: Session }) {
         <button type="button" className="big secondary" onClick={() => signOut(getSupabase())}>
           {tr.auth.signOut}
         </button>
+        {dealer && dealer.country !== HOME_COUNTRY ? (
+          <label className="unit-choice">
+            {tr.areaUnit.title}{' '}
+            <select value={areaUnit()} onChange={(e) => changeAreaUnit(e.target.value as AreaUnit)}>
+              {AREA_UNITS.map((u) => (
+                <option key={u} value={u}>
+                  {tr.areaUnit.names[u]}
+                </option>
+              ))}
+            </select>
+          </label>
+        ) : null}
         <LegalFooter />
       </div>
     </main>

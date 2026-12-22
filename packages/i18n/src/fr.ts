@@ -3,9 +3,9 @@ import { tr } from './tr';
 import { faq, unitWords } from './units';
 
 const u = unitWords({
-  decare: { one: 'décare', many: 'décares', short: 'da' },
-  hectare: { one: 'hectare', many: 'hectares', short: 'ha' },
-  acre: { one: 'acre', many: 'acres', short: 'ac' },
+  decare: { one: 'décare', many: 'décares' },
+  hectare: { one: 'hectare', many: 'hectares' },
+  acre: { one: 'acre', many: 'acres' },
 });
 const c = (n: number, one: string, many = `${one}s`) => `${n} ${n < 2 ? one : many}`;
 const relative = (day: string) => day === 'Aujourd’hui' || day === 'Hier';
@@ -377,6 +377,12 @@ export const fr: Messages = {
     languageHint: 'Enregistré sur ce téléphone',
   },
   language: { title: 'Langue', intro: 'Choisissez la langue de l’application.' },
+  areaUnit: {
+    title: 'Unité de surface',
+    intro:
+      'Choisissez l’unité des surfaces et des quantités d’engrais. Les données enregistrées sont converties ; la quantité apportée ne change pas.',
+    names: { decare: 'Décare', hectare: 'Hectare', acre: 'Acre' },
+  },
   frequentSettings: {
     title: 'Les plus utilisés',
     intro:

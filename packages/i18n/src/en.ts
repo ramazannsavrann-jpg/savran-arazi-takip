@@ -4,9 +4,9 @@ import { tr } from './tr';
 import { areaUnit, type AreaUnit, type UnitWords } from './units';
 
 const UNITS: Record<AreaUnit, UnitWords> = {
-  decare: { one: 'decare', many: 'decares', short: 'da' },
-  hectare: { one: 'hectare', many: 'hectares', short: 'ha' },
-  acre: { one: 'acre', many: 'acres', short: 'ac' },
+  decare: { one: 'decare', many: 'decares' },
+  hectare: { one: 'hectare', many: 'hectares' },
+  acre: { one: 'acre', many: 'acres' },
 };
 const u = () => UNITS[areaUnit()];
 const n_ = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
@@ -363,6 +363,12 @@ export const en: Messages = {
     languageHint: 'Saved on this phone',
   },
   language: { title: 'Language', intro: 'Choose the language of the app.' },
+  areaUnit: {
+    title: 'Area unit',
+    intro:
+      'Choose the unit for field area and fertilizer amounts. Existing records are converted; the amount applied does not change.',
+    names: { decare: 'Decare', hectare: 'Hectare', acre: 'Acre' },
+  },
   frequentSettings: {
     title: 'Frequently used',
     intro:

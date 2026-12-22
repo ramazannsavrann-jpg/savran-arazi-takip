@@ -8,11 +8,13 @@ import { Text } from '@/components/Text';
 import { AccountPanel } from '@/components/AccountPanel';
 import { Body, BigButton, TopBand } from '@/components/ui';
 import { useMyDealers } from '@/lib/dealers';
+import { useLanguage } from '@/lib/language';
 import { tabBack } from '@/lib/tab-back';
 
 /** Çiftçi → Profil: Satışlarım, bağlı olduğu bayiler, "Başka bayi ekle" (kod gir), hesap. */
 export default function Profile() {
   const dealers = useMyDealers();
+  const { unitChoice } = useLanguage();
   return (
     <View style={{ flex: 1, backgroundColor: colors.page }}>
       <TopBand onBack={() => tabBack('/farmer/profile')} label={tr.appName} title={tr.farmerTabs.profile} />
@@ -40,6 +42,13 @@ export default function Profile() {
         />
         <BigButton variant="secondary" title={tr.textSize.title} onPress={() => router.push('/text-size')} />
         <BigButton variant="secondary" title={tr.language.title} onPress={() => router.push('/language')} />
+        {unitChoice ? (
+          <BigButton
+            variant="secondary"
+            title={tr.areaUnit.title}
+            onPress={() => router.push('/area-unit')}
+          />
+        ) : null}
         <BigButton variant="secondary" title={tr.help.title} onPress={() => router.push('/help')} />
         <AccountPanel />
       </ScrollView>

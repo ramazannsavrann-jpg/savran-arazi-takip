@@ -1,10 +1,18 @@
 import help from './help.json';
 import type { HelpSection } from './messages';
+import { areaUnit } from './units';
 
 /**
  * Bütün arayüz metinleri burada (Türkçe). Ekranlara doğrudan metin yazılmaz.
  * Kural (CLAUDE.md §3): yasaklı terim kullanılmaz; doğru terim "Gübreleme Planlaması".
  */
+const WORDS = {
+  decare: { one: 'dekar', One: 'Dekar', to: 'dekara', To: 'Dekara' },
+  hectare: { one: 'hektar', One: 'Hektar', to: 'hektara', To: 'Hektara' },
+  acre: { one: 'akre', One: 'Akre', to: 'akreye', To: 'Akreye' },
+};
+const u = () => WORDS[areaUnit()];
+
 export const tr = {
   appName: 'Savran Arazi Takip',
   roleSelect: {
@@ -179,7 +187,9 @@ export const tr = {
   plan: {
     title: 'Gübreleme Planlaması',
     stage: (n: number) => `${n}. Sulama`,
-    perDecare: '/dekar',
+    get perDecare(): string {
+      return `/${u().one}`;
+    },
     shareWhatsApp: 'WhatsApp ile Paylaş',
     shareHint: 'WhatsApp açılır, kişiyi rehberinizden seçersiniz.',
     shareNoWhatsApp: 'WhatsApp açılamadı. Başka bir uygulamayla paylaşabilirsiniz.',
@@ -211,7 +221,9 @@ export const tr = {
     },
     pickField: 'Hangi arazi?',
     pickFieldHint: 'Gübreleme planı yazılacak araziye dokunun.',
-    writeHint: 'Her sulamaya gübre ve dekar başına miktar',
+    get writeHint(): string {
+      return `Her sulamaya gübre ve ${u().one} başına miktar`;
+    },
     fieldPlans: 'Gübreleme planları',
     fieldPlansEmpty: 'Bu araziye henüz plan yazılmadı.',
     newTitle: 'Yeni gübreleme planı',
@@ -238,14 +250,20 @@ export const tr = {
     addSelected: (n: number, stage: number) =>
       n === 0 ? 'Önce gübre seçin' : `${n} gübreyi ${stage}. Sulamaya ekle`,
     selected: 'Seçildi',
-    doseMissing: 'Kırmızı çerçeveli gübrelerin dekara miktarını yazın (ör. 2 veya 2,5).',
+    get doseMissing(): string {
+      return `Kırmızı çerçeveli gübrelerin ${u().to} miktarını yazın (ör. 2 veya 2,5).`;
+    },
     itemDetails: 'Marka ekle / gübreyi değiştir',
     removeShort: 'Çıkar',
     itemTitle: 'Gübre ayrıntısı',
-    dose: 'Dekara miktar',
+    get dose(): string {
+      return `${u().To} miktar`;
+    },
     dosePlaceholder: '',
     doseExample: 'ör. 2,5',
-    dosePerDecare: 'Dekar başına miktar',
+    get dosePerDecare(): string {
+      return `${u().One} başına miktar`;
+    },
     unit: 'Birim',
     brand: 'Marka',
     optional: 'İsteğe bağlı',
@@ -289,7 +307,9 @@ export const tr = {
     versionLine: (date: string, time: string, status: string) => `${date} ${time} · ${status}`,
     area: 'Alan',
     date: 'Tarih',
-    perDecareStrip: 'dekar başına',
+    get perDecareStrip(): string {
+      return `${u().one} başına`;
+    },
     multiStage: (n: number) => `Bu planda ${n} sulama var. Hepsini görmek için aşağı kaydırın ↓`,
     planEnd: 'Planın sonu',
     statusLabel: 'Durum',
@@ -366,6 +386,13 @@ export const tr = {
     languageHint: 'Bu telefonda saklanır',
   },
   language: { title: 'Dil', intro: 'Uygulamanın dilini seçin.' },
+  /** Yalnız yurt dışında görünür (KARARLAR 107); Türkiye'de birim her zaman dekar. */
+  areaUnit: {
+    title: 'Alan birimi',
+    intro:
+      'Arazi alanı ve gübre miktarı için birim seçin. Kayıtlı bilgiler çevrilir; verilen miktar değişmez.',
+    names: { decare: 'Dekar', hectare: 'Hektar', acre: 'Akre' },
+  },
   frequentSettings: {
     title: 'Sık kullanılanlar',
     intro:
@@ -771,7 +798,9 @@ export const tr = {
     editTitle: 'Araziyi düzenle',
     name: 'Arazi / sera adı',
     namePlaceholder: 'ör. Domates Serası',
-    area: 'Alan (dekar)',
+    get area(): string {
+      return `Alan (${u().one})`;
+    },
     areaPlaceholder: 'ör. 5 veya 5,5',
     crop: 'Ekili ürün',
     cropSuggestions: ['Domates', 'Biber', 'Hıyar', 'Patlıcan', 'Kabak', 'Fasulye'],
@@ -784,7 +813,7 @@ export const tr = {
     optional: 'İsteğe bağlı',
     save: 'Kaydet',
     notFound: 'Arazi bulunamadı.',
-    areaShort: (v: string) => `${v} dekar`,
+    areaShort: (v: string) => `${v} ${u().one}`,
     location: 'Konum',
     noLocation: 'Konum henüz belirlenmedi. Araziye gidince "Konumu belirle"ye basın.',
     locationSet: 'Konum kayıtlı.',
@@ -806,7 +835,9 @@ export const tr = {
     dealerLine: (name: string) => `Bayi/zirai danışman: ${name}`,
     validation: {
       nameRequired: 'Arazi adını yazın.',
-      areaInvalid: 'Alanı dekar olarak yazın (ör. 5 veya 5,5).',
+      get areaInvalid(): string {
+        return `Alanı ${u().one} olarak yazın (ör. 5 veya 5,5).`;
+      },
       cropsTooLong: 'Ürün adları çok uzun oldu. Kısaltın ya da birini çıkarın.',
       seasonNameRequired: 'Sezon adını yazın.',
     },
@@ -1394,7 +1425,7 @@ export const tr = {
     cropsHint: 'Kayıtlı bütün araziler; seçilen kişiye göre değişmez.',
     /** Alanı yazılmamış arazilerde dekar gösterilmez. */
     cropLine: (fields: number, area: string) =>
-      area === '0' ? `${fields} arazi` : `${fields} arazi · ${area} dekar`,
+      area === '0' ? `${fields} arazi` : `${fields} arazi · ${area} ${u().one}`,
     noCrop: 'Ürün yazılmamış',
     never: 'Hiç gidilmedi',
     lastVisit: (date: string) => `Son ziyaret: ${date}`,
@@ -1476,7 +1507,7 @@ export const tr = {
     greeting: (farmerName: string) => `Merhaba ${farmerName},`,
     intro: (fieldLabel: string) => `${fieldLabel} için gübreleme planlamanız hazırlanmıştır.`,
     introNoField: 'Gübreleme planlamanız hazırlanmıştır.',
-    area: (area: string) => `${area} dekar`,
+    area: (area: string) => `${area} ${u().one}`,
     note: (note: string) => `Not: ${note}`,
   },
 } as const;

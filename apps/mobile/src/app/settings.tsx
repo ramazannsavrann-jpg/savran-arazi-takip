@@ -9,6 +9,7 @@ import { Icon, type IconName } from '@/components/Icon';
 import { Text } from '@/components/Text';
 import { TopBand } from '@/components/ui';
 import { useMyDealer } from '@/lib/auth';
+import { useLanguage } from '@/lib/language';
 import { getSupabase } from '@/lib/supabase';
 import { useTextSize } from '@/lib/text-size';
 import { goBack } from '@/lib/back';
@@ -20,6 +21,7 @@ import { goBack } from '@/lib/back';
 export default function SettingsScreen() {
   const { session, membership } = useMyDealer();
   const { level } = useTextSize();
+  const { unit, unitChoice } = useLanguage();
   const [freq, setFreq] = useState<{ days: number; limit: number } | null>(null);
   const userId = session?.user.id;
 
@@ -48,6 +50,16 @@ export default function SettingsScreen() {
       hint: `${langName(lang())} · ${t.languageHint}`,
       href: '/language',
     },
+    ...(unitChoice
+      ? [
+          {
+            icon: 'leaf' as const,
+            title: tr.areaUnit.title,
+            hint: `${tr.areaUnit.names[unit]} · ${t.languageHint}`,
+            href: '/area-unit' as Href,
+          },
+        ]
+      : []),
     {
       icon: 'clock',
       title: t.frequent,

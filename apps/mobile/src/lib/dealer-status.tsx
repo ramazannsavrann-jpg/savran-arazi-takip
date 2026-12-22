@@ -16,6 +16,7 @@ import {
 } from 'react';
 import { AppState } from 'react-native';
 import { useAuth } from './auth';
+import { useLanguage } from './language';
 import { useLiveTables } from './live';
 import { dealerMemberships } from './memberships';
 import { getSupabase } from './supabase';
@@ -41,6 +42,12 @@ export function DealerStatusProvider({ children }: { children: ReactNode }) {
   const [tick, setTick] = useState(0);
   const refresh = useCallback(() => setTick((n) => n + 1), []);
   const asked = useRef<string | undefined>(undefined);
+
+  const { setCountry } = useLanguage();
+  const country = state.userId === userId ? state.membership?.country : undefined;
+  useEffect(() => {
+    if (userId && country) setCountry(country);
+  }, [userId, country, setCountry]);
 
   useEffect(() => {
     if (!userId) return;
