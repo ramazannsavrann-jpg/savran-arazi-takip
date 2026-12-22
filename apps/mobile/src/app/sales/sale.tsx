@@ -24,7 +24,7 @@ import {
   type SaleSeason,
 } from '@savran/supabase-client';
 import { colors, fontFamily } from '@savran/theme';
-import { Redirect, router, useLocalSearchParams } from 'expo-router';
+import { Redirect, router, useLocalSearchParams, usePreventRemove } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { Chip, Chips } from '@/components/Chip';
@@ -66,6 +66,17 @@ export default function SaleForm() {
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [step, setStep] = useState<Step>('form');
+  const [saved, setSaved] = useState(false);
+  const back = () => {
+    if (step === 'form') return router.back();
+    setError(null);
+    setStep(step === 'ask' ? 'form' : 'ask');
+  };
+  // Telefonun geri tuşu ve iPhone'da kaydırarak geri: soru adımlarında satıştan çıkmaz, bir adım geri gider.
+  usePreventRemove(step !== 'form' && !saved, back);
+  useEffect(() => {
+    if (saved) router.back();
+  }, [saved]);
   const [newEnd, setNewEnd] = useState<string | null>(null);
   const [newName, setNewName] = useState('');
 
@@ -150,7 +161,7 @@ export default function SaleForm() {
       channel: input.channel,
       ...(input.channel === 'broker' ? { commissionPct: input.commissionPct } : null),
     });
-    router.back();
+    setSaved(true); // ekran aşağıdaki etkide kapanır
   };
 
   const save = () => {
@@ -188,14 +199,6 @@ export default function SaleForm() {
     setBusy(false);
     if (!r.ok) return setError(tr.sales.errors[r.error]);
     await write({ ...input, seasonId: r.season.id });
-  };
-
-  const back = () => {
-    if (step === 'form') router.back();
-    else {
-      setError(null);
-      setStep(step === 'ask' ? 'form' : 'ask');
-    }
   };
 
   if (step !== 'form' && season && soldOn) {

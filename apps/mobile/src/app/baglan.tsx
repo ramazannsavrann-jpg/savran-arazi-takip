@@ -9,6 +9,7 @@ import { Notice, TextField } from '@/components/form';
 import { BigButton, TopBand } from '@/components/ui';
 import { useAuth } from '@/lib/auth';
 import { getSupabase } from '@/lib/supabase';
+import { keyboardList } from '@/lib/keyboard';
 
 /**
  * Çiftçi: "Bayi kodunu gir". Bayinin verdiği 4 rakamlı kodla hesap bayideki kayda bağlanır.
@@ -47,7 +48,7 @@ export default function LinkWithCode() {
       />
       <ScrollView
         contentContainerStyle={{ padding: sizes.screenPadding, gap: 16, paddingBottom: 48 }}
-        keyboardShouldPersistTaps="handled"
+        {...keyboardList}
       >
         {message ? <Notice kind={message.kind}>{message.text}</Notice> : null}
         {linked ? (

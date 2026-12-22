@@ -23,7 +23,7 @@ import { colors, fontFamily, sizes } from '@savran/theme';
 import * as Crypto from 'expo-crypto';
 import { router, useNavigation, usePreventRemove } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { KeyboardAvoidingView, Platform, Pressable, StyleSheet, View } from 'react-native';
 import { Text, TextInput } from '@/components/Text';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { CatalogList, type OpenKey } from './CatalogList';
@@ -32,6 +32,7 @@ import { ConfirmDialog } from './Overlay';
 import { ProductForm } from './ProductForm';
 import { StageCard } from './PlanView';
 import { BigButton, TopBand } from './ui';
+import { KEYBOARD_BAR } from '@/lib/keyboard';
 import { getSupabase } from '@/lib/supabase';
 import { clearFrequentCache } from '@/lib/frequent';
 
@@ -235,8 +236,13 @@ export function PlanEditor(props: PlanEditorProps) {
       close();
     };
     return (
-      <View style={{ flex: 1, backgroundColor: colors.page }}>
+      <KeyboardAvoidingView
+        style={{ flex: 1, backgroundColor: colors.page }}
+        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+        keyboardVerticalOffset={KEYBOARD_BAR}
+      >
         <TopBand
+          onBack={() => (openCats.size ? setOpenCats(new Set()) : close())}
           label={props.label}
           title={tr.plan.pickTitle(picking.stage + 1)}
           // Ramazan (2026-12-14): üstte boşluk fazlaydı → açıklama satırı yok (alttaki düğme yeterli).
@@ -292,7 +298,7 @@ export function PlanEditor(props: PlanEditorProps) {
             />
           </View>
         )}
-      </View>
+      </KeyboardAvoidingView>
     );
   }
 
@@ -300,7 +306,12 @@ export function PlanEditor(props: PlanEditorProps) {
   const detailItem = detail ? stages[detail.stage]?.items.find((it) => it.key === detail.key) : undefined;
   if (detail && detailItem) {
     return (
-      <FormScreen label={props.label} title={tr.plan.itemTitle} subtitle={tr.plan.stage(detail.stage + 1)}>
+      <FormScreen
+        onBack={() => setDetail(null)}
+        label={props.label}
+        title={tr.plan.itemTitle}
+        subtitle={tr.plan.stage(detail.stage + 1)}
+      >
         <View style={s.productBox}>
           <Text style={s.productName}>{detailItem.productName}</Text>
         </View>

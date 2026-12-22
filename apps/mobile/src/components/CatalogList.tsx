@@ -19,6 +19,7 @@ import { useLatest } from '@/lib/latest';
 import { getSupabase } from '@/lib/supabase';
 import { Notice, TextField } from './form';
 import { BigButton, Body } from './ui';
+import { keyboardList, keyboardScroll } from '@/lib/keyboard';
 
 type Row =
   | { kind: 'head'; category: ProductCategory; count: number; open: boolean }
@@ -283,7 +284,7 @@ export function CatalogList({
         gap: 10,
         paddingBottom: 40,
       }}
-      keyboardShouldPersistTaps="handled"
+      {...(onAddOwn ? keyboardScroll : keyboardList)} // plan yazmada ekran klavyeye göre kısalır
     />
   );
 }

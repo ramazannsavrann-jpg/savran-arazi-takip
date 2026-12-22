@@ -23,6 +23,7 @@ import { BigButton } from './ui';
 import { PlanRow } from './PlanRow';
 import { EmptyState } from './EmptyState';
 import { PullRefresh } from './PullRefresh';
+import { keyboardList } from '@/lib/keyboard';
 
 type Mode = 'dealer' | 'cancelled' | 'farmer' | 'farmer_old' | 'farmer_cancelled';
 /** null = tüm tarihler (yalnız İptal Edilenler'de). */
@@ -270,7 +271,7 @@ export function PlanList({
         );
       }}
       contentContainerStyle={{ padding: sizes.screenPadding, gap: 12, paddingBottom: 40 }}
-      keyboardShouldPersistTaps="handled"
+      {...keyboardList}
     />
   );
 }

@@ -12,6 +12,7 @@ import { BigButton, Body, TopBand } from '@/components/ui';
 import { useMyDealer } from '@/lib/auth';
 import { useLatest } from '@/lib/latest';
 import { getSupabase } from '@/lib/supabase';
+import { keyboardList } from '@/lib/keyboard';
 
 /**
  * Planlar / Özet → "Yeni gübreleme planı" (Ramazan, 2026-12-08): önce müşteri (çiftçi) seçilir; tek arazisi varsa
@@ -154,7 +155,7 @@ export default function NewPlanPicker() {
         }
         renderItem={({ item }) => <FarmerCard farmer={item} onPress={() => void chooseFarmer(item)} />}
         contentContainerStyle={{ padding: sizes.screenPadding, gap: 10, paddingBottom: 40 }}
-        keyboardShouldPersistTaps="handled"
+        {...keyboardList}
       />
     </View>
   );

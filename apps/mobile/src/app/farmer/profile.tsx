@@ -8,13 +8,14 @@ import { Text } from '@/components/Text';
 import { AccountPanel } from '@/components/AccountPanel';
 import { Body, BigButton, TopBand } from '@/components/ui';
 import { useMyDealers } from '@/lib/dealers';
+import { tabBack } from '@/lib/tab-back';
 
 /** Çiftçi → Profil: Satışlarım, bağlı olduğu bayiler, "Başka bayi ekle" (kod gir), hesap. */
 export default function Profile() {
   const dealers = useMyDealers();
   return (
     <View style={{ flex: 1, backgroundColor: colors.page }}>
-      <TopBand label={tr.appName} title={tr.farmerTabs.profile} />
+      <TopBand onBack={() => tabBack('/farmer/profile')} label={tr.appName} title={tr.farmerTabs.profile} />
       <ScrollView contentContainerStyle={{ padding: sizes.screenPadding, gap: 16, paddingBottom: 48 }}>
         {/* Satışlarım (ISTEKLER 32): yalnız çiftçi menüsünde; alt menü 5 sekmede kalsın diye Profil'in en üstünde. */}
         <NotificationsOff />

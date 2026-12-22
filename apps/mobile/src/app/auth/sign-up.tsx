@@ -73,7 +73,11 @@ export default function SignUp() {
   };
 
   return (
-    <FormScreen title={tr.auth.signUpTitle} subtitle={tr.auth.signUpSubtitle}>
+    <FormScreen
+      onBack={() => (router.canGoBack() ? router.back() : router.replace('/auth/sign-in'))}
+      title={tr.auth.signUpTitle}
+      subtitle={tr.auth.signUpSubtitle}
+    >
       {error ? <Notice kind="error">{error}</Notice> : null}
       <TextField
         label={tr.auth.fullName}

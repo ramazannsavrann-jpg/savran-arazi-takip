@@ -24,6 +24,7 @@ export default function FarmerLayout() {
 
   return (
     <Tabs
+      backBehavior="history"
       screenOptions={{ headerShown: false }}
       tabBar={({ state, descriptors, navigateToTab }) => (
         <BottomBar

@@ -13,6 +13,7 @@ import {
 import { Text, TextInput } from '@/components/Text';
 import { Icon } from './Icon';
 import { TopBand } from './ui';
+import { KEYBOARD_BAR, keyboardScroll } from '@/lib/keyboard';
 
 /** Üst bant + klavye açılınca kayan içerik (giriş ekranları). */
 export function FormScreen({
@@ -32,10 +33,14 @@ export function FormScreen({
   return (
     <View style={{ flex: 1, backgroundColor: colors.page }}>
       <TopBand label={label ?? tr.appName} title={title} subtitle={subtitle} onBack={onBack} />
-      <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+      <KeyboardAvoidingView
+        style={{ flex: 1 }}
+        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+        keyboardVerticalOffset={KEYBOARD_BAR}
+      >
         <ScrollView
           contentContainerStyle={{ padding: sizes.screenPadding, gap: 18, paddingBottom: 48 }}
-          keyboardShouldPersistTaps="handled"
+          {...keyboardScroll}
         >
           {children}
         </ScrollView>

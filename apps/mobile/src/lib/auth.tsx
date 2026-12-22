@@ -3,15 +3,17 @@ import { getMyProfile, type DealerMembership, type MyProfile, type Session } fro
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react';
 import { AppState } from 'react-native';
 import { dealerMemberships } from './memberships';
-import { loadRole, saveRole, clearRole } from './role-storage';
+import { clearRole, loadEmployeeEntry, loadRole, saveEmployeeEntry, saveRole } from './role-storage';
 import { getSupabase } from './supabase';
 
 type AuthState = {
   /** undefined: henüz yükleniyor */
   session: Session | null | undefined;
   role: AppRole | null | undefined;
+  /** İlk ekranda "Bayi/zirai danışman çalışanıyım" seçildi (rol: dealer). */
+  employee: boolean;
   profile: MyProfile | null;
-  chooseRole: (role: AppRole) => Promise<void>;
+  chooseRole: (role: AppRole, employee?: boolean) => Promise<void>;
   forgetRole: () => Promise<void>;
 };
 
@@ -21,6 +23,7 @@ const AuthContext = createContext<AuthState | null>(null);
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<Session | null | undefined>(undefined);
   const [role, setRole] = useState<AppRole | null | undefined>(undefined);
+  const [employee, setEmployee] = useState(false);
   // Profil, hangi kullanıcıya ait olduğuyla birlikte tutulur; kullanıcı değişince eski profil gösterilmez.
   const [loadedProfile, setLoadedProfile] = useState<{ userId: string; profile: MyProfile | null } | null>(
     null,
@@ -38,8 +41,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       if (state === 'active') supabase.auth.startAutoRefresh();
       else supabase.auth.stopAutoRefresh();
     });
-    loadRole()
-      .then(setRole)
+    Promise.all([loadRole(), loadEmployeeEntry()])
+      .then(([r, e]) => {
+        setEmployee(e);
+        setRole(r);
+      })
       .catch(() => setRole(null));
     return () => {
       data.subscription.unsubscribe();
@@ -60,17 +66,20 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, [userId]);
   const profile = userId && loadedProfile?.userId === userId ? loadedProfile.profile : null;
 
-  const chooseRole = useCallback(async (r: AppRole) => {
+  const chooseRole = useCallback(async (r: AppRole, asEmployee = false) => {
     await saveRole(r);
+    await saveEmployeeEntry(asEmployee);
+    setEmployee(asEmployee);
     setRole(r);
   }, []);
   const forgetRole = useCallback(async () => {
     await clearRole();
+    setEmployee(false);
     setRole(null);
   }, []);
 
   return (
-    <AuthContext.Provider value={{ session, role, profile, chooseRole, forgetRole }}>
+    <AuthContext.Provider value={{ session, role, employee, profile, chooseRole, forgetRole }}>
       {children}
     </AuthContext.Provider>
   );

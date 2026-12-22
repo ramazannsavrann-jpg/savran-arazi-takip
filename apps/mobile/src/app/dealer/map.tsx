@@ -28,6 +28,7 @@ import { openDirections } from '@/lib/directions';
 import { useLiveTables } from '@/lib/live';
 import { captureLocation } from '@/lib/location';
 import { getSupabase } from '@/lib/supabase';
+import { tabBack } from '@/lib/tab-back';
 
 /**
  * Bayi → Harita (KAPSAM §10): konumu kayıtlı araziler, ziyaret durumuna göre renkli iğneler.
@@ -132,7 +133,11 @@ export default function MapScreen() {
 
   return (
     <View style={{ flex: 1, backgroundColor: colors.page }}>
-      <TopBand label={membership?.dealerName ?? tr.appName} title={tr.map.title} />
+      <TopBand
+        onBack={() => tabBack('/dealer/map')}
+        label={membership?.dealerName ?? tr.appName}
+        title={tr.map.title}
+      />
       <View style={s.legend} accessibilityRole="summary">
         {VISIT_TONES.map((tone) => (
           <View key={tone} style={s.legendItem}>

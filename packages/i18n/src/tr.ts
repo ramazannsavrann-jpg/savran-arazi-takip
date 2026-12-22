@@ -14,7 +14,9 @@ export const tr = {
     title: 'Hoş geldiniz',
     subtitle: 'Nasıl giriş yapmak istiyorsunuz?',
     dealer: 'Bayi/Zirai danışman girişi',
-    dealerHint: 'Bayi/zirai danışman ve çalışanları',
+    dealerHint: 'Kendi bayim/bürom var',
+    employee: 'Bayi/zirai danışman çalışanıyım',
+    employeeHint: 'Bir bayinin/zirai danışmanın yanında çalışıyorum',
     farmer: 'Çiftçi girişi',
     farmerHint: 'Gübreleme planlamalarınızı görün',
     /** Rol geçişi (Ramazan, 2026-12-19; KARARLAR 86): "Rol" kelimesi yerine gidilecek ekran yazılır. */
@@ -529,6 +531,7 @@ export const tr = {
     farmer: help.farmer as HelpSection[],
   },
   common: {
+    closeKeyboard: 'Klavyeyi kapat',
     back: 'Geri',
     comingSoon: 'Bu bölüm hazırlanıyor.',
     loading: 'Yükleniyor…',
@@ -540,6 +543,7 @@ export const tr = {
     clearDate: 'Tarihi sil',
   },
   auth: {
+    employeeTitle: 'Çalışan girişi',
     dealerTitle: 'Bayi/Zirai danışman girişi',
     farmerTitle: 'Çiftçi girişi',
     signInSubtitle: 'E-posta ve şifrenizle giriş yapın',
@@ -611,6 +615,8 @@ export const tr = {
     applyHint: 'Kendi bayiniz/zirai danışmanlık büronuz için başvuru yapın. Onaylanınca menüler açılır.',
     retry: 'Tekrar kontrol et',
     /** "Bayide çalışanım" (ISTEKLER 30): bayi açmaz, üye numarasını gösterir. */
+    employeeScreenTitle: 'Çalışan kaydı',
+    employeeScreenBody: 'Son bir adım kaldı.',
     employeeKind: 'Bayi/zirai danışman çalışanıyım',
     employeeTitle: 'Üye numaranız',
     employeeGive: 'Bu numarayı bayi sahibinize/zirai danışmanınıza verin.',

@@ -15,6 +15,7 @@ import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { Text } from '@/components/Text';
 import { Notice, TextField } from './form';
 import { Body } from './ui';
+import { keyboardList } from '@/lib/keyboard';
 
 const t = tr.fertMix;
 
@@ -44,7 +45,7 @@ export function FertilizerMix() {
     <ScrollView
       key={selected?.id ?? 'list'}
       contentContainerStyle={{ padding: sizes.screenPadding, gap: 14, paddingBottom: 40 }}
-      keyboardShouldPersistTaps="handled"
+      {...keyboardList}
     >
       <Notice kind="info">{t.rule}</Notice>
 

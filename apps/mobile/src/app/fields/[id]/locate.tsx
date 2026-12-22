@@ -79,7 +79,8 @@ export default function LocateField() {
     );
     setBusy(false);
     if (!r.ok) return setMessage({ kind: 'error', text: tr.fields.errors[r.error] });
-    router.replace({ pathname: '/fields/[id]', params: { id: field.id, located: '1' } });
+    // Altta duran arazi ekranına döner (ikinci bir kopya açılırsa Geri aynı araziyi yeniden gösteriyordu).
+    router.dismissTo({ pathname: '/fields/[id]', params: { id: field.id, located: '1' } });
   };
 
   return (

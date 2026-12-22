@@ -37,6 +37,9 @@ export const colors = {
   alert: '#C2410C',
 } as const;
 
+/** Giriş ekranındaki üç düğme: bayi mavi, çalışan mor, çiftçi yeşil (hepsinde beyaz yazı yüksek kontrastlı). */
+export const entryColors = { dealer: '#1769D2', employee: '#6D3FC0', farmer: '#0E7A4F' } as const;
+
 /**
  * Sulama şerit renkleri (Ramazan: her sulama ayrı renk, ayırt edilsin). Sırayla kullanılır, 6'dan sonra başa döner.
  * Hepsi beyaz yazıyla yüksek kontrastlı; turuncu uyarı rengiyle karışmasın diye turuncu yok.

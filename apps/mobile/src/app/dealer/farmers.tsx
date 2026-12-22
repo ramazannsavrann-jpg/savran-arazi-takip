@@ -14,6 +14,8 @@ import { useLatest } from '@/lib/latest';
 import { getSupabase } from '@/lib/supabase';
 import { EmptyState } from '@/components/EmptyState';
 import { PullRefresh } from '@/components/PullRefresh';
+import { tabBack } from '@/lib/tab-back';
+import { keyboardList } from '@/lib/keyboard';
 
 type LinkFilter = 'all' | 'linked' | 'notLinked';
 
@@ -89,6 +91,7 @@ export default function Farmers() {
   return (
     <View style={{ flex: 1, backgroundColor: colors.page }}>
       <TopBand
+        onBack={() => tabBack('/dealer/farmers')}
         label={membership?.dealerName ?? tr.appName}
         title={tr.farmers.title}
         subtitle={farmers && !debounced.trim() ? tr.farmers.count(farmers.length) : undefined}
@@ -115,7 +118,7 @@ export default function Farmers() {
           />
         )}
         contentContainerStyle={{ padding: sizes.screenPadding, gap: 12, paddingBottom: 40 }}
-        keyboardShouldPersistTaps="handled"
+        {...keyboardList}
       />
     </View>
   );

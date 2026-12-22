@@ -110,7 +110,11 @@ export default function FieldDetail() {
   return (
     <View style={{ flex: 1, backgroundColor: colors.page }}>
       <TopBand
-        onBack={() => router.replace({ pathname: '/farmers/[id]', params: { id: field.farmerId } })}
+        onBack={() =>
+          router.canGoBack()
+            ? router.back()
+            : router.replace({ pathname: '/farmers/[id]', params: { id: field.farmerId } })
+        }
         label={membership.dealerName}
         title={field.name}
         subtitle={meta || undefined}

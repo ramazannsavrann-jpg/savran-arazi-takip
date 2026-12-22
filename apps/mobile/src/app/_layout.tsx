@@ -10,6 +10,8 @@ import { AuthProvider } from '@/lib/auth';
 import { DealerStatusProvider } from '@/lib/dealer-status';
 import { applyOtaUpdateOnLaunch } from '@/lib/ota-update';
 import { TextSizeProvider } from '@/lib/text-size';
+import { EdgeSwipeBack } from '@/components/EdgeSwipeBack';
+import { KeyboardDone } from '@/components/KeyboardDone';
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
 
@@ -51,6 +53,8 @@ export default function RootLayout() {
         <DealerStatusProvider>
           <StatusBar style="dark" />
           <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.page } }} />
+          <EdgeSwipeBack />
+          <KeyboardDone />
           <UpdatePrompt />
           {intro ? <AnimatedSplash onDone={endIntro} /> : null}
         </DealerStatusProvider>

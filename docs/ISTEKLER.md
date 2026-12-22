@@ -193,6 +193,10 @@ Android bildirim sorunu (kapalı test sonrası, madde 26), yurt dışı dil faz�
 42. **"Ortak" rolü (Ramazan, 2026-12-22 — listeye alındı, henüz yapılmadı):** Bayi sahibi, ortağını çalışan olarak değil
     "Ortak" olarak kaydedebilsin. Build 10 ile yapılır; ayrıntı `docs/BUILD10.md` madde 9.
 
+43. **Çalışan düğmesi, üç renk, her yerde Geri, klavye (Ramazan, 2026-12-22):** İlk ekranda "Bayi/zirai danışman
+    çalışanıyım" düğmesi; bayi mavi, çalışan mor, çiftçi yeşil. Her ekranda Geri gelinen ekrana döner; "Diğer"den açılan
+    ekrandan dönünce panel yeniden açılır; iPhone'da kaydırarak geri ve "Klavyeyi kapat" (KARARLAR 100).
+
 ## Bekleyen istek
 
 Build 10 ile yapılacak: madde 42 ("Ortak" rolü) ve madde 37 (bidon → tank; uygulama ve mağaza görselleri aynı anda değişsin diye). Test sonrası güncellemede yapılacak: madde 26. Toplu yapılacak (2026-12-20 paketi): madde 28–35 — **yapıldı ve canlıda (PR #110, 2026-12-21; KARARLAR 91–97).** Kalan (Ramazan): App Store Connect

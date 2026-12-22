@@ -68,7 +68,7 @@ export default function FarmerDetail() {
   return (
     <View style={{ flex: 1, backgroundColor: colors.page }}>
       <TopBand
-        onBack={() => (farmer?.inactive ? router.back() : router.replace('/dealer/farmers'))}
+        onBack={() => (router.canGoBack() ? router.back() : router.replace('/dealer/farmers'))}
         label={membership.dealerName}
         title={farmer?.fullName ?? tr.farmers.notFound}
       />
