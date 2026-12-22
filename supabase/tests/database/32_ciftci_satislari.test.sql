@@ -30,7 +30,7 @@ select is(tests.try($$insert into public.sales (season_id, sold_on, quantity, un
   values ('5e000000-0000-0000-0000-000000000001', '2026-12-20', 10, 'ton', 5, 'direct')$$), '23514',
   'Birim yalnız kg / lb / kasa / adet');
 select is(tests.try($$insert into public.sales (season_id, sold_on, quantity, unit, unit_price, channel)
-  values ('5e000000-0000-0000-0000-000000000001', '2026-12-20', 10, 'lb', 5, 'direct')$$), null, 'Libre kabul edilir');
+  values ('5e000000-0000-0000-0000-000000000001', '2026-12-20', 10, 'lb', 5, 'direct')$$), 'ok', 'Libre kabul edilir');
 delete from public.sales where unit = 'lb';
 select is(tests.try($$insert into public.sales (season_id, sold_on, quantity, unit, unit_price, channel)
   values ('5e000000-0000-0000-0000-000000000001', '2026-12-20', 0, 'kg', 5, 'direct')$$), '23514',
