@@ -203,6 +203,9 @@ Android bildirim sorunu (kapalı test sonrası, madde 26), yurt dışı dil faz�
 45. **Yurt dışında farklı uygulama adı (Ramazan, 2026-12-22):** Türkiye'de "Savran Arazi Takip" kalır. Yurt dışında
     simge altı ve uygulama içi "Savran Field", mağazada "Savran Field Tracker". Build 10 ile (`BUILD10.md` madde 10).
 
+46. **Tarih aralığı (Ramazan, 2026-12-22 — yapıldı):** Planlar'da (bayi ana ekranı), İptal Edilenler'de ve web sitesinde
+    "Tarih seç" yerine "Tarih aralığı": İlk gün ve Son gün takvimden seçilir, liste hemen gelir. İkisi aynıysa tek gün.
+
 ## Bekleyen istek
 
 Build 10 ile yapılacak: madde 42 ("Ortak" rolü) ve madde 37 (bidon → tank; uygulama ve mağaza görselleri aynı anda değişsin diye). Test sonrası güncellemede yapılacak: madde 26. Toplu yapılacak (2026-12-20 paketi): madde 28–35 — **yapıldı ve canlıda (PR #110, 2026-12-21; KARARLAR 91–97).** Kalan (Ramazan): App Store Connect

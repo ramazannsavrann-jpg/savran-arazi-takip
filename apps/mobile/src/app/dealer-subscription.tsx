@@ -169,7 +169,7 @@ function Plans({ store, startsNow }: { store: StoreHook; startsNow: boolean }) {
         <View key={p.id} style={s.card}>
           <View style={s.planHead}>
             <Text style={s.name}>{t.kinds[p.kind]}</Text>
-            {t.offers[p.kind] ? <Text style={s.offer}>{t.offers[p.kind]}</Text> : null}
+            {p.saving ? <Text style={s.offer}>{t.saving(p.saving)}</Text> : null}
           </View>
           <Text style={s.price}>{p.price}</Text>
           <Text style={s.meta}>{t.perKind[p.kind]}</Text>

@@ -28,9 +28,15 @@ Ayrıntılı kararlar için önce `docs/KARARLAR.md` madde 82, 89 ve 90'ı oku. 
 
 **Kod hazır (2026-12-22; `supabase/functions/abonelik`, `lib/store.ts`). Mağaza açılmadan önce kalanlar:**
 
-- [ ] App Store Connect (tek abonelik grubu) ve Play Console'da 3 ürün (kimlikler KARARLAR 102).
-- [ ] Supabase sırları: `APPLE_IAP_ISSUER_ID`, `APPLE_IAP_KEY_ID`, `APPLE_IAP_KEY`, `GOOGLE_PLAY_SERVICE_ACCOUNT` (Mac başında).
-- [ ] İşlevi yayına alma; bildirim adresleri `…/functions/v1/abonelik/apple` (V2) ve `…/abonelik/google` (Pub/Sub push).
+- [x] App Store Connect'te 3 ürün (2026-12-22, taslak; incelemeye gönderilmedi): grup "Savran Arazi Takip Bayi" 22741190.
+      Türkiye 1.199,99 / 6.599,99 / 11.999,99 TL; ABD 20,99 / 115,99 / 209,99 USD; diğer ülkeler Apple'ın karşılığı, 175 ülke.
+      Çoklu koltuk kapalı. Kalan: 6 dilde ad/açıklama, inceleme görseli ve notu.
+- [ ] Play Console'da 3 ürün (kapalı test bittikten sonra, ~31 Aralık).
+- [x] Supabase sırrı `APPLE_IAP_KEY` (Ramazan girdi; Apple anahtarı kabul etti). Kimlikler kodda, sır değil.
+- [ ] Supabase sırrı `GOOGLE_PLAY_SERVICE_ACCOUNT` (kapalı testten sonra).
+- [x] İşlev yayında; Apple bildirim adresi (gerçek ve deneme) `…/functions/v1/abonelik/apple`.
+- [ ] **TestFlight denemesinden önce** `ulke_ve_deneme` ve `magaza_aboneligi` migration'ları canlıya uygulanacak.
+- [ ] Google bildirim adresi `…/abonelik/google` (Pub/Sub push).
 - [ ] TestFlight'ta gerçek deneme: satın al, geri yükle, yenileme, iptal.
 - [ ] Kullanım koşullarına abonelik bölümü ve mağaza açıklamasına koşullar/gizlilik bağlantısı (Apple ister; hukuki metin, Ramazan onaylar).
 

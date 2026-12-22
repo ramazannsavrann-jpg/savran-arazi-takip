@@ -1,7 +1,7 @@
-import type { StorePlanKind } from '@savran/shared';
+import type { StorePlanKind, StoreSaving } from '@savran/shared';
 import type { StoreSyncError } from '@savran/supabase-client';
 
-export type StorePlan = { id: string; kind: StorePlanKind; price: string };
+export type StorePlan = { id: string; kind: StorePlanKind; price: string; saving: StoreSaving | null };
 export type StoreMessage =
   | { kind: 'info'; text: 'bought' | 'restored' | 'restoreNone' }
   | { kind: 'error'; text: StoreSyncError | 'purchase' };

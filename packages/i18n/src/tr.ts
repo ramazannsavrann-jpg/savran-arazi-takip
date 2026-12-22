@@ -323,7 +323,12 @@ export const tr = {
     list: {
       today: 'Bugün',
       yesterday: 'Dün',
-      pickDate: 'Tarih seç',
+      pickRange: 'Tarih aralığı',
+      rangeFrom: 'İlk gün',
+      rangeTo: 'Son gün',
+      rangeHint: 'Tek gün için ikisinde de aynı günü seçin.',
+      range: (from: string, to: string) => `${from} – ${to}`,
+      emptyRange: (range: string) => `${range} arasında yazılan plan yok.`,
       dateLabel: 'Tarih (gün.ay.yıl)',
       datePlaceholder: 'ör. 7.12.2026',
       dateInvalid: 'Tarihi gün.ay.yıl biçiminde yazın (ör. 7.12.2026).',
@@ -344,6 +349,7 @@ export const tr = {
         day === 'Bugün' || day === 'Dün'
           ? `${day} iptal edilen plan yok.`
           : `${day} tarihinde iptal edilen plan yok.`,
+      emptyRange: (range: string) => `${range} arasında iptal edilen plan yok.`,
       line: (date: string, time: string, by: string | null) =>
         by ? `İptal: ${date} ${time} · ${by}` : `İptal: ${date} ${time}`,
       all: 'Tümü',
@@ -912,10 +918,9 @@ export const tr = {
       'Aboneliği bayi sahibiniz/zirai danışmanınız yenileyebilir. Siz bu arada bütün kayıtları görebilirsiniz.',
     choose: 'Paket seçin',
     perKind: { monthly: 'ayda bir', halfyear: '6 ayda bir', yearly: 'yılda bir' },
-    offers: { monthly: null, halfyear: '%8 indirimli', yearly: '2 ay bedava' } as Record<
-      'monthly' | 'halfyear' | 'yearly',
-      string | null
-    >,
+    /** Mağazanın o ülkedeki fiyatlarından hesaplanır (storeSaving). */
+    saving: (s: { freeMonths: number } | { percent: number }) =>
+      'freeMonths' in s ? `${s.freeMonths} ay bedava` : `%${s.percent} indirimli`,
     buy: (kind: string) => `${kind} abone ol`,
     renewNote:
       'Abonelik, siz iptal edene kadar kendiliğinden yenilenir ve ücret mağaza hesabınızdan alınır. İptal için yenileme gününden en az 24 saat önce mağazanızın Abonelikler sayfasına girin. İptal ederseniz ödediğiniz sürenin sonuna kadar kullanmaya devam edersiniz.',

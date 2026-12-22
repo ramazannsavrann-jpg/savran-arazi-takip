@@ -816,7 +816,7 @@ isOneToOne: false
             }[]
                            },
 "list_plans":
-{ Args: { "p_as_farmer"?: boolean,"p_cancelled"?: boolean,"p_day"?: string,"p_dealer_id"?: string,"p_field_id"?: string,"p_limit"?: number,"p_query"?: string }; Returns: {
+{ Args: { "p_as_farmer"?: boolean,"p_cancelled"?: boolean,"p_day"?: string,"p_day_to"?: string,"p_dealer_id"?: string,"p_field_id"?: string,"p_limit"?: number,"p_query"?: string }; Returns: {
               "activity_at": string,"author_name": string,"cancelled_at": string,"cancelled_by_name": string,"crop": string,"dealer_id": string,"dealer_name": string,"farmer_id": string,"farmer_name": string,"field_id": string,"field_name": string,"locked_at": string,"plan_created_at": string,"plan_id": string,"sent_at": string,"version_created_at": string,"version_id": string,"version_no": number,"whatsapp_shared_at": string
             }[]
                            },

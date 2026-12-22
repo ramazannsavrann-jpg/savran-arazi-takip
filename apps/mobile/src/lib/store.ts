@@ -1,4 +1,4 @@
-import { STORE_PLANS } from '@savran/shared';
+import { STORE_PLANS, storeSaving } from '@savran/shared';
 import { syncStorePurchase } from '@savran/supabase-client';
 import { requireOptionalNativeModule } from 'expo';
 import type { ProductSubscription, Purchase } from 'expo-iap';
@@ -78,9 +78,12 @@ export function useStore(dealerId: string | undefined, enabled: boolean, onActiv
         const list = ((await iap.fetchProducts({ skus: SKUS, type: 'subs' })) ?? []) as ProductSubscription[];
         if (!alive) return;
         products.current = new Map(list.map((p) => [p.id, p]));
+        const monthly = list.find((p) => p.id === STORE_PLANS.find((x) => x.kind === 'monthly')?.id)?.price;
         const found = STORE_PLANS.flatMap((plan) => {
           const p = products.current.get(plan.id);
-          return p ? [{ ...plan, price: p.displayPrice }] : [];
+          return p
+            ? [{ ...plan, price: p.displayPrice, saving: storeSaving(plan.kind, p.price, monthly) }]
+            : [];
         });
         setPlans(found);
         setState(found.length ? 'ready' : 'failed');

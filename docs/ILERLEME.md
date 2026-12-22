@@ -4,6 +4,14 @@ Her oturum sonunda en üste tarihli not ekle: yapılanlar, kalanlar, açık soru
 
 ---
 
+## 2026-12-22 (8) — App Store abonelikleri kuruldu; tarih aralığı canlıda
+
+- App Store Connect'te 3 abonelik (taslak), bildirim adresleri, Supabase'de Apple anahtarı ve `abonelik` işlevi hazır. Uydurma
+  abonelik numarasına Apple "bulunamadı" dedi (anahtar geçerli). **Gerçek satın alma denenmedi**; TestFlight derlemesi gerekir.
+- "2 ay bedava / %8 indirimli" yazıları artık mağazanın o ülkedeki fiyatından hesaplanır (`storeSaving`).
+- PR #131 canlıda: "Tarih aralığı" (ISTEKLER 46); migration `20261222170000_plan_tarih_araligi` canlıya uygulandı.
+- **Sıradaki adım (Mac gerektirmeyen):** ülke alanı, 7 dil, Ortak rolü, iPhone QR.
+
 ## 2026-12-22 (7) — Build 10: mağaza aboneliği kodu (`build10` dalı; canlıda değil)
 
 - Migration `magaza_aboneligi`, Edge Function `abonelik`, uygulamada `lib/store.ts` + Abonelik ekranı + `SubscriptionGate`.

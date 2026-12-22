@@ -62,6 +62,8 @@ export async function listPlans(
   opts: {
     dealerId?: string;
     day?: string | null;
+    /** Tarih aralığının son günü (dahil); verilmezse yalnız `day`. */
+    dayTo?: string | null;
     query?: string;
     cancelled?: boolean;
     asFarmer?: boolean;
@@ -75,6 +77,7 @@ export async function listPlans(
   };
   if (opts.dealerId) args.p_dealer_id = opts.dealerId;
   if (opts.day) args.p_day = opts.day;
+  if (opts.day && opts.dayTo && opts.dayTo !== opts.day) args.p_day_to = opts.dayTo;
   if (opts.query?.trim()) args.p_query = opts.query.trim();
   if (opts.fieldId) args.p_field_id = opts.fieldId;
   const { data, error } = await client.rpc('list_plans', args);
