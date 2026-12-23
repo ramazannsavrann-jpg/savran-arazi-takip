@@ -31,6 +31,8 @@ Subscriptions: sign in as the dealer, then More > Subscription. Three auto-renew
 
 Location is used only in the foreground, when the user taps a map-related button. No background location.
 Account deletion: Dealer: More > My account > Delete my account. Farmer: Profile > Delete my account. If the account uses Sign in with Apple, the app asks for Apple confirmation once more and revokes the token.
+
+Existing users: the app has been free since launch and no user has ever paid. Dealers in Türkiye who registered before 3 February 2027 (including the demo dealer) can use it free until the end of 9 February 2027. The app shows this date under More > Subscription and shows a notice from 26 January. No one is charged automatically, and dealers who do not subscribe keep read-only access to all their records.
 ```
 
 ## Ekran görüntüleri
