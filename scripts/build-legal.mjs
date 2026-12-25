@@ -32,26 +32,37 @@ const esc = (t) => t.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll
 export async function loadTexts() {
   const { runnerImport } = await import('vite');
   const { module: m } = await runnerImport(join(root, 'packages/i18n/src/index.ts'));
+  const { module: shared } = await runnerImport(join(root, 'packages/shared/src/help-video.ts'));
   const out = {};
   for (const l of LEGAL_LANGS) {
     m.setLang(l);
-    out[l] = { ...m.tr, langName: m.langName(l) };
+    out[l] = { ...m.tr, langName: m.langName(l), helpVideoUrl: shared.helpVideoUrl };
   }
   return out;
 }
 
 /** Uygulamadaki Yardım soruları → destek sayfasında dokununca açılan sorular. */
 export function renderHelp(t) {
-  const item = ({ q, text, steps, note }) =>
+  const { helpVideoUrl } = t;
+  const link = (second, label) =>
+    `<p><a class="v" href="${helpVideoUrl(second)}" target="_blank" rel="noopener">${esc(label)}</a></p>`;
+  const item = ({ q, text, steps, note, video }) =>
     `<details><summary>${esc(q)}</summary>` +
     (text ? `<p>${esc(text)}</p>` : '') +
     (steps ? `<ol>${steps.map((x) => `<li>${esc(x)}</li>`).join('')}</ol>` : '') +
     (note ? `<p class="n">${esc(note)}</p>` : '') +
+    (video !== undefined ? link(video, `▶ ${t.help.videoWatch}`) : '') +
     '</details>';
   const role = (title, sections) =>
     `<h2>${esc(title)}</h2>` +
     sections.map((s) => `<h3>${esc(s.title)}</h3>${s.items.map(item).join('')}`).join('');
-  return role(t.roleSelect.dealer, t.help.dealer) + role(t.roleSelect.farmer, t.help.farmer);
+  // Kullanım videosu Türkçe: yalnız sorularında video olan dilin sayfasında (KARARLAR 116).
+  const video = t.help.dealer.some((s) => s.items.some((i) => i.video !== undefined));
+  return (
+    (video ? link(0, `▶ ${t.help.videoTitle}`) : '') +
+    role(t.roleSelect.dealer, t.help.dealer) +
+    role(t.roleSelect.farmer, t.help.farmer)
+  );
 }
 
 export function renderLegal(md, file, texts) {
@@ -96,7 +107,7 @@ h1{font-size:30px;line-height:1.25}h2{font-size:22px;margin-top:36px}
 a{color:#1769d2}.t{overflow-x:auto}table{border-collapse:collapse;font-size:16px;background:#fff}
 th,td{border:1px solid #cfd8e3;padding:8px 10px;text-align:left;vertical-align:top;min-width:110px}
 details{background:#fff;border:1px solid #cfd8e3;border-radius:14px;margin:10px 0;padding:0 16px}
-summary{cursor:pointer;font-weight:700;padding:14px 0}.n{background:#e8f1fd;border-radius:10px;padding:10px 12px}
+summary{cursor:pointer;font-weight:700;padding:14px 0}a.v{display:inline-block;background:#e8f1fd;border-radius:10px;padding:10px 14px;font-weight:700;text-decoration:none}.n{background:#e8f1fd;border-radius:10px;padding:10px 12px}
 nav{display:flex;flex-wrap:wrap;gap:8px 18px;border-top:1px solid #cfd8e3;margin-top:40px;padding-top:16px}
 nav.l{margin-top:16px}
 </style>

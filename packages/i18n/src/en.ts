@@ -440,6 +440,9 @@ export const en: Messages = {
   help: {
     title: 'Help',
     subtitle: 'Tap a question to see the answer.',
+    videoTitle: 'Watch the how-to video',
+    videoHint: 'From start to finish',
+    videoWatch: 'Watch in the video',
     contactTitle: 'Didn’t find your answer?',
     contactText: 'Send us an email. Including your member number helps us help you faster.',
     email: 'info@aisaasavran.com',
