@@ -10,6 +10,8 @@ Salt okunur: kimse uygulamadan değiştiremez. Doz ve ruhsat durumu gösterilmez
 - `public.pesticide_dataset`: tek satır, verinin Bakanlık sitesinden çekildiği gün (kaynak satırındaki tarih).
 - Kaynak dosyalar `bku-veri` dalında: `tools/bku/veri/bku_urun_bitki_zararli.json`, `tools/bku/bombus/domates_bombus.csv`,
   tarih `tools/bku/veri/rapor.json` → `cekim_tarihi`. `kaynak`/`kaynak_ayrinti` sütunları (firma adları) yüklenmez.
+- Arama anahtarı `search_text` tetikleyiciyle yazılır (`private.pesticide_search_key`): ticari isim + etkili madde +
+  zararlı/hastalık adları (ayrı, bitişik, yalın yazılış). Yüklemede ayrıca bir şey yapmak gerekmez.
 
 ## Yararlı böcek (yalnız biber, 2026-12-13)
 - `pesticide_cards.beneficial_<tür>` (orius, swirskii, persimilis, aphidius, nesidiocoris): `ok` sıkılabilir,
