@@ -62,8 +62,19 @@ select results_eq(
   $$values (array['4 ay'], 'warning'::text, 'Bu ürün için bilgi yok, danışın.'::text)$$,
   'Sayıya çevrilemeyen süre metni ve bombus uyarısı aynen');
 select is((select crop_group from public.pesticide_cards where registration_id = 3), null, 'Diğer bitkiler grupsuz');
-select is((select search_text from public.pesticide_cards where registration_id = 3), 'ornek-c glyphosate',
-  'Arama anahtarı Türkçe karaktersiz');
+select is((select search_text from public.pesticide_cards where registration_id = 3), 'ornek-c glyphosate | yabanci otlar',
+  'Arama anahtarı Türkçe karaktersiz; zararlı/hastalık adı da içinde');
+
+-- Zararlı/hastalık adıyla arama (KARARLAR 115)
+select is((select count(*)::int from public.pesticide_cards where search_text like '%kursuni kuf%'), 1,
+  'Hastalık adıyla bulunur');
+select is((select count(*)::int from public.pesticide_cards where search_text like '%kirmiziorumcek%'), 2,
+  'Ayrı yazılan ad bitişik aranınca da bulunur');
+select ok(private.pesticide_search_key('X', 'Y', array['Tütün beyazsineği']) like all
+  (array['%beyazsinegi%', '%beyazsinek%', '%beyaz sinek%']), 'Ekli ad yalın, ayrı ve bitişik aranınca bulunur');
+select ok(private.pesticide_search_key('X', 'Y', array['Pamuk yaprakkurdu', 'Yeşilkurt']) like all
+  (array['%yaprak kurdu%', '%yaprakkurdu%', '%yesil kurt%']), '"-kurdu" ve "-kurt" adları');
+select is(private.pesticide_search_key('X', 'Y', array['Zararlı Yok']), 'x y', '"Zararlı Yok" aranmaz');
 
 -- Kart sayısı aniden düşerse reddedilir
 select throws_like(
