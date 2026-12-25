@@ -443,8 +443,61 @@
       ]
     },
     {
+      "title": "Planlar ve araziler",
+      "items": [
+        {
+          "q": "Eski planlarım nerede?",
+          "text": "Planlarım'da en alttaki \"Eski planlar\"a basın.",
+          "note": "Aynı araziye yeni plan gelince eskisi oraya geçer, silinmez."
+        },
+        {
+          "q": "Planda \"Güncellendi\" ne demek?",
+          "text": "Bayiniz/zirai danışmanınız gönderdiği planı düzeltmiş demektir. Gördüğünüz plan en son hâlidir."
+        },
+        {
+          "q": "İptal edilen planı nerede görürüm?",
+          "text": "Planlarım'da en alttaki \"İptal Edilenler\"e basın.",
+          "note": "İptal edilen planı uygulamayın. Emin değilseniz bayinize/zirai danışmanınıza sorun."
+        },
+        {
+          "q": "Arazilerimi nerede görürüm?",
+          "text": "Alttan Arazilerim'e basın. Bayinizin/zirai danışmanınızın sizin için kaydettiği araziler ve ekili ürünler burada görünür.",
+          "note": "Arazi ekleme ve düzeltmeyi bayiniz/zirai danışmanınız yapar. Yanlış bir bilgi varsa ona söyleyin."
+        }
+      ]
+    },
+    {
       "title": "Satışlar",
       "items": [
+        {
+          "q": "Satışlarımı nasıl yazarım?",
+          "steps": [
+            "Profil → Satışlarım'a girin.",
+            "\"+ Ürün sezonu ekle\"ye basın. Ürünün adını yazın, bitiş tarihini seçip kaydedin.",
+            "\"Satış ekle\"ye basın.",
+            "Tarihi, miktarı ve fiyatı yazın. Komisyoncuya mı, direkt mi sattığınızı seçip \"Kaydet\"e basın."
+          ],
+          "note": "İnternet gerekir. Komisyonu uygulama düşer, size kalan parayı gösterir."
+        },
+        {
+          "q": "Ne kadar kazandığımı nerede görürüm?",
+          "text": "Profil → Satışlarım'a girin. En üstte devam eden sezonların net kazancı yazar.",
+          "note": "Bir ürüne dokununca toplam miktarı, ortalama fiyatı ve toplam komisyonu da görürsünüz."
+        },
+        {
+          "q": "Yanlış yazdığım satışı nasıl düzeltirim?",
+          "steps": [
+            "Profil → Satışlarım'da ürüne dokunun.",
+            "Yanlış yazdığınız satışa dokunun.",
+            "\"Düzenle\"ye ya da \"Sil\"e basın."
+          ],
+          "note": "Silinen satış geri gelmez."
+        },
+        {
+          "q": "Sezon bitince ne olur?",
+          "text": "Bitiş tarihi geçince sezon \"Geçmiş sezonlar\"a iner, kayıtlarınız silinmez.",
+          "note": "Bitiş tarihinden sonraki bir satışı yazarsanız uygulama size sorar: eski sezona mı, yeni sezona mı yazılsın."
+        },
         {
           "q": "Satışlarımı kim görür?",
           "text": "Yalnız siz görürsünüz. Bayiniz/zirai danışmanınız göremez."
@@ -456,15 +509,55 @@
       "homeOnly": true,
       "items": [
         {
+          "q": "İlacı nasıl ararım?",
+          "steps": [
+            "Alttan İlaç Bilgisi'ne basın.",
+            "Bitkiyi seçin.",
+            "Kutuya ilacın ticari ismini ya da etkili maddesini yazın."
+          ]
+        },
+        {
           "q": "İlaç Bilgisi'ndeki gün sayıları ne demek?",
           "text": "\"Son ilaçlama ile hasat arası: 7 gün\" yazıyorsa, son ilaçlamadan sonra hasat için en az 7 gün beklenir. \"Bombus\" satırı, kovanın kaç gün kapalı tutulacağını ya da seradan çıkarılacağını gösterir.",
           "note": "Uygulamadan önce mutlaka ürün etiketini okuyun."
+        },
+        {
+          "q": "Biberde yararlı böceğe zarar vermeyen ilacı nasıl bulurum?",
+          "steps": [
+            "İlaç Bilgisi'nde \"Biber\"i seçin.",
+            "Serada salınan yararlı böcekleri işaretleyin.",
+            "\"Sadece sıkılabilenleri göster\"i açın."
+          ],
+          "note": "Bu bilgi yol göstermek içindir. Uygulamadan önce ürün etiketini okuyun, yararlı böcek firmanızla görüşün."
+        }
+      ]
+    },
+    {
+      "title": "Gübre karışımı",
+      "items": [
+        {
+          "q": "Hangi gübreler aynı tanka konmaz?",
+          "steps": [
+            "Alttan Karışım'a basın.",
+            "Bir gübreye dokunun.",
+            "\"Koymayın\" yazanlar o gübreyle aynı tanka konmaz; nedeni altında yazar."
+          ],
+          "note": "Emin değilseniz önce bir kavanozda deneyin."
         }
       ]
     },
     {
       "title": "Hesap ve ayarlar",
       "items": [
+        {
+          "q": "Çiftçi olarak nasıl kayıt olurum?",
+          "steps": [
+            "\"Çiftçi girişi\"ne, sonra \"Hesap oluştur\"a basın.",
+            "Adınızı, e-postanızı ve şifrenizi yazın.",
+            "E-postanıza gelen 6 haneli kodu girin."
+          ],
+          "note": "Google ile, iPhone'da Apple ile de kayıt olabilirsiniz."
+        },
         {
           "q": "Şifremi unuttum, ne yapayım?",
           "steps": [
@@ -473,6 +566,10 @@
             "Gelen 6 haneli kodu ve yeni şifrenizi yazın."
           ],
           "note": "Kod gelmediyse \"Gereksiz / Spam\" klasörüne bakın. Google veya Apple ile kayıt olduysanız şifre gerekmez, aynı düğmeyle girin."
+        },
+        {
+          "q": "Telefonumu değiştirirsem planlarım silinir mi?",
+          "text": "Silinmez. Yeni telefonda uygulamayı indirip aynı hesapla girin; planlarınız ve satışlarınız görünür."
         },
         {
           "q": "Yazıları nasıl büyütürüm?",
