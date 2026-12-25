@@ -86,7 +86,7 @@
             "Open the plan and press \"Cancel this plan\".",
             "Confirm with \"Yes, cancel the plan\"."
           ],
-          "note": "This cannot be undone. The plan is not deleted; it stays under More → Cancelled."
+          "note": "This cannot be undone. The plan is not deleted; it stays under More → Canceled."
         },
         {
           "q": "How do I add a fertilizer that is not in the list?",
@@ -111,9 +111,9 @@
           ]
         },
         {
-          "q": "What do the colours on the map mean?",
+          "q": "What do the colors on the map mean?",
           "text": "They show how long ago the field was visited. Unless you changed them: blue was visited recently, yellow is overdue, red has not been visited for a long time and black has never been visited.",
-          "note": "The owner or a partner can change the days and colours under More → Settings → Map colours. Writing a fertilization plan for a field also counts as a visit."
+          "note": "The owner or a partner can change the days and colors under More → Settings → Map colors. Writing a fertilization plan for a field also counts as a visit."
         }
       ]
     },

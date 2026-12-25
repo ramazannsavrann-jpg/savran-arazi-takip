@@ -35,6 +35,7 @@ import { OfflineNote } from '@/components/OfflineNote';
 import { Text } from '@/components/Text';
 import { BigButton } from '@/components/ui';
 import { useAuth } from '@/lib/auth';
+import { deviceCurrency } from '@/lib/device-region';
 import { useOnline } from '@/lib/online';
 import { loadSaleDefaults, localToday, saveSaleDefaults, useMySales } from '@/lib/sales';
 import { getSupabase } from '@/lib/supabase';
@@ -131,7 +132,7 @@ export default function SaleForm() {
     season && q !== null && p !== null && c !== null
       ? saleAmounts({ quantity: q, unitPrice: p, channel, commissionPct: c })
       : null;
-  const money = (n: number) => formatMoney(n, season?.currency ?? 'TRY');
+  const money = (n: number) => formatMoney(n, season?.currency ?? deviceCurrency());
 
   const validate = (): SaleInput | null => {
     const next = {

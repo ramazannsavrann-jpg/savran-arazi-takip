@@ -19,6 +19,7 @@ import { Toast } from '@/components/Overlay';
 import { Text } from '@/components/Text';
 import { BigButton, TopBand } from '@/components/ui';
 import { useAuth } from '@/lib/auth';
+import { deviceCurrency } from '@/lib/device-region';
 import { useOnline } from '@/lib/online';
 import { localToday, useMySales } from '@/lib/sales';
 import { getSupabase } from '@/lib/supabase';
@@ -46,7 +47,7 @@ export default function SeasonDetail() {
 
   const sales = (data?.sales ?? []).filter((x) => x.seasonId === id);
   const totals = seasonTotals(sales);
-  const money = (n: number) => formatMoney(n, season?.currency ?? 'TRY');
+  const money = (n: number) => formatMoney(n, season?.currency ?? deviceCurrency());
   const others = (data?.seasons ?? []).filter((x) => x.id !== id);
   const today = localToday();
   const close = () => {

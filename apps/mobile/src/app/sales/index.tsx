@@ -18,6 +18,7 @@ import { Icon } from '@/components/Icon';
 import { Text } from '@/components/Text';
 import { BigButton, TopBand } from '@/components/ui';
 import { useAuth } from '@/lib/auth';
+import { deviceCurrency } from '@/lib/device-region';
 import { useOnline } from '@/lib/online';
 import { localToday, useMySales } from '@/lib/sales';
 import { goBack } from '@/lib/back';
@@ -52,7 +53,10 @@ export default function SalesHome() {
         {failed ? <Notice kind="error">{tr.sales.errors.network}</Notice> : null}
         <View style={s.hero} accessible accessibilityLabel={tr.sales.activeTotal}>
           <Text style={s.heroLabel}>{tr.sales.activeTotal}</Text>
-          {(totals.length ? totals : [{ currency: cards[0]?.season.currency ?? 'TRY', net: 0 }]).map((t) => (
+          {(totals.length
+            ? totals
+            : [{ currency: cards[0]?.season.currency ?? deviceCurrency(), net: 0 }]
+          ).map((t) => (
             <Text key={t.currency} style={s.heroValue}>
               {formatMoney(t.net, t.currency)}
             </Text>

@@ -1,5 +1,5 @@
 /** Raporlar (KARARLAR 76): ham satırlar sunucudan (RLS); hesap packages/shared/src/report.ts içinde. */
-import type { ReportData } from '@savran/shared';
+import { productLabel, type ReportData } from '@savran/shared';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Database } from './database.types';
 
@@ -60,6 +60,7 @@ export async function getDealerReport(
       ...p,
       sharedBy: shared_by,
       cancelledBy: cancelled_by,
+      products: p.products.map(productLabel), // hazır gübre adı seçili dilde (plans.ts ile aynı)
     })),
   };
 }
