@@ -1,6 +1,6 @@
 # Nutzungsbedingungen — Savran Field
 
-*Letzte Aktualisierung: 23. Dezember 2026*
+*Letzte Aktualisierung: 25. Dezember 2026*
 
 ## 1. Parteien und Geltungsbereich
 
@@ -29,7 +29,7 @@ Sie dürfen die App nicht rechtswidrig nutzen, nicht versuchen, unbefugt auf Dat
 
 **Kostenlose Zeit.** Ein Händler, der sich vor dem 3. Februar 2027 in der Türkei registriert, nutzt die App bis zum Ende des 9. Februar 2027 kostenlos. Ein Händler, der sich ab dem 3. Februar 2027 in der Türkei oder in einem anderen Land registriert, nutzt sie 7 Tage kostenlos, einschließlich des Tages, an dem das Konto geöffnet wird. In der kostenlosen Zeit werden keine Kartendaten verlangt, und danach wird nichts automatisch abgebucht.
 
-**Pakete und Preis.** Es gibt Pakete für 1 Monat, 6 Monate und 1 Jahr. In der Türkei kosten sie 1.199,99 TRY, 6.599,99 TRY und 11.999,99 TRY. In anderen Ländern gilt der Betrag, den der Store für das jeweilige Land anzeigt. Maßgeblich ist der Preis auf dem Bestätigungsbildschirm des Stores beim Kauf.
+**Pakete und Preis.** Es gibt Pakete für 1 Monat, 6 Monate und 1 Jahr. Es gilt der Betrag, den der Store für Ihr Land anzeigt. Maßgeblich ist der Preis auf dem Bestätigungsbildschirm des Stores beim Kauf.
 
 **Zahlung und Verlängerung.** Die Zahlung wird über Ihr Konto im App Store oder bei Google Play abgebucht; Ihre Kartendaten erhalten wir nicht. Wird das Abo nicht mindestens 24 Stunden vor Ende des Zeitraums gekündigt, verlängert es sich automatisch um denselben Zeitraum und wird über Ihr Store-Konto abgebucht.
 

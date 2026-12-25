@@ -23,14 +23,16 @@ describe('Bilgi sayfaları (gizlilik, KVKK, koşullar, destek)', () => {
         expect(paths).toContain(new URL(legalUrl(k, l)).pathname);
   });
   // Hukuki metin bir dilde değişip ötekilerde unutulmasın.
-  it.each(others)('%s: koşullar Türkçeyle aynı bölüm, madde ve tutarları taşır', (l) => {
+  it.each(others)('%s: koşullar Türkçeyle aynı bölüm ve maddeleri taşır, Türkiye fiyatı yazmaz', (l) => {
     const shape = (md) => ({
       headings: md.match(/^## /gm).length,
       items: md.match(/^- /gm).length,
       bold: md.match(/^\*\*/gm).length,
-      prices: (md.match(/1[.,\s]199[.,]99|6[.,\s]599[.,]99|11[.,\s]999[.,]99/g) ?? []).length,
     });
     expect(shape(read(`${l}/terms.md`))).toEqual(shape(read('kullanim-kosullari.md')));
+    // Türkiye fiyatı yalnız Türkçe metinde durur (KARARLAR 114).
+    expect(read(`${l}/terms.md`)).not.toMatch(/\d[.,]99\b/);
+    expect(read('kullanim-kosullari.md')).toContain('599,99 TL, 3.299,99 TL ve 5.999,99 TL');
   });
   it.each(others.slice(1))('%s: gizlilik İngilizceyle aynı bölüm, madde ve tabloyu taşır', (l) => {
     const shape = (md) => [/^## /gm, /^ *- /gm, /^\|/gm].map((r) => md.match(r).length);

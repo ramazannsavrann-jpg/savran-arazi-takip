@@ -4,6 +4,12 @@ Her oturum sonunda en üste tarihli not ekle: yapılanlar, kalanlar, açık soru
 
 ---
 
+## 2026-12-25 — Türkiye abonelik fiyatı 599,99 TL (KARARLAR 114)
+
+- App Store'da yalnız Türkiye fiyatı değişti (599,99 / 3.299,99 / 5.999,99 TL), 26 Aralık 2026'da başlar; önce/sonra karşılaştırmada diğer 174 ülke aynı. Uygulama güncellemesi yok.
+- Kullanım koşulları: Türkçede yeni tutarlar, öteki 6 dilde Türkiye fiyatı kaldırıldı.
+- **Kaldı:** `packages/shared/src/subscription.ts` `MONTHLY_PRICE_TRY` hâlâ 1200 (yalnız yönetici paneli varsayılanı); `packages` değişince otomatik güncelleme gittiği için sonraki uygulama sürümünde 600 yapılacak. Google Play'e Türkiye fiyatı 599,99 / 3.299,99 / 5.999,99 girilecek.
+
 ## 2026-12-23 (gece) — 1.1.0 (13) Apple incelemesinde, site yayında
 
 - PR #133: build10 → main. Site, 7 dilde kullanım koşulları / gizlilik / yardım yayında (canlıda doğrulandı). OTA bilerek yayınlanmadı.

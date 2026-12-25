@@ -1,6 +1,6 @@
 # Terms of Use — Savran Field
 
-*Last updated: 23 December 2026*
+*Last updated: 25 December 2026*
 
 ## 1. Parties and scope
 
@@ -29,7 +29,7 @@ You may not use the App unlawfully, try to access other people's data without pe
 
 **Free period.** A Dealer that registers in Türkiye before 3 February 2027 uses the App free of charge until the end of 9 February 2027. A Dealer that registers in Türkiye on or after 3 February 2027, or in any other country, uses it free of charge for 7 days, including the day the account opens. No card details are asked for during the free period, and nothing is charged automatically when it ends.
 
-**Packages and price.** There are 1-month, 6-month and yearly packages. The prices in Türkiye are TRY 1,199.99, TRY 6,599.99 and TRY 11,999.99 respectively. In other countries the price is the amount the store shows for that country. The price on the store's confirmation screen when you buy is the one that applies.
+**Packages and price.** There are 1-month, 6-month and yearly packages. The price is the amount the store shows for your country. The price on the store's confirmation screen when you buy is the one that applies.
 
 **Payment and renewal.** Payment is taken from your App Store or Google Play account; we never receive your card details. The subscription renews automatically for the same period, and the store account is charged, unless you cancel at least 24 hours before the period ends.
 
