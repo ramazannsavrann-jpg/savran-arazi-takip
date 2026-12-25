@@ -1,4 +1,4 @@
-import { currencyForRegion, regionOfLocale } from '@savran/shared';
+import { currencyForLocale, regionOfLocale } from '@savran/shared';
 import { NativeModules, Platform } from 'react-native';
 
 /**
@@ -33,7 +33,7 @@ export function deviceCountry(): string | null {
   return regionOfLocale(deviceLocale());
 }
 
-/** Telefonun ülkesinin para birimi (ör. TRY, EUR). */
+/** Telefonun ülkesinin para birimi (ör. TRY, EUR); ülke bilinmiyorsa NO_CURRENCY. */
 export function deviceCurrency(): string {
-  return currencyForRegion(regionOfLocale(deviceLocale()));
+  return currencyForLocale(deviceLocale());
 }

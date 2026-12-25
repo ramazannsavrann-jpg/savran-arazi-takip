@@ -1,15 +1,17 @@
 import {
+  currencyForRegion,
   FERT_MIX_ITEMS,
   formatAmountPerDecare,
   formatNumberTr,
   formatTrDate,
+  NO_CURRENCY,
   parseDecare,
   parseDose,
   productLabel,
   setFormats,
 } from '@savran/shared';
 import { afterEach, describe, expect, it } from 'vitest';
-import { LANGS, langFormats, pickLang, setAreaUnit, setLang, tr, type Lang } from './index';
+import { countryList, LANGS, langFormats, pickLang, setAreaUnit, setLang, tr, type Lang } from './index';
 import { tr as turkish } from './tr';
 
 const use = (l: Lang) => {
@@ -98,5 +100,19 @@ describe('diller', () => {
     use(l);
     for (const i of FERT_MIX_ITEMS)
       expect(productLabel(i.name), i.name).not.toMatch(/[ğışİĞŞ]|asit|yum|Çinko/);
+  });
+
+  it('İngilizce yazılar Amerikan İngilizcesi (KARARLAR 117)', () => {
+    use('en');
+    const british =
+      /colour|catalogue|sulph|cancell|neighbour|courgette|aubergine|\bgrey|centre|licence|(author|organ|recogn|personal)is(e|ing|ation)/i;
+    for (const [k, v] of flat({ messages: tr, products: langFormats().products }))
+      expect(v, k).not.toMatch(british);
+  });
+
+  it('listedeki her ülkenin para birimi var', () => {
+    // Antarktika'nın para birimi yok.
+    for (const { code } of countryList())
+      if (code !== 'AQ') expect(currencyForRegion(code), code).not.toBe(NO_CURRENCY);
   });
 });

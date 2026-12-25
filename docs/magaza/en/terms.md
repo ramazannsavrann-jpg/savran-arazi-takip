@@ -33,7 +33,7 @@ You may not use the App unlawfully, try to access other people's data without pe
 
 **Payment and renewal.** Payment is taken from your App Store or Google Play account; we never receive your card details. The subscription renews automatically for the same period, and the store account is charged, unless you cancel at least 24 hours before the period ends.
 
-**Cancelling.** You can cancel at any time on the Subscriptions page of the store where you bought it. After cancelling, you can keep using the App until the end of the period you paid for. **Deleting the App or your account does not cancel the subscription.**
+**Canceling.** You can cancel at any time on the Subscriptions page of the store where you bought it. After canceling, you can keep using the App until the end of the period you paid for. **Deleting the App or your account does not cancel the subscription.**
 
 **Refunds.** We do not give refunds for unused time. Because the store takes the payment, refund requests are made to the store and decided under its rules. If the store refunds a payment, the subscription for that period ends. Rights that the law gives you and that cannot be removed by contract are not affected.
 
@@ -45,7 +45,7 @@ You may not use the App unlawfully, try to access other people's data without pe
 
 - For the personal data a Dealer enters about its own customers (farmers), **the Dealer is the controller**. We process this data only on the Dealer's behalf and to provide the service (**processor**).
 - The Dealer must inform its farmers and collect the data lawfully (a ready-made notice template is available from kvkk@aisaasavran.com).
-- We do not share a Dealer's data with other Dealers, use it for our own purposes or sell it. We take suitable technical and organisational security measures and tell the Dealer without delay if we learn of a data breach. Our sub-processors are listed in the [privacy policy](privacy.md).
+- We do not share a Dealer's data with other Dealers, use it for our own purposes or sell it. We take suitable technical and organizational security measures and tell the Dealer without delay if we learn of a data breach. Our sub-processors are listed in the [privacy policy](privacy.md).
 - When the owner deletes their account (and there is no partner), the Dealer's data is deleted immediately and disappears from any backups within 7 days. Before deleting, the Dealer can ask for a copy of its records at kvkk@aisaasavran.com.
 
 ## 7. Limits of liability
@@ -62,7 +62,7 @@ The law of the Republic of Türkiye applies. For consumers, the mandatory consum
 
 ## 10. The iPhone app
 
-If you downloaded the App from the App Store, Apple's [standard licence agreement](https://www.apple.com/legal/internet-services/itunes/dev/stdeula/) also applies to your licence to use it.
+If you downloaded the App from the App Store, Apple's [standard license agreement](https://www.apple.com/legal/internet-services/itunes/dev/stdeula/) also applies to your license to use it.
 
 ## 11. Language
 

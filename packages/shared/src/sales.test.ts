@@ -2,12 +2,14 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { formats, setFormats } from './locale';
 import {
   cleanSeasonName,
+  currencyForLocale,
   currencyForRegion,
   defaultSaleUnit,
   formatMoney,
   saleUnits,
   isSeasonActive,
   needsSeasonQuestion,
+  NO_CURRENCY,
   parseCommissionPct,
   parseSaleNumber,
   regionOfLocale,
@@ -116,9 +118,14 @@ describe('para birimi', () => {
     expect(currencyForRegion(regionOfLocale('es-ES'))).toBe('EUR');
     expect(currencyForRegion(regionOfLocale('pt-BR'))).toBe('BRL');
     expect(currencyForRegion(regionOfLocale('en-US@calendar=gregorian'))).toBe('USD');
-    expect(currencyForRegion(regionOfLocale('es-419'))).toBe('TRY');
-    expect(currencyForRegion(regionOfLocale('tr'))).toBe('TRY');
-    expect(currencyForRegion(null)).toBe('TRY');
+    expect(currencyForLocale('hi-IN')).toBe('INR');
+    expect(currencyForLocale('bg-BG')).toBe('EUR');
+    expect(currencyForLocale('tr')).toBe('TRY');
+    // Ülke anlaşılamadı: ₺ yazılmaz.
+    expect(currencyForLocale('es-419')).toBe(NO_CURRENCY);
+    expect(currencyForLocale('en')).toBe(NO_CURRENCY);
+    expect(currencyForLocale(null)).toBe(NO_CURRENCY);
+    expect(formatMoney(1250.5, NO_CURRENCY)).toBe('1.250,50');
   });
   it('biçim', () => {
     expect(formatMoney(12500, 'TRY')).toBe('12.500 ₺');

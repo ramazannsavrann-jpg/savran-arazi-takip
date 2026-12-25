@@ -4,6 +4,14 @@ Her oturum sonunda en üste tarihli not ekle: yapılanlar, kalanlar, açık soru
 
 ---
 
+## 2026-12-25 (gece) — Amerikan İngilizcesi, bütün ülkelere para birimi, raporlarda gübre adı (KARARLAR 117)
+
+- Uygulama, Yardım, gübre adları ve İngilizce kullanım koşullarında Amerikan yazımı; test İngiliz yazımını yakalar.
+- Satışlarım: para birimi telefonun ülkesinden (bütün ülkeler), sezon yokken de doğru; ülke bilinmiyorsa yalnız sayı.
+- Raporlar: hazır gübre adları seçili dilde (`Humik asit` → `Humic acid`), web sitesinde de.
+- Yerel kopyada ABD, Hindistan, Almanya, Türkiye ve ülkesiz İspanyolca ayarla denendi. Yerel (native) değişiklik yok, otomatik güncellemeyle gider.
+- 26 Aralık'ta yayınlanan İngilizce kullanım videolarında eski yazım (Aubergine, colours) görünür.
+
 ## 2026-12-25 — Yardım: yeni sorular ve kullanım videosu (KARARLAR 116)
 
 - Bayi/zirai danışman Yardım'ı 20 → 47 soru, 40'ında "Videoda izle"; üstte tüm video. Yalnız Türkiye. `/destek` sayfası da aynı.
