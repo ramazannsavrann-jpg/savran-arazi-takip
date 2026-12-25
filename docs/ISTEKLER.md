@@ -212,3 +212,13 @@ Build 10 ile yapılacak: madde 42 ("Ortak" rolü) ve madde 37 (bidon → tank; u
 gizlilik etiketine "Financial Info → Other Financial Info", Play Veri güvenliğine "Finansal bilgiler → Diğer finansal
 bilgiler". **Kodda hazır, APK bekliyor:** Harita sürekli yenileme düzeltmesi + daha hızlı açılış
 (2026-12-16, `ILERLEME.md`). Mart 2027 fikirleri yukarıda (madde 24–25).
+
+## Sonraki güncelleme listesi (Ramazan "yap" deyince; her hesap/sohbet buradan alır)
+
+47. **Arazide "+ Diğer" ürün düğmesi (Ramazan, 2026-12-26 — henüz yapılmadı):** Arazi formunda ekili ürün düğmelerinin
+    (Domates … Fasulye) yanına "+ Diğer" düğmesi. Dokununca "Diğer ürün" kutusu açılır, dokunulmazsa gizli kalır. Kutu
+    bugün de var (`apps/mobile/src/components/FieldForm.tsx`); iş, onu daha görünür bir düğmeye bağlamak.
+    Not (Claude): düzenlenen arazide listede olmayan ürün varsa kutu açık gelmeli. Yerel değişiklik yok; main'e birleşince
+    otomatik güncellemeyle telefonlara gider.
+
+Aynı sürüm için daha önce not edilen: `MONTHLY_PRICE_TRY` 1200 → 600 (`ILERLEME.md` 2026-12-25, KARARLAR 114).

@@ -4,6 +4,11 @@ Her oturum sonunda en üste tarihli not ekle: yapılanlar, kalanlar, açık soru
 
 ---
 
+## 2026-12-26 — Sonraki güncelleme listesi (yalnız not, kod değişmedi)
+
+- Liste: `docs/ISTEKLER.md` en altta **"Sonraki güncelleme listesi"**. Yeni eklenen: madde 47, arazide "+ Diğer" ürün düğmesi.
+- **Sıradaki adım:** Ramazan "yap" deyince.
+
 ## 2026-12-25 (gece) — Amerikan İngilizcesi, bütün ülkelere para birimi, raporlarda gübre adı (KARARLAR 117)
 
 - Uygulama, Yardım, gübre adları ve İngilizce kullanım koşullarında Amerikan yazımı; test İngiliz yazımını yakalar.
