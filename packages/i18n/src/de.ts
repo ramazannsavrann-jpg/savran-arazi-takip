@@ -454,6 +454,9 @@ export const de: Messages = {
   help: {
     title: 'Hilfe',
     subtitle: 'Tippen Sie auf eine Frage, um die Antwort zu sehen.',
+    videoTitle: 'Anleitungsvideo ansehen',
+    videoHint: 'Von Anfang bis Ende',
+    videoWatch: 'Im Video ansehen',
     contactTitle: 'Keine Antwort gefunden?',
     contactText: 'Schreiben Sie uns eine E-Mail. Mit Ihrer Mitgliedsnummer können wir schneller helfen.',
     email: 'info@aisaasavran.com',

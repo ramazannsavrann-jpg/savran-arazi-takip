@@ -35,3 +35,21 @@ describe.each(LANGS)('Yardım soruları (ISTEKLER 41) — %s', (l: Lang) => {
     expect(all).not.toMatch(/ziraat danışman/i);
   });
 });
+
+describe('Kullanım videosu (KARARLAR 116)', () => {
+  const videos = (l: Lang) => {
+    setLang(l);
+    const out = [...tr.help.dealer, ...tr.help.farmer].flatMap((s) => s.items.flatMap((i) => i.video ?? []));
+    setLang('tr');
+    return out;
+  };
+  it('video yalnız Türkçe sorularda; saniyeler videonun içinde', () => {
+    expect(videos('tr').length).toBeGreaterThan(30);
+    for (const v of videos('tr')) expect(Number.isInteger(v) && v > 0 && v < 542).toBe(true);
+    for (const l of LANGS.filter((x) => x !== 'tr')) expect(videos(l)).toEqual([]);
+  });
+  it('arama sorusunda hastalık/zararlı yazın denmez (Ramazan, 2026-12-25)', () => {
+    const q = tr.help.dealer.flatMap((s) => s.items).find((i) => i.q === 'İlacı nasıl ararım?');
+    expect(JSON.stringify(q)).not.toMatch(/hastalık|zararlı/i);
+  });
+});

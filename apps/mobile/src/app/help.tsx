@@ -1,4 +1,5 @@
 import { tr, type HelpItem } from '@savran/i18n';
+import { helpVideoUrl, HOME_COUNTRY } from '@savran/shared';
 import { colors, fontFamily, shadow, sizes } from '@savran/theme';
 import { Redirect, router } from 'expo-router';
 import { useState } from 'react';
@@ -6,7 +7,7 @@ import { Linking, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { Icon } from '@/components/Icon';
 import { Text } from '@/components/Text';
 import { BigButton, TopBand } from '@/components/ui';
-import { useAuth } from '@/lib/auth';
+import { useAuth, useMyDealer } from '@/lib/auth';
 import { usePesticidesShown } from '@/lib/pesticides-shown';
 import { HOME } from '@/lib/routes';
 
@@ -18,11 +19,15 @@ export default function HelpScreen() {
   const { session, role } = useAuth();
   const [open, setOpen] = useState<string | null>(null);
   const pesticides = usePesticidesShown();
+  const { membership } = useMyDealer();
   if (session === undefined) return null;
   if (!session) return <Redirect href="/" />;
   const t = tr.help;
   const farmer = role === 'farmer';
-  const sections = (farmer ? t.farmer : t.dealer).filter((x) => !x.homeOnly || pesticides);
+  // İlaç Bilgisi soruları ve Türkçe kullanım videosu yalnız Türkiye'de (KARARLAR 84, 116).
+  const home = !farmer && membership ? membership.country === HOME_COUNTRY : pesticides;
+  const sections = (farmer ? t.farmer : t.dealer).filter((x) => !x.homeOnly || home);
+  const video = home && sections.some((x) => x.items.some((i) => i.video !== undefined));
   return (
     <View style={{ flex: 1, backgroundColor: colors.page }}>
       <TopBand
@@ -34,6 +39,15 @@ export default function HelpScreen() {
         }
       />
       <ScrollView contentContainerStyle={{ padding: sizes.screenPadding, gap: 12, paddingBottom: 48 }}>
+        {video ? (
+          <BigButton
+            title={t.videoTitle}
+            hint={t.videoHint}
+            icon={<Icon name="play" size={30} color={colors.white} />}
+            onPress={() => openVideo()}
+            style={{ marginBottom: 10 }}
+          />
+        ) : null}
         {sections.map((sec) => (
           <View key={sec.title} style={{ gap: 10, marginBottom: 10 }}>
             <Text style={s.section} accessibilityRole="header">
@@ -43,6 +57,7 @@ export default function HelpScreen() {
               <Question
                 key={item.q}
                 item={item}
+                video={video}
                 open={open === item.q}
                 onPress={() => setOpen((q) => (q === item.q ? null : item.q))}
               />
@@ -66,7 +81,19 @@ export default function HelpScreen() {
   );
 }
 
-function Question({ item, open, onPress }: { item: HelpItem; open: boolean; onPress: () => void }) {
+const openVideo = (second?: number) => void Linking.openURL(helpVideoUrl(second)).catch(() => undefined);
+
+function Question({
+  item,
+  video,
+  open,
+  onPress,
+}: {
+  item: HelpItem;
+  video: boolean;
+  open: boolean;
+  onPress: () => void;
+}) {
   return (
     <View style={s.card}>
       <Pressable
@@ -93,6 +120,14 @@ function Question({ item, open, onPress }: { item: HelpItem; open: boolean; onPr
             <View style={s.note}>
               <Text style={s.noteText}>{item.note}</Text>
             </View>
+          ) : null}
+          {video && item.video !== undefined ? (
+            <BigButton
+              variant="secondary"
+              title={tr.help.videoWatch}
+              icon={<Icon name="play" size={26} color={colors.blue} />}
+              onPress={() => openVideo(item.video)}
+            />
           ) : null}
         </View>
       ) : null}

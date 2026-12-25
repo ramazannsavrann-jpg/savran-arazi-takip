@@ -1,7 +1,8 @@
 import type { tr } from './tr';
 
-/** Yardım sorusu: ya adımlar (steps) ya düz cevap (text); note = altta küçük ek bilgi. */
-export type HelpItem = { q: string; steps?: readonly string[]; text?: string; note?: string };
+/** Yardım sorusu: ya adımlar (steps) ya düz cevap (text); note = altta küçük ek bilgi;
+ * video = kullanım videosunda konunun başladığı saniye (yalnız Türkçe; KARARLAR 116). */
+export type HelpItem = { q: string; steps?: readonly string[]; text?: string; note?: string; video?: number };
 /** homeOnly: yalnız Türkiye'de görünen bölüm (İlaç Bilgisi). */
 export type HelpSection = { title: string; items: HelpItem[]; homeOnly?: boolean };
 

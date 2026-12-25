@@ -461,6 +461,9 @@ export const it: Messages = {
   help: {
     title: 'Aiuto',
     subtitle: 'Tocca una domanda per vedere la risposta.',
+    videoTitle: 'Guarda il video di utilizzo',
+    videoHint: 'Dall’inizio alla fine',
+    videoWatch: 'Guarda nel video',
     contactTitle: 'Non hai trovato la risposta?',
     contactText: 'Scrivici un’e-mail. Con il tuo numero di iscrizione ti aiutiamo più in fretta.',
     email: 'info@aisaasavran.com',

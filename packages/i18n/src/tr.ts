@@ -545,6 +545,9 @@ export const tr = {
   help: {
     title: 'Yardım',
     subtitle: 'Sorunuza dokunun, cevabı açılır.',
+    videoTitle: 'Kullanım videosunu izle',
+    videoHint: 'Baştan sona, 9 dakika',
+    videoWatch: 'Videoda izle',
     contactTitle: 'Cevabı bulamadınız mı?',
     contactText: 'Bize e-posta yazın. Üye numaranızı da eklerseniz daha hızlı yardımcı oluruz.',
     email: 'info@aisaasavran.com',

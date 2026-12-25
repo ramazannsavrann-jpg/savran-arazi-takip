@@ -11,7 +11,8 @@
             "4 rakamlı kodu söyleyin, QR'ı okutun ya da \"WhatsApp ile gönder\"e basın.",
             "Çiftçi uygulamayı indirir, \"Çiftçi girişi\"nden hesap açıp kodu yazar."
           ],
-          "note": "Kod 30 dakika geçerlidir ve bir kez kullanılır. Süresi dolarsa yeni kod oluşturun."
+          "note": "Kod 30 dakika geçerlidir ve bir kez kullanılır. Süresi dolarsa yeni kod oluşturun.",
+          "video": 102
         },
         {
           "q": "Çalışan nasıl eklerim?",
@@ -20,7 +21,8 @@
             "Siz Diğer → Çalışanlar'a girip numarayı yazın, \"Çalışan ekle\"ye basın.",
             "Çalışanınız uygulamayı açıp \"Onayla\"ya basar."
           ],
-          "note": "Çalışanı bayi sahibi/zirai danışman ya da ortağı ekler. Davet 7 gün geçerlidir."
+          "note": "Çalışanı bayi sahibi/zirai danışman ya da ortağı ekler. Davet 7 gün geçerlidir.",
+          "video": 58
         },
         {
           "q": "Ortağımı nasıl eklerim?",
@@ -29,7 +31,8 @@
             "Diğer → Çalışanlar'da adının altındaki \"Ortak yap\"a basın.",
             "\"Evet, ortak yap\" ile onaylayın."
           ],
-          "note": "Ortak sizin gibi çalışan ekler, bilgileri değiştirir ve abone olabilir. Sizi çıkaramaz, başkasını ortak yapamaz."
+          "note": "Ortak sizin gibi çalışan ekler, bilgileri değiştirir ve abone olabilir. Sizi çıkaramaz, başkasını ortak yapamaz.",
+          "video": 93
         },
         {
           "q": "Gübreleme planı nasıl yazarım?",
@@ -40,7 +43,18 @@
             "Her gübrenin miktarını yazın. Başka sulama varsa \"Sulama ekle\"ye basın.",
             "\"Kaydet\"e basın."
           ],
-          "note": "Çiftçinin arazisi yoksa önce çiftçinin sayfasında \"Arazi ekle\"ye basın."
+          "note": "Çiftçinin arazisi yoksa önce çiftçinin sayfasında \"Arazi ekle\"ye basın.",
+          "video": 179
+        },
+        {
+          "q": "Yazılan planı nasıl bulurum?",
+          "steps": [
+            "Alttan Planlar'a basın.",
+            "\"Çiftçi adıyla ara\" kutusuna çiftçinin adını yazın. Eski planlar da çıkar.",
+            "Açmak istediğiniz plana dokunun."
+          ],
+          "note": "Adını hatırlamıyorsanız \"Bugün\", \"Dün\" ya da \"Tarih aralığı\"na basın. Sizin ve iş arkadaşlarınızın yazdığı bütün planlar buradadır.",
+          "video": 265
         }
       ]
     },
@@ -48,13 +62,34 @@
       "title": "Planlar",
       "items": [
         {
+          "q": "Gübreyi listeden nasıl seçerim?",
+          "steps": [
+            "Plan yazarken \"Gübre ekle\"ye basın.",
+            "Gübreyi adıyla arayın ya da bölümlerden birini açın.",
+            "İstediğiniz gübreleri işaretleyin, alttaki mavi düğmeye basın.",
+            "Her gübrenin miktarını yazın."
+          ],
+          "note": "En çok yazdığınız gübreler üstte, \"Sık kullanılanlar\"da durur.",
+          "video": 198
+        },
+        {
+          "q": "İkinci sulamayı nasıl eklerim?",
+          "steps": [
+            "Plan yazarken \"Sulama ekle\"ye basın.",
+            "Yeni sulamada \"Gübre ekle\"ye basıp gübreleri seçin."
+          ],
+          "note": "Yanlış eklediğiniz sulamayı \"Bu sulamayı sil\" ile çıkarırsınız.",
+          "video": 217
+        },
+        {
           "q": "Eski plandan yeni plan nasıl yaparım?",
           "steps": [
             "Eski planı açın.",
             "En altlara inip \"Bu plandan yeni plan\"a basın.",
             "Gübreler ve miktarlar dolu gelir. Değişenleri düzeltip \"Kaydet\"e basın."
           ],
-          "note": "Eski plan değişmez."
+          "note": "Eski plan değişmez.",
+          "video": 332
         },
         {
           "q": "Planı çiftçiye nasıl gönderirim?",
@@ -62,12 +97,24 @@
             "Planı açın.",
             "Çiftçi uygulamaya bağlıysa \"Çiftçiye gönder\"e basın. Plan onun telefonuna gider.",
             "İsterseniz \"WhatsApp ile Paylaş\"a basıp kişiyi seçin."
-          ]
+          ],
+          "video": 236
         },
         {
           "q": "Çiftçide uygulama yoksa ne yaparım?",
           "steps": ["Planı her zamanki gibi yazıp kaydedin.", "\"WhatsApp ile Paylaş\"a basıp kişiyi seçin."],
-          "note": "Çiftçiyi kaydetmek istemiyorsanız \"Yeni plan\"dan sonra en üstteki \"Kayıtsız çiftçi\"yi seçin."
+          "note": "Çiftçiyi kaydetmek istemiyorsanız \"Yeni plan\"dan sonra en üstteki \"Kayıtsız çiftçi\"yi seçin.",
+          "video": 248
+        },
+        {
+          "q": "Çiftçiyi kaydetmeden nasıl plan yazarım?",
+          "steps": [
+            "Alttaki mavi \"Yeni plan\" düğmesine basın.",
+            "En üstteki \"Kayıtsız çiftçi\"yi seçin.",
+            "Planı yazıp \"Kaydet\"e basın.",
+            "\"WhatsApp ile Paylaş\"a basıp kişiyi seçin."
+          ],
+          "video": 255
         },
         {
           "q": "Gönderdiğim planı nasıl düzeltirim?",
@@ -75,12 +122,14 @@
             "Planı açıp \"Düzenle\"ye basın.",
             "Düzeltip \"Kaydet\"e basın.",
             "Planı yeniden gönderin. Göndermezseniz çiftçi eski hâlini görür."
-          ]
+          ],
+          "video": 317
         },
         {
           "q": "Planı nasıl iptal ederim?",
           "steps": ["Planı açıp \"Planı iptal et\"e basın.", "\"Evet, iptal et\" ile onaylayın."],
-          "note": "İptal geri alınamaz. Plan silinmez, Diğer → İptal Edilenler'de durur."
+          "note": "İptal geri alınamaz. Plan silinmez, Diğer → İptal Edilenler'de durur.",
+          "video": 339
         },
         {
           "q": "Listede olmayan gübreyi nasıl yazarım?",
@@ -88,12 +137,75 @@
             "Plan yazarken \"Listede yoksa kendim yazayım\"a basın.",
             "Gübrenin adını yazıp \"Kaydet\"e basın. Gübre o sulamaya eklenir."
           ],
-          "note": "Yazdığınız gübre sonraki planlarda da listede çıkar. Başka bayiler/zirai danışmanlar görmez."
+          "note": "Yazdığınız gübre sonraki planlarda da listede çıkar. Başka bayiler/zirai danışmanlar görmez.",
+          "video": 222
+        },
+        {
+          "q": "İptal ettiğim planları nerede görürüm?",
+          "steps": ["Diğer → İptal Edilenler'e girin.", "Çiftçi adıyla arayın ya da tarih seçin."],
+          "video": 344
+        },
+        {
+          "q": "Göndermeyi unuttuğum plan var mı, nasıl görürüm?",
+          "steps": [
+            "Alttan Planlar'a basın.",
+            "Üstteki sarı \"Bekleyen\" kutusuna basın.",
+            "Planı açıp \"Çiftçiye gönder\"e basın."
+          ],
+          "video": 299
+        },
+        {
+          "q": "Çalışanımın bugün yazdığı planları nasıl görürüm?",
+          "text": "Planlar ekranının üstünde bugün plan yazanların adları durur. Adına dokunun, bugün yazdığı planlar açılır.",
+          "note": "Önceki günler için Diğer → Raporlar'a girip tarihi ve kişiyi seçin.",
+          "video": 305
+        },
+        {
+          "q": "Bir arazinin bütün planlarını nasıl görürüm?",
+          "text": "Çiftçiler'den çiftçiyi, sonra araziyi açın. \"Gübreleme planları\" başlığının altında o arazinin planları durur.",
+          "video": 309
         }
       ]
     },
     {
-      "title": "Arazi ve harita",
+      "title": "Çiftçiler ve çalışanlar",
+      "items": [
+        {
+          "q": "Çiftçiye nasıl arazi eklerim?",
+          "steps": [
+            "Çiftçiler'den çiftçiyi açın, \"Arazi ekle\"ye basın.",
+            "Arazinin adını ve alanını yazın, ekili ürünü seçin.",
+            "\"Kaydet\"e basın."
+          ],
+          "note": "Birden çok ürün varsa hepsini seçebilirsiniz.",
+          "video": 114
+        },
+        {
+          "q": "Kayıtlı çiftçiyi uygulamaya nasıl bağlarım?",
+          "steps": [
+            "Çiftçinin sayfasını açıp \"Bağlantı kodu oluştur\"a basın.",
+            "4 rakamlı kodu söyleyin, QR'ı okutun ya da \"WhatsApp ile gönder\"e basın.",
+            "Çiftçi \"Çiftçi girişi\"nden hesabını açar, kodu yazıp \"Bağlan\"a basar."
+          ],
+          "note": "Bağlanınca sayfasında \"Uygulamaya bağlı\" yazar.",
+          "video": 150
+        },
+        {
+          "q": "Artık çalışmadığım çiftçiyi listeden nasıl kaldırırım?",
+          "steps": ["Çiftçinin sayfasını açın.", "En alttaki \"Pasife al\"a basıp onaylayın."],
+          "note": "Kayıtları silinmez. Geri almak için Diğer → Pasif çiftçiler'den çiftçiyi açıp \"Aktif yap\"a basın.",
+          "video": 138
+        },
+        {
+          "q": "Çalışanım neleri göremez?",
+          "text": "Çalışanın menüsünde Çalışanlar ve Bayi/zirai danışman bilgileri bulunmaz. Çiftçileri, arazileri, planları ve ziyaretleri sizin gibi görür, plan yazabilir.",
+          "note": "Harita renklerini de yalnız bayi sahibi/zirai danışman ya da ortağı değiştirir.",
+          "video": 84
+        }
+      ]
+    },
+    {
+      "title": "Arazi, ziyaret ve harita",
       "items": [
         {
           "q": "Arazinin konumunu nasıl işaretlerim?",
@@ -102,12 +214,113 @@
             "\"Konumu belirle\"ye basın. Konum izni sorulursa izin verin.",
             "Mavi iğne araziyi göstermiyorsa sürükleyin.",
             "\"Bu konumu kaydet\"e basın."
-          ]
+          ],
+          "video": 126
         },
         {
           "q": "Haritadaki renkler ne demek?",
           "text": "Araziye ne kadar süredir gidilmediğini gösterir. Renkleri değiştirmediyseniz: mavi yakın zamanda gidildi, sarı ziyaret sınırını aştı, kırmızı uzun süredir gidilmedi, siyah hiç gidilmedi.",
-          "note": "Gün sınırlarını ve renkleri bayi sahibi/zirai danışman ya da ortağı Diğer → Ayarlar → Harita renkleri'nden değiştirir. Bir araziye gübreleme planı yazınca ziyaret de sayılır."
+          "note": "Gün sınırlarını ve renkleri bayi sahibi/zirai danışman ya da ortağı Diğer → Ayarlar → Harita renkleri'nden değiştirir. Bir araziye gübreleme planı yazınca ziyaret de sayılır.",
+          "video": 372
+        },
+        {
+          "q": "Önce hangi araziye gitmeliyim?",
+          "text": "Alttan Ziyaret'e basın. \"Önce bunlara gidin\" başlığının altında en çok bekleyen araziler en üstte durur.",
+          "video": 351
+        },
+        {
+          "q": "Ziyareti nasıl kaydederim?",
+          "text": "Ayrıca bir şey yapmanız gerekmez. Araziye gübreleme planı yazınca ziyaret de sayılır.",
+          "note": "Kimin, ne zaman gittiği arazinin sayfasında \"Ziyaret geçmişi\" başlığının altında durur.",
+          "video": 357
+        },
+        {
+          "q": "Araziye yol tarifini nasıl alırım?",
+          "steps": ["Diğer → Harita'ya girip arazinin işaretine dokunun.", "\"Yol tarifi\"ne basın."],
+          "note": "Birkaç araziye gidecekseniz her birinde \"Rotaya ekle\"ye, sonra \"Rotayı haritada aç\"a basın.",
+          "video": 386
+        }
+      ]
+    },
+    {
+      "title": "Raporlar",
+      "items": [
+        {
+          "q": "Kimin kaç plan yazdığını, nereye gittiğini nasıl görürüm?",
+          "steps": [
+            "Diğer → Raporlar'a girin.",
+            "\"Bugün\", \"Bu hafta\", \"Bu ay\" ya da \"Tarih aralığı\"nı seçin.",
+            "Bir kişiye bakmak için üstten adını seçin."
+          ],
+          "note": "Gidilen ve gidilmeyen araziler, yazılan planlar ve en çok yazılan gübreler burada görünür.",
+          "video": 393
+        },
+        {
+          "q": "Raporu nasıl paylaşırım?",
+          "text": "Diğer → Raporlar'da en alttaki \"WhatsApp ile paylaş\"a basıp kişiyi seçin.",
+          "video": 410
+        }
+      ]
+    },
+    {
+      "title": "İlaç Bilgisi",
+      "homeOnly": true,
+      "items": [
+        {
+          "q": "İlacı nasıl ararım?",
+          "steps": [
+            "Diğer → İlaç Bilgisi'ne girin.",
+            "Bitkiyi seçin.",
+            "Kutuya ilacın ticari ismini ya da etkili maddesini yazın."
+          ],
+          "video": 415
+        },
+        {
+          "q": "İlaç Bilgisi'ndeki hasat günü ne demek?",
+          "text": "\"Son ilaçlama ile hasat arası: 7 gün\" yazıyorsa, son ilaçlamadan sonra hasat için en az 7 gün beklenir.",
+          "note": "Uygulamadan önce mutlaka ürün etiketini okuyun.",
+          "video": 440
+        },
+        {
+          "q": "Bombus bilgisi ne demek?",
+          "text": "Domateste görünür. Kovanı kaç gün kapalı tutacağınızı ya da seradan kaç gün çıkaracağınızı gösterir.",
+          "note": "Uygulamadan önce mutlaka ürün etiketini okuyun.",
+          "video": 450
+        },
+        {
+          "q": "Biberde yararlı böceğe zarar vermeyen ilacı nasıl bulurum?",
+          "steps": [
+            "İlaç Bilgisi'nde \"Biber\"i seçin.",
+            "Serada salınan yararlı böcekleri işaretleyin.",
+            "\"Sadece sıkılabilenleri göster\"i açın."
+          ],
+          "note": "Bu bilgi yol göstermek içindir. Uygulamadan önce ürün etiketini okuyun, yararlı böcek firmanızla görüşün.",
+          "video": 458
+        }
+      ]
+    },
+    {
+      "title": "Gübre kataloğu ve karışım",
+      "items": [
+        {
+          "q": "Kendi ürünümü nasıl eklerim?",
+          "steps": [
+            "Diğer → Gübre kataloğu'na girin.",
+            "\"Kendi ürününü ekle\"ye basın.",
+            "Ürünün adını yazın, kategorisini seçip \"Kaydet\"e basın."
+          ],
+          "note": "Eklediğiniz ürünü yalnız siz ve çalışanlarınız görür.",
+          "video": 482
+        },
+        {
+          "q": "Hangi gübreler aynı tanka konmaz?",
+          "steps": [
+            "Diğer → Gübre Karışımı'na girin.",
+            "Bir gübreye dokunun.",
+            "\"Koymayın\" yazanlar o gübreyle aynı tanka konmaz; nedeni altında yazar."
+          ],
+          "note": "Emin değilseniz önce bir kavanozda deneyin.",
+          "video": 492
         }
       ]
     },
@@ -146,6 +359,25 @@
       "title": "Hesap ve ayarlar",
       "items": [
         {
+          "q": "Bayi/zirai danışman olarak nasıl kayıt olurum?",
+          "steps": [
+            "\"Bayi/Zirai danışman girişi\"ne, sonra \"Hesap oluştur\"a basın.",
+            "Adınızı, e-postanızı ve şifrenizi yazın. E-postanıza gelen 6 haneli kodu girin.",
+            "Bayi mi, zirai danışman mı olduğunuzu seçin, bilgilerinizi yazıp \"Başvuruyu gönder\"e basın."
+          ],
+          "note": "Google ile, iPhone'da Apple ile de kayıt olabilirsiniz.",
+          "video": 17
+        },
+        {
+          "q": "Çalışan olarak nasıl kayıt olurum?",
+          "steps": [
+            "Açılışta \"Bayi/zirai danışman çalışanıyım\"ı seçip hesap açın.",
+            "Ekranda çıkan, ST ile başlayan üye numaranızı bayi sahibinize/zirai danışmanınıza söyleyin.",
+            "O sizi ekleyince uygulamayı açıp \"Onayla\"ya basın."
+          ],
+          "video": 58
+        },
+        {
           "q": "Şifremi unuttum, ne yapayım?",
           "steps": [
             "Giriş ekranında \"Şifremi unuttum\"a basın.",
@@ -156,7 +388,13 @@
         },
         {
           "q": "Yazıları nasıl büyütürüm?",
-          "text": "Diğer → Ayarlar → Yazı boyutu'na girin. \"Büyük\" ya da \"Çok büyük\"ü seçin."
+          "text": "Diğer → Ayarlar → Yazı boyutu'na girin. \"Büyük\" ya da \"Çok büyük\"ü seçin.",
+          "video": 507
+        },
+        {
+          "q": "Sık kullanılanlarda kaç gübre görünsün, nasıl seçerim?",
+          "text": "Diğer → Ayarlar → Sık kullanılanlar'a girin. Kaç gübre görüneceğini ve son kaç güne bakılacağını seçin.",
+          "video": 514
         },
         {
           "q": "Uygulamanın dilini nasıl değiştiririm?",
@@ -166,6 +404,11 @@
           "q": "Hesabımı nasıl silerim?",
           "text": "Diğer → Hesabım → \"Hesabımı sil\"e basın ve onaylayın.",
           "note": "Geri alınamaz. Bayi sahibi/zirai danışman hesabını silerse bütün çiftçi, arazi, plan ve ziyaret kayıtları da silinir. Ortağı varsa kayıtlar silinmez, ortağına geçer."
+        },
+        {
+          "q": "Uygulamayı bilgisayardan kullanabilir miyim?",
+          "text": "Evet. Bilgisayarda arazi.aisaasavran.com adresini açıp aynı hesapla girin.",
+          "video": 530
         }
       ]
     }

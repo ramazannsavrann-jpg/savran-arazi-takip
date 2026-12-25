@@ -4,10 +4,17 @@ Her oturum sonunda en üste tarihli not ekle: yapılanlar, kalanlar, açık soru
 
 ---
 
+## 2026-12-25 — Yardım: yeni sorular ve kullanım videosu (KARARLAR 116)
+
+- Bayi/zirai danışman Yardım'ı 20 → 47 soru, 40'ında "Videoda izle"; üstte tüm video. Yalnız Türkiye. `/destek` sayfası da aynı.
+- 1.1.0 App Store'da yayında (2026-12-23), CLAUDE.md'deki gönderme yasağı kaldırıldı. Bu, 1.1.0'dan sonraki ilk otomatik güncelleme: 1.0'daki iPhone'lar da yeni kodu alır. Yerel parça karşılaştırması yapıldı (tek yeni modül `expo-iap`, isteğe bağlı yükleniyor); gerçek 1.0 telefonda denenmedi.
+- Google Play sürümü (38) otomatik güncellemeden önce derlendiği için bunu sonraki derlemeyle alır.
+- **Kaldı:** yeni soruların öteki dilleri; çiftçi videosu.
+
 ## 2026-12-25 — İlaç Bilgisi: hastalık/zararlı adıyla arama (KARARLAR 115)
 
 - Migration `20261225102343_ilac_hastalik_arama` canlıda (canlı veride denendi: "külleme" 0 → 2.806 kayıt): arama anahtarına zararlı/hastalık adları eklendi. Uygulama ve web kodu değişmedi.
-- **Kaldı:** arama kutusunda hâlâ "Ticari isim veya etkili madde" yazıyor (`packages/i18n`, 7 dil: `pesticides.search`). `packages` gönderme yasağı kalkınca "Ticari isim, etkili madde veya hastalık/zararlı" yapılacak.
+- Arama kutusundaki yazı aynı kalır: ekranda hastalık/zararlı yazın denmez (Ramazan, 2026-12-25).
 
 ## 2026-12-25 — Türkiye abonelik fiyatı 599,99 TL (KARARLAR 114)
 
