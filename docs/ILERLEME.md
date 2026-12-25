@@ -6,7 +6,7 @@ Her oturum sonunda en üste tarihli not ekle: yapılanlar, kalanlar, açık soru
 
 ## 2026-12-25 — İlaç Bilgisi: hastalık/zararlı adıyla arama (KARARLAR 115)
 
-- Migration `ilac_hastalik_arama`: arama anahtarına zararlı/hastalık adları eklendi. Uygulama ve web kodu değişmedi.
+- Migration `20261225102343_ilac_hastalik_arama` canlıda (canlı veride denendi: "külleme" 0 → 2.806 kayıt): arama anahtarına zararlı/hastalık adları eklendi. Uygulama ve web kodu değişmedi.
 - **Kaldı:** arama kutusunda hâlâ "Ticari isim veya etkili madde" yazıyor (`packages/i18n`, 7 dil: `pesticides.search`). `packages` gönderme yasağı kalkınca "Ticari isim, etkili madde veya hastalık/zararlı" yapılacak.
 
 ## 2026-12-25 — Türkiye abonelik fiyatı 599,99 TL (KARARLAR 114)
