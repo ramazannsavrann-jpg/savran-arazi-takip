@@ -8,6 +8,7 @@ from asc import APP_ID, all_pages, asc
 
 HEDEF = {"ONE_MONTH": Decimal("599.99"), "SIX_MONTHS": Decimal("3299.99"), "ONE_YEAR": Decimal("5999.99")}
 ESKI = {"ONE_MONTH": Decimal("1199.99"), "SIX_MONTHS": Decimal("6599.99"), "ONE_YEAR": Decimal("11999.99")}
+BUGUN = datetime.date.today().isoformat()
 UYGULA = sys.argv[1:] == ["uygula"]
 
 
@@ -62,19 +63,28 @@ for sid, per, now, point, rows in plan:
     if now == HEDEF[per]:
         print(per, "zaten hedefte")
         continue
-    asc("POST", "/subscriptionPrices", {"data": {
-        "type": "subscriptionPrices",
-        "attributes": {"startDate": None, "preserveCurrentPrice": False},
-        "relationships": {
-            "subscription": {"data": {"type": "subscriptions", "id": sid}},
-            "territory": {"data": {"type": "territories", "id": "TUR"}},
-            "subscriptionPricePoint": {"data": {"type": "subscriptionPricePoints", "id": point}}}}})
-    print(per, "gönderildi")
+    if any(r[0] == "TUR" and (r[2] or "") > BUGUN and r[1] == HEDEF[per] for r in rows):
+        print(per, "zaten planlı")
+        continue
+    # Onaylı abonelikte başlangıç tarihi zorunlu: önce bugün, Apple kabul etmezse yarın.
+    for gun in (0, 1):
+        tarih = (datetime.date.today() + datetime.timedelta(days=gun)).isoformat()
+        if asc("POST", "/subscriptionPrices", {"data": {
+                "type": "subscriptionPrices",
+                "attributes": {"startDate": tarih, "preserveCurrentPrice": False},
+                "relationships": {
+                    "subscription": {"data": {"type": "subscriptions", "id": sid}},
+                    "territory": {"data": {"type": "territories", "id": "TUR"}},
+                    "subscriptionPricePoint": {"data": {"type": "subscriptionPricePoints", "id": point}}}}}, soft=True) is not None:
+            print(per, "gönderildi, başlangıç", tarih)
+            break
+    else:
+        sys.exit(f"{per} kabul edilmedi")
 time.sleep(20)
 bad = False
 for sid, per, now, point, rows in plan:
     new = prices(sid)
-    ok_tr = current(new) == HEDEF[per]
+    ok_tr = current(new) == HEDEF[per] or any(r[0] == "TUR" and (r[2] or "") > BUGUN and r[1] == HEDEF[per] for r in new)
     ok_other = [r for r in new if r[0] != "TUR"] == [r for r in rows if r[0] != "TUR"]
     print(f"{per}: Türkiye {current(new)} {'TAMAM' if ok_tr else 'BEKLENMEDİK'} | yurt dışı {'aynı' if ok_other else 'FARKLI!'}")
     print("   Türkiye kayıtları:", [tuple(map(str, r)) for r in new if r[0] == "TUR"])
