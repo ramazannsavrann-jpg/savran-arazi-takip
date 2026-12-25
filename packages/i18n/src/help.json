@@ -425,12 +425,13 @@
             "4 rakamlı kodu yazıp \"Bağlan\"a basın.",
             "Size gönderilen planlar Planlarım'da görünür."
           ],
-          "note": "Başka bir bayiye/zirai danışmana da bağlanmak için Profil → \"Başka bayi/zirai danışman ekle\"ye basın."
+          "video": 38
         },
         {
           "q": "Bağlantı kodu çalışmıyor, ne yapayım?",
           "text": "Kod 30 dakika geçerlidir ve yalnız bir kez kullanılır. Bayinizden/zirai danışmanınızdan yeni kod isteyin.",
-          "note": "Çok fazla yanlış kod yazdıysanız 15 dakika bekleyin."
+          "note": "Çok fazla yanlış kod yazdıysanız 15 dakika bekleyin.",
+          "video": 51
         },
         {
           "q": "Bildirim gelmiyor, ne yapayım?",
@@ -446,23 +447,38 @@
       "title": "Planlar ve araziler",
       "items": [
         {
+          "q": "Gelen planı nasıl okurum?",
+          "text": "Önce birinci sulamada, altında ikinci sulamada hangi gübreleri vereceğiniz yazar. Sağdaki miktar arazinin tamamı için değildir; hangi alan için olduğu miktarların üstünde yazar.",
+          "note": "Bayinizin/zirai danışmanınızın notu varsa sarı kutuda yazar.",
+          "video": 83
+        },
+        {
+          "q": "Başka bir bayiye/zirai danışmana da bağlanabilir miyim?",
+          "text": "Evet. Profil → \"Başka bayi/zirai danışman ekle\"ye basıp ondan aldığınız kodu yazın. Hepsinin planı Planlarım'da görünür.",
+          "video": 275
+        },
+        {
           "q": "Eski planlarım nerede?",
           "text": "Planlarım'da en alttaki \"Eski planlar\"a basın.",
-          "note": "Aynı araziye yeni plan gelince eskisi oraya geçer, silinmez."
+          "note": "Aynı araziye yeni plan gelince eskisi oraya geçer, silinmez.",
+          "video": 101
         },
         {
           "q": "Planda \"Güncellendi\" ne demek?",
-          "text": "Bayiniz/zirai danışmanınız gönderdiği planı düzeltmiş demektir. Gördüğünüz plan en son hâlidir."
+          "text": "Bayiniz/zirai danışmanınız gönderdiği planı düzeltmiş demektir. Gördüğünüz plan en son hâlidir.",
+          "video": 95
         },
         {
           "q": "İptal edilen planı nerede görürüm?",
           "text": "Planlarım'da en alttaki \"İptal Edilenler\"e basın.",
-          "note": "İptal edilen planı uygulamayın. Emin değilseniz bayinize/zirai danışmanınıza sorun."
+          "note": "İptal edilen planı uygulamayın. Emin değilseniz bayinize/zirai danışmanınıza sorun.",
+          "video": 107
         },
         {
           "q": "Arazilerimi nerede görürüm?",
           "text": "Alttan Arazilerim'e basın. Bayinizin/zirai danışmanınızın sizin için kaydettiği araziler ve ekili ürünler burada görünür.",
-          "note": "Arazi ekleme ve düzeltmeyi bayiniz/zirai danışmanınız yapar. Yanlış bir bilgi varsa ona söyleyin."
+          "note": "Arazi ekleme ve düzeltmeyi bayiniz/zirai danışmanınız yapar. Yanlış bir bilgi varsa ona söyleyin.",
+          "video": 115
         }
       ]
     },
@@ -477,12 +493,14 @@
             "\"Satış ekle\"ye basın.",
             "Tarihi, miktarı ve fiyatı yazın. Komisyoncuya mı, direkt mi sattığınızı seçip \"Kaydet\"e basın."
           ],
-          "note": "İnternet gerekir. Komisyonu uygulama düşer, size kalan parayı gösterir."
+          "note": "İnternet gerekir. Komisyonu uygulama düşer, size kalan parayı gösterir.",
+          "video": 131
         },
         {
           "q": "Ne kadar kazandığımı nerede görürüm?",
           "text": "Profil → Satışlarım'a girin. En üstte devam eden sezonların net kazancı yazar.",
-          "note": "Bir ürüne dokununca toplam miktarı, ortalama fiyatı ve toplam komisyonu da görürsünüz."
+          "note": "Bir ürüne dokununca toplam miktarı, ortalama fiyatı ve toplam komisyonu da görürsünüz.",
+          "video": 174
         },
         {
           "q": "Yanlış yazdığım satışı nasıl düzeltirim?",
@@ -491,16 +509,19 @@
             "Yanlış yazdığınız satışa dokunun.",
             "\"Düzenle\"ye ya da \"Sil\"e basın."
           ],
-          "note": "Silinen satış geri gelmez."
+          "note": "Silinen satış geri gelmez.",
+          "video": 185
         },
         {
           "q": "Sezon bitince ne olur?",
           "text": "Bitiş tarihi geçince sezon \"Geçmiş sezonlar\"a iner, kayıtlarınız silinmez.",
-          "note": "Bitiş tarihinden sonraki bir satışı yazarsanız uygulama size sorar: eski sezona mı, yeni sezona mı yazılsın."
+          "note": "Bitiş tarihinden sonraki bir satışı yazarsanız uygulama size sorar: eski sezona mı, yeni sezona mı yazılsın.",
+          "video": 189
         },
         {
           "q": "Satışlarımı kim görür?",
-          "text": "Yalnız siz görürsünüz. Bayiniz/zirai danışmanınız göremez."
+          "text": "Yalnız siz görürsünüz. Bayiniz/zirai danışmanınız göremez.",
+          "video": 136
         }
       ]
     },
@@ -514,12 +535,14 @@
             "Alttan İlaç Bilgisi'ne basın.",
             "Bitkiyi seçin.",
             "Kutuya ilacın ticari ismini ya da etkili maddesini yazın."
-          ]
+          ],
+          "video": 196
         },
         {
           "q": "İlaç Bilgisi'ndeki gün sayıları ne demek?",
           "text": "\"Son ilaçlama ile hasat arası: 7 gün\" yazıyorsa, son ilaçlamadan sonra hasat için en az 7 gün beklenir. \"Bombus\" satırı, kovanın kaç gün kapalı tutulacağını ya da seradan çıkarılacağını gösterir.",
-          "note": "Uygulamadan önce mutlaka ürün etiketini okuyun."
+          "note": "Uygulamadan önce mutlaka ürün etiketini okuyun.",
+          "video": 221
         },
         {
           "q": "Biberde yararlı böceğe zarar vermeyen ilacı nasıl bulurum?",
@@ -528,7 +551,8 @@
             "Serada salınan yararlı böcekleri işaretleyin.",
             "\"Sadece sıkılabilenleri göster\"i açın."
           ],
-          "note": "Bu bilgi yol göstermek içindir. Uygulamadan önce ürün etiketini okuyun, yararlı böcek firmanızla görüşün."
+          "note": "Bu bilgi yol göstermek içindir. Uygulamadan önce ürün etiketini okuyun, yararlı böcek firmanızla görüşün.",
+          "video": 236
         }
       ]
     },
@@ -542,7 +566,8 @@
             "Bir gübreye dokunun.",
             "\"Koymayın\" yazanlar o gübreyle aynı tanka konmaz; nedeni altında yazar."
           ],
-          "note": "Emin değilseniz önce bir kavanozda deneyin."
+          "note": "Emin değilseniz önce bir kavanozda deneyin.",
+          "video": 258
         }
       ]
     },
@@ -556,7 +581,8 @@
             "Adınızı, e-postanızı ve şifrenizi yazın.",
             "E-postanıza gelen 6 haneli kodu girin."
           ],
-          "note": "Google ile, iPhone'da Apple ile de kayıt olabilirsiniz."
+          "note": "Google ile, iPhone'da Apple ile de kayıt olabilirsiniz.",
+          "video": 14
         },
         {
           "q": "Şifremi unuttum, ne yapayım?",
@@ -573,7 +599,8 @@
         },
         {
           "q": "Yazıları nasıl büyütürüm?",
-          "text": "Profil → Yazı boyutu'na girin. \"Büyük\" ya da \"Çok büyük\"ü seçin."
+          "text": "Profil → Yazı boyutu'na girin. \"Büyük\" ya da \"Çok büyük\"ü seçin.",
+          "video": 286
         },
         {
           "q": "Uygulamanın dilini nasıl değiştiririm?",

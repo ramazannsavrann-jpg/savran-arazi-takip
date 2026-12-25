@@ -9,8 +9,8 @@ Her oturum sonunda en üste tarihli not ekle: yapılanlar, kalanlar, açık soru
 - Bayi/zirai danışman Yardım'ı 20 → 47 soru, 40'ında "Videoda izle"; üstte tüm video. Yalnız Türkiye. `/destek` sayfası da aynı.
 - 1.1.0 App Store'da yayında (2026-12-23), CLAUDE.md'deki gönderme yasağı kaldırıldı. Bu, 1.1.0'dan sonraki ilk otomatik güncelleme: 1.0'daki iPhone'lar da yeni kodu alır. Yerel parça karşılaştırması yapıldı (tek yeni modül `expo-iap`, isteğe bağlı yükleniyor); gerçek 1.0 telefonda denenmedi.
 - Google Play sürümü (38) otomatik güncellemeden önce derlendiği için bunu sonraki derlemeyle alır.
-- Çiftçi Yardım'ı 9 → 22 soru (planlar ve araziler, satışlar, İlaç Bilgisi, karışım, hesap); videosuz.
-- **Kaldı (Ramazan: sonra):** yeni soruların öteki dilleri; çiftçi videosu.
+- Çiftçi Yardım'ı 9 → 22 soru (planlar ve araziler, satışlar, İlaç Bilgisi, karışım, hesap). Sonra çiftçi videosu yapıldı (YouTube VLvdj8h9wwg): 24 soru, 19'unda "Videoda izle".
+- **Kaldı (Ramazan: sonra):** yeni soruların öteki dilleri.
 
 ## 2026-12-25 — İlaç Bilgisi: hastalık/zararlı adıyla arama (KARARLAR 115)
 

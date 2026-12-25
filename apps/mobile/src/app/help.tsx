@@ -1,5 +1,5 @@
 import { tr, type HelpItem } from '@savran/i18n';
-import { helpVideoUrl, HOME_COUNTRY } from '@savran/shared';
+import { helpVideoUrl, HOME_COUNTRY, type HelpVideoRole } from '@savran/shared';
 import { colors, fontFamily, shadow, sizes } from '@savran/theme';
 import { Redirect, router } from 'expo-router';
 import { useState } from 'react';
@@ -27,6 +27,7 @@ export default function HelpScreen() {
   // İlaç Bilgisi soruları ve Türkçe kullanım videosu yalnız Türkiye'de (KARARLAR 84, 116).
   const home = !farmer && membership ? membership.country === HOME_COUNTRY : pesticides;
   const sections = (farmer ? t.farmer : t.dealer).filter((x) => !x.homeOnly || home);
+  const side: HelpVideoRole = farmer ? 'farmer' : 'dealer';
   const video = home && sections.some((x) => x.items.some((i) => i.video !== undefined));
   return (
     <View style={{ flex: 1, backgroundColor: colors.page }}>
@@ -44,7 +45,7 @@ export default function HelpScreen() {
             title={t.videoTitle}
             hint={t.videoHint}
             icon={<Icon name="play" size={30} color={colors.white} />}
-            onPress={() => openVideo()}
+            onPress={() => openVideo(side)}
             style={{ marginBottom: 10 }}
           />
         ) : null}
@@ -57,7 +58,7 @@ export default function HelpScreen() {
               <Question
                 key={item.q}
                 item={item}
-                video={video}
+                video={video ? side : null}
                 open={open === item.q}
                 onPress={() => setOpen((q) => (q === item.q ? null : item.q))}
               />
@@ -81,7 +82,8 @@ export default function HelpScreen() {
   );
 }
 
-const openVideo = (second?: number) => void Linking.openURL(helpVideoUrl(second)).catch(() => undefined);
+const openVideo = (role: HelpVideoRole, second?: number) =>
+  void Linking.openURL(helpVideoUrl(role, second)).catch(() => undefined);
 
 function Question({
   item,
@@ -90,7 +92,7 @@ function Question({
   onPress,
 }: {
   item: HelpItem;
-  video: boolean;
+  video: HelpVideoRole | null;
   open: boolean;
   onPress: () => void;
 }) {
@@ -126,7 +128,7 @@ function Question({
               variant="secondary"
               title={tr.help.videoWatch}
               icon={<Icon name="play" size={26} color={colors.blue} />}
-              onPress={() => openVideo(item.video)}
+              onPress={() => openVideo(video, item.video)}
             />
           ) : null}
         </View>

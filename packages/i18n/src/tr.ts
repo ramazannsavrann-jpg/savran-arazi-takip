@@ -546,7 +546,7 @@ export const tr = {
     title: 'Yardım',
     subtitle: 'Sorunuza dokunun, cevabı açılır.',
     videoTitle: 'Kullanım videosunu izle',
-    videoHint: 'Baştan sona, 9 dakika',
+    videoHint: 'Baştan sona',
     videoWatch: 'Videoda izle',
     contactTitle: 'Cevabı bulamadınız mı?',
     contactText: 'Bize e-posta yazın. Üye numaranızı da eklerseniz daha hızlı yardımcı oluruz.',
