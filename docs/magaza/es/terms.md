@@ -1,6 +1,6 @@
 # Condiciones de uso — Savran Field
 
-*Última actualización: 23 de diciembre de 2026*
+*Última actualización: 25 de diciembre de 2026*
 
 ## 1. Partes y ámbito
 
@@ -29,7 +29,7 @@ No puede usar la Aplicación con fines ilícitos, intentar acceder sin permiso a
 
 **Periodo gratuito.** El Distribuidor que se registre en Turquía antes del 3 de febrero de 2027 usa la Aplicación gratis hasta el final del 9 de febrero de 2027. El que se registre en Turquía a partir del 3 de febrero de 2027, o en cualquier otro país, la usa gratis durante 7 días, incluido el día en que se abre la cuenta. En el periodo gratuito no se piden datos de tarjeta y, al terminar, no se cobra nada automáticamente.
 
-**Paquetes y precio.** Hay paquetes de 1 mes, 6 meses y 1 año. En Turquía los precios son, respectivamente, 1.199,99 TRY, 6.599,99 TRY y 11.999,99 TRY. En los demás países, el precio es el que muestra la tienda para ese país. Vale el precio que aparece en la pantalla de confirmación de la tienda en el momento de la compra.
+**Paquetes y precio.** Hay paquetes de 1 mes, 6 meses y 1 año. El precio es el que muestra la tienda para su país. Vale el precio que aparece en la pantalla de confirmación de la tienda en el momento de la compra.
 
 **Pago y renovación.** El pago se cobra en su cuenta de App Store o Google Play; no recibimos los datos de su tarjeta. Si no se cancela al menos 24 horas antes de que termine el periodo, la suscripción se renueva automáticamente por el mismo tiempo y se cobra en su cuenta de la tienda.
 

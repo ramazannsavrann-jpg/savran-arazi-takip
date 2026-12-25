@@ -1,6 +1,6 @@
 # Kullanım Koşulları — Savran Arazi Takip
 
-*Son güncelleme: 23.12.2026*
+*Son güncelleme: 25.12.2026*
 
 ## 1. Taraflar ve kapsam
 
@@ -29,7 +29,7 @@ Uygulamayı hukuka aykırı amaçla, başkasının verisine yetkisiz erişmeye �
 
 **Ücretsiz dönem.** Türkiye'de 3 Şubat 2027'den önce kaydolan Bayi, uygulamayı 9 Şubat 2027 günü sonuna kadar ücretsiz kullanır. Türkiye'de 3 Şubat 2027 ve sonrasında kaydolan ya da başka bir ülkede kaydolan Bayi, hesabının açıldığı gün dahil 7 gün ücretsiz kullanır. Ücretsiz dönemde kart bilgisi istenmez ve dönem bitince kendiliğinden ücret alınmaz.
 
-**Paketler ve fiyat.** 1 aylık, 6 aylık ve yıllık paket vardır. Türkiye'deki fiyatlar sırasıyla 1.199,99 TL, 6.599,99 TL ve 11.999,99 TL'dir. Diğer ülkelerde fiyat, mağazanın o ülke için gösterdiği tutardır. Geçerli olan, satın alma sırasında mağazanın onay ekranında yazan fiyattır.
+**Paketler ve fiyat.** 1 aylık, 6 aylık ve yıllık paket vardır. Türkiye'deki fiyatlar sırasıyla 599,99 TL, 3.299,99 TL ve 5.999,99 TL'dir. Diğer ülkelerde fiyat, mağazanın o ülke için gösterdiği tutardır. Geçerli olan, satın alma sırasında mağazanın onay ekranında yazan fiyattır.
 
 **Ödeme ve yenilenme.** Ödeme, App Store ya da Google Play hesabınızdan alınır; kart bilginiz bize gelmez. Abonelik, dönem bitmeden en az 24 saat önce iptal edilmezse aynı süreyle kendiliğinden yenilenir ve ücreti mağaza hesabınızdan alınır.
 
