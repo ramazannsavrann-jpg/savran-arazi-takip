@@ -37,16 +37,21 @@ describe.each(LANGS)('Yardım soruları (ISTEKLER 41) — %s', (l: Lang) => {
 });
 
 describe('Kullanım videosu (KARARLAR 116)', () => {
-  const videos = (l: Lang) => {
+  const videos = (l: Lang, role: 'dealer' | 'farmer') => {
     setLang(l);
-    const out = [...tr.help.dealer, ...tr.help.farmer].flatMap((s) => s.items.flatMap((i) => i.video ?? []));
+    const out = tr.help[role].flatMap((s) => s.items.flatMap((i) => i.video ?? []));
     setLang('tr');
     return out;
   };
   it('video yalnız Türkçe sorularda; saniyeler videonun içinde', () => {
-    expect(videos('tr').length).toBeGreaterThan(30);
-    for (const v of videos('tr')) expect(Number.isInteger(v) && v > 0 && v < 542).toBe(true);
-    for (const l of LANGS.filter((x) => x !== 'tr')) expect(videos(l)).toEqual([]);
+    for (const [role, sure, enAz] of [
+      ['dealer', 542, 30],
+      ['farmer', 320, 15],
+    ] as const) {
+      expect(videos('tr', role).length).toBeGreaterThan(enAz);
+      for (const v of videos('tr', role)) expect(Number.isInteger(v) && v > 0 && v < sure).toBe(true);
+      for (const l of LANGS.filter((x) => x !== 'tr')) expect(videos(l, role)).toEqual([]);
+    }
   });
   it('arama sorusunda hastalık/zararlı yazın denmez (Ramazan, 2026-12-25)', () => {
     const q = tr.help.dealer.flatMap((s) => s.items).find((i) => i.q === 'İlacı nasıl ararım?');

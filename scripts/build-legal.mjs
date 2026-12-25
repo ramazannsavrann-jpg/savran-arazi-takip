@@ -44,25 +44,23 @@ export async function loadTexts() {
 /** Uygulamadaki Yardım soruları → destek sayfasında dokununca açılan sorular. */
 export function renderHelp(t) {
   const { helpVideoUrl } = t;
-  const link = (second, label) =>
-    `<p><a class="v" href="${helpVideoUrl(second)}" target="_blank" rel="noopener">${esc(label)}</a></p>`;
-  const item = ({ q, text, steps, note, video }) =>
+  const link = (who, second, label) =>
+    `<p><a class="v" href="${helpVideoUrl(who, second)}" target="_blank" rel="noopener">${esc(label)}</a></p>`;
+  const item = (who, { q, text, steps, note, video }) =>
     `<details><summary>${esc(q)}</summary>` +
     (text ? `<p>${esc(text)}</p>` : '') +
     (steps ? `<ol>${steps.map((x) => `<li>${esc(x)}</li>`).join('')}</ol>` : '') +
     (note ? `<p class="n">${esc(note)}</p>` : '') +
-    (video !== undefined ? link(video, `▶ ${t.help.videoWatch}`) : '') +
+    (video !== undefined ? link(who, video, `▶ ${t.help.videoWatch}`) : '') +
     '</details>';
-  const role = (title, sections) =>
-    `<h2>${esc(title)}</h2>` +
-    sections.map((s) => `<h3>${esc(s.title)}</h3>${s.items.map(item).join('')}`).join('');
-  // Kullanım videosu Türkçe: yalnız sorularında video olan dilin sayfasında (KARARLAR 116).
-  const video = t.help.dealer.some((s) => s.items.some((i) => i.video !== undefined));
-  return (
-    (video ? link(0, `▶ ${t.help.videoTitle}`) : '') +
-    role(t.roleSelect.dealer, t.help.dealer) +
-    role(t.roleSelect.farmer, t.help.farmer)
-  );
+  // Kullanım videoları Türkçe: yalnız sorularında video olan dilin sayfasında (KARARLAR 116).
+  const role = (who, sections) =>
+    `<h2>${esc(t.roleSelect[who])}</h2>` +
+    (sections.some((s) => s.items.some((i) => i.video !== undefined))
+      ? link(who, 0, `▶ ${t.help.videoTitle}`)
+      : '') +
+    sections.map((s) => `<h3>${esc(s.title)}</h3>${s.items.map((i) => item(who, i)).join('')}`).join('');
+  return role('dealer', t.help.dealer) + role('farmer', t.help.farmer);
 }
 
 export function renderLegal(md, file, texts) {
