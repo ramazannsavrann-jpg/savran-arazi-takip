@@ -503,6 +503,19 @@
   padding-top: 8px;
   color: #334e68;
 }
+.l-guide ul {
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.l-guide a {
+  display: block;
+  padding: 18px 0;
+  border-top: 1px solid #cfd8e3;
+  color: #1769d2;
+  font-size: 21px;
+  font-weight: 700;
+}
 .l-end {
   background: #1769d2;
   color: #fff;

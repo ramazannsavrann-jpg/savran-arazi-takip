@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && node ../../scripts/build-landing.mjs && node ../../scripts/build-legal.mjs && node ../../scripts/build-app-web.mjs",
+    "build": "vite build && node ../../scripts/build-landing.mjs && node ../../scripts/build-guide.mjs && node ../../scripts/build-legal.mjs && node ../../scripts/build-app-web.mjs",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit -p .",
     "build:site-only": "vite build"
