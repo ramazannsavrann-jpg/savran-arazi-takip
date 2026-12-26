@@ -4,6 +4,12 @@ Her oturum sonunda en üste tarihli not ekle: yapılanlar, kalanlar, açık soru
 
 ---
 
+## 2026-12-26 — Türkiye abonelik fiyatı 799,99 TL (KARARLAR 118)
+
+- App Store'da yalnız Türkiye değişti: 799,99 / 4.399,99 / 7.999,99 TL, 27 Aralık 2026'da başlar (Apple bugünü kabul etmedi); diğer 174 ülke önce/sonra aynı. 599,99'luk kayıtların yerini aldı; Apple kaydında 26 Aralık için geçerli fiyat 1.199,99 / 6.599,99 / 11.999,99 görünüyor.
+- Kullanım koşullarında yeni tutarlar. Uygulama güncellemesi yok.
+- **Kaldı:** `MONTHLY_PRICE_TRY` 1200 → 800 (yalnız yönetici paneli varsayılanı) sonraki uygulama sürümünde. Google Play'e aynı tutarlar girilecek.
+
 ## 2026-12-26 — Sonraki güncelleme listesi (yalnız not, kod değişmedi)
 
 - Liste: `docs/ISTEKLER.md` en altta **"Sonraki güncelleme listesi"**. Yeni eklenen: madde 47, arazide "+ Diğer" ürün düğmesi.
@@ -34,7 +40,7 @@ Her oturum sonunda en üste tarihli not ekle: yapılanlar, kalanlar, açık soru
 
 - App Store'da yalnız Türkiye fiyatı değişti (599,99 / 3.299,99 / 5.999,99 TL), 26 Aralık 2026'da başlar; önce/sonra karşılaştırmada diğer 174 ülke aynı. Uygulama güncellemesi yok.
 - Kullanım koşulları: Türkçede yeni tutarlar, öteki 6 dilde Türkiye fiyatı kaldırıldı.
-- **Kaldı:** `packages/shared/src/subscription.ts` `MONTHLY_PRICE_TRY` hâlâ 1200 (yalnız yönetici paneli varsayılanı); `packages` değişince otomatik güncelleme gittiği için sonraki uygulama sürümünde 600 yapılacak. Google Play'e Türkiye fiyatı 599,99 / 3.299,99 / 5.999,99 girilecek.
+- **Kaldı:** `packages/shared/src/subscription.ts` `MONTHLY_PRICE_TRY` hâlâ 1200 (yalnız yönetici paneli varsayılanı); `packages` değişince otomatik güncelleme gittiği için sonraki uygulama sürümünde değişecek. Google Play'e girilecek tutarlar: KARARLAR 118.
 
 ## 2026-12-23 (gece) — 1.1.0 (13) Apple incelemesinde, site yayında
 

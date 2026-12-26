@@ -221,4 +221,4 @@ bilgiler". **Kodda hazır, APK bekliyor:** Harita sürekli yenileme düzeltmesi 
     Not (Claude): düzenlenen arazide listede olmayan ürün varsa kutu açık gelmeli. Yerel değişiklik yok; main'e birleşince
     otomatik güncellemeyle telefonlara gider.
 
-Aynı sürüm için daha önce not edilen: `MONTHLY_PRICE_TRY` 1200 → 600 (`ILERLEME.md` 2026-12-25, KARARLAR 114).
+Aynı sürüm için daha önce not edilen: `MONTHLY_PRICE_TRY` 1200 → 800 (`ILERLEME.md` 2026-12-26, KARARLAR 118).
