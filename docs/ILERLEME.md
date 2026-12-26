@@ -4,6 +4,12 @@ Her oturum sonunda en üste tarihli not ekle: yapılanlar, kalanlar, açık soru
 
 ---
 
+## 2026-12-26 (gece) — Rehber sayfaları (yalnız site) (KARARLAR 120)
+
+- `/rehber/` ve 5 Türkçe yazı: bayi programı seçimi, çiftçi/arazi takibi, sera gübreleme planı, aynı tanka konmayan gübreler, planı WhatsApp'tan gönderme. Yazılar `docs/rehber/*.md`, liste `apps/web/src/guide-pages.ts`, üretici `scripts/build-guide.mjs`. Yeni yazı = md dosyası + listeye bir satır.
+- Tanıtım sayfasında (Türkçe) ve sayfa altında bağlantı, site haritasında kayıt. Uygulama değişmedi, güncelleme gitmez.
+- **Sonra:** Google Search Console (site haritasını bildirme, aranan kelimeleri görme); hangi yazının okunduğuna göre yeni yazılar.
+
 ## 2026-12-26 (akşam) — Tanıtım sayfası, Google ve yapay zekâ (yalnız site) (KARARLAR 119)
 
 - **Site:** oturum yokken `/` artık tanıtım (Türkçe), `/en/ /es/ /de/ /fr/ /pt/ /it/` öteki diller. Giriş `/#/giris`, hesap açma `/#/hesap-ac`; giriş ekranında sarı "Hesabınız yok mu?" kutusu. Metinler `apps/web/src/landing-text.ts`, sayfa `apps/web/src/Landing.tsx`.

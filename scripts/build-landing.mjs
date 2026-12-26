@@ -33,7 +33,8 @@ export async function loadLanding() {
   const texts = await load('apps/web/src/landing-text.ts');
   const links = await load('packages/shared/src/link.ts');
   const { Landing } = await load('apps/web/src/Landing.tsx');
-  return { ...texts, Landing, site: links.SITE_URL, appStore: links.APP_STORE_URL };
+  const guide = await load('apps/web/src/guide-pages.ts');
+  return { ...texts, ...guide, Landing, site: links.SITE_URL, appStore: links.APP_STORE_URL };
 }
 
 /** Hazır HTML yalnız tanıtım gösterilecekse görünsün: oturumu olan kişi paneli beklerken tanıtım yanıp sönmesin.
@@ -120,7 +121,7 @@ export function renderPage(shell, l, m) {
     .replace('<div id="root"></div>', () => `<div id="root">${body}</div>`);
 }
 
-/** Tanıtım sayfaları (dil eşleriyle) ve bilgi sayfaları. */
+/** Tanıtım sayfaları (dil eşleriyle), rehber ve bilgi sayfaları. */
 export function sitemap(m) {
   const langs = Object.keys(m.landing);
   const alternates = [...langs, 'x-default']
@@ -131,6 +132,8 @@ export function sitemap(m) {
     .join('');
   const urls = [
     ...langs.map((l) => `<url><loc>${m.site}${m.landingPath(l)}</loc>${alternates}</url>`),
+    `<url><loc>${m.site}${m.guidePath()}</loc></url>`,
+    ...m.GUIDE_PAGES.map((p) => `<url><loc>${m.site}${m.guidePath(p.slug)}</loc></url>`),
     ...Object.values(PAGES).map((p) => `<url><loc>${m.site}/${p}</loc></url>`),
   ];
   return `<?xml version="1.0" encoding="UTF-8"?>

@@ -2,6 +2,7 @@ import { LANGS, langName, type Lang } from '@savran/i18n';
 import { landingPath, landingText, type LandingText } from './landing-text';
 import { APK_LATEST_URL, APP_STORE_URL, legalPath } from '@savran/shared';
 import { useState } from 'react';
+import { GUIDE_PAGES, GUIDE_TITLE, guidePath } from './guide-pages';
 import { saveLanguage } from './language';
 
 /**
@@ -226,6 +227,20 @@ export function Landing({ l, now, offer }: { l: Lang; now?: number; offer?: { l:
           </div>
         </section>
 
+        {/* Rehber yazıları yalnız Türkçe. */}
+        {l === 'tr' ? (
+          <section className="l-in l-guide">
+            <h2>{GUIDE_TITLE}</h2>
+            <ul>
+              {GUIDE_PAGES.map((p) => (
+                <li key={p.slug}>
+                  <a href={guidePath(p.slug)}>{p.title}</a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : null}
+
         <section className="l-end">
           <div className="l-in">
             <h2>{t.endTitle}</h2>
@@ -246,6 +261,7 @@ export function Landing({ l, now, offer }: { l: Lang; now?: number; offer?: { l:
           )}
         </nav>
         <nav>
+          {l === 'tr' ? <a href={guidePath()}>{GUIDE_TITLE}</a> : null}
           <a href={legalPath('support', l)}>{t.support}</a>
           <a href={legalPath('privacy', l)}>{t.privacy}</a>
           <a href={legalPath('terms', l)}>{t.terms}</a>
