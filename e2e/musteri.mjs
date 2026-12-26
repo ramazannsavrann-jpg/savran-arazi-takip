@@ -127,7 +127,7 @@ try {
   await step('Yönetici: siteden hesap aç + doğrula, yönetici yap, giriş', admin, async () => {
     await admin.goto(WEB);
     await admin
-      .getByRole('button', { name: /Hesap oluştur/ })
+      .getByRole('link', { name: /Ücretsiz hesap açın/ })
       .filter({ visible: true })
       .first()
       .click();
@@ -888,6 +888,7 @@ try {
     webDealer,
     async () => {
       await webDealer.goto(WEB);
+      await webDealer.getByRole('link', { name: 'Giriş yap', exact: true }).click();
       await webDealer.getByLabel('E-posta adresiniz').filter({ visible: true }).fill('sahip@test.local');
       await webDealer.getByLabel('Şifreniz').filter({ visible: true }).fill(PW);
       await webDealer

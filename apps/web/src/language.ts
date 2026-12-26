@@ -21,9 +21,21 @@ function saved(key = KEY): string | null {
   }
 }
 
-/** Ekran çizilmeden önce bir kez çağrılır. */
-export function startLanguage(): void {
+export function saveLanguage(l: Lang): void {
+  try {
+    localStorage.setItem(KEY, l);
+  } catch {
+    // Saklanamazsa giriş ekranı tarayıcının dilinde açılır.
+  }
+}
+export const savedLanguage = (): Lang | null => {
   const s = saved();
+  return isLang(s) ? s : null;
+};
+
+/** Ekran çizilmeden önce bir kez çağrılır. `page`: adresi dilini belirleyen sayfa (tanıtım). */
+export function startLanguage(page: Lang | null = null): void {
+  const s = page ?? saved();
   const region = regionOfLocale(navigator.language) ?? (navigator.language.startsWith('tr') ? 'TR' : null);
   setDayZone(pickDayZone(region, deviceTimeZone()));
   const l = isLang(s) ? s : pickLang(navigator.languages);

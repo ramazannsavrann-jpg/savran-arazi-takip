@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { scan } from './check-secrets.mjs';
 import { findForbidden } from './check-terms.mjs';
-import { BASE, FALLBACK, markTurkish } from './build-app-web.mjs';
+import { addShareCard, BASE, FALLBACK, markTurkish } from './build-app-web.mjs';
 
 const reader = (map) => (f) => map[f];
 
@@ -42,5 +42,14 @@ describe('build-app-web', () => {
     expect(html).toContain('<meta name="google" content="notranslate" />');
     expect(html).not.toContain('lang="en"');
     expect(() => markTurkish('<html><body></body></html>')).toThrow();
+  });
+  it('paylaşım kartı eklenir, Expo başlığı kalkar', () => {
+    const html = addShareCard(
+      '<head><title>Savran Field</title></head>',
+      '<meta property="og:image" content="x">',
+    );
+    expect(html).not.toContain('Savran Field');
+    expect(html).toContain('og:image');
+    expect(() => addShareCard('<body></body>', '')).toThrow();
   });
 });

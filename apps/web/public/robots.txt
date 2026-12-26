@@ -1,0 +1,23 @@
+# Tanıtım ve bilgi sayfaları herkese açık. Bayi ve çiftçi kayıtları girişin arkasındadır, hiçbir bot göremez.
+User-agent: *
+Allow: /
+Disallow: /baglan
+
+# Yapay zekâ arama ve yanıt botları (Google ve Gemini dahil)
+User-agent: Googlebot
+User-agent: Google-Extended
+User-agent: Bingbot
+User-agent: Applebot
+User-agent: Applebot-Extended
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: GPTBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: ClaudeBot
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+Allow: /
+Disallow: /baglan
+
+Sitemap: https://arazi.aisaasavran.com/sitemap.xml

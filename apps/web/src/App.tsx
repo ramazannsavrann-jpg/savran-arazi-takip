@@ -1,4 +1,4 @@
-import { areaUnit, lang, tr } from '@savran/i18n';
+import { areaUnit, lang, tr, type Lang } from '@savran/i18n';
 import { AREA_UNITS, HOME_COUNTRY, managesDealer, type AreaUnit } from '@savran/shared';
 import {
   getMyDealerMemberships,
@@ -11,6 +11,8 @@ import {
 } from '@savran/supabase-client';
 import { useCallback, useEffect, useState } from 'react';
 import { AuthScreens } from './Auth';
+import { Landing } from './Landing';
+import { landingLang, returningFromLogin, startsWithLanding } from './landing-route';
 import { ADMIN_TABS, AdminPanel, type AdminTab } from './Admin';
 import { DealerApplyForm, InvitationCards, LeaveDealer } from './Dealer';
 import { FarmerDetail, FarmerList, FieldDetail, VisitsPage } from './Farmers';
@@ -26,17 +28,20 @@ import { DealerPlans, WebPlanDetail } from './Plans';
 import { href, useHashPath } from './route';
 import { getSupabase } from './supabase';
 import './styles.css';
+import './landing.css';
 
 /**
- * arazi.aisaasavran.com — giriş; bayi web görünümü (Faz 14: Planlar · Çiftçiler · Ziyaret · Harita ·
- * İptal Edilenler; salt okunur, canlı) ve yönetici paneli. Tanıtım sayfası ve görsel tasarım en sonda (KARARLAR 31).
+ * arazi.aisaasavran.com — tanıtım sayfası (oturum yokken "/", "/en/" …); giriş "#/giris", kayıt "#/hesap-ac"; bayi web görünümü (Faz 14: Planlar · Çiftçiler · Ziyaret · Harita ·
+ * İptal Edilenler; salt okunur, canlı) ve yönetici paneli.
  */
-export function App() {
+type Offer = { l: Lang; text: string };
+
+export function App({ offer }: { offer?: Offer }) {
   if (window.location.pathname.replace(/\/+$/, '') === '/baglan') return <LinkLanding />;
-  return <MainApp />;
+  return <MainApp offer={offer} />;
 }
 
-function MainApp() {
+function MainApp({ offer }: { offer?: Offer }) {
   const [session, setSession] = useState<Session | null | undefined>(undefined);
 
   useEffect(() => {
@@ -52,7 +57,14 @@ function MainApp() {
   const deleting = window.location.pathname.replace(/\/+$/, '') === '/hesap-sil';
   const [signIn, setSignIn] = useState(false);
 
-  if (session === undefined) return null;
+  const [first] = useHashPath();
+  const [startedOnLanding] = useState(startsWithLanding);
+  // Google girişi yarıda kaldıysa tanıtım değil giriş formu açılır.
+  const [returning] = useState(returningFromLogin);
+  const page = first || returning ? null : landingLang();
+  const landing = page ? <Landing l={page} offer={offer} /> : null;
+
+  if (session === undefined) return startedOnLanding ? landing : null;
   if (deleting && (session || !signIn))
     return (
       <DeleteAccountPage
@@ -61,7 +73,12 @@ function MainApp() {
         onDeleted={() => setSignIn(false)}
       />
     );
-  if (!session) return <AuthScreens />;
+  if (!session)
+    return deleting || !landing ? (
+      <AuthScreens key={first ?? ''} start={first === 'hesap-ac' ? 'signUp' : 'signIn'} />
+    ) : (
+      landing
+    );
   return <Home session={session} />;
 }
 
