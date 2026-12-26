@@ -226,4 +226,13 @@ bilgiler". **Kodda hazır, APK bekliyor:** Harita sürekli yenileme düzeltmesi 
     `app/index.tsx`, i18n `roleSelect.intro`). O daldan yalnız `apps/mobile` ve `packages/i18n/src/{tr,en,es,de,fr,pt,it}.ts`
     alınır. Aynı sırada artık kullanılmayan `web.intro` metinleri (`lead` dışında) silinebilir.
 
+49. **"Lansman fiyatı" yazısı ve haziran zammı (Ramazan, 2026-12-26 — yalnız not, henüz yapılmadı):**
+    - Abonelik ekranında paketlerin üstünde lacivert kutu: "Lansman fiyatı" / "31 Mayıs 2027'ye kadar geçerlidir."
+      Seçilen örnek 1 numara (sade): haziran fiyatı paketlerde yazmaz. "%50 indirim" gibi bir ifade kullanılmaz.
+    - Haziran 2027'de Türkiye aylık fiyatı 1.000 TL olur. **Eski üyeler de yeni fiyata geçer**; fiyat sabitleme sözü
+      verilmez. 6 aylık ya da yıllık alan, ödediği süre bitene kadar etkilenmez.
+    - Not (Claude, onaylanmadı): aynı oranla 6 aylık 5.500 TL, yıllık 10.000 TL olur; "%8 indirimli" ve "2 ay bedava"
+      etiketleri değişmez. Yazı yalnız Türkiye'de ve yalnız 31 Mayıs 2027'ye kadar görünmeli (yurt dışı fiyatları aynı).
+      Zamdan önce Apple ve Google'ın mevcut abonede üye onayı isteyip istemediği kontrol edilecek (henüz bakılmadı).
+
 Aynı sürüm için daha önce not edilen: `MONTHLY_PRICE_TRY` 1200 → 800 (`ILERLEME.md` 2026-12-26, KARARLAR 118).
