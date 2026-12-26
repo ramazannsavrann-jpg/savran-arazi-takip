@@ -4,6 +4,14 @@ Her oturum sonunda en üste tarihli not ekle: yapılanlar, kalanlar, açık soru
 
 ---
 
+## 2026-12-26 (akşam) — Tanıtım sayfası, uygulamada yeni açılış ekranı, Google ve yapay zekâ (KARARLAR 119)
+
+- **Site:** oturum yokken `/` artık tanıtım (Türkçe), `/en/ /es/ /de/ /fr/ /pt/ /it/` öteki diller. Giriş `/#/giris`, hesap açma `/#/hesap-ac`; giriş ekranında sarı "Hesabınız yok mu?" kutusu. Metinler `packages/i18n/src/landing.ts`, sayfa `apps/web/src/Landing.tsx`.
+- **Arama/yapay zekâ:** `scripts/build-landing.mjs` her dili düz HTML yazar (JavaScript gerekmez), başlık, paylaşım kartı, dil eşleri, schema.org ve `sitemap.xml` ekler; `robots.txt` botlara açık. `/uygulama` linki de paylaşılınca resimli kart verir.
+- **Uygulama:** ilk ekranda Plan · Çiftçi · Ziyaret tanıtımı (`OpeningIntro.tsx`), altta aynı üç giriş düğmesi. Yerel değişiklik yok, otomatik güncellemeyle gider. Google Play sürümü (38) sonraki derlemeyle alır.
+- **3 Şubat 2027'de:** ücretsizlik yazısı ziyaretçide kendiliğinden değişir, ama hazır HTML ancak site yeniden derlenince değişir → o gün main'e herhangi bir gönderim yapılmalı.
+- **Sonra:** Google Play yayınlanınca "Android için indir" (`APK_LATEST_URL`) mağaza linki olacak ve Android kurulum sorusu değişecek; soru-cevap sayfaları; Google Search Console.
+
 ## 2026-12-26 — Türkiye abonelik fiyatı 799,99 TL (KARARLAR 118)
 
 - App Store'da yalnız Türkiye değişti: 799,99 / 4.399,99 / 7.999,99 TL, 27 Aralık 2026'da başlar (Apple bugünü kabul etmedi); diğer 174 ülke önce/sonra aynı. 599,99'luk kayıtların yerini aldı; Apple kaydında 26 Aralık için geçerli fiyat 1.199,99 / 6.599,99 / 11.999,99 görünüyor.

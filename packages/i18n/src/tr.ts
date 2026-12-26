@@ -16,7 +16,32 @@ const u = () => WORDS[areaUnit()];
 export const tr = {
   appName: 'Savran Arazi Takip',
   roleSelect: {
-    title: 'Hoş geldiniz',
+    /** Açılıştaki kısa tanıtım (KARARLAR 119). İsimler örnektir. */
+    intro: {
+      tabs: [
+        {
+          tab: 'Plan',
+          title: 'Planı arazide yazın, defter taşımayın',
+          text: 'Her sulamanın gübresi ve miktarı tek ekranda.',
+        },
+        {
+          tab: 'Çiftçi',
+          title: 'Plan, çiftçinin telefonuna gitsin',
+          text: 'Tek dokunuşla uygulamaya gönderin ya da WhatsApp ile paylaşın.',
+        },
+        {
+          tab: 'Ziyaret',
+          title: 'Uzun süredir gitmediğiniz araziyi görün',
+          text: 'Kime kaç gündür gidilmedi, sırayla önünüzde.',
+        },
+      ],
+      field: 'Domates Serası',
+      arrived: 'Yeni gübreleme planınız geldi',
+      never: 'Hiç',
+      days: 'gün',
+      farmers: ['Osman Koç', 'Hüseyin Çetin', 'Mehmet Demir'],
+      crops: ['Domates', 'Patlıcan', 'Biber'],
+    },
     subtitle: 'Nasıl giriş yapmak istiyorsunuz?',
     dealer: 'Bayi/Zirai danışman girişi',
     dealerHint: 'Kendi bayim/bürom var',
@@ -1229,34 +1254,6 @@ export const tr = {
     /** Tanıtım (giriş sayfasının üstü; fotoğrafsız — Ramazan, 2026-12-09). */
     intro: {
       lead: 'Bayiler/zirai danışmanlar için gübreleme planlaması ve çiftçi takibi',
-      downloadTitle: 'Uygulamayı indirin',
-      android: 'Android için indir',
-      androidHint: 'Android: Dosyayı indirip açın, ardından "Yükle"ye dokunun.',
-      iphone: 'iPhone için indir',
-      iphoneHint: 'iPhone: App Store açılır, oradan indirin.',
-      featuresTitle: 'Neler yapabilirsiniz?',
-      features: [
-        {
-          title: 'Gübreleme planı',
-          text: 'Her sulama için gübreleri ve dekar başına miktarlarını tek ekranda yazın.',
-        },
-        {
-          title: 'Çiftçiye iletim',
-          text: 'Planı tek dokunuşla çiftçinin uygulamasına gönderin veya WhatsApp ile paylaşın.',
-        },
-        {
-          title: 'Çiftçi ve arazi kaydı',
-          text: 'Çiftçilerinizi, arazilerini ve ekili ürünü bir arada tutun; arazinin konumunu kaydedip yol tarifi alın.',
-        },
-        {
-          title: 'Ziyaret takibi',
-          text: 'Hangi araziye ne zaman gidildiğini görün; uzun süredir ziyaret edilmeyen arazileri kaçırmayın.',
-        },
-      ],
-      applyTitle: 'Bayi/zirai danışman mısınız?',
-      applyText:
-        'Hesap oluşturup bayi/zirai danışman bilgilerinizi girin. Başvurunuz onaylandığında kullanmaya başlayabilirsiniz.',
-      apply: 'Bayi/zirai danışman başvurusu yap',
     },
     readOnly:
       'Planları buradan gönderebilir ve WhatsApp ile paylaşabilirsiniz. Kayıt ve gübreleme planı yazma mobil uygulamada.',

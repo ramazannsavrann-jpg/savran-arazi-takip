@@ -27,7 +27,31 @@ const PASSWORD_NOTE =
 export const pt: Messages = {
   appName: 'Savran Field',
   roleSelect: {
-    title: 'Bem-vindo',
+    intro: {
+      tabs: [
+        {
+          tab: 'Plano',
+          title: 'Escreva o plano no campo, sem caderno',
+          text: 'Os fertilizantes e as quantidades de cada irrigação em uma tela.',
+        },
+        {
+          tab: 'Agricultor',
+          title: 'O plano vai para o celular do agricultor',
+          text: 'Envie para o aplicativo com um toque ou compartilhe pelo WhatsApp.',
+        },
+        {
+          tab: 'Visitas',
+          title: 'Veja os talhões há mais tempo sem visita',
+          text: 'Quantos dias desde cada visita, em ordem.',
+        },
+      ],
+      field: 'Estufa de tomate',
+      arrived: 'Você tem um novo plano de adubação',
+      never: 'Nunca',
+      days: 'dias',
+      farmers: ['José Pereira', 'Luiz Albuquerque', 'João da Silva'],
+      crops: ['Tomate', 'Berinjela', 'Pimentão'],
+    },
     subtitle: 'Como você quer entrar?',
     dealer: 'Revendedor/Agrônomo',
     dealerHint: 'Tenho meu próprio negócio',
@@ -1088,33 +1112,6 @@ export const pt: Messages = {
   web: {
     intro: {
       lead: 'Planos de adubação e acompanhamento de agricultores para revendedores/agrônomos',
-      downloadTitle: 'Baixe o aplicativo',
-      android: 'Baixar para Android',
-      androidHint: 'Android: baixe e abra o arquivo, depois toque em "Instalar".',
-      iphone: 'Baixar para iPhone',
-      iphoneHint: 'iPhone: a App Store se abre; baixe o app por lá.',
-      featuresTitle: 'O que você pode fazer?',
-      features: [
-        {
-          title: 'Plano de adubação',
-          text: 'Escreva em uma só tela os adubos de cada irrigação e suas quantidades.',
-        },
-        {
-          title: 'Envio ao agricultor',
-          text: 'Envie o plano ao app do agricultor com um toque ou compartilhe pelo WhatsApp.',
-        },
-        {
-          title: 'Agricultores e talhões',
-          text: 'Junte agricultores, talhões e culturas em um só lugar; salve a localização e veja como chegar.',
-        },
-        {
-          title: 'Controle de visitas',
-          text: 'Veja quando cada talhão foi visitado e não esqueça os que estão há muito tempo sem visita.',
-        },
-      ],
-      applyTitle: 'Você é revendedor/agrônomo?',
-      applyText: 'Crie uma conta e digite os dados do seu negócio. Após a aprovação, você pode começar.',
-      apply: 'Solicitar cadastro de revendedor/agrônomo',
     },
     readOnly:
       'Aqui você pode enviar planos e compartilhá-los pelo WhatsApp. Cadastros e planos são feitos no app do telefone.',

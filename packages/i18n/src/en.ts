@@ -21,7 +21,31 @@ const NOT_ALLOWED =
 export const en: Messages = {
   appName: 'Savran Field',
   roleSelect: {
-    title: 'Welcome',
+    intro: {
+      tabs: [
+        {
+          tab: 'Plan',
+          title: 'Write the plan in the field, no notebook',
+          text: 'The fertilizers and amounts for each irrigation on one screen.',
+        },
+        {
+          tab: 'Farmer',
+          title: 'The plan goes to the farmer’s phone',
+          text: 'Send it to the app with one tap or share it on WhatsApp.',
+        },
+        {
+          tab: 'Visits',
+          title: 'See the fields you haven’t visited lately',
+          text: 'How many days since each visit, in order.',
+        },
+      ],
+      field: 'Tomato Greenhouse',
+      arrived: 'You have a new fertilization plan',
+      never: 'Never',
+      days: 'days',
+      farmers: ['Henry Brooks', 'Chris Montgomery', 'James Miller'],
+      crops: ['Tomato', 'Eggplant', 'Pepper'],
+    },
     subtitle: 'How would you like to sign in?',
     dealer: 'Dealer/Agronomist',
     dealerHint: 'I have my own business',
@@ -879,34 +903,6 @@ export const en: Messages = {
   web: {
     intro: {
       lead: 'Fertilization planning and farmer tracking for dealers/agronomists',
-      downloadTitle: 'Download the app',
-      android: 'Download for Android',
-      androidHint: 'Android: Download and open the file, then tap "Install".',
-      iphone: 'Download for iPhone',
-      iphoneHint: 'iPhone: The App Store opens; download it from there.',
-      featuresTitle: 'What can you do?',
-      features: [
-        {
-          title: 'Fertilization plan',
-          text: 'Write the fertilizers for each irrigation and their amounts on a single screen.',
-        },
-        {
-          title: 'Send to the farmer',
-          text: 'Send the plan to the farmer’s app with one tap, or share it on WhatsApp.',
-        },
-        {
-          title: 'Farmer and field records',
-          text: 'Keep your farmers, their fields and crops together; save the location of a field and get directions.',
-        },
-        {
-          title: 'Visit tracking',
-          text: 'See when each field was visited, and don’t miss the ones not visited for a long time.',
-        },
-      ],
-      applyTitle: 'Are you a dealer/agronomist?',
-      applyText:
-        'Create an account and enter your business details. You can start once your application is approved.',
-      apply: 'Apply as a dealer/agronomist',
     },
     readOnly:
       'You can send plans and share them on WhatsApp here. Adding records and writing plans is done in the mobile app.',

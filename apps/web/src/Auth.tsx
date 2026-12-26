@@ -9,9 +9,10 @@ import {
   startGoogleSignIn,
   verifySignUpCode,
 } from '@savran/supabase-client';
-import { useId, useState, type FormEvent, type InputHTMLAttributes, type ReactNode } from 'react';
+import { useEffect, useId, useState, type FormEvent, type InputHTMLAttributes, type ReactNode } from 'react';
 import { LegalFooter } from './DeleteAccount';
-import { IntroBottom } from './Intro';
+import { landingPath } from '@savran/i18n/src/landing';
+import { landingLang } from './landing-route';
 import { getSupabase } from './supabase';
 
 type Step =
@@ -33,8 +34,10 @@ function passwordMessage(pw: string): string | undefined {
 }
 
 /** Web bayi girişi: mobil ile aynı akış ve aynı ortak fonksiyonlar (@savran/supabase-client). */
-export function AuthScreens() {
-  const [step, setStep] = useState<Step>({ name: 'signIn' });
+export function AuthScreens({ start = 'signIn' }: { start?: 'signIn' | 'signUp' }) {
+  const [step, setStep] = useState<Step>(start === 'signUp' ? { name: 'signUp' } : { name: 'signIn' });
+  // Tanıtımın ortasından gelince giriş formu yarıdan başlamasın.
+  useEffect(() => window.scrollTo(0, 0), []);
   switch (step.name) {
     case 'signIn':
       return <SignIn go={setStep} />;
@@ -51,35 +54,24 @@ export function AuthScreens() {
 
 type Go = (s: Step) => void;
 
-function Shell({
-  title,
-  subtitle,
-  intro,
-  children,
-}: {
-  title: string;
-  subtitle?: string;
-  /** Yalnız giriş sayfasında: formun üstünde ve altında kısa tanıtım. */
-  intro?: ReactNode;
-  children: ReactNode;
-}) {
+/** Google'dan dönülecek adres: izinli liste kök adresi içerir, dil sayfalarını (/en/ …) içermez. */
+const returnUrl = () => window.location.origin + (landingLang() ? '/' : window.location.pathname);
+
+function Shell({ title, subtitle, children }: { title: string; subtitle?: string; children: ReactNode }) {
   return (
     <main>
       <header className="band">
         <p className="band-label brand">
-          <img src="/logo.png" alt="" width={36} height={36} />
-          {tr.appName}
+          <a href={landingPath(lang())}>
+            <img src="/logo.png" alt="" width={36} height={36} />
+            {tr.appName}
+          </a>
         </p>
         <h1>{title}</h1>
-        {intro ? (
-          <p className="sub">{tr.web.intro.lead}</p>
-        ) : subtitle ? (
-          <p className="sub">{subtitle}</p>
-        ) : null}
+        {subtitle ? <p className="sub">{subtitle}</p> : null}
       </header>
       <div className="wrap">
         {children}
-        {intro}
         <LegalFooter />
       </div>
     </main>
@@ -180,18 +172,14 @@ function SignIn({ go }: { go: Go }) {
 
   const google = async () => {
     setError(null);
-    const r = await startGoogleSignIn(getSupabase(), window.location.origin + window.location.pathname, {
+    const r = await startGoogleSignIn(getSupabase(), returnUrl(), {
       skipBrowserRedirect: false,
     });
     if (!r.ok) setError(errorText(r.error));
   };
 
   return (
-    <Shell
-      title={tr.auth.dealerTitle}
-      subtitle={tr.auth.signInSubtitle}
-      intro={<IntroBottom onApply={() => go({ name: 'signUp' })} />}
-    >
+    <Shell title={tr.auth.dealerTitle} subtitle={tr.web.intro.lead}>
       <form onSubmit={submit} noValidate style={{ display: 'contents' }}>
         {error ? <Notice kind="error">{error}</Notice> : null}
         <Field
@@ -213,9 +201,12 @@ function SignIn({ go }: { go: Go }) {
       <button type="button" className="big secondary" onClick={google}>
         {tr.auth.google}
       </button>
-      <button type="button" className="big secondary" onClick={() => go({ name: 'signUp' })}>
-        {tr.auth.signUp}
-      </button>
+      <div className="no-account">
+        <strong>{tr.auth.noAccount}</strong>
+        <button type="button" className="big" onClick={() => go({ name: 'signUp' })}>
+          {tr.auth.signUp}
+        </button>
+      </div>
     </Shell>
   );
 }
@@ -248,7 +239,7 @@ function SignUp({ go }: { go: Go }) {
   // Google ile ilk girişte hesap kendiliğinden açılır; kayıt ekranında da sunulur (Ramazan, 2026-12-09).
   const google = async () => {
     setError(null);
-    const r = await startGoogleSignIn(getSupabase(), window.location.origin + window.location.pathname, {
+    const r = await startGoogleSignIn(getSupabase(), returnUrl(), {
       skipBrowserRedirect: false,
     });
     if (!r.ok) setError(errorText(r.error));

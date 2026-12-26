@@ -176,5 +176,6 @@ Bütün özellikler bittikten sonra yapılır.
 - [ ] Ramazan'a kısa öneri sun, onay al ("AI SaaSavran ile aynı ton kullanılmaz" kuralını netleştir)
 - [ ] Logo: taslağı (`docs/tasarim/logo-taslak.png`) vektöre çevir, tam logo + sade simge (TASARIM.md "Logo")
 - [ ] Mobil uygulama ekranları ve görselleri (simge, açılış görseli dahil)
-- [ ] Web sitesi: tanıtım sayfası, bayi görünümü, yönetici paneli
+- [x] Web sitesi: tanıtım sayfası, 7 dil (2026-12-26, KARARLAR 119)
+- [ ] Web sitesi: bayi görünümü, yönetici paneli
 - [ ] Hedef kullanıcı kuralları: büyük yazı, büyük dokunma alanı, az menü

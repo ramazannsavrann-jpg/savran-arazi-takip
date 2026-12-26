@@ -26,7 +26,31 @@ const PASSWORD_NOTE =
 export const es: Messages = {
   appName: 'Savran Field',
   roleSelect: {
-    title: 'Bienvenido',
+    intro: {
+      tabs: [
+        {
+          tab: 'Plan',
+          title: 'Escriba el plan en el campo, sin libreta',
+          text: 'Los fertilizantes y cantidades de cada riego en una pantalla.',
+        },
+        {
+          tab: 'Agricultor',
+          title: 'El plan llega al móvil del agricultor',
+          text: 'Envíelo a la aplicación con un toque o compártalo por WhatsApp.',
+        },
+        {
+          tab: 'Visitas',
+          title: 'Vea las parcelas que lleva tiempo sin visitar',
+          text: 'Cuántos días lleva cada una, en orden.',
+        },
+      ],
+      field: 'Invernadero de tomate',
+      arrived: 'Tiene un nuevo plan de fertilización',
+      never: 'Nunca',
+      days: 'días',
+      farmers: ['Javier Molina', 'Francisco Fernández', 'Antonio García'],
+      crops: ['Tomate', 'Berenjena', 'Pimiento'],
+    },
     subtitle: '¿Cómo quiere entrar?',
     dealer: 'Distribuidor/Asesor',
     dealerHint: 'Tengo mi propio negocio',
@@ -1090,34 +1114,6 @@ export const es: Messages = {
   web: {
     intro: {
       lead: 'Planes de fertilización y seguimiento de agricultores para distribuidores/asesores',
-      downloadTitle: 'Descargue la aplicación',
-      android: 'Descargar para Android',
-      androidHint: 'Android: Descargue y abra el archivo, y luego toque "Instalar".',
-      iphone: 'Descargar para iPhone',
-      iphoneHint: 'iPhone: Se abre el App Store; descárguela desde ahí.',
-      featuresTitle: '¿Qué puede hacer?',
-      features: [
-        {
-          title: 'Plan de fertilización',
-          text: 'Escriba en una sola pantalla los fertilizantes de cada riego y sus cantidades.',
-        },
-        {
-          title: 'Envío al agricultor',
-          text: 'Envíe el plan a la app del agricultor con un toque o compártalo por WhatsApp.',
-        },
-        {
-          title: 'Registro de agricultores y parcelas',
-          text: 'Tenga juntos a sus agricultores, sus parcelas y cultivos; guarde la ubicación y vea cómo llegar.',
-        },
-        {
-          title: 'Seguimiento de visitas',
-          text: 'Vea cuándo se visitó cada parcela y no olvide las que llevan mucho tiempo sin visita.',
-        },
-      ],
-      applyTitle: '¿Es usted distribuidor/asesor?',
-      applyText:
-        'Cree una cuenta y escriba los datos de su negocio. Podrá empezar cuando se apruebe su solicitud.',
-      apply: 'Solicitar como distribuidor/asesor',
     },
     readOnly:
       'Desde aquí puede enviar planes y compartirlos por WhatsApp. Los registros y planes se escriben en la app del teléfono.',

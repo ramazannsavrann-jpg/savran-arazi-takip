@@ -28,7 +28,31 @@ const PASSWORD_NOTE =
 export const it: Messages = {
   appName: 'Savran Field',
   roleSelect: {
-    title: 'Benvenuto',
+    intro: {
+      tabs: [
+        {
+          tab: 'Piano',
+          title: 'Scrivi il piano sul campo, senza quaderno',
+          text: 'Fertilizzanti e quantità di ogni irrigazione in una sola schermata.',
+        },
+        {
+          tab: 'Agricoltore',
+          title: 'Il piano arriva sul telefono dell’agricoltore',
+          text: 'Invialo all’app con un tocco o condividilo su WhatsApp.',
+        },
+        {
+          tab: 'Visite',
+          title: 'Vedi i campi non visitati da tempo',
+          text: 'Quanti giorni da ogni visita, in ordine.',
+        },
+      ],
+      field: 'Serra pomodori',
+      arrived: 'Hai un nuovo piano di concimazione',
+      never: 'Mai',
+      days: 'giorni',
+      farmers: ['Giuseppe Gallo', 'G. B. Colombo', 'Mario Rossi'],
+      crops: ['Pomodoro', 'Melanzana', 'Peperone'],
+    },
     subtitle: 'Come vuoi accedere?',
     dealer: 'Rivenditore/Agronomo',
     dealerHint: 'Ho una mia attività',
@@ -1101,33 +1125,6 @@ export const it: Messages = {
   web: {
     intro: {
       lead: 'Piani di concimazione e gestione degli agricoltori per rivenditori/agronomi',
-      downloadTitle: 'Scarica l’app',
-      android: 'Scarica per Android',
-      androidHint: 'Android: scarica e apri il file, poi tocca "Installa".',
-      iphone: 'Scarica per iPhone',
-      iphoneHint: 'iPhone: si apre l’App Store; scarica l’app da lì.',
-      featuresTitle: 'Cosa puoi fare?',
-      features: [
-        {
-          title: 'Piano di concimazione',
-          text: 'Scrivi in una sola schermata i concimi di ogni irrigazione e le quantità.',
-        },
-        {
-          title: 'Invio all’agricoltore',
-          text: 'Invia il piano all’app dell’agricoltore con un tocco o condividilo su WhatsApp.',
-        },
-        {
-          title: 'Agricoltori e campi',
-          text: 'Agricoltori, campi e colture in un unico posto; salva la posizione e ottieni le indicazioni.',
-        },
-        {
-          title: 'Controllo delle visite',
-          text: 'Vedi quando è stato visitato ogni campo e non dimenticare quelli fermi da tempo.',
-        },
-      ],
-      applyTitle: 'Sei un rivenditore/agronomo?',
-      applyText: 'Crea un account e inserisci i dati della tua attività. Dopo l’approvazione puoi iniziare.',
-      apply: 'Fai richiesta come rivenditore/agronomo',
     },
     readOnly:
       'Qui puoi inviare i piani e condividerli su WhatsApp. I dati e i piani si scrivono dall’app sul telefono.',

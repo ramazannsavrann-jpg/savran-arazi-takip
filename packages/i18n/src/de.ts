@@ -28,7 +28,31 @@ const PASSWORD_NOTE =
 export const de: Messages = {
   appName: 'Savran Field',
   roleSelect: {
-    title: 'Willkommen',
+    intro: {
+      tabs: [
+        {
+          tab: 'Plan',
+          title: 'Plan auf dem Feld schreiben, ohne Notizbuch',
+          text: 'Dünger und Mengen jeder Bewässerung auf einem Bildschirm.',
+        },
+        {
+          tab: 'Landwirt',
+          title: 'Der Plan kommt aufs Handy des Landwirts',
+          text: 'Mit einem Tipp an die App senden oder per WhatsApp teilen.',
+        },
+        {
+          tab: 'Besuche',
+          title: 'Felder sehen, die lange nicht besucht wurden',
+          text: 'Tage seit dem letzten Besuch, der Reihe nach.',
+        },
+      ],
+      field: 'Tomaten-Gewächshaus',
+      arrived: 'Sie haben einen neuen Düngeplan',
+      never: 'Nie',
+      days: 'Tage',
+      farmers: ['Karl Brandt', 'M. Hohenberger', 'Hans Müller'],
+      crops: ['Tomate', 'Aubergine', 'Paprika'],
+    },
     subtitle: 'Wie möchten Sie sich anmelden?',
     dealer: 'Händler/Berater',
     dealerHint: 'Ich habe einen eigenen Betrieb',
@@ -1103,34 +1127,6 @@ export const de: Messages = {
   web: {
     intro: {
       lead: 'Düngeplanung und Kundenbetreuung für Händler/Berater',
-      downloadTitle: 'App herunterladen',
-      android: 'Für Android herunterladen',
-      androidHint: 'Android: Datei herunterladen und öffnen, dann auf "Installieren" tippen.',
-      iphone: 'Für iPhone herunterladen',
-      iphoneHint: 'iPhone: Der App Store öffnet sich; laden Sie die App dort.',
-      featuresTitle: 'Was können Sie tun?',
-      features: [
-        {
-          title: 'Düngeplan',
-          text: 'Schreiben Sie die Dünger jeder Bewässerung und ihre Mengen auf einem Bildschirm.',
-        },
-        {
-          title: 'An den Landwirt senden',
-          text: 'Senden Sie den Plan mit einem Tippen an die App des Landwirts oder teilen Sie ihn per WhatsApp.',
-        },
-        {
-          title: 'Landwirte und Felder',
-          text: 'Landwirte, Felder und Kulturen an einem Ort; Standort speichern und Route anzeigen.',
-        },
-        {
-          title: 'Besuche im Blick',
-          text: 'Sehen Sie, wann welches Feld besucht wurde, und vergessen Sie keines.',
-        },
-      ],
-      applyTitle: 'Sind Sie Händler/Berater?',
-      applyText:
-        'Erstellen Sie ein Konto und geben Sie Ihre Betriebsdaten ein. Nach der Freigabe können Sie loslegen.',
-      apply: 'Als Händler/Berater bewerben',
     },
     readOnly:
       'Hier können Sie Pläne senden und per WhatsApp teilen. Einträge und Pläne schreiben Sie in der App auf dem Telefon.',

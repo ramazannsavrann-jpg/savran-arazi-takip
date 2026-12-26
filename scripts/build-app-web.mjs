@@ -13,6 +13,7 @@ import { copyFileSync, cpSync, existsSync, mkdtempSync, readFileSync, rmSync, wr
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { headTags, loadLanding } from './build-landing.mjs';
 
 export const BASE = '/uygulama';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -35,7 +36,18 @@ export function markTurkish(html) {
   return out;
 }
 
-function main() {
+/**
+ * /uygulama paylaşılınca (WhatsApp, Instagram) resimli kart çıksın. Asıl sayfa tanıtım sayfasıdır (canonical "/"):
+ * arama motoru yazısı olmayan uygulama kabuğunu değil onu gösterir.
+ */
+export function addShareCard(html, tags) {
+  const out = html.replace(/<title>[^<]*<\/title>\s*/, '').replace('</head>', () => `${tags}\n  </head>`);
+  if (!out.includes('og:image'))
+    throw new Error('Paylaşım kartı eklenemedi: Expo index.html biçimi değişmiş');
+  return out;
+}
+
+async function main() {
   if (!existsSync(dist)) throw new Error('Önce web derlemesi (vite build) çalışmalı: apps/web/dist yok');
   const env = {
     ...process.env,
@@ -58,7 +70,10 @@ function main() {
     rmSync(target, { recursive: true, force: true });
     cpSync(out, target, { recursive: true });
     const index = join(target, 'index.html');
-    writeFileSync(index, markTurkish(readFileSync(index, 'utf8')));
+    writeFileSync(
+      index,
+      addShareCard(markTurkish(readFileSync(index, 'utf8')), headTags('tr', await loadLanding())),
+    );
     copyFileSync(index, join(target, FALLBACK));
     if (existsSync(join(dist, FALLBACK)))
       throw new Error('Kökte 404.html olmamalı (bayi sitesi tek sayfa çalışır)');
@@ -68,4 +83,4 @@ function main() {
   }
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) main();
+if (import.meta.url === `file://${process.argv[1]}`) await main();

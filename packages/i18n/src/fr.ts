@@ -26,7 +26,31 @@ const PASSWORD_NOTE =
 export const fr: Messages = {
   appName: 'Savran Field',
   roleSelect: {
-    title: 'Bienvenue',
+    intro: {
+      tabs: [
+        {
+          tab: 'Plan',
+          title: 'Rédigez le plan sur place, sans carnet',
+          text: 'Les engrais et quantités de chaque irrigation sur un seul écran.',
+        },
+        {
+          tab: 'Agriculteur',
+          title: 'Le plan arrive sur le téléphone de l’agriculteur',
+          text: 'Envoyez-le à l’application en un geste ou partagez-le par WhatsApp.',
+        },
+        {
+          tab: 'Visites',
+          title: 'Voyez les parcelles à revoir en premier',
+          text: 'Le nombre de jours depuis chaque visite, dans l’ordre.',
+        },
+      ],
+      field: 'Serre de tomates',
+      arrived: 'Vous avez un nouveau plan de fertilisation',
+      never: 'Jamais',
+      days: 'jours',
+      farmers: ['Henri Roux', 'J.-C. Beaumont', 'Jean Dupont'],
+      crops: ['Tomate', 'Aubergine', 'Poivron'],
+    },
     subtitle: 'Comment voulez-vous vous connecter ?',
     dealer: 'Distributeur/Conseiller',
     dealerHint: 'J’ai ma propre activité',
@@ -1109,34 +1133,6 @@ export const fr: Messages = {
   web: {
     intro: {
       lead: 'Plans de fertilisation et suivi des agriculteurs pour distributeurs/conseillers',
-      downloadTitle: 'Téléchargez l’application',
-      android: 'Télécharger pour Android',
-      androidHint: 'Android : téléchargez et ouvrez le fichier, puis appuyez sur "Installer".',
-      iphone: 'Télécharger pour iPhone',
-      iphoneHint: 'iPhone : l’App Store s’ouvre ; téléchargez l’app depuis là.',
-      featuresTitle: 'Que pouvez-vous faire ?',
-      features: [
-        {
-          title: 'Plan de fertilisation',
-          text: 'Écrivez sur un seul écran les engrais de chaque irrigation et leurs quantités.',
-        },
-        {
-          title: 'Envoi à l’agriculteur',
-          text: 'Envoyez le plan dans l’app de l’agriculteur d’un seul geste, ou partagez-le sur WhatsApp.',
-        },
-        {
-          title: 'Agriculteurs et parcelles',
-          text: 'Réunissez agriculteurs, parcelles et cultures ; enregistrez l’emplacement et obtenez l’itinéraire.',
-        },
-        {
-          title: 'Suivi des visites',
-          text: 'Voyez quand chaque parcelle a été visitée et n’oubliez pas celles qui attendent depuis longtemps.',
-        },
-      ],
-      applyTitle: 'Êtes-vous distributeur/conseiller ?',
-      applyText:
-        'Créez un compte et saisissez les données de votre activité. Vous pourrez commencer après validation.',
-      apply: 'Faire une demande de distributeur/conseiller',
     },
     readOnly:
       'Ici, vous pouvez envoyer des plans et les partager sur WhatsApp. Les données et les plans se saisissent dans l’app du téléphone.',
