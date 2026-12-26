@@ -6,8 +6,8 @@ import datetime, sys, time
 from decimal import Decimal
 from asc import APP_ID, all_pages, asc
 
-HEDEF = {"ONE_MONTH": Decimal("599.99"), "SIX_MONTHS": Decimal("3299.99"), "ONE_YEAR": Decimal("5999.99")}
-ESKI = {"ONE_MONTH": Decimal("1199.99"), "SIX_MONTHS": Decimal("6599.99"), "ONE_YEAR": Decimal("11999.99")}
+HEDEF = {"ONE_MONTH": Decimal("799.99"), "SIX_MONTHS": Decimal("4399.99"), "ONE_YEAR": Decimal("7999.99")}
+ESKI = {"ONE_MONTH": Decimal("599.99"), "SIX_MONTHS": Decimal("3299.99"), "ONE_YEAR": Decimal("5999.99")}
 BUGUN = datetime.date.today().isoformat()
 UYGULA = sys.argv[1:] == ["uygula"]
 
