@@ -32,7 +32,7 @@ describe('Bilgi sayfaları (gizlilik, KVKK, koşullar, destek)', () => {
     expect(shape(read(`${l}/terms.md`))).toEqual(shape(read('kullanim-kosullari.md')));
     // Türkiye fiyatı yalnız Türkçe metinde durur (KARARLAR 114).
     expect(read(`${l}/terms.md`)).not.toMatch(/\d[.,]99\b/);
-    expect(read('kullanim-kosullari.md')).toContain('599,99 TL, 3.299,99 TL ve 5.999,99 TL');
+    expect(read('kullanim-kosullari.md')).toContain('799,99 TL, 4.399,99 TL ve 7.999,99 TL');
   });
   it.each(others.slice(1))('%s: gizlilik İngilizceyle aynı bölüm, madde ve tabloyu taşır', (l) => {
     const shape = (md) => [/^## /gm, /^ *- /gm, /^\|/gm].map((r) => md.match(r).length);
