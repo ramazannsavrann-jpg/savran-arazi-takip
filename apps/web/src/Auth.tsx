@@ -37,7 +37,10 @@ function passwordMessage(pw: string): string | undefined {
 export function AuthScreens({ start = 'signIn' }: { start?: 'signIn' | 'signUp' }) {
   const [step, setStep] = useState<Step>(start === 'signUp' ? { name: 'signUp' } : { name: 'signIn' });
   // Tanıtımın ortasından gelince giriş formu yarıdan başlamasın.
-  useEffect(() => window.scrollTo(0, 0), []);
+  // Süslü parantez şart: yeni Chrome'da scrollTo değer döndürür, React onu temizlik işlevi sanıp çöker.
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
   switch (step.name) {
     case 'signIn':
       return <SignIn go={setStep} />;
