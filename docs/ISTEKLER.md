@@ -221,4 +221,9 @@ bilgiler". **Kodda hazır, APK bekliyor:** Harita sürekli yenileme düzeltmesi 
     Not (Claude): düzenlenen arazide listede olmayan ürün varsa kutu açık gelmeli. Yerel değişiklik yok; main'e birleşince
     otomatik güncellemeyle telefonlara gider.
 
+48. **Uygulamada yeni açılış ekranı (Ramazan, 2026-12-26 — kod hazır, yayınlanmadı):** Giriş düğmelerinin üstünde Plan ·
+    Çiftçi · Ziyaret tanıtımı, 7 dilde. `acilis-ekrani` dalında (`apps/mobile/src/components/OpeningIntro.tsx`,
+    `app/index.tsx`, i18n `roleSelect.intro`). O daldan yalnız `apps/mobile` ve `packages/i18n/src/{tr,en,es,de,fr,pt,it}.ts`
+    alınır. Aynı sırada artık kullanılmayan `web.intro` metinleri (`lead` dışında) silinebilir.
+
 Aynı sürüm için daha önce not edilen: `MONTHLY_PRICE_TRY` 1200 → 800 (`ILERLEME.md` 2026-12-26, KARARLAR 118).

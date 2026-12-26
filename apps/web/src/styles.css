@@ -489,59 +489,6 @@ a.big {
   border-radius: 50%;
   padding: 3px;
 }
-.intro-block {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  margin-top: 16px;
-  padding-top: 20px;
-  border-top: 1px solid #d9e2ec;
-}
-.intro-block h2 {
-  margin: 0;
-  font-size: 20px;
-  font-weight: 800;
-}
-.intro-features {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-.intro-feature {
-  background: #fff;
-  border: 1px solid #d9e2ec;
-  border-radius: 12px;
-  padding: 14px 16px;
-}
-.intro-feature h3 {
-  margin: 0 0 4px;
-  font-size: 17px;
-  font-weight: 800;
-  color: #102a43;
-}
-.intro-block p.field-hint,
-.intro-feature p,
-.intro-apply p {
-  margin: 0;
-  font-size: 16px;
-  line-height: 1.5;
-  color: #334e68;
-}
-.intro-actions {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-}
-.intro-actions a.big {
-  text-decoration: none;
-  text-align: center;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 16px;
-  padding: 8px 10px;
-}
-
 /* ------------------------------------------------------------------
  * Yeni tasarım (KARARLAR 56, 2026-12-09): sade ve aydınlık — mobil uygulamayla aynı dil.
  * Açık zemin, beyaz kartlar + ince gölge, lacivert yazı, tek vurgu mavi, büyük harfli etiket yok.
@@ -641,8 +588,7 @@ button.link {
   text-decoration: none;
 }
 .card,
-.link-card,
-.intro-feature {
+.link-card {
   border: none;
   border-radius: 16px;
   box-shadow: var(--shadow);
